@@ -18,6 +18,7 @@ class CreateServicosTable extends Migration
             $table->primary('id_servico');
             $table->string('no_servico', 200);
             $table->float('vl_venda');
+            $table->float('vl_venda_cartao');
             $table->integer('nu_desconto_promocional')->nullable();
             $table->integer('nu_duracao_aproximada')->nullable();
             $table->integer('nu_comissao_percentual')->nullable();

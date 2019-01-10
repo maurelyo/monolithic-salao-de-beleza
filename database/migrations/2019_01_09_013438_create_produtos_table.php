@@ -20,6 +20,7 @@ class CreateProdutosTable extends Migration
             $table->string('no_produto', 200);
             $table->float('vl_custo')->nullable();
             $table->float('vl_venda');
+            $table->float('vl_venda_cartao');
             $table->integer('nu_desconto_promocional')->nullable();
             $table->text('ds_observacao')->nullable();
             $table->boolean('in_ativo')->default(true);
