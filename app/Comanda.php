@@ -5,22 +5,22 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Class Funcionario
+ * Class Comanda
  * @package App
  */
-class Funcionario extends Model
+class Comanda extends Model
 {
     use Uuids;
 
     /**
      * @var string
      */
-    protected $table = 'tb_funcionario';
+    protected $table = 'tb_comanda';
 
     /**
      * @var string
      */
-    protected $primaryKey = 'id_funcionario';
+    protected $primaryKey = 'id_comanda';
 
     /**
      * @var bool

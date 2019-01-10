@@ -4,7 +4,7 @@ namespace Tests\Unit;
 
 use Tests\TestCase;
 
-class FuncionarioTest extends TestCase
+class ProfissionalTest extends TestCase
 {
     /**
      * A basic test example.
@@ -16,7 +16,7 @@ class FuncionarioTest extends TestCase
         $this->assertTrue(true);
     }
 
-    public function testCadastrarFuncionario()
+    public function testCadastrarProfissional()
     {
         $this->assertTrue(true);
     }
