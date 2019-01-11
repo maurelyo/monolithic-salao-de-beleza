@@ -477,10 +477,12 @@
                         <img src="images/profile-image.png" class="circle" alt="">
                     </div>
                     <div class="sidebar-profile-info">
-                        <a href="javascript:void(0);" class="account-settings-link">
-                            <p>David Doe</p>
-                            <span>david@gmail.com<i class="material-icons right">arrow_drop_down</i></span>
-                        </a>
+                        @auth
+                            <a href="javascript:void(0);" class="account-settings-link">
+                                <p>{{$user->name}}</p>
+                                <span>{{$user->email}}<i class="material-icons right">arrow_drop_down</i></span>
+                            </a>
+                        @endauth
                     </div>
                 </div>
                 <div class="sidebar-account-settings">
