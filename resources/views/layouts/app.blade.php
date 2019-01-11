@@ -15,6 +15,7 @@
     <script src="{{ asset('plugins/material-preloader/js/materialPreloader.min.js') }}" defer></script>
     <script src="{{ asset('plugins/jquery-blockui/jquery.blockui.js') }}" defer></script>
     <script src="{{ asset('js/alpha.min.js') }}" defer></script>
+    <script src="{{ asset('js/custom.js') }}" defer></script>
 
     <!-- Fonts -->
     <link rel="dns-prefetch" href="//fonts.gstatic.com">

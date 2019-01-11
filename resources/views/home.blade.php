@@ -746,6 +746,7 @@
 
     <!-- Styles -->
     <link href="{{ asset('plugins/weather-icons-master/css/weather-icons.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('plugins/metrojs/MetroJs.min.css') }}" rel="stylesheet">
 
     <!-- Scripts -->
     {{--<script src="{{ asset('plugins/jquery/jquery-2.2.0.min.js') }}" defer></script>--}}
