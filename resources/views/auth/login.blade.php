@@ -62,10 +62,9 @@
                                         <div class="col s12 center-align"><img
                                                     src="{{ asset('images/bibi_grafite_small.png') }}" alt=""></div>
                                     </div>
-                                    {{--<span class="card-title">{{ __('Login') }}</span>--}}
                                     <div class="row">
-                                        @csrf
                                         <form class="col s12" method="POST" action="{{ route('login') }}">
+                                            @csrf
                                             <div class="input-field col s12">
                                                 <input id="email" type="email"
                                                        class="validate form-control{{ $errors->has('email') ? ' is-invalid' : '' }}"
