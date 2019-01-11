@@ -40,6 +40,10 @@
     <![endif]-->
 </head>
 <body>
+{{--@yield('layouts.sidebar')--}}
+{{--@show--}}
+{{--@section('layouts.sidebar')--}}
+@yield('content')
 {{--<ul class="navbar-nav ml-auto">--}}
     {{--<!-- Authentication Links -->--}}
     {{--@guest--}}
@@ -71,7 +75,6 @@
         {{--</li>--}}
     {{--@endguest--}}
 {{--</ul>--}}
-    @yield('content')
 {{--    @extends('layouts.footer')--}}
 </body>
 </html>
