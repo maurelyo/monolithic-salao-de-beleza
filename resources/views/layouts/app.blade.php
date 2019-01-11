@@ -14,6 +14,8 @@
     <script src="{{ asset('plugins/materialize/js/materialize.min.js') }}" defer></script>
     <script src="{{ asset('plugins/material-preloader/js/materialPreloader.min.js') }}" defer></script>
     <script src="{{ asset('plugins/jquery-blockui/jquery.blockui.js') }}" defer></script>
+
+    <!-- Theme Scripts-->
     <script src="{{ asset('js/alpha.min.js') }}" defer></script>
     <script src="{{ asset('js/custom.js') }}" defer></script>
 
@@ -23,10 +25,12 @@
     <link href="http://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" type="text/css">
 
     <!-- Styles -->
-    <link href="{{ asset('css/alpha.min.css') }}" rel="stylesheet">
-    <link href="{{ asset('css/custom.css') }}" rel="stylesheet">
     <link href="{{ asset('plugins/materialize/css/materialize.min.css') }}" rel="stylesheet">
     <link href="{{ asset('plugins/material-preloader/css/materialPreloader.min.css') }}" rel="stylesheet">
+
+    <!-- Theme Styles-->
+    <link href="{{ asset('css/alpha.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/custom.css') }}" rel="stylesheet">
 
     <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
     <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
