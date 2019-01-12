@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Cliente;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class ClienteController extends Controller
 {
@@ -25,8 +24,8 @@ class ClienteController extends Controller
      */
     public function index()
     {
-        $user = Auth::user();
-        return view('cliente.listagem', ['user' => $user]);
+        $clientes = Cliente::all();
+        return view('cliente.index', ['clientes' => $clientes]);
     }
     /**
      * Show the form for creating a new resource.
@@ -35,8 +34,7 @@ class ClienteController extends Controller
      */
     public function create()
     {
-        $user = Auth::user();
-        return view('cliente.cadastrar', ['user' => $user]);
+        return view('cliente.create');
     }
 
     /**
@@ -47,7 +45,14 @@ class ClienteController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        Cliente::create([
+            'no_cliente' => $request->no_cliente,
+            'dt_nascimento' => $request->dt_nascimento,
+            'no_email' => $request->no_email,
+            'nu_telefone' => $request->nu_telefone,
+        ]);
+        $clientes = Cliente::all();
+        return view('cliente.index', ['clientes' => $clientes]);
     }
 
     /**

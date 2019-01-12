@@ -19,5 +19,6 @@ Auth::routes();
 
 Route::get('/home', 'HomeController@index')->name('home');
 Route::get('/relatorio', 'RelatorioController@index')->name('relatorio');
-Route::get('/cliente', 'ClienteController@index')->name('cliente');
-Route::get('/cliente/cadastrar', 'ClienteController@create')->name('cliente-cadastrar');
+Route::get('/cliente', 'ClienteController@index')->name('cliente.index');
+Route::get('/cliente/cadastrar', 'ClienteController@create')->name('cliente.create');
+Route::post('/cliente/cadastrar', 'ClienteController@store')->name('cliente.store');

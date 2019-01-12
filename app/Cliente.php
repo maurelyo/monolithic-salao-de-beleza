@@ -31,4 +31,11 @@ class Cliente extends Model
      * @var string
      */
     protected $keyType = 'string';
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array
+     */
+    protected $fillable = ['no_cliente', 'dt_nascimento', 'no_email', 'nu_telefone', 'tx_foto', 'in_ativo'];
 }

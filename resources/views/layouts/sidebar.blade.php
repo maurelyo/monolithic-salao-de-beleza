@@ -7,8 +7,8 @@
             <div class="sidebar-profile-info">
                 @auth
                     <a href="javascript:void(0);" class="account-settings-link">
-                        <p>{{$user->name}}</p>
-                        <span>{{$user->email}}<i class="material-icons right">arrow_drop_down</i></span>
+                        <p>{{ Auth::user()->name }}</p>
+                        <span>{{ Auth::user()->email }}<i class="material-icons right">arrow_drop_down</i></span>
                     </a>
                 @endauth
             </div>
@@ -51,7 +51,7 @@
             </li>
             <li class="no-padding">
                 <a class="collapsible-header waves-effect waves-grey"
-                   href="{{ route('cliente') }}">
+                   href="{{ route('cliente.index') }}">
                     <i class="material-icons">contacts</i>Clientes
                 </a>
             </li>
