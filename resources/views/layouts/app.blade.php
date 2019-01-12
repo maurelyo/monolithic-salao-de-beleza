@@ -39,6 +39,7 @@
     <![endif]-->
 </head>
 <body>
+@auth()
 @extends('layouts.loader')
 <div class="mn-content fixed-sidebar">
     @include('layouts.navbar')
@@ -384,10 +385,14 @@
             </div>
         </div>
     </aside>
-    @extends('layouts.sidebar')
+    @include('layouts.sidebar')
     @yield('content')
     @include('layouts.footer')
 </div>
+@endauth
+@guest
+    @yield('content')
+@endguest
 
 {{--@yield('content')--}}
 
