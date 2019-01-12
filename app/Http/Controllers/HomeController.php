@@ -4,6 +4,10 @@ namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\Auth;
 
+/**
+ * Class HomeController
+ * @package App\Http\Controllers
+ */
 class HomeController extends Controller
 {
     /**
@@ -24,7 +28,6 @@ class HomeController extends Controller
     public function index()
     {
         $user = Auth::user();
-//        $user->assignRole('super-admin');
         return view('home', ['user' => $user]);
     }
 }
