@@ -4,3 +4,21 @@
     background: url('../images/profile_bg.png') no-repeat;
     background-size: cover;
 }
+
+.fixed-action-btn .btn-floating i:hover {
+    /* Safari */
+    -webkit-transform: rotate(-90deg);
+
+    /* Firefox */
+    -moz-transform: rotate(-90deg);
+
+    /* IE */
+    -ms-transform: rotate(-90deg);
+
+    /* Opera */
+    -o-transform: rotate(-90deg);
+
+    -webkit-animation:spin 5s ease infinite;
+    -moz-animation:spin 5s ease infinite;
+    animation:spin 5s ease infinite;
+}

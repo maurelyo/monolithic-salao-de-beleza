@@ -1,9 +1,4 @@
 $( document ).ready(function() {
-    
-    setTimeout(function(){ Materialize.toast('Bem-vinda a lojinha da Bibi!', 4000) }, 4000);
-    
-    
-    
     // CounterUp Plugin
     $('.counter').each(function () {
         $(this).prop('Counter',0).animate({
@@ -253,43 +248,43 @@ $( document ).ready(function() {
             return res;
         }
 
-        var plot4 = $.plot("#flotchart2", [ getRandomData() ], {
-            series: {
-                shadowSize: 0   // Drawing is faster without shadows
-            },
-            yaxis: {
-                min: 0,
-                max: 75
-            },
-            xaxis: {
-                min: 0,
-                max: 50
-            },
-            colors: ["#26A69A"],
-            legend: {
-                show: false
-            },
-            grid: {
-                color: "#AFAFAF",
-                hoverable: true,
-                borderWidth: 0,
-                backgroundColor: '#FFF'
-            },
-            tooltip: true,
-            tooltipOpts: {
-                content: "Y: %y",
-                defaultTheme: false
-            }
-        });
+        // var plot4 = $.plot("#flotchart2", [ getRandomData() ], {
+        //     series: {
+        //         shadowSize: 0   // Drawing is faster without shadows
+        //     },
+        //     yaxis: {
+        //         min: 0,
+        //         max: 75
+        //     },
+        //     xaxis: {
+        //         min: 0,
+        //         max: 50
+        //     },
+        //     colors: ["#26A69A"],
+        //     legend: {
+        //         show: false
+        //     },
+        //     grid: {
+        //         color: "#AFAFAF",
+        //         hoverable: true,
+        //         borderWidth: 0,
+        //         backgroundColor: '#FFF'
+        //     },
+        //     tooltip: true,
+        //     tooltipOpts: {
+        //         content: "Y: %y",
+        //         defaultTheme: false
+        //     }
+        // });
 
         function update() {
-            plot4.setData([getRandomData()]);
-
-            plot4.draw();
-            setTimeout(update, 2000);
+            // plot4.setData([getRandomData()]);
+            //
+            // plot4.draw();
+            // setTimeout(update, 2000);
         }
 
-        update();
+        // update();
         
     };
 

@@ -187,5 +187,25 @@
             <span class="inner-sidebar-title">Stats <i class="material-icons">trending_up</i></span>
             <div class="sidebar-radar-chart"><canvas id="radar-chart" width="170" height="140"></canvas></div>
         </div>
+
+        <!-- Styles -->
+        <link href="{{ asset('plugins/weather-icons-master/css/weather-icons.min.css') }}" rel="stylesheet">
+        <link href="{{ asset('plugins/metrojs/MetroJs.min.css') }}" rel="stylesheet">
+
+        <!-- Scripts -->
+        {{--<script src="{{ asset('plugins/jquery/jquery-2.2.0.min.js') }}" defer></script>--}}
+        <script src="{{ asset('plugins/waypoints/jquery.waypoints.min.js') }}" defer></script>
+        <script src="{{ asset('plugins/counter-up-master/jquery.counterup.min.js') }}" defer></script>
+        <script src="{{ asset('plugins/jquery-sparkline/jquery.sparkline.min.js') }}" defer></script>
+        <script src="{{ asset('plugins/chart.js/chart.min.js') }}" defer></script>
+        <script src="{{ asset('plugins/flot/jquery.flot.min.js') }}" defer></script>
+        <script src="{{ asset('plugins/flot/jquery.flot.time.min.js') }}" defer></script>
+        <script src="{{ asset('plugins/flot/jquery.flot.symbol.min.js') }}" defer></script>
+        <script src="{{ asset('plugins/flot/jquery.flot.resize.min.js') }}" defer></script>
+        <script src="{{ asset('plugins/flot/jquery.flot.tooltip.min.js') }}" defer></script>
+        <script src="{{ asset('plugins/curvedlines/curvedLines.js') }}" defer></script>
+        <script src="{{ asset('plugins/peity/jquery.peity.min.js') }}" defer></script>
+        <script src="{{ asset('js/pages/dashboard.js') }}" defer></script>
+        <script src="{{ asset('js/custom.js') }}" defer></script>
     </main>
 @endsection

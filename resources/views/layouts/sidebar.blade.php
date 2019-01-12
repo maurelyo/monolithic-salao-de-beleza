@@ -2,7 +2,7 @@
     <div class="side-nav-wrapper">
         <div class="sidebar-profile">
             <div class="sidebar-profile-image">
-                <img src="images/profile-image.png" class="circle" alt="">
+                <img src="{{ asset('images/profile-image.png') }}" class="circle" alt="">
             </div>
             <div class="sidebar-profile-info">
                 @auth
@@ -51,7 +51,7 @@
             </li>
             <li class="no-padding">
                 <a class="collapsible-header waves-effect waves-grey"
-                   href="{{ route('home') }}">
+                   href="{{ route('cliente') }}">
                     <i class="material-icons">contacts</i>Clientes
                 </a>
             </li>

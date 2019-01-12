@@ -4,19 +4,30 @@ namespace App\Http\Controllers;
 
 use App\Cliente;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ClienteController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Create a new controller instance.
      *
-     * @return \Illuminate\Http\Response
+     * @return void
+     */
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+
+    /**
+     * Show the application dashboard.
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
      */
     public function index()
     {
-        //
+        $user = Auth::user();
+        return view('cliente.listagem', ['user' => $user]);
     }
-
     /**
      * Show the form for creating a new resource.
      *
@@ -24,7 +35,8 @@ class ClienteController extends Controller
      */
     public function create()
     {
-        //
+        $user = Auth::user();
+        return view('cliente.cadastrar', ['user' => $user]);
     }
 
     /**

@@ -1,7 +1,7 @@
 $(document).ready(function() {
     $('#example').DataTable({
         language: {
-            searchPlaceholder: 'Search records',
+            searchPlaceholder: 'Pesquisar',
             sSearch: '',
             sLengthMenu: 'Show _MENU_',
             sLength: 'dataTables_length',
