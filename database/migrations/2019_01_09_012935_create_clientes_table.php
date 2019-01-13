@@ -19,7 +19,7 @@ class CreateClientesTable extends Migration
             $table->string('no_cliente', 200);
             $table->date('dt_nascimento');
             $table->string('no_email', 150);
-            $table->string('nu_telefone', 14);
+            $table->string('nu_telefone', 15);
             $table->text('tx_foto')->nullable();
             $table->boolean('in_ativo')->default(true);
             $table->timestamps();

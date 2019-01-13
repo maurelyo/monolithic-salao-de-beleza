@@ -64,7 +64,7 @@
                     <div class="card card-transparent">
                         <div class="row valign-wrapper">
                             <div class="col s3">
-                                <img src="assets/images/profile-image-1.png" alt=""
+                                <img src="{{ asset('images/profile-image-1.png') }}" alt=""
                                      class="circle responsive-img z-depth-1">
                             </div>
                             <div class="col s9">
@@ -78,7 +78,7 @@
                     <div class="card card-transparent">
                         <div class="row valign-wrapper">
                             <div class="col s3">
-                                <img src="assets/images/profile-image-3.jpg" alt=""
+                                <img src="{{ asset('images/profile-image-3.jpg') }}" alt=""
                                      class="circle responsive-img z-depth-1">
                             </div>
                             <div class="col s9">
@@ -93,7 +93,7 @@
                     <div class="card card-transparent">
                         <div class="row valign-wrapper">
                             <div class="col s3">
-                                <img src="assets/images/profile-image.png" alt=""
+                                <img src="{{ asset('images/profile-image.png') }}" alt=""
                                      class="circle responsive-img z-depth-1">
                             </div>
                             <div class="col s9">
@@ -184,7 +184,7 @@
                     <a href="javascript:void(0)" class="chat-message">
                         <div class="chat-item">
                             <div class="chat-item-image">
-                                <img src="assets/images/profile-image.png" class="circle" alt="">
+                                <img src="{{ asset('images/profile-image.png') }}" class="circle" alt="">
                             </div>
                             <div class="chat-item-info">
                                 <p class="chat-name">John Doe</p>
@@ -195,7 +195,7 @@
                     <a href="javascript:void(0)" class="chat-message">
                         <div class="chat-item">
                             <div class="chat-item-image">
-                                <img src="assets/images/profile-image-1.png" class="circle" alt="">
+                                <img src="{{ asset('images/profile-image-1.png') }}" class="circle" alt="">
                             </div>
                             <div class="chat-item-info">
                                 <p class="chat-name">Tom Simpson</p>
@@ -206,7 +206,7 @@
                     <a href="javascript:void(0)" class="chat-message">
                         <div class="chat-item">
                             <div class="chat-item-image">
-                                <img src="assets/images/profile-image-3.jpg" class="circle" alt="">
+                                <img src="{{ asset('images/profile-image-3.jpg') }}" class="circle" alt="">
                             </div>
                             <div class="chat-item-info">
                                 <p class="chat-name">Alan Grey</p>
@@ -216,7 +216,7 @@
                     <a href="javascript:void(0)" class="chat-message">
                         <div class="chat-item">
                             <div class="chat-item-image">
-                                <img src="assets/images/profile-image.png" class="circle" alt="">
+                                <img src="{{ asset('images/profile-image.png') }}" class="circle" alt="">
                             </div>
                             <div class="chat-item-info">
                                 <p class="chat-name">Michael Fisher</p>
@@ -227,7 +227,7 @@
                     <a href="javascript:void(0)" class="chat-message">
                         <div class="chat-item">
                             <div class="chat-item-image">
-                                <img src="assets/images/profile-image-1.png" class="circle" alt="">
+                                <img src="{{ asset('images/profile-image-1.png') }}" class="circle" alt="">
                             </div>
                             <div class="chat-item-info">
                                 <p class="chat-name">Amily Lee</p>
@@ -238,7 +238,7 @@
                     <a href="javascript:void(0)" class="chat-message">
                         <div class="chat-item">
                             <div class="chat-item-image">
-                                <img src="assets/images/profile-image.png" class="circle" alt="">
+                                <img src="{{ asset('images/profile-image.png') }}" class="circle" alt="">
                             </div>
                             <div class="chat-item-info">
                                 <p class="chat-name">Sandra Smith</p>
@@ -249,7 +249,7 @@
                     <a href="javascript:void(0)" class="chat-message">
                         <div class="chat-item">
                             <div class="chat-item-image">
-                                <img src="assets/images/profile-image-3.jpg" class="circle" alt="">
+                                <img src="{{ asset('images/profile-image-3.jpg') }}" class="circle" alt="">
                             </div>
                             <div class="chat-item-info">
                                 <p class="chat-name">Sandra Smith</p>
@@ -355,27 +355,27 @@
                         class="material-icons">keyboard_arrow_right</i></a></p>
         <div class="messages-container">
             <div class="message-wrapper them">
-                <div class="circle-wrapper"><img src="assets/images/profile-image-1.png" class="circle" alt=""></div>
+                <div class="circle-wrapper"><img src="{{ asset('images/profile-image-1.png') }}" class="circle" alt=""></div>
                 <div class="text-wrapper">Lorem Ipsum</div>
             </div>
             <div class="message-wrapper me">
-                <div class="circle-wrapper"><img src="assets/images/profile-image-3.jpg" class="circle" alt=""></div>
+                <div class="circle-wrapper"><img src="{{ asset('images/profile-image-3.jpg') }}" class="circle" alt=""></div>
                 <div class="text-wrapper">Integer in faucibus diam?</div>
             </div>
             <div class="message-wrapper them">
-                <div class="circle-wrapper"><img src="assets/images/profile-image-1.png" class="circle" alt=""></div>
+                <div class="circle-wrapper"><img src="{{ asset('images/profile-image-1.png') }}" class="circle" alt=""></div>
                 <div class="text-wrapper">Vivamus quis neque volutpat, hendrerit justo vitae, suscipit dui</div>
             </div>
             <div class="message-wrapper me">
-                <div class="circle-wrapper"><img src="assets/images/profile-image-3.jpg" class="circle" alt=""></div>
+                <div class="circle-wrapper"><img src="{{ asset('images/profile-image-3.jpg') }}" class="circle" alt=""></div>
                 <div class="text-wrapper">Suspendisse condimentum tortor et lorem pretium</div>
             </div>
             <div class="message-wrapper them">
-                <div class="circle-wrapper"><img src="assets/images/profile-image-1.png" class="circle" alt=""></div>
+                <div class="circle-wrapper"><img src="{{ asset('images/profile-image-1.png') }}" class="circle" alt=""></div>
                 <div class="text-wrapper">dolore eu fugiat nulla pariatur</div>
             </div>
             <div class="message-wrapper me">
-                <div class="circle-wrapper"><img src="assets/images/profile-image-3.jpg" class="circle" alt=""></div>
+                <div class="circle-wrapper"><img src="{{ asset('images/profile-image-3.jpg') }}" class="circle" alt=""></div>
                 <div class="text-wrapper">Duis maximus leo eget massa porta</div>
             </div>
         </div>
@@ -387,7 +387,7 @@
     </aside>
     @include('layouts.sidebar')
     @yield('content')
-    @include('layouts.footer')
+    {{--@include('layouts.footer')--}}
 </div>
 @endauth
 @guest

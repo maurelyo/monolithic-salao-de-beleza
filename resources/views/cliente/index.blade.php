@@ -9,13 +9,13 @@
             <div class="col s12 m12 l12">
                 <div class="card">
                     <div class="card-content">
-                        <table id="example" class="display responsive-table datatable-example">
+                        <table id="cliente-index" class="display responsive-table datatable-example">
                             <thead>
                             <tr>
                                 <th>Nome</th>
                                 <th>Data de nascimento</th>
                                 <th>E-mail</th>
-                                <th>Telefone</th>
+                                <th>Celular</th>
                                 <th>Cliente desde</th>
                                 <th></th>
                             </tr>
@@ -33,10 +33,14 @@
                                            data-position="bottom" data-tooltip="Editar cliente">
                                             <i class="material-icons grey-text">edit</i>
                                         </a>
-                                        <a class="waves-effect waves-grey btn-floating btn-flat tooltipped"
-                                           data-position="bottom" data-tooltip="Excluir cliente">
-                                            <i class="material-icons grey-text">delete_outline</i>
-                                        </a>
+                                        <form action="{{ route('cliente.destroy', $cliente) }}" method="POST">
+                                            @method('DELETE')
+                                            @csrf
+                                            <button type="submit" class="waves-effect waves-grey btn-floating btn-flat tooltipped"
+                                               data-position="bottom" data-tooltip="Excluir cliente">
+                                                <i class="material-icons grey-text">delete_outline</i>
+                                            </button>
+                                        </form>
                                     </td>
                                 </tr>
                             @empty
@@ -56,6 +60,6 @@
             </div>
         </div>
         <script src="{{ asset('datatables/js/jquery.dataTables.min.js') }}" defer></script>
-        <script src="{{ asset('js/pages/table-data.js') }}" defer></script>
+        <script src="{{ asset('js/custom/cliente.index.js') }}" defer></script>
     </main>
 @endsection

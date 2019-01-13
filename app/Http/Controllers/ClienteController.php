@@ -3,10 +3,17 @@
 namespace App\Http\Controllers;
 
 use App\Cliente;
+use App\Validator\ClienteValidator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 
 class ClienteController extends Controller
 {
+    /**
+     * @var ClienteValidator
+     */
+    private $validator;
+
     /**
      * Create a new controller instance.
      *
@@ -15,6 +22,23 @@ class ClienteController extends Controller
     public function __construct()
     {
         $this->middleware('auth');
+        $this->validator = new ClienteValidator();
+    }
+
+    /**
+     * Get a validator for an incoming registration request.
+     *
+     * @param  array  $data
+     * @return \Illuminate\Contracts\Validation\Validator
+     */
+    protected function validator(array $data)
+    {
+        return Validator::make($data, [
+            'no_cliente' => ['required', 'string', 'max:255'],
+            'dt_nascimento' => ['required', 'date', 'before'],
+            'no_email' => ['required', 'string', 'min:5', 'max:150'],
+            'nu_telefone' => ['required', 'string', 'min:15', 'max:15'],
+        ]);
     }
 
     /**
@@ -38,13 +62,12 @@ class ClienteController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
+     * @param Request $request
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
     public function store(Request $request)
     {
+        $this->validator->dtNascimentoIsValid($request->dt_nascimento);
         Cliente::create([
             'no_cliente' => $request->no_cliente,
             'dt_nascimento' => $request->dt_nascimento,
@@ -92,11 +115,12 @@ class ClienteController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Cliente  $cliente
-     * @return \Illuminate\Http\Response
+     * @param Cliente $cliente
+     * @return \Illuminate\Contracts\Support\Renderable
      */
     public function destroy(Cliente $cliente)
     {
-        //
+        Cliente::destroy($cliente->id_cliente);
+        return $this->index();
     }
 }
