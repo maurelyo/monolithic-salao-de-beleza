@@ -83,19 +83,28 @@
                                                 <label for="password">{{ __('Senha') }}</label>
                                                 @if ($errors->has('password'))
                                                     <span class="invalid-feedback" role="alert">
-                                                            <strong>{{ $errors->first('password') }}</strong>
-                                                        </span>
+                                                        <strong>{{ $errors->first('password') }}</strong>
+                                                    </span>
+                                                @endif
+                                                @if (Route::has('password.request'))
+                                                    <span class="badge m-t-n-xs">
+                                                        <small>
+                                                            <a href="{{ route('password.request') }}">
+                                                                Esqueceu a senha?
+                                                            </a>
+                                                        </small>
+                                                    </span>
                                                 @endif
                                             </div>
-                                            <div class="col s12 right-align m-t-sm">
-                                                @if (Route::has('password.request'))
-                                                    <a class="waves-effect waves-grey btn-flat"
-                                                       href="{{ route('password.request') }}">
-                                                        {{ __('Esqueceu sua senha?') }}
+                                            <div class="col s12 m-t-sm right-align cd-has-margins">
+                                                @if (Route::has('register'))
+                                                    <a class="waves-effect waves-grey btn-flat m-t-xxl"
+                                                       href="{{ route('register') }}">
+                                                        Cadastre-se
                                                     </a>
                                                 @endif
-                                                <button type="submit" class="waves-effect waves-light btn teal">
-                                                    {{ __('Entrar') }}
+                                                <button type="submit" class="waves-effect waves-light btn teal m-t-xxl">
+                                                    Entrar
                                                 </button>
                                             </div>
                                         </form>
