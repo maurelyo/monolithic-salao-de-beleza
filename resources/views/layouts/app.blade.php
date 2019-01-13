@@ -26,6 +26,7 @@
     <!-- Styles -->
     <link href="{{ asset('plugins/materialize/css/materialize.min.css') }}" rel="stylesheet">
     <link href="{{ asset('plugins/material-preloader/css/materialPreloader.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('plugins/datatables/css/jquery.dataTables.min.css') }}" rel="stylesheet">
 
     <!-- Theme Styles-->
     <link href="{{ asset('css/alpha.min.css') }}" rel="stylesheet">

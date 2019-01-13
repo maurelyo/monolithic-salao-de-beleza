@@ -24,23 +24,27 @@
                             @forelse ($clientes as $cliente)
                                 <tr>
                                     <td>{{ $cliente->no_cliente }}</td>
-                                    <td>{{ $cliente->dt_nascimento}}</td>
+                                    <td>{{ date('d/m/Y', strtotime($cliente->dt_nascimento))}}</td>
                                     <td>{{ $cliente->no_email}}</td>
                                     <td>{{ $cliente->nu_telefone}}</td>
-                                    <td>{{ $cliente->created_at}}</td>
+                                    <td>{{ date('d/m/Y', strtotime($cliente->created_at))}}</td>
                                     <td>
-                                        <a class="waves-effect waves-grey btn-floating btn-flat tooltipped"
-                                           data-position="bottom" data-tooltip="Editar cliente">
-                                            <i class="material-icons grey-text">edit</i>
-                                        </a>
-                                        <form action="{{ route('cliente.destroy', $cliente) }}" method="POST">
-                                            @method('DELETE')
-                                            @csrf
-                                            <button type="submit" class="waves-effect waves-grey btn-floating btn-flat tooltipped"
-                                               data-position="bottom" data-tooltip="Excluir cliente">
-                                                <i class="material-icons grey-text">delete_outline</i>
-                                            </button>
-                                        </form>
+                                        <a class='dropdown-button waves-effect waves-grey btn-floating btn-flat tooltipped' href='#'
+                                           data-position="bottom" data-tooltip="Ver mais"
+                                           data-activates='drop-down-acoes-cliente'><i class="material-icons grey-text">more_vert</i></a>
+                                        <ul id='drop-down-acoes-cliente' class='dropdown-content'>
+                                            <li>
+                                                <a href="{{ route('cliente.edit', $cliente) }}">
+                                                    <i class="material-icons grey-text">edit</i> Editar
+                                                </a>
+                                            </li>
+                                            <li class="divider" tabindex="-1"></li>
+                                            <li>
+                                                <a href="{{ route('cliente.destroy', $cliente) }}">
+                                                    <i class="material-icons grey-text">delete_outline</i> Excluir
+                                                </a>
+                                            </li>
+                                        </ul>
                                     </td>
                                 </tr>
                             @empty

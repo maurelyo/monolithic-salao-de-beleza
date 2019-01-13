@@ -48,7 +48,7 @@ class ClienteController extends Controller
      */
     public function index()
     {
-        $clientes = Cliente::all();
+        $clientes = Cliente::where('in_ativo', true)->get();
         return view('cliente.index', ['clientes' => $clientes]);
     }
     /**
@@ -63,7 +63,7 @@ class ClienteController extends Controller
 
     /**
      * @param Request $request
-     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     * @return \Illuminate\Contracts\Support\Renderable
      */
     public function store(Request $request)
     {
@@ -74,8 +74,7 @@ class ClienteController extends Controller
             'no_email' => $request->no_email,
             'nu_telefone' => $request->nu_telefone,
         ]);
-        $clientes = Cliente::all();
-        return view('cliente.index', ['clientes' => $clientes]);
+        return $this->index();
     }
 
     /**
@@ -97,7 +96,9 @@ class ClienteController extends Controller
      */
     public function edit(Cliente $cliente)
     {
-        //
+        return $this->index();
+        var_dump($cliente);
+        die;
     }
 
     /**
@@ -120,7 +121,7 @@ class ClienteController extends Controller
      */
     public function destroy(Cliente $cliente)
     {
-        Cliente::destroy($cliente->id_cliente);
+        Cliente::where('id_cliente', $cliente->id_cliente)->update(['in_ativo' => false]);
         return $this->index();
     }
 }

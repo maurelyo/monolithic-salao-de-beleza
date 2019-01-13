@@ -8,7 +8,7 @@
                 </a>
             </section>
             <div class="header-title col s3 m3">
-                <span class="chapter-title">BIBI NOGUEIRA SOFT</span>
+                <span class="chapter-title">BIBI<strong>NOGUEIRA - intratec</strong></span>
             </div>
             <form class="left search col s6 hide-on-small-and-down">
                 <div class="input-field">

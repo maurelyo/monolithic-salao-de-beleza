@@ -3,14 +3,15 @@ $(document).ready(function() {
         language: {
             searchPlaceholder: 'Pesquisar',
             sSearch: '',
-            sLengthMenu: 'Show _MENU_',
+            sLengthMenu: 'Exibir _MENU_',
             sLength: 'dataTables_length',
             oPaginate: {
                 sFirst: '<i class="material-icons">chevron_left</i>',
                 sPrevious: '<i class="material-icons">chevron_left</i>',
                 sNext: '<i class="material-icons">chevron_right</i>',
                 sLast: '<i class="material-icons">chevron_right</i>'
-            }
+            },
+            sInfo: 'Exibindo de _START_ a _END_ de _TOTAL_ registros'
         }
     });
     $('.dataTables_length select').addClass('browser-default');
