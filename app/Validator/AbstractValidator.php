@@ -20,7 +20,7 @@ abstract class AbstractValidator extends  Validator
      */
     protected function isValidDate(string $attribute, string $date): void
     {
-        $boolean = \DateTime::createFromFormat('dd/mm/Y', $date);
+        $boolean = \DateTime::createFromFormat('d/m/Y', $date);
         if (!$boolean) {
             $exception = ValidationException::withMessages([
                 $attribute => 'Favor informar uma data válida'
