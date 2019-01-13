@@ -17,11 +17,10 @@
                                 <th>E-mail</th>
                                 <th>Telefone</th>
                                 <th>Cliente desde</th>
-                                <th>Ações</th>
+                                <th></th>
                             </tr>
                             </thead>
                             <tbody>
-
                             @forelse ($clientes as $cliente)
                                 <tr>
                                     <td>{{ $cliente->no_cliente }}</td>
@@ -29,7 +28,16 @@
                                     <td>{{ $cliente->no_email}}</td>
                                     <td>{{ $cliente->nu_telefone}}</td>
                                     <td>{{ $cliente->created_at}}</td>
-                                    <td><i class="material-icons">edit</i></td>
+                                    <td>
+                                        <a class="waves-effect waves-grey btn-floating btn-flat tooltipped"
+                                           data-position="bottom" data-tooltip="Editar cliente">
+                                            <i class="material-icons grey-text">edit</i>
+                                        </a>
+                                        <a class="waves-effect waves-grey btn-floating btn-flat tooltipped"
+                                           data-position="bottom" data-tooltip="Excluir cliente">
+                                            <i class="material-icons grey-text">delete_outline</i>
+                                        </a>
+                                    </td>
                                 </tr>
                             @empty
                                 <tr><td colspan="5">Nenhum registro encontrado.</td></tr>
@@ -40,7 +48,8 @@
                 </div>
             </div>
             <div class="fixed-action-btn" style="bottom: 45px; right: 24px;">
-                <a class="btn-floating btn-large red"
+                <a class="btn-floating btn-large red tooltipped"
+                   data-position="left" data-tooltip="Novo cliente"
                    href="{{ route('cliente.create') }}">
                     <i class="large material-icons">add</i>
                 </a>
