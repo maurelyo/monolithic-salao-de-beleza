@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Profissional;
 use App\User;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Hash;
@@ -49,8 +50,11 @@ class RegisterController extends Controller
     protected function validator(array $data)
     {
         return Validator::make($data, [
+            'co_cnpj' => ['required', 'string', 'min:18', 'max:18'],
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+            'dt_nascimento' => ['required', 'string', 'min:10', 'max:10'],
+            'nu_telefone' => ['required', 'string', 'min:14', 'max:14'],
             'password' => ['required', 'string', 'min:6', 'confirmed'],
         ]);
     }
@@ -63,10 +67,17 @@ class RegisterController extends Controller
      */
     protected function create(array $data)
     {
-        return User::create([
+        $user = User::create([
             'name' => $data['name'],
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
         ]);
+        Profissional::create([
+            'id_usuario' => $user->id,
+            'co_cnpj' => $data['co_cnpj'],
+            'dt_nascimento' => $data['dt_nascimento'],
+            'nu_telefone' => $data['nu_telefone'],
+        ]);
+        return $user;
     }
 }

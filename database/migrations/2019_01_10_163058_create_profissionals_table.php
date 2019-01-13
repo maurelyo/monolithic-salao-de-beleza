@@ -16,11 +16,13 @@ class CreateProfissionalsTable extends Migration
         Schema::create('tb_profissional', function (Blueprint $table) {
             $table->uuid('id_profissional');
             $table->primary('id_profissional');
+            $table->integer('id_usuario');
             $table->string('co_cnpj', 18);
             $table->date('dt_nascimento');
             $table->string('nu_telefone', 14);
             $table->text('tx_foto')->nullable();
             $table->boolean('in_ativo')->default(true);
+            $table->foreign('id_usuario')->references('id')->on('users');
             $table->timestamps();
         });
     }

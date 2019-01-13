@@ -3,6 +3,8 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Notifications\Notifiable;
+use Spatie\Permission\Traits\HasRoles;
 
 /**
  * Class Profissional
@@ -11,6 +13,17 @@ use Illuminate\Database\Eloquent\Model;
 class Profissional extends Model
 {
     use Uuids;
+    use Notifiable;
+    use HasRoles;
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array
+     */
+    protected $fillable = [
+        'co_cnpj', 'dt_nascimento', 'nu_telefone', 'tx_foto', 'in_ativo', 'id_usuario',
+    ];
 
     /**
      * @var string

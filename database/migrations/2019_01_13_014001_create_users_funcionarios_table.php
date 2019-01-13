@@ -13,14 +13,7 @@ class CreateUsersFuncionariosTable extends Migration
      */
     public function up()
     {
-        Schema::create('users_funcionario', function (Blueprint $table) {
-            $table->increments('id_users_funcionario');
-            $table->integer('id_users');
-            $table->uuid('id_profissional');
-            $table->foreign('id_users')->references('id')->on('users');
-            $table->foreign('id_profissional')->references('id_profissional')->on('tb_profissional');
-            $table->timestamps();
-        });
+        Schema::dropIfExists('users_funcionario');
     }
 
     /**
