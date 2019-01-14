@@ -19,15 +19,25 @@
                                                 <i class="material-icons prefix">assignment_ind</i>
                                                 <input id="no_cliente" name="no_cliente" type="text"
                                                        maxlength="200"
-                                                       class="required validate" data-length="200" required>
+                                                       class="required validate form-control{{ $errors->has('no_cliente') ? ' is-invalid' : '' }}" data-length="200" required>
                                                 <label for="no_cliente">Nome completo</label>
+                                                @if ($errors->has('no_cliente'))
+                                                    <span class="invalid-feedback" role="alert">
+                                                            <strong>{{ $errors->first('no_cliente') }}</strong>
+                                                        </span>
+                                                @endif
                                             </div>
                                             <div class="input-field col s12">
                                                 <i class="material-icons prefix">alternate_email</i>
                                                 <input id="no_email" name="no_email" type="email"
                                                        maxlength="150"
-                                                       class="required validate" required>
+                                                       class="required validate form-control{{ $errors->has('no_email') ? ' is-invalid' : '' }}" required>
                                                 <label for="no_email">E-mail</label>
+                                                @if ($errors->has('no_email'))
+                                                    <span class="invalid-feedback" role="alert">
+                                                            <strong>{{ $errors->first('no_email') }}</strong>
+                                                        </span>
+                                                @endif
                                             </div>
                                         </div>
                                     </div>
@@ -48,8 +58,13 @@
                                             <div class="input-field col s12">
                                                 <i class="material-icons prefix">phone</i>
                                                 <input id="nu_telefone" name="nu_telefone" type="tel"
-                                                       class="required validate" required>
+                                                       class="rrequired validate form-control{{ $errors->has('dt_nascimento') ? ' is-invalid' : '' }}" required>
                                                 <label for="nu_telefone">Celular</label>
+                                                @if ($errors->has('nu_telefone'))
+                                                    <span class="invalid-feedback" role="alert">
+                                                            <strong>{{ $errors->first('nu_telefone') }}</strong>
+                                                        </span>
+                                                @endif
                                             </div>
                                         </div>
                                     </div>
