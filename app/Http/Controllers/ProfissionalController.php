@@ -91,7 +91,7 @@ class ProfissionalController extends Controller
             'dt_nascimento' => $request->dt_nascimento,
             'nu_telefone' => $request->nu_telefone,
         ]);
-        return $user;
+        return $this->index();
     }
 
     /**

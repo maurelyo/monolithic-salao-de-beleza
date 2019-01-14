@@ -13,63 +13,63 @@
                             <div class="row">
                                 <form id="profissional-create" class="col s12" method="POST" action="{{ route('profissional.store') }}">
                                     @csrf
-                                    <div class="input-field col m6">
-                                        <div class="row">
-                                            <div class="input-field col s12">
-                                                <i class="material-icons prefix">assignment_ind</i>
-                                                <input id="name" name="name" type="text"
-                                                       maxlength="200"
-                                                       class="required validate form-control{{ $errors->has('name') ? ' is-invalid' : '' }}" data-length="200" required>
-                                                <label for="name">Nome completo</label>
-                                                @if ($errors->has('name'))
-                                                    <span class="invalid-feedback" role="alert">
-                                                            <strong>{{ $errors->first('name') }}</strong>
-                                                        </span>
-                                                @endif
-                                            </div>
-                                            </div>
-                                            <div class="input-field col s12">
-                                                <i class="material-icons prefix">alternate_email</i>
-                                                <input id="email" name="email" type="email"
-                                                       maxlength="150"
-                                                       class="required validate form-control{{ $errors->has('email') ? ' is-invalid' : '' }}" required>
-                                                <label for="email">E-mail</label>
-                                                @if ($errors->has('email'))
-                                                    <span class="invalid-feedback" role="alert">
-                                                            <strong>{{ $errors->first('email') }}</strong>
-                                                        </span>
-                                                @endif
-                                            </div>
-                                            </div>
-                                        </div>
+                                    <div class="input-field col s12 m4">
+                                        <label for="co_cnpj">CNPJ</label>
+                                        <input id="co_cnpj" type="text" class="validate form-control{{ $errors->has('co_cnpj') ? ' is-invalid' : '' }}" name="co_cnpj" value="{{ old('co_cnpj') }}" required autofocus>
+                                        @if ($errors->has('co_cnpj'))
+                                            <span class="invalid-feedback" role="alert">
+                                                    <strong>{{ $errors->first('co_cnpj') }}</strong>
+                                                </span>
+                                        @endif
                                     </div>
-                                    <div class="input-field col m6">
-                                        <div class="row">
-                                            <div class="input-field col s12">
-                                                <i class="material-icons prefix">cake</i>
-                                                <input id="dt_nascimento" name="dt_nascimento" type="text"
-                                                       class="required validate form-control{{ $errors->has('dt_nascimento') ? ' is-invalid' : '' }}"
-                                                       value="{{ old('dt_nascimento') }}" required>
-                                                <label for="dt_nascimento">Data de nascimento</label>
-                                                @if ($errors->has('dt_nascimento'))
-                                                    <span class="invalid-feedback" role="alert">
-                                                            <strong>{{ $errors->first('dt_nascimento') }}</strong>
-                                                        </span>
-                                                @endif
-                                            </div>
-                                            <div class="input-field col s12">
-                                                <i class="material-icons prefix">phone</i>
-                                                <input id="nu_telefone" name="nu_telefone" type="tel"
-                                                       class="required validate form-control{{ $errors->has('dt_nascimento') ? ' is-invalid' : '' }}" required>
-                                                <label for="nu_telefone">Celular</label>
-                                                @if ($errors->has('nu_telefone'))
-                                                    <span class="invalid-feedback" role="alert">
-                                                            <strong>{{ $errors->first('nu_telefone') }}</strong>
-                                                        </span>
-                                                @endif
-                                            </div>
-                                            </div>
-                                        </div>
+                                    <div class="input-field col s12 m8">
+                                        <label for="name">Nome completo</label>
+                                        <input id="name" type="text" class="validate form-control{{ $errors->has('name') ? ' is-invalid' : '' }}" name="name" value="{{ old('name') }}" required>
+                                        @if ($errors->has('name'))
+                                            <span class="invalid-feedback" role="alert">
+                                                    <strong>{{ $errors->first('name') }}</strong>
+                                                </span>
+                                        @endif
+                                    </div>
+                                    <div class="input-field col s12">
+                                        <label for="email">E-mail</label>
+                                        <input id="email" type="email" class="validate form-control{{ $errors->has('email') ? ' is-invalid' : '' }}" name="email" value="{{ old('email') }}" required>
+                                        @if ($errors->has('email'))
+                                            <span class="invalid-feedback" role="alert">
+                                                    <strong>{{ $errors->first('email') }}</strong>
+                                                </span>
+                                        @endif
+                                    </div>
+                                    <div class="input-field col s12 m6">
+                                        <label for="dt_nascimento">Data de nascimento</label>
+                                        <input id="dt_nascimento" type="text" class="validate form-control{{ $errors->has('dt_nascimento') ? ' is-invalid' : '' }}" name="dt_nascimento" value="{{ old('dt_nascimento') }}" required>
+                                        @if ($errors->has('dt_nascimento'))
+                                            <span class="invalid-feedback" role="alert">
+                                                    <strong>{{ $errors->first('dt_nascimento') }}</strong>
+                                                </span>
+                                        @endif
+                                    </div>
+                                    <div class="input-field col s12 m6">
+                                        <label for="nu_telefone">Celular</label>
+                                        <input id="nu_telefone" type="text" class="validate form-control{{ $errors->has('nu_telefone') ? ' is-invalid' : '' }}" name="nu_telefone" value="{{ old('nu_telefone') }}" required>
+                                        @if ($errors->has('nu_telefone'))
+                                            <span class="invalid-feedback" role="alert">
+                                                    <strong>{{ $errors->first('nu_telefone') }}</strong>
+                                                </span>
+                                        @endif
+                                    </div>
+                                    <div class="input-field col s12 m6">
+                                        <label for="password">Senha</label>
+                                        <input id="password" type="password" class="validate form-control{{ $errors->has('password') ? ' is-invalid' : '' }}" name="password" required>
+                                        @if ($errors->has('password'))
+                                            <span class="invalid-feedback" role="alert">
+                                                    <strong>{{ $errors->first('password') }}</strong>
+                                                </span>
+                                        @endif
+                                    </div>
+                                    <div class="input-field col s12 m6">
+                                        <label for="password-confirm" class="validate">Confirme sua senha</label>
+                                        <input id="password-confirm" type="password" class="form-control" name="password_confirmation" required>
                                     </div>
                                     <div class="col s12 right-align m-t-sm">
                                         @if (Route::has('profissional.index'))
