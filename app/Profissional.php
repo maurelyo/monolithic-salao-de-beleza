@@ -17,15 +17,6 @@ class Profissional extends Model
     use HasRoles;
 
     /**
-     * The attributes that are mass assignable.
-     *
-     * @var array
-     */
-    protected $fillable = [
-        'co_cnpj', 'dt_nascimento', 'nu_telefone', 'tx_foto', 'in_ativo', 'id_usuario',
-    ];
-
-    /**
      * @var string
      */
     protected $table = 'tb_profissional';
@@ -44,4 +35,21 @@ class Profissional extends Model
      * @var string
      */
     protected $keyType = 'string';
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array
+     */
+    protected $fillable = [
+        'co_cnpj', 'dt_nascimento', 'nu_telefone', 'tx_foto', 'in_ativo', 'id_usuario',
+    ];
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     */
+    public function user()
+    {
+        return $this->hasOne('App\User', 'id', 'id_usuario');
+    }
 }

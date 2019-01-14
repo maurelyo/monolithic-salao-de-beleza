@@ -3,6 +3,8 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Notifications\Notifiable;
+use Spatie\Permission\Traits\HasRoles;
 
 /**
  * Class Cliente
@@ -11,6 +13,8 @@ use Illuminate\Database\Eloquent\Model;
 class Cliente extends Model
 {
     use Uuids;
+    use Notifiable;
+    use HasRoles;
 
     /**
      * @var string
@@ -37,5 +41,7 @@ class Cliente extends Model
      *
      * @var array
      */
-    protected $fillable = ['no_cliente', 'dt_nascimento', 'no_email', 'nu_telefone', 'tx_foto', 'in_ativo'];
+    protected $fillable = [
+        'no_cliente', 'dt_nascimento', 'no_email', 'nu_telefone', 'tx_foto', 'in_ativo'
+    ];
 }

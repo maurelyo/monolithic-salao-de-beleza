@@ -57,7 +57,7 @@
             </li>
             <li class="no-padding">
                 <a class="collapsible-header waves-effect waves-grey"
-                   href="{{ route('home') }}">
+                   href="{{ route('profissional.index') }}">
                     <i class="material-icons">group</i>Profissionais
                 </a>
             </li>

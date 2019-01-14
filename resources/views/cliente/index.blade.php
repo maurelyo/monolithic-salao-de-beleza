@@ -15,7 +15,7 @@
                                 <th>Nome</th>
                                 <th>Data de nascimento</th>
                                 <th>E-mail</th>
-                                <th>Celular</th>
+                                <th>Número de celular</th>
                                 <th>Cliente desde</th>
                                 <th></th>
                             </tr>

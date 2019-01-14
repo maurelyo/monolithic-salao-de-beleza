@@ -3,14 +3,18 @@
 namespace App\Http\Controllers;
 
 use App\Cliente;
-use App\Validator\ClienteValidator;
+use App\Validator\BusinessValidator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
+/**
+ * Class ClienteController
+ * @package App\Http\Controllers
+ */
 class ClienteController extends Controller
 {
     /**
-     * @var ClienteValidator
+     * @var BusinessValidator
      */
     private $validator;
 
@@ -22,7 +26,7 @@ class ClienteController extends Controller
     public function __construct()
     {
         $this->middleware('auth');
-        $this->validator = new ClienteValidator();
+        $this->validator = new BusinessValidator();
     }
 
     /**
@@ -64,6 +68,7 @@ class ClienteController extends Controller
     /**
      * @param Request $request
      * @return \Illuminate\Contracts\Support\Renderable
+     * @throws \Illuminate\Validation\ValidationException
      */
     public function store(Request $request)
     {

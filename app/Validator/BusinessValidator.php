@@ -1,21 +1,16 @@
 <?php
-/**
- * Created by PhpStorm.
- * User: maurelyo
- * Date: 13/01/19
- * Time: 19:50
- */
 
 namespace App\Validator;
 
 /**
- * Class ClienteValidator
+ * Class BusinessValidator
  * @package App\Validator
  */
-class ClienteValidator extends AbstractValidator
+class BusinessValidator extends AbstractValidator
 {
     /**
      * @param string $date
+     * @throws \Illuminate\Validation\ValidationException
      */
     public function dtNascimentoIsValid(string $date)
     {
