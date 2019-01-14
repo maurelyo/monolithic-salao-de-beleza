@@ -90,6 +90,8 @@
                 </div>
             </div>
         </main>
+        <script src="{{ asset('plugins/jquery-inputmask/jquery.inputmask.bundle.js') }}" defer></script>
+        <script src="{{ asset('js/custom/auth.register.js') }}" defer></script>
     </div>
 </body>
 @endsection
