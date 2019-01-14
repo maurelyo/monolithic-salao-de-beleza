@@ -17,6 +17,7 @@ abstract class AbstractValidator extends  Validator
      *
      * @param string $attribute
      * @param string $date
+     * @throws ValidationException
      */
     protected function isValidDate(string $attribute, string $date): void
     {

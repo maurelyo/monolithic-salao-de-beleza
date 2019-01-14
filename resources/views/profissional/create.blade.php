@@ -14,6 +14,7 @@
                                 <form id="profissional-create" class="col s12" method="POST" action="{{ route('profissional.store') }}">
                                     @csrf
                                     <div class="input-field col s12 m4">
+                                        <i class="material-icons prefix">credit_card</i>
                                         <label for="co_cnpj">CNPJ</label>
                                         <input id="co_cnpj" type="text" class="validate form-control{{ $errors->has('co_cnpj') ? ' is-invalid' : '' }}" name="co_cnpj" value="{{ old('co_cnpj') }}" required autofocus>
                                         @if ($errors->has('co_cnpj'))
@@ -23,6 +24,7 @@
                                         @endif
                                     </div>
                                     <div class="input-field col s12 m8">
+                                        <i class="material-icons prefix">assignment_ind</i>
                                         <label for="name">Nome completo</label>
                                         <input id="name" type="text" class="validate form-control{{ $errors->has('name') ? ' is-invalid' : '' }}" name="name" value="{{ old('name') }}" required>
                                         @if ($errors->has('name'))
@@ -32,6 +34,7 @@
                                         @endif
                                     </div>
                                     <div class="input-field col s12">
+                                        <i class="material-icons prefix">alternate_email</i>
                                         <label for="email">E-mail</label>
                                         <input id="email" type="email" class="validate form-control{{ $errors->has('email') ? ' is-invalid' : '' }}" name="email" value="{{ old('email') }}" required>
                                         @if ($errors->has('email'))
@@ -41,6 +44,7 @@
                                         @endif
                                     </div>
                                     <div class="input-field col s12 m6">
+                                        <i class="material-icons prefix">cake</i>
                                         <label for="dt_nascimento">Data de nascimento</label>
                                         <input id="dt_nascimento" type="text" class="validate form-control{{ $errors->has('dt_nascimento') ? ' is-invalid' : '' }}" name="dt_nascimento" value="{{ old('dt_nascimento') }}" required>
                                         @if ($errors->has('dt_nascimento'))
@@ -50,6 +54,7 @@
                                         @endif
                                     </div>
                                     <div class="input-field col s12 m6">
+                                        <i class="material-icons prefix">phone</i>
                                         <label for="nu_telefone">Celular</label>
                                         <input id="nu_telefone" type="text" class="validate form-control{{ $errors->has('nu_telefone') ? ' is-invalid' : '' }}" name="nu_telefone" value="{{ old('nu_telefone') }}" required>
                                         @if ($errors->has('nu_telefone'))
@@ -59,6 +64,7 @@
                                         @endif
                                     </div>
                                     <div class="input-field col s12 m6">
+                                        <i class="material-icons prefix">lock</i>
                                         <label for="password">Senha</label>
                                         <input id="password" type="password" class="validate form-control{{ $errors->has('password') ? ' is-invalid' : '' }}" name="password" required>
                                         @if ($errors->has('password'))
