@@ -9,7 +9,7 @@
             <div class="col s12 m12 l12">
                 <div class="card">
                     <div class="card-content">
-                        <table id="cliente-index" class="display responsive-table datatable-example">
+                        <table id="profissional-index" class="display responsive-table datatable-example">
                             <thead>
                             <tr>
                                 <th>CNPJ</th>
