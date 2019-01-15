@@ -17,7 +17,7 @@ class CreateCaixasTable extends Migration
             $table->uuid('id_caixa');
             $table->primary('id_caixa');
             $table->float('vl_inicial');
-            $table->float('vl_final');
+            $table->float('vl_final')->nullable();
             $table->timestamp('dt_fechamento')->nullable();
             $table->text('ds_observacao')->nullable();
             $table->boolean('in_ativo')->default(true);
