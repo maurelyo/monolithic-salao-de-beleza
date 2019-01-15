@@ -9,9 +9,10 @@
             <div class="col s12 m12 l12">
                 <div class="card">
                     <div class="card-content">
-                        <table id="profissional-index" class="display responsive-table datatable-example">
+                        <table id="profissional-index" class="display responsive-table striped highligh">
                             <thead>
                             <tr>
+                                <th></th>
                                 <th>CNPJ</th>
                                 <th>Nome</th>
                                 <th>Data de nascimento</th>
@@ -24,6 +25,7 @@
                             <tbody>
                             @forelse ($profissionals as $profissional)
                                 <tr>
+                                    <td></td>
                                     <td>{{ $profissional->co_cnpj }}</td>
                                     <td>{{ $profissional->user->name }}</td>
                                     <td>{{ date('d/m/Y', strtotime($profissional->dt_nascimento))}}</td>
@@ -31,26 +33,20 @@
                                     <td>{{ $profissional->nu_telefone}}</td>
                                     <td>{{ date('d/m/Y', strtotime($profissional->created_at))}}</td>
                                     <td>
-                                        <a class='dropdown-button waves-effect waves-grey btn-floating btn-flat tooltipped' href='#'
-                                           data-position="bottom" data-tooltip="Ver mais"
-                                           data-activates='drop-down-acoes-profissional'><i class="material-icons grey-text">more_vert</i></a>
-                                        <ul id='drop-down-acoes-profissional' class='dropdown-content'>
-                                            <li>
-                                                <a href="{{ route('profissional.edit', $profissional) }}">
-                                                    <i class="material-icons grey-text">edit</i> Editar
-                                                </a>
-                                            </li>
-                                            <li class="divider" tabindex="-1"></li>
-                                            <li>
-                                                <a href="{{ route('profissional.destroy', $profissional) }}">
-                                                    <i class="material-icons grey-text">delete_outline</i> Excluir
-                                                </a>
-                                            </li>
-                                        </ul>
+                                        <a href="{{ route('profissional.edit', $cliente) }}"
+                                           class="waves-effect waves-teal btn-flat btn-floating tooltipped"
+                                           data-position="bottom" data-tooltip="Editar">
+                                            <i class="material-icons grey-text">edit</i>
+                                        </a>
+                                        <a href="{{ route('profissional.destroy', $cliente) }}"
+                                           class="waves-effect waves-red btn-flat btn-floating tooltipped"
+                                           data-position="bottom" data-tooltip="Excluir">
+                                            <i class="material-icons grey-text">delete_outline</i>
+                                        </a>
                                     </td>
                                 </tr>
                             @empty
-                                <tr><td colspan="5">Nenhum registro encontrado.</td></tr>
+                                <tr><td colspan="8" class="center-align red-text text-lighten-3">Nenhum registro encontrado.</td></tr>
                             @endforelse
                             </tbody>
                         </table>
@@ -65,7 +61,7 @@
                 </a>
             </div>
         </div>
-        <script src="{{ asset('plugins/datatables/js/jquery.dataTables.min.js') }}" defer></script>
-        <script src="{{ asset('js/custom/profissional.index.js') }}" defer></script>
+{{--        <script src="{{ asset('plugins/datatables/js/jquery.dataTables.min.js') }}" defer></script>--}}
+{{--        <script src="{{ asset('js/custom/profissional.index.js') }}" defer></script>--}}
     </main>
 @endsection

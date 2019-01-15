@@ -88,7 +88,7 @@ class ProfissionalController extends Controller
         Profissional::create([
             'id_usuario' => $user->id,
             'co_cnpj' => $request->co_cnpj,
-            'dt_nascimento' => $request->dt_nascimento,
+            'dt_nascimento' =>  \DateTime::createFromFormat('d/m/Y', $request->dt_nascimento),
             'nu_telefone' => $request->nu_telefone,
         ]);
         return $this->index();

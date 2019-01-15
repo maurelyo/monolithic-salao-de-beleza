@@ -9,9 +9,10 @@
             <div class="col s12 m12 l12">
                 <div class="card">
                     <div class="card-content">
-                        <table id="cliente-index" class="display responsive-table datatable-example">
+                        <table id="cliente-index" class="display responsive-table striped highlight">
                             <thead>
                             <tr>
+                                <th></th>
                                 <th>Nome</th>
                                 <th>Data de nascimento</th>
                                 <th>E-mail</th>
@@ -23,32 +24,27 @@
                             <tbody>
                             @forelse ($clientes as $cliente)
                                 <tr>
+                                    <td></td>
                                     <td>{{ $cliente->no_cliente }}</td>
                                     <td>{{ date('d/m/Y', strtotime($cliente->dt_nascimento))}}</td>
                                     <td>{{ $cliente->no_email}}</td>
                                     <td>{{ $cliente->nu_telefone}}</td>
                                     <td>{{ date('d/m/Y', strtotime($cliente->created_at))}}</td>
                                     <td>
-                                        <a class='dropdown-button waves-effect waves-grey btn-floating btn-flat tooltipped' href='#'
-                                           data-position="bottom" data-tooltip="Ver mais"
-                                           data-activates='drop-down-acoes-cliente'><i class="material-icons grey-text">more_vert</i></a>
-                                        <ul id='drop-down-acoes-cliente' class='dropdown-content'>
-                                            <li>
-                                                <a href="{{ route('cliente.edit', $cliente) }}">
-                                                    <i class="material-icons grey-text">edit</i> Editar
-                                                </a>
-                                            </li>
-                                            <li class="divider" tabindex="-1"></li>
-                                            <li>
-                                                <a href="{{ route('cliente.destroy', $cliente) }}">
-                                                    <i class="material-icons grey-text">delete_outline</i> Excluir
-                                                </a>
-                                            </li>
-                                        </ul>
+                                        <a href="{{ route('cliente.edit', $cliente) }}"
+                                           class="waves-effect waves-teal btn-flat btn-floating tooltipped"
+                                           data-position="bottom" data-tooltip="Editar">
+                                            <i class="material-icons grey-text">edit</i>
+                                        </a>
+                                        <a href="{{ route('cliente.destroy', $cliente) }}"
+                                           class="waves-effect waves-red btn-flat btn-floating tooltipped"
+                                           data-position="bottom" data-tooltip="Excluir">
+                                            <i class="material-icons grey-text">delete_outline</i>
+                                        </a>
                                     </td>
                                 </tr>
                             @empty
-                                <tr><td colspan="5">Nenhum registro encontrado.</td></tr>
+                                <tr><td colspan="7" class="center-align red-text text-lighten-3">Nenhum registro encontrado.</td></tr>
                             @endforelse
                             </tbody>
                         </table>
@@ -63,7 +59,7 @@
                 </a>
             </div>
         </div>
-        <script src="{{ asset('plugins/datatables/js/jquery.dataTables.min.js') }}" defer></script>
-        <script src="{{ asset('js/custom/cliente.index.js') }}" defer></script>
+{{--        <script src="{{ asset('plugins/datatables/js/jquery.dataTables.min.js') }}" defer></script>--}}
+{{--        <script src="{{ asset('js/custom/cliente.index.js') }}" defer></script>--}}
     </main>
 @endsection

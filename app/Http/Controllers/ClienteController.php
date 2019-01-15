@@ -75,7 +75,7 @@ class ClienteController extends Controller
         $this->validator->dtNascimentoIsValid($request->dt_nascimento);
         Cliente::create([
             'no_cliente' => $request->no_cliente,
-            'dt_nascimento' => $request->dt_nascimento,
+            'dt_nascimento' => \DateTime::createFromFormat('d/m/Y', $request->dt_nascimento),
             'no_email' => $request->no_email,
             'nu_telefone' => $request->nu_telefone,
         ]);

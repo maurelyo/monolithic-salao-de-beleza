@@ -75,7 +75,7 @@ class RegisterController extends Controller
         Profissional::create([
             'id_usuario' => $user->id,
             'co_cnpj' => $data['co_cnpj'],
-            'dt_nascimento' => $data['dt_nascimento'],
+            'dt_nascimento' => \DateTime::createFromFormat('d/m/Y', $data['dt_nascimento']),
             'nu_telefone' => $data['nu_telefone'],
         ]);
         return $user;
