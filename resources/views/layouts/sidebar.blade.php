@@ -75,8 +75,9 @@
             </li>
             <li><div class="divider"></div></li>
             <li class="no-padding">
-                <a class="collapsible-header waves-effect waves-grey">
-                    <i class="material-icons">add_shopping_cart</i>Comandas (vendas)<i class="nav-drop-icon material-icons">keyboard_arrow_right</i>
+                <a class="collapsible-header waves-effect waves-grey tooltipped"
+                   data-position="top" data-tooltip="Vendas">
+                    <i class="material-icons">add_shopping_cart</i>Comandas<i class="nav-drop-icon material-icons">keyboard_arrow_right</i>
                 </a>
                 <div class="collapsible-body">
                     <ul>
