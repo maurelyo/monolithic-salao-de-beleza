@@ -9,36 +9,35 @@
             <div class="col s12 m12 l12">
                 <div class="card">
                     <div class="card-content">
-                        <table id="profissional-index" class="display responsive-table striped highligh">
+                        <table id="caixa-index" class="display responsive-table striped highligh">
                             <thead>
                             <tr>
                                 <th></th>
-                                <th>CNPJ</th>
-                                <th>Nome</th>
-                                <th>Data de nascimento</th>
-                                <th>E-mail</th>
-                                <th>Número de celular</th>
-                                <th>Data de admissão</th>
+                                <th>Data de abertura</th>
+                                <th>Data de fechamento</th>
+                                <th>Valor inicial</th>
+                                <th>Valor fechamento</th>
+                                <th>Observações</th>
                                 <th></th>
                             </tr>
                             </thead>
                             <tbody>
-                            @forelse ($profissionals as $profissional)
+                            @forelse ($caixas as $caixa)
                                 <tr>
                                     <td></td>
-                                    <td>{{ $profissional->co_cnpj }}</td>
-                                    <td>{{ $profissional->user->name }}</td>
-                                    <td>{{ date('d/m/Y', strtotime($profissional->dt_nascimento))}}</td>
-                                    <td>{{ $profissional->user->email}}</td>
-                                    <td>{{ $profissional->nu_telefone}}</td>
-                                    <td>{{ date('d/m/Y', strtotime($profissional->created_at))}}</td>
+                                    <td>{{ date('d/m/Y', strtotime($caixa->created_at))}}</td>
+                                    <td>{{ date('d/m/Y', strtotime($caixa->dt_fechamento))}}</td>
+                                    <td>{{ $caixa->vl_inicial }}</td>
+                                    <td>{{ $caixa->vl_final }}</td>
+                                    <td>{{ $caixa->ds_observacao}}</td>
+                                    <td>{{ date('d/m/Y', strtotime($caixa->created_at))}}</td>
                                     <td>
-                                        <a href="{{ route('profissional.edit', $cliente) }}"
+                                        <a href="{{ route('caixa.edit', $caixa) }}"
                                            class="waves-effect waves-teal btn-flat btn-floating tooltipped"
                                            data-position="bottom" data-tooltip="Editar">
                                             <i class="material-icons grey-text">edit</i>
                                         </a>
-                                        <a href="{{ route('profissional.destroy', $cliente) }}"
+                                        <a href="{{ route('caixa.destroy', $caixa) }}"
                                            class="waves-effect waves-red btn-flat btn-floating tooltipped"
                                            data-position="bottom" data-tooltip="Excluir">
                                             <i class="material-icons grey-text">delete_outline</i>
@@ -55,13 +54,13 @@
             </div>
             <div class="fixed-action-btn" style="bottom: 45px; right: 24px;">
                 <a class="btn-floating btn-large red tooltipped"
-                   data-position="left" data-tooltip="Novo profissional"
-                   href="{{ route('profissional.create') }}">
+                   data-position="left" data-tooltip="Novo caixa"
+                   href="{{ route('caixa.create') }}">
                     <i class="large material-icons">add</i>
                 </a>
             </div>
         </div>
 {{--        <script src="{{ asset('plugins/datatables/js/jquery.dataTables.min.js') }}" defer></script>--}}
-{{--        <script src="{{ asset('js/custom/profissional.index.js') }}" defer></script>--}}
+{{--        <script src="{{ asset('js/custom/caixa.index.js') }}" defer></script>--}}
     </main>
 @endsection

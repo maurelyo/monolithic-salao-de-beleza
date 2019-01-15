@@ -3,6 +3,8 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Notifications\Notifiable;
+use Spatie\Permission\Traits\HasRoles;
 
 /**
  * Class Caixa
@@ -11,6 +13,8 @@ use Illuminate\Database\Eloquent\Model;
 class Caixa extends Model
 {
     use Uuids;
+    use Notifiable;
+    use HasRoles;
 
     /**
      * @var string
@@ -31,4 +35,13 @@ class Caixa extends Model
      * @var string
      */
     protected $keyType = 'string';
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array
+     */
+    protected $fillable = [
+        'vl_inicial', 'vl_final', 'dt_fechamento', 'ds_observacao', 'in_ativo',
+    ];
 }

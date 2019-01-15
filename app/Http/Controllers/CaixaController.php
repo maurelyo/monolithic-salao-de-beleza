@@ -4,9 +4,34 @@ namespace App\Http\Controllers;
 
 use App\Caixa;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
 
 class CaixaController extends Controller
 {
+
+    /**
+     * Create a new controller instance.
+     *
+     * @return void
+     */
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+
+    /**
+     * Get a validator for an incoming registration request.
+     *
+     * @param  array  $data
+     * @return \Illuminate\Contracts\Validation\Validator
+     */
+    protected function validator(array $data)
+    {
+        return Validator::make($data, [
+            'vl_inicial' => 'required',
+        ]);
+    }
     /**
      * Display a listing of the resource.
      *
@@ -14,7 +39,8 @@ class CaixaController extends Controller
      */
     public function index()
     {
-        //
+        $caixas = Caixa::where('in_ativo', true)->whereNotNull('dt_fechamento')->get();
+        return view('caixa.index', ['caixas' => $caixas]);
     }
 
     /**
@@ -24,7 +50,7 @@ class CaixaController extends Controller
      */
     public function create()
     {
-        //
+        return view('caixa.create');
     }
 
     /**
@@ -35,7 +61,14 @@ class CaixaController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        Caixa::create([
+            'vl_inicial' => $request->vl_inicial,
+            'vl_final' => $request->vl_final,
+            'dt_fechamento' => $request->dt_fechamento,
+            'ds_observacao' => $request->ds_observacao,
+            'id_usuario' => Auth::user()->getAuthIdentifier(),
+        ]);
+        return $this->index();
     }
 
     /**

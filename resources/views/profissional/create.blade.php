@@ -18,7 +18,7 @@
                                 </li>
                             </ul>
                         </div>
-                        <span class="card-title">Novo profissional<span class="secondary-title">O campo CNPJ é opcional</span></span>
+                        <span class="card-title">Novo profissional</span>
                         <div class="row">
                             <form id="profissional-create" class="col s12" method="POST"
                                   action="{{ route('profissional.store') }}">
@@ -100,7 +100,7 @@
                                         <div class="row">
                                             <div class="input-field col s12">
                                                 <i class="material-icons prefix">credit_card</i>
-                                                <label for="co_cnpj">CNPJ</label>
+                                                <label for="co_cnpj">CNPJ (opcional)</label>
                                                 <input id="co_cnpj" type="text"
                                                        class="validate form-control{{ $errors->has('co_cnpj') ? ' is-invalid' : '' }}"
                                                        name="co_cnpj" value="{{ old('co_cnpj') }}" required>

@@ -92,10 +92,9 @@
                 </a>
                 <div class="collapsible-body">
                     <ul>
-                        <li><a href="{{ route('home') }}">Gaveta do caixa</a></li>
-                        <li><div class="divider"></div></li>
-                        <li><a href="{{ route('home') }}">Abrir novo caixa</a></li>
-                        <li><a href="{{ route('home') }}">Caixas antigos</a></li>
+                        <li><a href="{{ route('caixa.index') }}">Gaveta do caixa</a></li>
+                        <li><a href="{{ route('caixa.create') }}">Abrir novo caixa</a></li>
+                        <li><a href="{{ route('caixa.index') }}">Caixas antigos</a></li>
                     </ul>
                 </div>
             </li>

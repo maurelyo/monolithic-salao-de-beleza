@@ -21,9 +21,11 @@ class CreateComandasTable extends Migration
             $table->float('vl_total')->nullable();
             $table->boolean('in_ativo')->default(true);
             $table->boolean('in_pago')->default(false);
-            $table->timestamps();
+            $table->integer('id_usuario');
             $table->foreign('id_caixa')->references('id_caixa')->on('tb_caixa');
             $table->foreign('id_cliente')->references('id_cliente')->on('tb_cliente');
+            $table->foreign('id_usuario')->references('id')->on('users');
+            $table->timestamps();
         });
     }
 

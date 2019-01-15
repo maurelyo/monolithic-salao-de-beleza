@@ -3,6 +3,8 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Notifications\Notifiable;
+use Spatie\Permission\Traits\HasRoles;
 
 /**
  * Class Comanda
@@ -11,6 +13,8 @@ use Illuminate\Database\Eloquent\Model;
 class Comanda extends Model
 {
     use Uuids;
+    use Notifiable;
+    use HasRoles;
 
     /**
      * @var string
@@ -31,4 +35,29 @@ class Comanda extends Model
      * @var string
      */
     protected $keyType = 'string';
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array
+     */
+    protected $fillable = [
+        'id_caixa', 'id_cliente', 'vl_total', 'in_ativo', 'in_pago',
+    ];
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     */
+    public function caixa()
+    {
+        return $this->hasOne('App\Caixa', 'id_caixa');
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     */
+    public function cliente()
+    {
+        return $this->hasOne('App\Cliente', 'id_cliente');
+    }
 }

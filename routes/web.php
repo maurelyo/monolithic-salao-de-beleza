@@ -40,6 +40,7 @@ Route::get('/caixa/cadastrar', 'CaixaController@create')->name('caixa.create');
 Route::post('/caixa/cadastrar', 'CaixaController@store')->name('caixa.store');
 Route::get('/caixa/{caixa}', 'CaixaController@destroy')->name('caixa.destroy');
 Route::get('/caixa/{caixa}/editar', 'CaixaController@edit')->name('caixa.edit');
+Route::get('/caixa/{caixa}', 'CaixaController@show')->name('caixa.show');
 
 //Comanda Resource
 Route::get('/comanda', 'ComandaController@index')->name('comanda.index');
@@ -47,3 +48,4 @@ Route::get('/comanda/cadastrar', 'ComandaController@create')->name('comanda.crea
 Route::post('/comanda/cadastrar', 'ComandaController@store')->name('comanda.store');
 Route::get('/comanda/{comanda}', 'ComandaController@destroy')->name('comanda.destroy');
 Route::get('/comanda/{comanda}/editar', 'ComandaController@edit')->name('comanda.edit');
+Route::get('/comanda/{comanda}', 'ComandaController@show')->name('comanda.show');

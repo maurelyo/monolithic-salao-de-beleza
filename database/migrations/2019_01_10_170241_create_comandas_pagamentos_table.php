@@ -19,8 +19,10 @@ class CreateComandasPagamentosTable extends Migration
             $table->uuid('id_comanda');
             $table->uuid('id_tipo_pagamento');
             $table->float('vl_pagamento');
+            $table->integer('id_usuario');
             $table->foreign('id_comanda')->references('id_comanda')->on('tb_comanda');
             $table->foreign('id_tipo_pagamento')->references('id_tipo_pagamento')->on('tb_tipo_pagamento');
+            $table->foreign('id_usuario')->references('id')->on('users');
             $table->timestamps();
         });
     }

@@ -21,6 +21,8 @@ class CreateCaixasTable extends Migration
             $table->timestamp('dt_fechamento')->nullable();
             $table->text('ds_observacao')->nullable();
             $table->boolean('in_ativo')->default(true);
+            $table->integer('id_usuario');
+            $table->foreign('id_usuario')->references('id')->on('users');
             $table->timestamps();
         });
     }

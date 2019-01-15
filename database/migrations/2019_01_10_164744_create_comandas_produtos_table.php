@@ -19,8 +19,10 @@ class CreateComandasProdutosTable extends Migration
             $table->uuid('id_comanda');
             $table->uuid('id_produto');
             $table->integer('nu_quantidade');
+            $table->integer('id_usuario');
             $table->foreign('id_comanda')->references('id_comanda')->on('tb_comanda');
             $table->foreign('id_produto')->references('id_produto')->on('tb_produto');
+            $table->foreign('id_usuario')->references('id')->on('users');
             $table->timestamps();
         });
     }
