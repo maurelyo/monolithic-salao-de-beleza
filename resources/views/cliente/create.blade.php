@@ -3,9 +3,6 @@
 @section('content')
     <main class="mn-inner">
         <div class="row">
-            {{--<div class="col s12">--}}
-                {{--<div class="page-title">Novo cliente</div>--}}
-            {{--</div>--}}
             <div class="col s12 m12 l8">
                 <div class="card">
                     <div class="card-content">
@@ -31,7 +28,8 @@
                                             <i class="material-icons prefix">assignment_ind</i>
                                             <input id="no_cliente" name="no_cliente" type="text"
                                                    maxlength="200"
-                                                   class="required validate form-control{{ $errors->has('no_cliente') ? ' is-invalid' : '' }}" data-length="200" required>
+                                                   class="required validate form-control{{ $errors->has('no_cliente') ? ' is-invalid' : '' }}"
+                                                   data-length="200" required autofocus>
                                             <label for="no_cliente">Nome completo</label>
                                             @if ($errors->has('no_cliente'))
                                                 <span class="invalid-feedback" role="alert">
