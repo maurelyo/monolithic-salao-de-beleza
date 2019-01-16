@@ -83,13 +83,20 @@ class CaixaController extends Controller
         $caixa = Caixa::find($caixa->id_caixa);
 
         $pagamentos = DB::table('tb_comanda_pagamento')
-            ->select('tb_comanda_pagamento.id_comanda_pagamento')
+            ->select(
+                'tb_comanda_pagamento.id_comanda_pagamento'
+                ,'tb_tipo_pagamento.no_tipo_pagamento'
+                ,'tb_cliente.no_cliente'
+                ,'tb_comanda_pagamento.created_at'
+                ,'tb_comanda_pagamento.vl_pagamento'
+            )
             ->leftJoin('tb_comanda', 'tb_comanda.id_comanda', '=', 'tb_comanda_pagamento.id_comanda')
             ->leftJoin('tb_cliente', 'tb_cliente.id_cliente', '=', 'tb_comanda.id_cliente')
+            ->leftJoin('tb_tipo_pagamento', 'tb_tipo_pagamento.id_tipo_pagamento', '=', 'tb_comanda_pagamento.id_tipo_pagamento')
             ->where([
                 ['tb_comanda.id_caixa', '=', $caixa->id_caixa],
                 ['tb_comanda.in_pago', '=', true],
-            ])->get();
+            ])->orderBy('tb_comanda_pagamento.created_at')->get();
 
 //        $comandasPagamento = DB::table('tb_comanda_pagamento')
 //            ->select('id_comanda', DB::raw('SUM(vl_pagamento) as vl_total_pagamento'))

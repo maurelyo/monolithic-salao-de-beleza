@@ -15,7 +15,7 @@ class ComandaCaixaSeeder extends Seeder
             'ds_observacao' => 'Caixa de carga inicial para testes',
             'id_usuario' => self::ID_USUARIO
         ]);
-        for ($i = 1; $i < 10; $i++) {
+        for ($i = 1; $i < 5; $i++) {
             $cliente = \App\Cliente::create([
                 'no_cliente' => 'Nome Cliente 000' . $i,
                 'dt_nascimento' => $i . '/01/1991',
@@ -26,6 +26,7 @@ class ComandaCaixaSeeder extends Seeder
                 'id_caixa' => $caixa->id_caixa,
                 'id_cliente' => $cliente->id_cliente,
                 'id_usuario' => self::ID_USUARIO,
+                'in_pago' => true
             ]);
             $tipoPagamento = \App\TipoPagamento::get();
             for ($j = 1; $j < 3; $j++) {
