@@ -46,56 +46,41 @@
                 </div>
             </div>
             <div class="row no-m-t no-m-b">
-                <div class="col s12 m12 l8">
-                    <div class="card visitors-card">
+                <div class="col s12 m12 l6">
+                    <div class="card invoices-card">
                         <div class="card-content">
                             <div class="card-options">
-                                <ul>
-                                    <li><a href="javascript:void(0)" class="card-refresh"><i class="material-icons">refresh</i></a></li>
-                                </ul>
+                                <input type="text" class="expand-search" placeholder="Search" autocomplete="off">
                             </div>
-                            <span class="card-title">Visitors<span class="secondary-title">Showing stats from the last week</span></span>
-                            <div id="flotchart1"></div>
+                            <span class="card-title">Comandas</span>
+                            <table class="responsive-table bordered">
+                                <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Cliente</th>
+                                    <th>Date</th>
+                                    <th>Progresso</th>
+                                    <th>Total Pago</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @forelse ($comandas as $comanda)
+                                    <tr>
+                                        <td>{{ strtoupper(substr($comanda->id_comanda, 0, 5)) }}</td>
+                                        <td>{{ $comanda->no_cliente }}</td>
+                                        <td>{{ $comanda->vl_total }}</td>
+                                        <td><span class="pie">{{ $comanda->vl_total_pagamento}}/242,32</span></td>
+                                        <td>R$ {{ $comanda->vl_total_pagamento}}</td>
+                                    </tr>
+                                @empty
+                                    <tr><td colspan="8" class="center-align red-text text-lighten-3">Nenhum registro encontrado.</td></tr>
+                                @endforelse
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
-                <div class="col s12 m12 l4">
-                    <div class="card server-card">
-                        <div class="card-content">
-                            <div class="card-options">
-                                <ul>
-                                    <li class="red-text"><span class="badge blue-grey lighten-3">optimal</span></li>
-                                </ul>
-                            </div>
-                            <span class="card-title">Server Load</span>
-                            <div class="server-load row">
-                                <div class="server-stat col s4">
-                                    <p>167GB</p>
-                                    <span>Usage</span>
-                                </div>
-                                <div class="server-stat col s4">
-                                    <p>320GB</p>
-                                    <span>Space</span>
-                                </div>
-                                <div class="server-stat col s4">
-                                    <p>57.4%</p>
-                                    <span>CPU</span>
-                                </div>
-                            </div>
-                            <div class="stats-info">
-                                <ul>
-                                    <li>Google Chrome<div class="percent-info green-text right">32% <i class="material-icons">trending_up</i></div></li>
-                                    <li>Safari<div class="percent-info red-text right">20% <i class="material-icons">trending_down</i></div></li>
-                                    <li>Mozilla Firefox<div class="percent-info green-text right">18% <i class="material-icons">trending_up</i></div></li>
-                                </ul>
-                            </div>
-                            <div id="flotchart2"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="row no-m-t no-m-b">
-                <div class="col s12 m12 l12">
+                <div class="col s12 m12 l6">
                     <div class="card invoices-card">
                         <div class="card-content">
                             <div class="card-options">
@@ -170,7 +155,19 @@
             </div>
         </div>
         <div class="inner-sidebar">
-            <canvas id="radar-chart" width="170" height="140"></canvas>
+            <span class="inner-sidebar-title">New Messages</span>
+            <div class="message-list">
+                <div class="info-item message-item"><img class="circle" src="assets/images/profile-image-2.png" alt=""><div class="message-info"><div class="message-author">Ned Flanders</div><small>3 hours ago</small></div></div>
+                <div class="info-item message-item"><img class="circle" src="assets/images/profile-image.png" alt=""><div class="message-info"><div class="message-author">Peter Griffin</div><small>4 hours ago</small></div></div>
+                <div class="info-item message-item"><img class="circle" src="assets/images/profile-image-1.png" alt=""><div class="message-info"><div class="message-author">Lisa Simpson</div><small>2 days ago</small></div></div>
+            </div>
+            <span class="inner-sidebar-title">Events</span>
+            <span class="info-item">Envato meeting<span class="new badge">12</span></span>
+            <div class="inner-sidebar-divider"></div>
+            <span class="info-item">Google I/O</span>
+            <div class="inner-sidebar-divider"></div>
+            <span class="info-item disabled">No more events scheduled</span>
+            <div class="inner-sidebar-divider"></div>
         </div>
 
         <!-- Styles -->
