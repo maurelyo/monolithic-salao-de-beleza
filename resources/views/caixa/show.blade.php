@@ -1,84 +1,195 @@
 @extends('layouts.app')
 
 @section('content')
-    <main class="mn-inner">
-        <div class="row">
-            <div class="col s12 m12 l8">
-                <div class="card">
-                    <div class="card-content">
-                        <div class="card-options">
-                            <ul>
-                                <li>
-                                    @if (Route::has('caixa.index'))
-                                        <a href="{{ route('caixa.index') }}" class="tooltipped"
-                                           data-position="bottom" data-tooltip="Fechar">
-                                            <i class="material-icons">close</i>
-                                        </a>
-                                    @endif
-                                </li>
-                            </ul>
+    <main class="mn-inner inner-active-sidebar">
+        <div class="middle-content">
+            <div class="row no-m-t no-m-b">
+                <div class="col s12 m12 l4">
+                    <div class="card stats-card">
+                        <div class="card-content">
+                            <div class="card-options">
+                                <ul>
+                                    <li class="red-text"><span class="badge cyan lighten-1">gross</span></li>
+                                </ul>
+                            </div>
+                            <span class="card-title">Sales</span>
+                            <span class="stats-counter">$<span class="counter">48190</span><small>This week</small></span>
                         </div>
-                        {{ $caixa->id_caixa }}
-                        <span class="card-title">Abrir novo caixa <span class="secondary-title">Informe o valor disponível na gaveta agora</span></span>
-                        <div class="row">
-                            <form id="caixa-create" class="col s12" method="POST"
-                                  action="{{ route('caixa.store') }}">
-                                @csrf
-                                <div class="input-field col s12">
-                                    <div class="row">
-                                        <div class="input-field col s12">
-                                            <i class="material-icons prefix">monetization_on</i>
-                                            <label for="vl_inicial">Dinheiro na gaveta</label>
-                                            <input id="vl_inicial" type="text" maxlength="200"
-                                                   class="required validate form-control{{ $errors->has('vl_inicial') ? ' is-invalid' : '' }}"
-                                                   data-length="200"
-                                                   name="vl_inicial" value="{{ old('vl_inicial') }}" required autofocus>
-                                            @if ($errors->has('vl_inicial'))
-                                                <span class="invalid-feedback" role="alert">
-                                                    <strong>{{ $errors->first('vl_inicial') }}</strong>
-                                                </span>
-                                            @endif
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="input-field col s12">
-                                            <i class="material-icons prefix">comment</i>
-                                            <label for="ds_observacao">Comentário (opcional)</label>
-                                            <textarea id="ds_observacao" name="ds_observacao"
-                                                      class="materialize-textarea validate form-control{{ $errors->has('ds_observacao') ? ' is-invalid' : '' }}"
-                                                      maxlength="500"  data-length="200"></textarea>
-                                            {{--<input id="ds_observacao" type="text"--}}
-                                            {{--class="validate form-control{{ $errors->has('ds_observacao') ? ' is-invalid' : '' }}"--}}
-                                            {{--name="ds_observacao" value="{{ old('ds_observacao') }}" required>--}}
-                                            @if ($errors->has('ds_observacao'))
-                                                <span class="invalid-feedback" role="alert">
-                                                    <strong>{{ $errors->first('ds_observacao') }}</strong>
-                                                </span>
-                                            @endif
-                                        </div>
-                                    </div>
+                        <div id="sparkline-bar"></div>
+                    </div>
+                </div>
+                <div class="col s12 m12 l4">
+                    <div class="card stats-card">
+                        <div class="card-content">
+                            <div class="card-options">
+                                <ul>
+                                    <li><a href="javascript:void(0)"><i class="material-icons">more_vert</i></a></li>
+                                </ul>
+                            </div>
+                            <span class="card-title">Page views</span>
+                            <span class="stats-counter"><span class="counter">83710</span><small>This month</small></span>
+                        </div>
+                        <div id="sparkline-line"></div>
+                    </div>
+                </div>
+                <div class="col s12 m12 l4">
+                    <div class="card stats-card">
+                        <div class="card-content">
+                            <span class="card-title">Reports</span>
+                            <span class="stats-counter"><span class="counter">23230</span><small>Last week</small></span>
+                            <div class="percent-info green-text">8% <i class="material-icons">trending_up</i></div>
+                        </div>
+                        <div class="progress stats-card-progress">
+                            <div class="determinate" style="width: 70%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row no-m-t no-m-b">
+                <div class="col s12 m12 l8">
+                    <div class="card visitors-card">
+                        <div class="card-content">
+                            <div class="card-options">
+                                <ul>
+                                    <li><a href="javascript:void(0)" class="card-refresh"><i class="material-icons">refresh</i></a></li>
+                                </ul>
+                            </div>
+                            <span class="card-title">Visitors<span class="secondary-title">Showing stats from the last week</span></span>
+                            <div id="flotchart1"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col s12 m12 l4">
+                    <div class="card server-card">
+                        <div class="card-content">
+                            <div class="card-options">
+                                <ul>
+                                    <li class="red-text"><span class="badge blue-grey lighten-3">optimal</span></li>
+                                </ul>
+                            </div>
+                            <span class="card-title">Server Load</span>
+                            <div class="server-load row">
+                                <div class="server-stat col s4">
+                                    <p>167GB</p>
+                                    <span>Usage</span>
                                 </div>
-                                <div class="col s12 right-align m-t-sm">
-                                    @if (Route::has('caixa.index'))
-                                        <a class="waves-effect waves-grey btn-flat"
-                                           href="{{ route('caixa.index') }}">
-                                            <i class="material-icons left">arrow_back</i>
-                                            Voltar
-                                        </a>
-                                    @endif
-                                    <button type="submit" class="waves-effect waves-light btn">
-                                        Abrir
-                                    </button>
+                                <div class="server-stat col s4">
+                                    <p>320GB</p>
+                                    <span>Space</span>
                                 </div>
-                            </form>
+                                <div class="server-stat col s4">
+                                    <p>57.4%</p>
+                                    <span>CPU</span>
+                                </div>
+                            </div>
+                            <div class="stats-info">
+                                <ul>
+                                    <li>Google Chrome<div class="percent-info green-text right">32% <i class="material-icons">trending_up</i></div></li>
+                                    <li>Safari<div class="percent-info red-text right">20% <i class="material-icons">trending_down</i></div></li>
+                                    <li>Mozilla Firefox<div class="percent-info green-text right">18% <i class="material-icons">trending_up</i></div></li>
+                                </ul>
+                            </div>
+                            <div id="flotchart2"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row no-m-t no-m-b">
+                <div class="col s12 m12 l12">
+                    <div class="card invoices-card">
+                        <div class="card-content">
+                            <div class="card-options">
+                                <input type="text" class="expand-search" placeholder="Search" autocomplete="off">
+                            </div>
+                            <span class="card-title">Invoices</span>
+                            <table class="responsive-table bordered">
+                                <thead>
+                                <tr>
+                                    <th data-field="id">ID</th>
+                                    <th data-field="number">Payment Type</th>
+                                    <th data-field="company">Company</th>
+                                    <th data-field="date">Date</th>
+                                    <th data-field="progress">Progress</th>
+                                    <th data-field="total">Total</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr>
+                                    <td>#203</td>
+                                    <td>PayPal</td>
+                                    <td>Curabitur Libero Corp</td>
+                                    <td>Dec 16, 18:12</td>
+                                    <td><span class="pie">3/8</span></td>
+                                    <td>$5430</td>
+                                </tr>
+                                <tr>
+                                    <td>#202</td>
+                                    <td>American Express</td>
+                                    <td>Integer Mattis Ltd</td>
+                                    <td>Nov 29, 13:56</td>
+                                    <td><span class="pie">5/8</span></td>
+                                    <td>$1400</td>
+                                </tr>
+                                <tr>
+                                    <td>#200</td>
+                                    <td>Discover</td>
+                                    <td>Pellentesque Inc</td>
+                                    <td>Nov 17, 19:14</td>
+                                    <td><span class="pie">3/8</span></td>
+                                    <td>$1250</td>
+                                </tr>
+                                <tr>
+                                    <td>#199</td>
+                                    <td>MasterCard</td>
+                                    <td>Curabitur Libero Corp</td>
+                                    <td>Oct 21, 12:16</td>
+                                    <td><span class="pie">5/8</span></td>
+                                    <td>$1349</td>
+                                </tr>
+                                <tr>
+                                    <td>#198</td>
+                                    <td>Amex</td>
+                                    <td>Integer Mattis Ltd</td>
+                                    <td>Oct 14, 22:43</td>
+                                    <td><span class="pie">3/8</span></td>
+                                    <td>$980</td>
+                                </tr>
+                                <tr>
+                                    <td>#197</td>
+                                    <td>PayPal</td>
+                                    <td>Pellentesque Inc</td>
+                                    <td>Sept 29, 10:33</td>
+                                    <td><span class="pie">5/8</span></td>
+                                    <td>$679</td>
+                                </tr>
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <script src="{{ asset('plugins/jquery-validation/jquery.validate.min.js') }}" defer></script>
-        <script src="{{ asset('plugins/jquery-steps/jquery.steps.min.js') }}" defer></script>
-        <script src="{{ asset('plugins/jquery-inputmask/jquery.inputmask.bundle.js') }}" defer></script>
-        <script src="{{ asset('js/custom/caixa.create.js') }}" defer></script>
+        <div class="inner-sidebar">
+            <canvas id="radar-chart" width="170" height="140"></canvas>
+        </div>
+
+        <!-- Styles -->
+        <link href="{{ asset('plugins/weather-icons-master/css/weather-icons.min.css') }}" rel="stylesheet">
+        <link href="{{ asset('plugins/metrojs/MetroJs.min.css') }}" rel="stylesheet">
+
+        <!-- Scripts -->
+        {{--<script src="{{ asset('plugins/jquery/jquery-2.2.0.min.js') }}" defer></script>--}}
+        <script src="{{ asset('plugins/waypoints/jquery.waypoints.min.js') }}" defer></script>
+        <script src="{{ asset('plugins/counter-up-master/jquery.counterup.min.js') }}" defer></script>
+        <script src="{{ asset('plugins/jquery-sparkline/jquery.sparkline.min.js') }}" defer></script>
+        <script src="{{ asset('plugins/chart.js/chart.min.js') }}" defer></script>
+        <script src="{{ asset('plugins/flot/jquery.flot.min.js') }}" defer></script>
+        <script src="{{ asset('plugins/flot/jquery.flot.time.min.js') }}" defer></script>
+        <script src="{{ asset('plugins/flot/jquery.flot.symbol.min.js') }}" defer></script>
+        <script src="{{ asset('plugins/flot/jquery.flot.resize.min.js') }}" defer></script>
+        <script src="{{ asset('plugins/flot/jquery.flot.tooltip.min.js') }}" defer></script>
+        <script src="{{ asset('plugins/curvedlines/curvedLines.js') }}" defer></script>
+        <script src="{{ asset('plugins/peity/jquery.peity.min.js') }}" defer></script>
+        <script src="{{ asset('js/custom/caixa.show.js') }}" defer></script>
     </main>
 @endsection

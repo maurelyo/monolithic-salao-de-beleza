@@ -18,6 +18,7 @@ class CreateRetiradasTable extends Migration
             $table->primary('id_retirada');
             $table->uuid('id_caixa');
             $table->uuid('id_tipo_retirada');
+            $table->uuid('id_profissional')->nullable();
             $table->float('vl_total');
             $table->text('ds_observacao')->nullable();
             $table->boolean('in_ativo')->default(true);
@@ -25,6 +26,7 @@ class CreateRetiradasTable extends Migration
             $table->foreign('id_caixa')->references('id_caixa')->on('tb_caixa');
             $table->foreign('id_usuario')->references('id')->on('users');
             $table->foreign('id_tipo_retirada')->references('id_tipo_retirada')->on('tb_tipo_retirada');
+            $table->foreign('id_profissional')->references('id_profissional')->on('tb_profissional');
             $table->timestamps();
         });
     }
