@@ -18,7 +18,6 @@ class CreateTipoPagamentosTable extends Migration
             $table->primary('id_tipo_pagamento');
             $table->string('no_tipo_pagamento', 100);
             $table->boolean('in_ativo')->default(true);
-            $table->timestamps();
         });
     }
 

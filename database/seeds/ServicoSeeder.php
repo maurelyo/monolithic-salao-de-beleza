@@ -1,0 +1,33 @@
+<?php
+
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+use Webpatser\Uuid\Uuid;
+
+class ServicoSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     *
+     * @throws Exception
+     */
+    public function run()
+    {
+        $array = [
+            ['no_servico' =>'Unha - Pé e mão', 'vl_venda' => 40, 'vl_venda_cartao' => 45, 'nu_duracao_aproximada' => 60, 'nu_comissao_percentual' => 30],
+            ['no_servico' =>'Unha - Somente Mão', 'vl_venda' => 20, 'vl_venda_cartao' => 25, 'nu_duracao_aproximada' => 30, 'nu_comissao_percentual' => 30],
+            ['no_servico' =>'Unha - Somente Pé', 'vl_venda' => 20, 'vl_venda_cartao' => 25, 'nu_duracao_aproximada' => 30, 'nu_comissao_percentual' => 30],
+            ['no_servico' =>'Alongamento - Primeira vez', 'vl_venda' => 180, 'vl_venda_cartao' => 200, 'nu_duracao_aproximada' => 120, 'nu_comissao_percentual' => 30],
+            ['no_servico' =>'Alongamento - Manutenção', 'vl_venda' => 100, 'vl_venda_cartao' => 120, 'nu_duracao_aproximada' => 120, 'nu_comissao_percentual' => 30],
+            ['no_servico' =>'Alongamento - Vinda de outro profissional', 'vl_venda' => 120, 'vl_venda_cartao' => 140, 'nu_duracao_aproximada' => 120, 'nu_comissao_percentual' => 30],
+            ['no_servico' =>'Unha quebrada - Fora da manutenção', 'vl_venda' => 15, 'vl_venda_cartao' => 20, 'nu_duracao_aproximada' => 20, 'nu_comissao_percentual' => 30],
+            ['no_servico' =>'Unha quebrada - Dia de manutenção', 'vl_venda' => 5, 'vl_venda_cartao' => 5, 'nu_duracao_aproximada' => 1, 'nu_comissao_percentual' => 30],
+            ['no_servico' =>'Joínha', 'vl_venda' => 2.5, 'vl_venda_cartao' => 2.5, 'nu_duracao_aproximada' => 1, 'nu_comissao_percentual' => 100],
+        ];
+        foreach ($array as $value) {
+            DB::table('tb_servico')->insert(
+                array_merge(['id_servico' => Uuid::generate()->string], $value)
+            );
+        }
+    }
+}
