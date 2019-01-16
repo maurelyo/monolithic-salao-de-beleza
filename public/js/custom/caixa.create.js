@@ -4,6 +4,7 @@ $( document ).ready(function() {
         mask: "R$ 999.999,99",
         showMaskOnHover: false,
         showMaskOnFocus: false,
+        removeMaskOnSubmit: true,
         positionCaretOnClick: "radixFocus",
         placeholder: '0',
         _radixDance: true,

@@ -31,7 +31,7 @@
                                             <input id="vl_inicial" type="text" maxlength="200"
                                                    class="required validate form-control{{ $errors->has('vl_inicial') ? ' is-invalid' : '' }}"
                                                    data-length="200"
-                                                   name="name" value="{{ old('vl_inicial') }}" required autofocus>
+                                                   name="vl_inicial" value="{{ old('vl_inicial') }}" required autofocus>
                                             @if ($errors->has('vl_inicial'))
                                                 <span class="invalid-feedback" role="alert">
                                                     <strong>{{ $errors->first('vl_inicial') }}</strong>

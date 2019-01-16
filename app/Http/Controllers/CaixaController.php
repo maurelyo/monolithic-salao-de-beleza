@@ -30,6 +30,7 @@ class CaixaController extends Controller
     {
         return Validator::make($data, [
             'vl_inicial' => 'required',
+            'ds_observacao' => 'required|string|max:1000',
         ]);
     }
     /**
@@ -37,10 +38,10 @@ class CaixaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index($arrParams = array())
     {
         $caixas = Caixa::where('in_ativo', true)->whereNotNull('dt_fechamento')->get();
-        return view('caixa.index', ['caixas' => $caixas]);
+        return view('caixa.index', array_merge(['caixas' => $caixas], $arrParams));
     }
 
     /**
@@ -50,7 +51,12 @@ class CaixaController extends Controller
      */
     public function create()
     {
-        return view('caixa.create');
+        $caixaAberto = Caixa::where('in_ativo', true)->whereNull('dt_fechamento')->first();
+        if ($caixaAberto) {
+            return $this->index(['idCaixaAberto' => $caixaAberto->id_caixa]);
+        } else {
+            return view('caixa.create');
+        }
     }
 
     /**
@@ -62,9 +68,7 @@ class CaixaController extends Controller
     public function store(Request $request)
     {
         Caixa::create([
-            'vl_inicial' => $request->vl_inicial,
-            'vl_final' => $request->vl_final,
-            'dt_fechamento' => $request->dt_fechamento,
+            'vl_inicial' => (float) substr_replace($request->vl_inicial, '.', -2, 0),
             'ds_observacao' => $request->ds_observacao,
             'id_usuario' => Auth::user()->getAuthIdentifier(),
         ]);
@@ -79,7 +83,8 @@ class CaixaController extends Controller
      */
     public function show(Caixa $caixa)
     {
-        //
+        $caixa = Caixa::find($caixa->id_caixa);
+        return view('caixa.show', ['caixa' => $caixa]);
     }
 
     /**

@@ -92,7 +92,9 @@
                 </a>
                 <div class="collapsible-body">
                     <ul>
-                        <li><a href="{{ route('caixa.index') }}">Gaveta do caixa</a></li>
+                        @if(isset($idCaixaAberto))
+                            <li><a href="{{ route('caixa.show', $idCaixaAberto) }}">Gaveta do caixa</a></li>
+                        @endif
                         <li><a href="{{ route('caixa.create') }}">Abrir novo caixa</a></li>
                         <li><a href="{{ route('caixa.index') }}">Caixas antigos</a></li>
                     </ul>

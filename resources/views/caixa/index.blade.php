@@ -1,6 +1,14 @@
 @extends('layouts.app')
 
 @section('content')
+    {{--<script>--}}
+        {{--$(document).ready(function () {--}}
+            {{--@if(isset($booCaixaAberto))--}}
+            {{--alert(123);--}}
+            {{--Materialize.toast('O caixa já está aberto', 4000)--}}
+            {{--@endif--}}
+        {{--});--}}
+    {{--</script>--}}
     <main class="mn-inner">
         <div class="row">
             <div class="col s12">

@@ -42,6 +42,6 @@ class Caixa extends Model
      * @var array
      */
     protected $fillable = [
-        'vl_inicial', 'vl_final', 'dt_fechamento', 'ds_observacao', 'in_ativo',
+        'vl_inicial', 'vl_final', 'dt_fechamento', 'ds_observacao', 'in_ativo', 'id_usuario',
     ];
 }
