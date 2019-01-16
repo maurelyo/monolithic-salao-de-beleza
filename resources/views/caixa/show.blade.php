@@ -57,20 +57,20 @@
                                 <thead>
                                 <tr>
                                     <th>ID</th>
+                                    <th>Forma de pagamento</th>
                                     <th>Cliente</th>
-                                    <th>Date</th>
-                                    <th>Progresso</th>
-                                    <th>Total Pago</th>
+                                    <th>Horário</th>
+                                    <th>Valor (R$)</th>
                                 </tr>
                                 </thead>
                                 <tbody>
-                                @forelse ($comandas as $comanda)
+                                @forelse ($pagamentos as $pagamento)
                                     <tr>
-                                        <td>{{ strtoupper(substr($comanda->id_comanda, 0, 5)) }}</td>
-                                        <td>{{ $comanda->no_cliente }}</td>
-                                        <td>{{ $comanda->vl_total }}</td>
-                                        <td><span class="pie">{{ $comanda->vl_total_pagamento}}/242,32</span></td>
-                                        <td>R$ {{ $comanda->vl_total_pagamento}}</td>
+                                        <td>{{ strtoupper(substr($pagamento->id_comanda_pagamento, 0, 5)) }}</td>
+                                        {{--<td>{{ $pagamento->no_cliente }}</td>--}}
+                                        {{--<td>{{ $pagamento->vl_total }}</td>--}}
+                                        {{--<td><span class="pie">{{ $pagamento->vl_total_pagamento}}/242,32</span></td>--}}
+                                        {{--<td>R$ {{ $pagamento->vl_total_pagamento}}</td>--}}
                                     </tr>
                                 @empty
                                     <tr><td colspan="8" class="center-align red-text text-lighten-3">Nenhum registro encontrado.</td></tr>

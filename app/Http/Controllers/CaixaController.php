@@ -82,21 +82,30 @@ class CaixaController extends Controller
     {
         $caixa = Caixa::find($caixa->id_caixa);
 
-        $comandasPagamento = DB::table('tb_comanda_pagamento')
-            ->select('id_comanda', DB::raw('SUM(vl_pagamento) as vl_total_pagamento'))
-            ->groupBy('id_comanda');
+        $pagamentos = DB::table('tb_comanda_pagamento')
+            ->select('tb_comanda_pagamento.id_comanda_pagamento')
+            ->leftJoin('tb_comanda', 'tb_comanda.id_comanda', '=', 'tb_comanda_pagamento.id_comanda')
+            ->leftJoin('tb_cliente', 'tb_cliente.id_cliente', '=', 'tb_comanda.id_cliente')
+            ->where([
+                ['tb_comanda.id_caixa', '=', $caixa->id_caixa],
+                ['tb_comanda.in_pago', '=', true],
+            ])->get();
 
-        $comandas = DB::table('tb_comanda')
-            ->joinSub($comandasPagamento, 'cp', function ($join) {
-                $join->on('tb_comanda.id_comanda', '=', 'cp.id_comanda');
-            })
-            ->leftJoin('tb_cliente', 'tb_comanda.id_cliente', '=', 'tb_cliente.id_cliente')
-            ->select('tb_comanda.id_comanda', 'tb_comanda.vl_total', 'tb_comanda.in_pago', 'tb_cliente.no_cliente',
-                'cp.vl_total_pagamento')
-            ->get();
+//        $comandasPagamento = DB::table('tb_comanda_pagamento')
+//            ->select('id_comanda', DB::raw('SUM(vl_pagamento) as vl_total_pagamento'))
+//            ->groupBy('id_comanda');
+//
+//        $comandas = DB::table('tb_comanda')
+//            ->joinSub($comandasPagamento, 'cp', function ($join) {
+//                $join->on('tb_comanda.id_comanda', '=', 'cp.id_comanda');
+//            })
+//            ->leftJoin('tb_cliente', 'tb_comanda.id_cliente', '=', 'tb_cliente.id_cliente')
+//            ->select('tb_comanda.id_comanda', 'tb_comanda.vl_total', 'tb_comanda.in_pago', 'tb_cliente.no_cliente',
+//                'cp.vl_total_pagamento')
+//            ->get();
         return view('caixa.show', [
             'caixa' => $caixa,
-            'comandas' => $comandas,
+            'pagamentos' => $pagamentos,
         ]);
     }
 
