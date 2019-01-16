@@ -94,8 +94,9 @@
                     <ul>
                         @if(App\Traits\Caixa::isCaixaAberto())
                             <li><a href="{{ route('caixa.show', App\Traits\Caixa::getIdCaixaAberto()) }}">Gaveta do caixa</a></li>
+                        @else
+                            <li><a href="{{ route('caixa.create') }}">Abrir novo caixa</a></li>
                         @endif
-                        <li><a href="{{ route('caixa.create') }}">Abrir novo caixa</a></li>
                         <li><a href="{{ route('caixa.index') }}">Caixas antigos</a></li>
                     </ul>
                 </div>

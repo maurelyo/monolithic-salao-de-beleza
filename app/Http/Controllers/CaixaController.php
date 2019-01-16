@@ -94,7 +94,10 @@ class CaixaController extends Controller
             ->select('tb_comanda.id_comanda', 'tb_comanda.vl_total', 'tb_comanda.in_pago', 'tb_cliente.no_cliente',
                 'cp.vl_total_pagamento')
             ->get();
-        return view('caixa.show', ['caixa' => $caixa, 'comandas' => $comandas]);
+        return view('caixa.show', [
+            'caixa' => $caixa,
+            'comandas' => $comandas,
+        ]);
     }
 
     /**
