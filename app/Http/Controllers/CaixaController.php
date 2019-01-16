@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Validator;
 
 class CaixaController extends Controller
 {
+    use \App\Traits\Caixa;
 
     /**
      * Create a new controller instance.
@@ -51,12 +52,7 @@ class CaixaController extends Controller
      */
     public function create()
     {
-        $caixaAberto = Caixa::where('in_ativo', true)->whereNull('dt_fechamento')->first();
-        if ($caixaAberto) {
-            return $this->index(['idCaixaAberto' => $caixaAberto->id_caixa]);
-        } else {
-            return view('caixa.create');
-        }
+        return view('caixa.create');
     }
 
     /**
