@@ -41,7 +41,7 @@
                                             <i class="material-icons prefix">alternate_email</i>
                                             <input id="no_email" name="no_email" type="email"
                                                    maxlength="150"
-                                                   class="required validate form-control{{ $errors->has('no_email') ? ' is-invalid' : '' }}" required>
+                                                   class="validate form-control{{ $errors->has('no_email') ? ' is-invalid' : '' }}">
                                             <label for="no_email">E-mail</label>
                                             @if ($errors->has('no_email'))
                                                 <span class="invalid-feedback" role="alert">

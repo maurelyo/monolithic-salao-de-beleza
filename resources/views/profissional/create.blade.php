@@ -103,7 +103,7 @@
                                                 <label for="co_cnpj">CNPJ (opcional)</label>
                                                 <input id="co_cnpj" type="text"
                                                        class="validate form-control{{ $errors->has('co_cnpj') ? ' is-invalid' : '' }}"
-                                                       name="co_cnpj" value="{{ old('co_cnpj') }}" required>
+                                                       name="co_cnpj" value="{{ old('co_cnpj') }}">
                                                 @if ($errors->has('co_cnpj'))
                                                     <span class="invalid-feedback" role="alert">
                                                     <strong>{{ $errors->first('co_cnpj') }}</strong>

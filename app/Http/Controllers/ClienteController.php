@@ -40,7 +40,7 @@ class ClienteController extends Controller
         return Validator::make($data, [
             'no_cliente' => ['required', 'string', 'max:255', 'unique:tb_cliente'],
             'dt_nascimento' => ['required', 'date', 'before'],
-            'no_email' => ['required', 'string', 'min:5', 'max:150'],
+            'no_email' => ['string', 'min:5', 'max:150'],
             'nu_telefone' => ['required', 'string', 'min:15', 'max:15'],
         ]);
     }
@@ -79,7 +79,7 @@ class ClienteController extends Controller
             'no_email' => $request->no_email,
             'nu_telefone' => $request->nu_telefone,
         ]);
-        return $this->index();
+        return redirect()->route('cliente.index');
     }
 
     /**

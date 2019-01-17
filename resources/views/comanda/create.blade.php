@@ -3,74 +3,126 @@
 @section('content')
     <main class="mn-inner">
         <div class="row">
+            <div class="col s12">
+                <div class="page-title">Nova Comanda</div>
+            </div>
             <div class="col s12 m12 l8">
                 <div class="card">
                     <div class="card-content">
-                        <div class="card-options">
-                            <ul>
-                                <li>
-                                    @if (Route::has('comanda.index'))
-                                        <a href="{{ route('comanda.index') }}" class="tooltipped"
+                        <div class="row">
+                            <form id="comanda-cliente-create" class="col s12" method="POST"
+                                  action="{{ route('comanda.store') }}">
+                                @csrf
+                                <div class="input-field col s12 m10">
+                                    <i class="material-icons prefix">contacts</i>
+                                    <label for="id_cliente">Cliente</label>
+                                    <input id="id_cliente" type="text" maxlength="200"
+                                           class="autocomplete validate form-control{{ $errors->has('id_cliente') ? ' is-invalid' : '' }}"
+                                           data-length="200"
+                                           name="id_cliente" value="{{ old('id_cliente') }}" required autofocus>
+                                    @if ($errors->has('id_cliente'))
+                                        <span class="invalid-feedback" role="alert">
+                                            <strong>{{ $errors->first('id_cliente') }}</strong>
+                                        </span>
+                                    @endif
+                                </div>
+                                <div class="input-field col s12 m2 center-align">
+                                    @if (Route::has('cliente.create'))
+                                        <a href="{{ route('cliente.create') }}" class="btn waves-effect waves-light tooltipped"
                                            data-position="bottom" data-tooltip="Fechar">
-                                            <i class="material-icons">close</i>
+                                            <i class="material-icons left">person_add</i>
+                                            Novo
                                         </a>
                                     @endif
-                                </li>
-                            </ul>
+                                </div>
+                            </form>
                         </div>
-                        <span class="card-title">Nova comanda<span class="secondary-title">O campo CNPJ é opcional</span></span>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <span class="card-title">Serviços<span class="secondary-title">O campo CNPJ é opcional</span></span>
+                        <div class="row">
+                            <form id="comanda-servico-create" class="col s12" method="POST"
+                                  action="{{ route('comanda.store') }}">
+                                @csrf
+                                <div class="input-field col s12 m5">
+                                    <i class="material-icons prefix">category</i>
+                                    <label for="id_servico">Serviço</label>
+                                    <input id="id_servico" type="text" maxlength="200"
+                                           class="autocomplete validate form-control{{ $errors->has('id_servico') ? ' is-invalid' : '' }}"
+                                           data-length="200"
+                                           name="id_servico" value="{{ old('id_servico') }}" required>
+                                    @if ($errors->has('id_servico'))
+                                        <span class="invalid-feedback" role="alert">
+                                            <strong>{{ $errors->first('id_servico') }}</strong>
+                                        </span>
+                                    @endif
+                                </div>
+                                <div class="input-field col s12 m5">
+                                    <i class="material-icons prefix">group</i>
+                                    <label for="id_profissional">Profissional</label>
+                                    <input id="id_profissional" type="text" maxlength="200"
+                                           class="autocomplete validate form-control{{ $errors->has('id_profissional') ? ' is-invalid' : '' }}"
+                                           data-length="200"
+                                           name="id_profissional" value="{{ old('id_profissional') }}" required>
+                                    @if ($errors->has('id_profissional'))
+                                        <span class="invalid-feedback" role="alert">
+                                            <strong>{{ $errors->first('id_profissional') }}</strong>
+                                        </span>
+                                    @endif
+                                </div>
+                                <div class="input-field col s12 m2">
+                                    Quantidade
+                                </div>
+                                <div class="col s12 right-align m-t-sm">
+                                    @if (Route::has('comanda.index'))
+                                        <a class="waves-effect waves-grey btn-flat"
+                                           href="{{ route('comanda.index') }}">
+                                            <i class="material-icons left">arrow_back</i>
+                                            Voltar
+                                        </a>
+                                    @endif
+                                    <button type="submit" class="waves-effect waves-light btn">
+                                        Cadastrar
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <span class="card-title">Produtos<span class="secondary-title">O campo CNPJ é opcional</span></span>
+                        <div class="row">
+                            <form id="comanda-produto-create" class="col s12" method="POST"
+                                  action="{{ route('comanda.store') }}">
+                                @csrf
+                                <div class="col s12 right-align m-t-sm">
+                                    @if (Route::has('comanda.index'))
+                                        <a class="waves-effect waves-grey btn-flat"
+                                           href="{{ route('comanda.index') }}">
+                                            <i class="material-icons left">arrow_back</i>
+                                            Voltar
+                                        </a>
+                                    @endif
+                                    <button type="submit" class="waves-effect waves-light btn">
+                                        Cadastrar
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col s12 m12 l4">
+                <div class="card">
+                    <div class="card-content">
+                        <span class="card-title">Pagamentos</span>
                         <div class="row">
                             <form id="comanda-create" class="col s12" method="POST"
                                   action="{{ route('comanda.store') }}">
                                 @csrf
-                                <div class="input-field col s12 m7">
-                                    <div class="row">
-                                        <div class="input-field col s12">
-                                            <i class="material-icons prefix">assignment_ind</i>
-                                            <label for="name">Nome completo</label>
-                                            <input id="name" type="text" maxlength="200"
-                                                   class="validate form-control{{ $errors->has('name') ? ' is-invalid' : '' }}"
-                                                   data-length="200"
-                                                   name="name" value="{{ old('name') }}" required autofocus>
-                                            @if ($errors->has('name'))
-                                                <span class="invalid-feedback" role="alert">
-                                                    <strong>{{ $errors->first('name') }}</strong>
-                                                </span>
-                                            @endif
-                                        </div>
-                                        <div class="input-field col s12">
-                                            <i class="material-icons prefix">alternate_email</i>
-                                            <label for="email">E-mail</label>
-                                            <input id="email" type="email"
-                                                   maxlength="150"
-                                                   class="validate form-control{{ $errors->has('email') ? ' is-invalid' : '' }}"
-                                                   data-length="150"
-                                                   name="email" value="{{ old('email') }}" required>
-                                            @if ($errors->has('email'))
-                                                <span class="invalid-feedback" role="alert">
-                                                    <strong>{{ $errors->first('email') }}</strong>
-                                                </span>
-                                            @endif
-                                        </div>
-                                        <div class="input-field col s12 m6">
-                                            <i class="material-icons prefix">lock</i>
-                                            <label for="password">Nova senha</label>
-                                            <input id="password" type="password"
-                                                   class="validate form-control{{ $errors->has('password') ? ' is-invalid' : '' }}"
-                                                   name="password" required>
-                                            @if ($errors->has('password'))
-                                                <span class="invalid-feedback" role="alert">
-                                                    <strong>{{ $errors->first('password') }}</strong>
-                                                </span>
-                                            @endif
-                                        </div>
-                                        <div class="input-field col s12 m6">
-                                            <label for="password-confirm" class="validate">Confirme a senha</label>
-                                            <input id="password-confirm" type="password" class="form-control"
-                                                   name="password_confirmation" required>
-                                        </div>
-                                    </div>
-                                </div>
                                 <div class="input-field col s12 m5">
                                     <div class="row">
                                         <div class="input-field col s12">

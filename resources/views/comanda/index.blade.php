@@ -12,12 +12,12 @@
                         <table id="comanda-index" class="display responsive-table striped highlight">
                             <thead>
                             <tr>
-                                <th>ID</th>
+                                <th class="center-align">ID</th>
                                 <th>Cliente</th>
                                 <th>Serviço(s)</th>
                                 <th>Profissional</th>
                                 <th>Produto(s)</th>
-                                <th class="center-align">Data</th>
+                                <th>Data</th>
                                 <th class="center-align">Pago</th>
                                 <th class="right-align">Valor Total (R$)</th>
                                 <th></th>
@@ -26,12 +26,12 @@
                             <tbody>
                             @forelse ($comandas as $comanda)
                                 <tr>
-                                    <td>{{ $comanda->id_comanda }}</td>
+                                    <td class="center-align">#{{ strtoupper(substr($comanda->id_comanda, 1, 5)) }}</td>
                                     <td>{{ $comanda->no_cliente }}</td>
                                     <td>@if($comanda->no_servico) {{$comanda->no_servico}} @else <i>Não informado</i> @endif</td>
                                     <td>@if($comanda->no_profissional) {{$comanda->no_profissional}} @else <i>Não informado</i> @endif</td>
                                     <td>@if($comanda->no_produto) {{$comanda->no_produto}} @else <i>Não informado</i> @endif</td>
-                                    <td class="center-align">{{ date('d M, H:i', strtotime($comanda->created_at))}}</td>
+                                    <td>{{ date('d M, H:i', strtotime($comanda->created_at))}}</td>
                                     <td class="center-align">
                                         @if($comanda->in_pago)
                                             <i class="material-icons green-text text-lighten-1">check_circle</i>

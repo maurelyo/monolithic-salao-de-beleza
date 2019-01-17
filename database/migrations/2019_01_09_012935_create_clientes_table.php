@@ -18,7 +18,7 @@ class CreateClientesTable extends Migration
             $table->primary('id_cliente');
             $table->string('no_cliente', 200)->unique();
             $table->date('dt_nascimento');
-            $table->string('no_email', 150)->unique();
+            $table->string('no_email', 150)->unique()->nullable();
             $table->string('nu_telefone', 15);
             $table->text('tx_foto')->nullable();
             $table->boolean('in_ativo')->default(true);
