@@ -91,7 +91,7 @@ class ProfissionalController extends Controller
             'dt_nascimento' =>  \DateTime::createFromFormat('d/m/Y', $request->dt_nascimento),
             'nu_telefone' => $request->nu_telefone,
         ]);
-        return $this->index();
+        return redirect()->route('profissional.index');
     }
 
     /**

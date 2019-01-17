@@ -17,6 +17,7 @@ class CreateServicosTable extends Migration
             $table->uuid('id_servico');
             $table->primary('id_servico');
             $table->string('no_servico', 200)->unique();
+            $table->boolean('in_manutencao')->default(false);
             $table->float('vl_venda');
             $table->float('vl_venda_cartao');
             $table->integer('nu_desconto_promocional')->nullable();
