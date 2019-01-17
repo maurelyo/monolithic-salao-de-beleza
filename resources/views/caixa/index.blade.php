@@ -68,7 +68,6 @@
                 </a>
             </div>
         </div>
-{{--        <script src="{{ asset('plugins/datatables/js/jquery.dataTables.min.js') }}" defer></script>--}}
 {{--        <script src="{{ asset('js/custom/caixa.index.js') }}" defer></script>--}}
     </main>
 @endsection

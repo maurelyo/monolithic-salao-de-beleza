@@ -38,7 +38,7 @@ class ClienteController extends Controller
     protected function validator(array $data)
     {
         return Validator::make($data, [
-            'no_cliente' => ['required', 'string', 'max:255'],
+            'no_cliente' => ['required', 'string', 'max:255', 'unique:tb_cliente'],
             'dt_nascimento' => ['required', 'date', 'before'],
             'no_email' => ['required', 'string', 'min:5', 'max:150'],
             'nu_telefone' => ['required', 'string', 'min:15', 'max:15'],

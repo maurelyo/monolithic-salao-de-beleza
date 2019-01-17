@@ -30,6 +30,7 @@ class ComandaCaixaSeeder extends Seeder
             ]);
             $tipoPagamento = \App\TipoPagamento::get();
             for ($j = 1; $j < 3; $j++) {
+                sleep(1);
                 \App\ComandaPagamento::create([
                     'id_comanda' => $comanda->id_comanda,
                     'id_tipo_pagamento' => $tipoPagamento[$j]->id_tipo_pagamento,

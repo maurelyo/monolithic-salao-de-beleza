@@ -59,13 +59,13 @@
                                 </tr>
                                 </thead>
                                 <tbody>
-                                @forelse ($pagamentos as $pagamento)
+                                @forelse ($entradas as $entrada)
                                     <tr>
-                                        <td>#{{ strtoupper(substr($pagamento->id_comanda_pagamento, 1, 5)) }}</td>
-                                        <td>{{ $pagamento->no_tipo_pagamento }}</td>
-                                        <td>{{ $pagamento->no_cliente }}</td>
-                                        <td>{{ date('d M, H:i', strtotime($pagamento->created_at)) }}</td>
-                                        <td class="right-align blue-text text-darken-4">{{ number_format($pagamento->vl_pagamento, 2, ',', '.') }}</td>
+                                        <td>#{{ strtoupper(substr($entrada->id_comanda_pagamento, 1, 5)) }}</td>
+                                        <td>{{ $entrada->no_tipo_pagamento }}</td>
+                                        <td>{{ $entrada->no_cliente }}</td>
+                                        <td>{{ date('d M, H:i', strtotime($entrada->created_at)) }}</td>
+                                        <td class="right-align blue-text text-darken-4">{{ number_format($entrada->vl_pagamento, 2, ',', '.') }}</td>
                                     </tr>
                                 @empty
                                     <tr><td colspan="8" class="center-align red-text text-lighten-3">Nenhum registro encontrado.</td></tr>
@@ -87,19 +87,19 @@
                                 <tr>
                                     <th>ID</th>
                                     <th>Categoria</th>
-                                    <th>Comentário</th>
+                                    <th>Justificativa</th>
                                     <th>Horário</th>
                                     <th class="right-align">Valor (R$)</th>
                                 </tr>
                                 </thead>
                                 <tbody>
-                                @forelse ($pagamentos as $pagamento)
+                                @forelse ($saidas as $saida)
                                     <tr>
-                                        <td>#{{ strtoupper(substr($pagamento->id_comanda_pagamento, 1, 5)) }}</td>
-                                        <td>{{ $pagamento->no_tipo_pagamento }}</td>
-                                        <td>{{ $pagamento->no_cliente }}</td>
-                                        <td>{{ date('d M, H:i', strtotime($pagamento->created_at)) }}</td>
-                                        <td class="right-align red-text text-darken-4">{{ number_format($pagamento->vl_pagamento, 2, ',', '.') }}</td>
+                                        <td>#{{ strtoupper(substr($saida->id_retirada, 1, 5)) }}</td>
+                                        <td>{{ $saida->no_tipo_retirada }}</td>
+                                        <td>{{ $saida->name }}</td>
+                                        <td>{{ date('d M, H:i', strtotime($saida->created_at)) }}</td>
+                                        <td class="right-align red-text text-darken-4">{{ number_format($saida->vl_total, 2, ',', '.') }}</td>
                                     </tr>
                                 @empty
                                     <tr><td colspan="8" class="center-align red-text text-lighten-3">Nenhum registro encontrado.</td></tr>
@@ -118,13 +118,17 @@
                 <div class="info-item message-item">{{--<img class="circle" src="assets/images/profile-image.png" alt="">--}}<div class="message-info"><div class="message-author">Peter Griffin</div><small>Daqui 4 horas</small></div></div>
                 <div class="info-item message-item">{{--<img class="circle" src="assets/images/profile-image-1.png" alt="">--}}<div class="message-info"><div class="message-author">Lisa Simpson</div><small>Amanhã</small></div></div>
             </div>
-            {{--<span class="inner-sidebar-title">Events</span>--}}
-            {{--<span class="info-item">Envato meeting<span class="new badge">12</span></span>--}}
-            {{--<div class="inner-sidebar-divider"></div>--}}
-            {{--<span class="info-item">Google I/O</span>--}}
-            {{--<div class="inner-sidebar-divider"></div>--}}
-            {{--<span class="info-item disabled">No more events scheduled</span>--}}
             <div class="inner-sidebar-divider"></div>
+        </div>
+        <div class="fixed-action-btn" style="bottom: 45px; right: 24px;">
+            <a class="btn-floating btn-large red">
+                <i class="large material-icons">menu</i>
+            </a>
+            <ul>
+                <li><a class="btn-floating red tooltipped" data-position="left" data-tooltip="Fechar o caixa"><i class="material-icons">archive</i></a></li>
+                <li><a class="btn-floating yellow darken-1 tooltipped" data-position="left" data-tooltip="Nova retirada"><i class="material-icons">input</i></a></li>
+                <li><a class="btn-floating green tooltipped" data-position="left" data-tooltip="Nova comanda (venda)"><i class="material-icons">add_shopping_cart</i></a></li>
+            </ul>
         </div>
 
         <!-- Styles -->

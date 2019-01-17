@@ -41,7 +41,7 @@ class ProfissionalController extends Controller
     {
         return Validator::make($data, [
             'co_cnpj' => ['string', 'min:18', 'max:18'],
-            'name' => ['required', 'string', 'max:255'],
+            'name' => ['required', 'string', 'max:255', 'unique:users'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'dt_nascimento' => ['required', 'string', 'min:10', 'max:10'],
             'nu_telefone' => ['required', 'string', 'min:15', 'max:15'],

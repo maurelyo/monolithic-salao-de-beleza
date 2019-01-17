@@ -16,7 +16,7 @@ class CreateServicosTable extends Migration
         Schema::create('tb_servico', function (Blueprint $table) {
             $table->uuid('id_servico');
             $table->primary('id_servico');
-            $table->string('no_servico', 200);
+            $table->string('no_servico', 200)->unique();
             $table->float('vl_venda');
             $table->float('vl_venda_cartao');
             $table->integer('nu_desconto_promocional')->nullable();

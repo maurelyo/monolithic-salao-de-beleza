@@ -16,7 +16,7 @@ class CreateTipoRetiradasTable extends Migration
         Schema::create('tb_tipo_retirada', function (Blueprint $table) {
             $table->uuid('id_tipo_retirada');
             $table->primary('id_tipo_retirada');
-            $table->string('no_tipo_retirada', 100);
+            $table->string('no_tipo_retirada', 100)->unique();
             $table->boolean('in_ativo')->default(true);
         });
     }

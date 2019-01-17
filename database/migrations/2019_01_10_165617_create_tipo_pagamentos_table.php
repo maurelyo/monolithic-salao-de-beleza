@@ -16,7 +16,7 @@ class CreateTipoPagamentosTable extends Migration
         Schema::create('tb_tipo_pagamento', function (Blueprint $table) {
             $table->uuid('id_tipo_pagamento');
             $table->primary('id_tipo_pagamento');
-            $table->string('no_tipo_pagamento', 100);
+            $table->string('no_tipo_pagamento', 100)->unique();
             $table->boolean('in_ativo')->default(true);
         });
     }

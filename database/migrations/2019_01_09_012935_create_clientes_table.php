@@ -16,9 +16,9 @@ class CreateClientesTable extends Migration
         Schema::create('tb_cliente', function (Blueprint $table) {
             $table->uuid('id_cliente');
             $table->primary('id_cliente');
-            $table->string('no_cliente', 200);
+            $table->string('no_cliente', 200)->unique();
             $table->date('dt_nascimento');
-            $table->string('no_email', 150);
+            $table->string('no_email', 150)->unique();
             $table->string('nu_telefone', 15);
             $table->text('tx_foto')->nullable();
             $table->boolean('in_ativo')->default(true);

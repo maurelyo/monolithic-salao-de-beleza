@@ -5,7 +5,7 @@
     background-size: cover;
 }
 
-.fixed-action-btn .btn-floating i:hover {
+.fixed-action-btn .btn-floating i:hover[content=add] {
     /* Safari */
     -webkit-transform: rotate(-90deg);
 

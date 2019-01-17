@@ -82,7 +82,7 @@ class CaixaController extends Controller
     {
         $caixa = Caixa::find($caixa->id_caixa);
 
-        $pagamentos = DB::table('tb_comanda_pagamento')
+        $entradas = DB::table('tb_comanda_pagamento')
             ->select(
                 'tb_comanda_pagamento.id_comanda_pagamento'
                 ,'tb_tipo_pagamento.no_tipo_pagamento'
@@ -96,7 +96,22 @@ class CaixaController extends Controller
             ->where([
                 ['tb_comanda.id_caixa', '=', $caixa->id_caixa],
                 ['tb_comanda.in_pago', '=', true],
-            ])->orderBy('tb_comanda_pagamento.created_at')->get();
+            ])->orderBy('tb_comanda_pagamento.created_at', 'DESC')->get();
+
+        $saidas = DB::table('tb_retirada')
+            ->select(
+                'tb_retirada.id_retirada'
+                ,'tb_tipo_retirada.no_tipo_retirada'
+                ,'users.name'
+                ,'tb_retirada.created_at'
+                ,'tb_retirada.vl_total'
+            )
+            ->leftJoin('tb_profissional', 'tb_profissional.id_profissional', '=', 'tb_retirada.id_profissional')
+            ->leftJoin('tb_tipo_retirada', 'tb_tipo_retirada.id_tipo_retirada', '=', 'tb_retirada.id_tipo_retirada')
+            ->leftJoin('users', 'tb_profissional.id_usuario', '=', 'users.id')
+            ->where([
+                ['tb_retirada.id_caixa', '=', $caixa->id_caixa],
+            ])->orderBy('tb_retirada.created_at', 'DESC')->get();
 
 //        $comandasPagamento = DB::table('tb_comanda_pagamento')
 //            ->select('id_comanda', DB::raw('SUM(vl_pagamento) as vl_total_pagamento'))
@@ -112,7 +127,8 @@ class CaixaController extends Controller
 //            ->get();
         return view('caixa.show', [
             'caixa' => $caixa,
-            'pagamentos' => $pagamentos,
+            'entradas' => $entradas,
+            'saidas' => $saidas,
         ]);
     }
 
