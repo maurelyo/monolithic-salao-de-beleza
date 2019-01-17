@@ -4,45 +4,53 @@
     <main class="mn-inner">
         <div class="row">
             <div class="col s12">
-                <div class="page-title">Comandas</div>
+                <div class="page-title">Histórico de Comandas</div>
             </div>
             <div class="col s12 m12 l12">
                 <div class="card">
                     <div class="card-content">
-                        <table id="profissional-index" class="display responsive-table striped highligh">
+                        <table id="comanda-index" class="display responsive-table striped highlight">
                             <thead>
                             <tr>
-                                <th></th>
-                                <th>CNPJ</th>
-                                <th>Nome</th>
-                                <th>Data de nascimento</th>
-                                <th>E-mail</th>
-                                <th>Número de celular</th>
-                                <th>Data de admissão</th>
+                                <th>ID</th>
+                                <th>Cliente</th>
+                                <th>Serviço(s)</th>
+                                <th>Profissional</th>
+                                <th>Produto(s)</th>
+                                <th class="center-align">Data</th>
+                                <th class="center-align">Pago</th>
+                                <th class="right-align">Valor Total (R$)</th>
                                 <th></th>
                             </tr>
                             </thead>
                             <tbody>
-                            @forelse ($profissionals as $profissional)
+                            @forelse ($comandas as $comanda)
                                 <tr>
-                                    <td></td>
-                                    <td>{{ $profissional->co_cnpj }}</td>
-                                    <td>{{ $profissional->user->name }}</td>
-                                    <td>{{ date('d/m/Y', strtotime($profissional->dt_nascimento))}}</td>
-                                    <td>{{ $profissional->user->email}}</td>
-                                    <td>{{ $profissional->nu_telefone}}</td>
-                                    <td>{{ date('d/m/Y', strtotime($profissional->created_at))}}</td>
+                                    <td>{{ $comanda->id_comanda }}</td>
+                                    <td>{{ $comanda->no_cliente }}</td>
+                                    <td>@if($comanda->no_servico) {{$comanda->no_servico}} @else <i>Não informado</i> @endif</td>
+                                    <td>@if($comanda->no_profissional) {{$comanda->no_profissional}} @else <i>Não informado</i> @endif</td>
+                                    <td>@if($comanda->no_produto) {{$comanda->no_produto}} @else <i>Não informado</i> @endif</td>
+                                    <td class="center-align">{{ date('d M, H:i', strtotime($comanda->created_at))}}</td>
+                                    <td class="center-align">
+                                        @if($comanda->in_pago)
+                                            <i class="material-icons green-text text-lighten-1">check_circle</i>
+                                        @else
+                                            <i class="material-icons amber-text text-darken-3">warning</i>
+                                        @endif
+                                    </td>
+                                    <td class="right-align">{{ number_format($comanda->vl_total, 2, ',', '.') }}</td>
                                     <td>
-                                        <a href="{{ route('profissional.edit', $cliente) }}"
-                                           class="waves-effect waves-teal btn-flat btn-floating tooltipped"
-                                           data-position="bottom" data-tooltip="Editar">
-                                            <i class="material-icons grey-text">edit</i>
-                                        </a>
-                                        <a href="{{ route('profissional.destroy', $cliente) }}"
-                                           class="waves-effect waves-red btn-flat btn-floating tooltipped"
-                                           data-position="bottom" data-tooltip="Excluir">
-                                            <i class="material-icons grey-text">delete_outline</i>
-                                        </a>
+                                        {{--<a href="{{ route('comanda.edit', $comanda) }}"--}}
+                                           {{--class="waves-effect waves-teal btn-flat btn-floating tooltipped"--}}
+                                           {{--data-position="bottom" data-tooltip="Editar">--}}
+                                            {{--<i class="material-icons grey-text">edit</i>--}}
+                                        {{--</a>--}}
+                                        {{--<a href="{{ route('comanda.destroy', $comanda) }}"--}}
+                                           {{--class="waves-effect waves-red btn-flat btn-floating tooltipped"--}}
+                                           {{--data-position="bottom" data-tooltip="Excluir">--}}
+                                            {{--<i class="material-icons grey-text">delete_outline</i>--}}
+                                        {{--</a>--}}
                                     </td>
                                 </tr>
                             @empty
@@ -55,13 +63,13 @@
             </div>
             <div class="fixed-action-btn" style="bottom: 45px; right: 24px;">
                 <a class="btn-floating btn-large red tooltipped"
-                   data-position="left" data-tooltip="Novo profissional"
-                   href="{{ route('profissional.create') }}">
+                   data-position="left" data-tooltip="Nova comanda"
+                   href="{{ route('comanda.create') }}">
                     <i class="large material-icons">add</i>
                 </a>
             </div>
         </div>
 {{--        <script src="{{ asset('plugins/datatables/js/jquery.dataTables.min.js') }}" defer></script>--}}
-{{--        <script src="{{ asset('js/custom/profissional.index.js') }}" defer></script>--}}
+{{--        <script src="{{ asset('js/custom/comanda.index.js') }}" defer></script>--}}
     </main>
 @endsection

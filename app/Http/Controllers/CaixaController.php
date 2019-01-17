@@ -10,8 +10,6 @@ use Illuminate\Support\Facades\Validator;
 
 class CaixaController extends Controller
 {
-    use \App\Traits\Caixa;
-
     /**
      * Create a new controller instance.
      *
@@ -35,10 +33,12 @@ class CaixaController extends Controller
             'ds_observacao' => 'required|string|max:1000',
         ]);
     }
+
     /**
      * Display a listing of the resource.
      *
-     * @return \Illuminate\Http\Response
+     * @param array $arrParams
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
     public function index($arrParams = array())
     {
@@ -59,8 +59,8 @@ class CaixaController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
+     * @param Request $request
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
     public function store(Request $request)
     {

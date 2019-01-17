@@ -81,8 +81,8 @@
                 </a>
                 <div class="collapsible-body">
                     <ul>
-                        <li><a href="{{ route('home') }}">Nova comanda</a></li>
-                        <li><a href="{{ route('home') }}">Histórico de vendas</a></li>
+                        <li><a href="{{ route('comanda.create') }}">Nova comanda</a></li>
+                        <li><a href="{{ route('comanda.index') }}">Histórico de vendas</a></li>
                     </ul>
                 </div>
             </li>
