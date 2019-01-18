@@ -26,16 +26,16 @@
                                                 <i class="material-icons prefix">contacts</i>
                                                 <input type="text" id="autocomplete-input" class="autocomplete" autofocus>
                                                 <label for="autocomplete-input">Selecione...</label>
+
+                                                <div class="col s12">
+                                                    <span class="secondary-title">Ou caso não encontre um cliente você pode cadastrá-lo agora!</span>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
 
                                     <div class="col s12">
                                         <div class="divider"></div>
-                                    </div>
-
-                                    <div class="col s12">
-                                        <span class="secondary-title">Ou caso não encontre um cliente você pode cadastrá-lo agora!</span>
                                     </div>
 
                                     @include('cliente.create-form')
