@@ -26,7 +26,7 @@
                             @forelse ($profissionals as $profissional)
                                 <tr>
                                     <td></td>
-                                    <td>{{ $profissional->co_cnpj }}</td>
+                                    <td>@if($profissional->co_cnpj) {{$profissional->co_cnpj}} @else <i>Não informado</i> @endif</td>
                                     <td>{{ $profissional->user->name }}</td>
                                     <td>{{ date('d/m/Y', strtotime($profissional->dt_nascimento))}}</td>
                                     <td>{{ $profissional->user->email}}</td>

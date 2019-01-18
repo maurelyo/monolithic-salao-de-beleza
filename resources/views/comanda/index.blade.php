@@ -4,7 +4,7 @@
     <main class="mn-inner">
         <div class="row">
             <div class="col s12">
-                <div class="page-title">Histórico de Comandas</div>
+                <div class="page-title">Histórico de vendas</div>
             </div>
             <div class="col s12 m12 l12">
                 <div class="card">

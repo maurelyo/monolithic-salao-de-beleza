@@ -15,5 +15,12 @@ $(document).ready(function(){
             "Google9": 'https://placehold.it/250x250',
             "Google0": 'https://placehold.it/250x250',
         },
+        autoFormCreation: false
     });
+
+    var stepper = document.querySelector('.stepper');
+    new MStepper(stepper, {
+        // options
+        firstActive: 0 // this is the default
+    })
 });

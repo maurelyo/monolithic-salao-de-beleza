@@ -97,7 +97,6 @@
             </div>
         </div>
         <script src="{{ asset('plugins/jquery-validation/jquery.validate.min.js') }}" defer></script>
-        <script src="{{ asset('plugins/jquery-steps/jquery.steps.min.js') }}" defer></script>
         <script src="{{ asset('plugins/jquery-inputmask/jquery.inputmask.bundle.js') }}" defer></script>
         <script src="{{ asset('js/custom/cliente.create.js') }}" defer></script>
     </main>
