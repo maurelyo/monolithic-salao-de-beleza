@@ -2,116 +2,74 @@
 
 @section('content')
     <main class="mn-inner">
-        <div class="middle-content">
-            <div class="row">
-                <div class="col s12 m12 l10">
-                    <div class="card">
-                        <div class="card-content">
-                            <div class="card-options">
-                                <ul>
-                                    <li>
-                                        @if (Route::has('comanda.index'))
-                                            <a href="{{ route('comanda.index') }}" class="tooltipped"
-                                               data-position="bottom" data-tooltip="Fechar">
-                                                <i class="material-icons">close</i>
-                                            </a>
-                                        @endif
-                                    </li>
+        <div class="row">
+            <div class="col s12">
+                <div class="page-title">Nova comanda</div>
+            </div>
+            <div class="col s12 m12 l8">
+                <div class="card">
+                    <div class="card-content">
+                        <div class="row">
+                            <div class="col s12">
+                                <ul class="tabs">
+                                    <li class="tab col s3"><a href="#tab-cliente">Cliente</a></li>
+                                    <li class="tab col s3 disabled"><a href="#tab-servicos">Serviços</a></li>
+                                    <li class="tab col s3 disabled"><a href="#tab-produtos">Produtos</a></li>
+                                    <li class="tab col s3 disabled"><a href="#tab-pagamento">Pagamento</a></li>
                                 </ul>
                             </div>
-                            <span class="card-title">Nova comanda
-                            <span class="secondary-title">
-                                Siga os passos a seguir para realizar uma venda.<br>
-                            </span>
-                        </span>
-                            <div class="row">
-                                <div class="col s12">
-                                    <ul class="stepper">
-                                        <li class="step active">
-                                            <div id="step-um" class="step-title waves-effect"
-                                                 data-step-label="OMG, they're so small and cute!">Cliente
+                            <div id="tab-cliente" class="col s12">
+                                <form id="cliente-create" class="col s12" method="POST" action="{{ route('cliente.store') }}">
+                                    <div class="input-field col s12 m7">
+                                        <div class="row">
+                                            <div class="input-field col s12">
+                                                <i class="material-icons prefix">contacts</i>
+                                                <input type="text" id="autocomplete-input" class="autocomplete" autofocus>
+                                                <label for="autocomplete-input">Selecione...</label>
                                             </div>
-                                            <div class="step-content">
-                                                {{--<form id="comanda-cliente-create" method="POST"--}}
-                                                      {{--action="{{ route('comanda.store') }}">--}}
-                                                    @csrf
-                                                    <div class="row">
-                                                        <div class="col s12">
-                                                            {{--<i class="material-icons prefix">contacts</i>--}}
-                                                            <label for="id_cliente">Cliente</label>
-                                                            <input id="id_cliente" type="text" maxlength="200"
-                                                                   class="autocomplete form-control{{ $errors->has('id_cliente') ? ' is-invalid' : '' }}"
-                                                                   data-length="200" name="id_cliente" value="{{ old('id_cliente') }}"
-                                                                   required>
-                                                            @if ($errors->has('id_cliente'))
-                                                                <span class="invalid-feedback" role="alert">
-                                                                    <strong>{{ $errors->first('id_cliente') }}</strong>
-                                                                </span>
-                                                            @endif
-                                                        </div>
-                                                    </div>
+                                        </div>
+                                    </div>
 
-                                                    {{--@if (Route::has('cliente.create'))--}}
-                                                        {{--<a href="{{ route('cliente.create') }}"--}}
-                                                           {{--class="btn waves-effect waves-light tooltipped"--}}
-                                                           {{--data-position="bottom" data-tooltip="Fechar">--}}
-                                                            {{--<i class="material-icons left">person_add</i>--}}
-                                                            {{--Novo--}}
-                                                        {{--</a>--}}
-                                                    {{--@endif--}}
-                                                {{--</form>--}}
-                                                <div class="step-actions">
-                                                    <!-- Here goes your actions buttons -->
-                                                    <button class="waves-effect waves-dark btn next-step">CONTINUAR</button>
-                                                </div>
-                                            </div>
-                                        </li>
-                                        <li class="step">
-                                            <div class="step-title waves-effect"
-                                                 data-step-label="OMG, they're so small and cute!">Serviços & Produtos
-                                            </div>
-                                            <div class="step-content">
-                                                <!-- Your step content goes here (like inputs or so) -->
-                                                <div class="step-actions">
-                                                    <!-- Here goes your actions buttons -->
-                                                    <button class="waves-effect waves-dark btn next-step">CONTINUAR
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </li>
-                                        <li class="step">
-                                            <div class="step-title waves-effect"
-                                                 data-step-label="OMG, they're so small and cute!">Pagamento
-                                            </div>
-                                            <div class="step-content">
-                                                <!-- Your step content goes here (like inputs or so) -->
-                                                <div class="step-actions">
-                                                    <!-- Here goes your actions buttons -->
-                                                    <button class="waves-effect waves-dark btn next-step">SALVAR
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </li>
-                                    </ul>
-                                </div>
+                                    <div class="col s12">
+                                        <div class="divider"></div>
+                                    </div>
+
+                                    <div class="col s12">
+                                        <span class="secondary-title">Ou caso não encontre um cliente você pode cadastrá-lo agora!</span>
+                                    </div>
+
+                                    @include('cliente.create-form')
+                                    <div class="col s12 m6 left-align m-t-sm">
+                                        @if (Route::has('comanda.index'))
+                                            <a class="waves-effect waves-grey btn-flat"
+                                               href="{{ route('comanda.index') }}">
+                                                <i class="material-icons left">arrow_back</i>
+                                                Voltar
+                                            </a>
+                                        @endif
+                                    </div>
+                                    <div class="col s12 m6 right-align m-t-sm">
+                                        <button type="submit" class="waves-effect waves-light btn">
+                                            <i class="material-icons right">arrow_forward</i>
+                                            Serviços
+                                        </button>
+                                    </div>
+                                </form>
                             </div>
+                            <div id="tab-servicos" class="col s12">Test 2</div>
+                            <div id="tab-produtos" class="col s12">Test 3</div>
+                            <div id="tab-pagamento" class="col s12">Test 4</div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="inner-sidebar">
-            <span class="inner-sidebar-title">Dica importante:</span>
-            <div class="message-author text-justify">
-                Houve alteração dos serviços ou produtos? Fique tranquila!<br>
-                Você poderá voltar aqui a qualquer momento através do menu "Comandas" -> "Hitórico de vendas".
-            </div>
-            <div class="inner-sidebar-divider"></div>
-        </div>
-        <link href="{{ asset('plugins/mstepper/mstepper.min.css') }}" rel="stylesheet">
-        <script src="{{ asset('plugins/mstepper/mstepper.min.js') }}" defer></script>
+        <script>
+            let teste = @json($clientes);
+        </script>
         <script src="{{ asset('plugins/jquery-validation/jquery.validate.min.js') }}" defer></script>
         <script src="{{ asset('plugins/jquery-inputmask/jquery.inputmask.bundle.js') }}" defer></script>
         <script src="{{ asset('js/custom/comanda.create.js') }}" defer></script>
+
     </main>
 @endsection

@@ -18,7 +18,7 @@ class ProfissionalController extends Controller
     /**
      * @var BusinessValidator
      */
-    private $validator;
+    private $businessValidator;
 
     /**
      * Create a new controller instance.
@@ -28,7 +28,7 @@ class ProfissionalController extends Controller
     public function __construct()
     {
         $this->middleware('auth');
-        $this->validator = new BusinessValidator();
+        $this->businessValidator = new BusinessValidator();
     }
 
     /**
@@ -79,7 +79,7 @@ class ProfissionalController extends Controller
      */
     public function store(Request $request)
     {
-        $this->validator->dtNascimentoIsValid($request->dt_nascimento);
+        $this->businessValidator->dtNascimentoIsValid($request->dt_nascimento);
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
@@ -95,40 +95,6 @@ class ProfissionalController extends Controller
     }
 
     /**
-     * Display the specified resource.
-     *
-     * @param  \App\Profissional  $profissional
-     * @return \Illuminate\Http\Response
-     */
-    public function show(Profissional $profissional)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  \App\Profissional  $profissional
-     * @return \Illuminate\Http\Response
-     */
-    public function edit(Profissional $profissional)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Profissional  $profissional
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, Profissional $profissional)
-    {
-        //
-    }
-
-    /**
      * Remove the specified resource from storage.
      *
      * @param  \App\Profissional  $profissional
@@ -137,6 +103,6 @@ class ProfissionalController extends Controller
     public function destroy(Profissional $profissional)
     {
         Profissional::where('id_profissional', $profissional->id_profissional)->update(['in_ativo' => false]);
-        return $this->index();
+        return redirect()->route('profissional.index');
     }
 }

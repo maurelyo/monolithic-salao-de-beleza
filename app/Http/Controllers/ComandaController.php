@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Cliente;
 use App\Comanda;
 use App\Traits\Caixa;
 use Illuminate\Http\Request;
@@ -77,7 +78,12 @@ class ComandaController extends Controller
     public function create()
     {
         if ($this->isCaixaAberto()) {
-            return view('comanda.create', ['caixa' => $this->getIdCaixaAberto()]);
+            $colection = Cliente::select('id_cliente', 'no_cliente')->where('in_ativo', true)->orderBy('no_cliente')->get();
+            $clientes = array();
+            foreach ($colection as $cliente) {
+                $clientes[] = ['label' => $cliente->no_cliente, 'value' => $cliente->id_cliente];
+            }
+            return view('comanda.create', ['caixa' => $this->getIdCaixaAberto(), 'clientes' => $clientes]);
         } else {
             return view('caixa.create');
         }
@@ -96,50 +102,5 @@ class ComandaController extends Controller
             'id_usuario' => Auth::user()->getAuthIdentifier(),
         ]);
         return $this->index();
-    }
-
-    /**
-     * Display the specified resource.
-     *
-     * @param  \App\Comanda  $comanda
-     * @return \Illuminate\Http\Response
-     */
-    public function show(Comanda $comanda)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  \App\Comanda  $comanda
-     * @return \Illuminate\Http\Response
-     */
-    public function edit(Comanda $comanda)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Comanda  $comanda
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, Comanda $comanda)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  \App\Comanda  $comanda
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy(Comanda $comanda)
-    {
-        //
     }
 }

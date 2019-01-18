@@ -16,7 +16,7 @@ class ClienteController extends Controller
     /**
      * @var BusinessValidator
      */
-    private $validator;
+    private $businessValidator;
 
     /**
      * Create a new controller instance.
@@ -26,7 +26,7 @@ class ClienteController extends Controller
     public function __construct()
     {
         $this->middleware('auth');
-        $this->validator = new BusinessValidator();
+        $this->businessValidator = new BusinessValidator();
     }
 
     /**
@@ -39,9 +39,8 @@ class ClienteController extends Controller
     {
         return Validator::make($data, [
             'no_cliente' => ['required', 'string', 'max:255', 'unique:tb_cliente'],
-            'dt_nascimento' => ['required', 'date', 'before'],
-            'no_email' => ['string', 'min:5', 'max:150'],
-            'nu_telefone' => ['required', 'string', 'min:15', 'max:15'],
+            'dt_nascimento' => ['required', 'date'],
+            'nu_telefone' => ['required', 'string', 'min:15', 'max:15']
         ]);
     }
 
@@ -72,7 +71,8 @@ class ClienteController extends Controller
      */
     public function store(Request $request)
     {
-        $this->validator->dtNascimentoIsValid($request->dt_nascimento);
+        $this->validator($request->all())->validate();
+        $this->businessValidator->dtNascimentoIsValid($request->dt_nascimento);
         Cliente::create([
             'no_cliente' => $request->no_cliente,
             'dt_nascimento' => \DateTime::createFromFormat('d/m/Y', $request->dt_nascimento),
@@ -80,42 +80,6 @@ class ClienteController extends Controller
             'nu_telefone' => $request->nu_telefone,
         ]);
         return redirect()->route('cliente.index');
-    }
-
-    /**
-     * Display the specified resource.
-     *
-     * @param  \App\Cliente  $cliente
-     * @return \Illuminate\Http\Response
-     */
-    public function show(Cliente $cliente)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  \App\Cliente  $cliente
-     * @return \Illuminate\Http\Response
-     */
-    public function edit(Cliente $cliente)
-    {
-        return $this->index();
-        var_dump($cliente);
-        die;
-    }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Cliente  $cliente
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, Cliente $cliente)
-    {
-        //
     }
 
     /**
@@ -127,6 +91,6 @@ class ClienteController extends Controller
     public function destroy(Cliente $cliente)
     {
         Cliente::where('id_cliente', $cliente->id_cliente)->update(['in_ativo' => false]);
-        return $this->index();
+        return redirect()->route('cliente.index');
     }
 }
