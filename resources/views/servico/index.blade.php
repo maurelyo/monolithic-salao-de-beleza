@@ -1,0 +1,71 @@
+@extends('layouts.app')
+
+@section('content')
+    <main class="mn-inner">
+        <div class="row">
+            <div class="col s12">
+                <div class="page-title">Serviços</div>
+            </div>
+            <div class="col s12 m12 l12">
+                <div class="card">
+                    <div class="card-content">
+                        <table id="servico-index" class="display responsive-table striped highlight">
+                            <thead>
+                            <tr>
+                                <th class="center-align">ID</th>
+                                <th class="center-align">Comissão Bibiane</th>
+                                <th>Descrição</th>
+                                <th class="center-align">Data de cadastro</th>
+                                <th class="center-align">Duração aproximada</th>
+                                <th>Comentário</th>
+                                <th class="center-align">Desconto promocional</th>
+                                <th class="right-align">Valor em Dinheiro (R$)</th>
+                                <th class="right-align">Valor em Cartão (R$)</th>
+                                <th></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @forelse ($servicos as $servico)
+                                <tr>
+                                    <td class="center-align">#{{ strtoupper(substr($servico->id_servico, 1, 5)) }}</td>
+                                    <td class="center-align">{{$servico->nu_comissao_percentual}} %</td>
+                                    <td>{{ $servico->no_servico}}</td>
+                                    <td class="center-align">{{ date('d/m/Y', strtotime($servico->created_at))}}</td>
+                                    <td class="center-align">@if($servico->nu_duracao_aproximada) {{$servico->nu_duracao_aproximada}} minutos @else <i>Não informado</i> @endif</td>
+                                    <td>
+                                        @if($servico->ds_observacao){{$servico->ds_observacao}}@else<i>Sem comentários</i>@endif
+                                    </td>
+                                    <td class="center-align">@if($servico->nu_desconto_promocional) {{$servico->nu_desconto_promocional}} % @else <i>Não informado</i> @endif</td>
+                                    <td class="right-align">{{ number_format($servico->vl_venda, 2, ',', '.') }}</td>
+                                    <td class="right-align">{{ number_format($servico->vl_venda_cartao, 2, ',', '.') }}</td>
+                                    <td>
+                                        <a href="{{ route('servico.edit', $servico) }}"
+                                           class="waves-effect waves-teal btn-flat btn-floating tooltipped"
+                                           data-position="bottom" data-tooltip="Editar">
+                                            <i class="material-icons grey-text">edit</i>
+                                        </a>
+                                        <a href="{{ route('servico.destroy', $servico) }}"
+                                           class="waves-effect waves-red btn-flat btn-floating tooltipped"
+                                           data-position="bottom" data-tooltip="Excluir">
+                                            <i class="material-icons grey-text">delete_outline</i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr><td colspan="8" class="center-align red-text text-lighten-3">Nenhum registro encontrado.</td></tr>
+                            @endforelse
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="fixed-action-btn" style="bottom: 45px; right: 24px;">
+                <a class="btn-floating btn-large red tooltipped"
+                   data-position="left" data-tooltip="Novo servico"
+                   href="{{ route('servico.create') }}">
+                    <i class="large material-icons">add</i>
+                </a>
+            </div>
+        </div>
+    </main>
+@endsection

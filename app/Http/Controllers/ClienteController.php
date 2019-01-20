@@ -40,6 +40,7 @@ class ClienteController extends Controller
         return Validator::make($data, [
             'no_cliente' => ['required', 'string', 'max:255', 'unique:tb_cliente'],
             'dt_nascimento' => ['required', 'date'],
+            'no_email' => ['required', 'email', 'min:5', 'max:150', 'nullable'],
             'nu_telefone' => ['required', 'string', 'min:15', 'max:15']
         ]);
     }

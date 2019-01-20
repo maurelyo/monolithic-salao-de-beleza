@@ -16,7 +16,7 @@ class CreateProdutosTable extends Migration
         Schema::create('tb_produto', function (Blueprint $table) {
             $table->uuid('id_produto');
             $table->primary('id_produto');
-            $table->string('co_produto', 20);
+            $table->string('co_produto', 20)->nullable()->unique();
             $table->string('no_produto', 200)->unique();
             $table->float('vl_custo')->nullable();
             $table->float('vl_venda');

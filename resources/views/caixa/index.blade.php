@@ -35,8 +35,8 @@
                                     <td></td>
                                     <td>{{ date('d/m/Y', strtotime($caixa->created_at))}}</td>
                                     <td>{{ date('d/m/Y', strtotime($caixa->dt_fechamento))}}</td>
-                                    <td>{{ $caixa->vl_inicial }}</td>
-                                    <td>{{ $caixa->vl_final }}</td>
+                                    <td class="right-align">{{ number_format($caixa->vl_inicial, 2, ',', '.') }}</td>
+                                    <td class="right-align">{{ number_format($caixa->vl_final, 2, ',', '.') }}</td>
                                     <td>{{ $caixa->ds_observacao}}</td>
                                     <td>{{ date('d/m/Y', strtotime($caixa->created_at))}}</td>
                                     <td>

@@ -63,14 +63,14 @@
             </li>
             <li class="no-padding">
                 <a class="collapsible-header waves-effect waves-grey"
-                   href="{{ route('home') }}">
-                    <i class="material-icons">local_mall</i>Produtos
+                   href="{{ route('servico.index') }}">
+                    <i class="material-icons">category</i>Serviços
                 </a>
             </li>
             <li class="no-padding">
                 <a class="collapsible-header waves-effect waves-grey"
-                   href="{{ route('home') }}">
-                    <i class="material-icons">category</i>Serviços
+                   href="{{ route('produto.index') }}">
+                    <i class="material-icons">local_mall</i>Produtos
                 </a>
             </li>
             <li><div class="divider"></div></li>

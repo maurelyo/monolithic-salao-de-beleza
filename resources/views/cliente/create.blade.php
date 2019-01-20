@@ -22,7 +22,7 @@
                         <div class="row">
                             <form id="cliente-create" class="col s12" method="POST" action="{{ route('cliente.store') }}">
                                 @include('cliente.create-form')
-                                <div class="col s12 right-align m-t-sm">
+                                <div class="col s12 m6 left-align m-t-sm">
                                     @if (Route::has('cliente.index'))
                                         <a class="waves-effect waves-grey btn-flat"
                                            href="{{ route('cliente.index') }}">
@@ -30,6 +30,8 @@
                                             Voltar
                                         </a>
                                     @endif
+                                </div>
+                                <div class="col s12 m6 right-align m-t-sm">
                                     <button type="submit" class="waves-effect waves-light btn">
                                         Cadastrar
                                     </button>

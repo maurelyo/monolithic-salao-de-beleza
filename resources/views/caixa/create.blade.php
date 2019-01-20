@@ -25,7 +25,7 @@
                                 @csrf
                                 <div class="input-field col s12">
                                     <div class="row">
-                                        <div class="input-field col s12">
+                                        <div class="input-field col s12 m4">
                                             <i class="material-icons prefix">monetization_on</i>
                                             <label for="vl_inicial">Dinheiro na gaveta</label>
                                             <input id="vl_inicial" type="text" maxlength="200"
@@ -46,9 +46,6 @@
                                             <textarea id="ds_observacao" name="ds_observacao"
                                                       class="materialize-textarea validate form-control{{ $errors->has('ds_observacao') ? ' is-invalid' : '' }}"
                                                       maxlength="500"  data-length="200"></textarea>
-                                            {{--<input id="ds_observacao" type="text"--}}
-                                            {{--class="validate form-control{{ $errors->has('ds_observacao') ? ' is-invalid' : '' }}"--}}
-                                            {{--name="ds_observacao" value="{{ old('ds_observacao') }}" required>--}}
                                             @if ($errors->has('ds_observacao'))
                                                 <span class="invalid-feedback" role="alert">
                                                     <strong>{{ $errors->first('ds_observacao') }}</strong>
@@ -57,7 +54,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col s12 right-align m-t-sm">
+                                <div class="col s12 m6 left-align m-t-sm">
                                     @if (Route::has('caixa.index'))
                                         <a class="waves-effect waves-grey btn-flat"
                                            href="{{ route('caixa.index') }}">
@@ -65,8 +62,10 @@
                                             Voltar
                                         </a>
                                     @endif
+                                </div>
+                                <div class="col s12 m6 right-align m-t-sm">
                                     <button type="submit" class="waves-effect waves-light btn">
-                                        Abrir
+                                        Cadastrar
                                     </button>
                                 </div>
                             </form>

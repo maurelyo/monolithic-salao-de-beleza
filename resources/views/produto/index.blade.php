@@ -1,0 +1,75 @@
+@extends('layouts.app')
+
+@section('content')
+    <main class="mn-inner">
+        <div class="row">
+            <div class="col s12">
+                <div class="page-title">Produtos</div>
+            </div>
+            <div class="col s12 m12 l12">
+                <div class="card">
+                    <div class="card-content">
+                        <table id="produto-index" class="display responsive-table striped highlight">
+                            <thead>
+                            <tr>
+                                <th class="center-align">Código de barras</th>
+                                <th>Descrição</th>
+                                <th class="center-align">Data de cadastro</th>
+                                <th>Comentário</th>
+                                <th class="center-align">Desconto promocional</th>
+                                <th class="right-align">Valor em Dinheiro (R$)</th>
+                                <th class="right-align">Valor em Cartão (R$)</th>
+                                <th></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @forelse ($produtos as $produto)
+                                <tr>
+                                    <td class="center-align">
+                                        @if($produto->co_produto){{$produto->co_produto}}@else<i>Não informado</i>@endif
+                                    </td>
+                                    <td>{{ $produto->no_produto }}</td>
+                                    <td class="center-align">{{ date('d/m/Y', strtotime($produto->created_at))}}</td>
+                                    <td>
+                                         @if($produto->ds_observacao){{$produto->ds_observacao}}@else<i>Sem comentários</i>@endif
+                                    </td>
+                                    <td class="center-align">
+                                        @if($produto->nu_desconto_promocional){{$produto->nu_desconto_promocional}} %@else<i>Não informado</i>@endif
+                                    </td>
+                                    <td class="right-align">{{ number_format($produto->vl_venda, 2, ',', '.') }}</td>
+                                    <td class="right-align">{{ number_format($produto->vl_venda_cartao, 2, ',', '.') }}</td>
+                                    <td>
+                                        <a href="{{ route('produto.edit', $produto) }}"
+                                           class="waves-effect waves-teal btn-flat btn-floating tooltipped"
+                                           data-position="bottom" data-tooltip="Editar">
+                                            <i class="material-icons grey-text">edit</i>
+                                        </a>
+                                        <a href="{{ route('produto.destroy', $produto) }}"
+                                           class="waves-effect waves-red btn-flat btn-floating tooltipped"
+                                           data-position="bottom" data-tooltip="Excluir">
+                                            <i class="material-icons grey-text">delete_outline</i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="8" class="center-align red-text text-lighten-3">
+                                        Nenhum registro encontrado.
+                                    </td>
+                                </tr>
+                            @endforelse
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="fixed-action-btn" style="bottom: 45px; right: 24px;">
+                <a class="btn-floating btn-large red tooltipped"
+                   data-position="left" data-tooltip="Novo produto"
+                   href="{{ route('produto.create') }}">
+                    <i class="large material-icons">add</i>
+                </a>
+            </div>
+        </div>
+    </main>
+@endsection

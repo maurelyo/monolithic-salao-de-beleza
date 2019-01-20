@@ -34,6 +34,20 @@ Route::post('/profissional/cadastrar', 'ProfissionalController@store')->name('pr
 Route::get('/profissional/{profissional}', 'ProfissionalController@destroy')->name('profissional.destroy');
 Route::get('/profissional/{profissional}/editar', 'ProfissionalController@edit')->name('profissional.edit');
 
+//Produto Resource
+Route::get('/produto', 'ProdutoController@index')->name('produto.index');
+Route::get('/produto/cadastrar', 'ProdutoController@create')->name('produto.create');
+Route::post('/produto/cadastrar', 'ProdutoController@store')->name('produto.store');
+Route::get('/produto/{produto}', 'ProdutoController@destroy')->name('produto.destroy');
+Route::get('/produto/{produto}/editar', 'ProdutoController@edit')->name('produto.edit');
+
+//Servico Resource
+Route::get('/servico', 'ServicoController@index')->name('servico.index');
+Route::get('/servico/cadastrar', 'ServicoController@create')->name('servico.create');
+Route::post('/servico/cadastrar', 'ServicoController@store')->name('servico.store');
+Route::get('/servico/{servico}', 'ServicoController@destroy')->name('servico.destroy');
+Route::get('/servico/{servico}/editar', 'ServicoController@edit')->name('servico.edit');
+
 //Caixa Resource
 Route::get('/caixa', 'CaixaController@index')->name('caixa.index');
 Route::get('/caixa/cadastrar', 'CaixaController@create')->name('caixa.create');
