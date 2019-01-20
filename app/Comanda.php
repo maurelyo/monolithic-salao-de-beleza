@@ -43,7 +43,7 @@ class Comanda extends Model
      * @var array
      */
     protected $fillable = [
-        'id_caixa', 'id_cliente', 'vl_total', 'in_ativo', 'in_pago',
+        'id_caixa', 'id_cliente', 'vl_total', 'in_ativo', 'in_pago', 'id_usuario',
     ];
 
     /**

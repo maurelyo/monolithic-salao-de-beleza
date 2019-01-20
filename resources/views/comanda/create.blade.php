@@ -8,36 +8,43 @@
             </div>
             <div class="col s12 m12 l8">
                 <div class="card">
+                    <ul class="tabs">
+                        <li class="tab col s3"><a href="#tab-cliente">1. Cliente</a></li>
+                        <li class="tab col s3 disabled"><a href="#tab-servicos">2. Serviços</a></li>
+                        <li class="tab col s3 disabled"><a href="#tab-produtos">3. Produtos</a></li>
+                        <li class="tab col s3 disabled"><a href="#tab-pagamento">4. Pagamento</a></li>
+                    </ul>
                     <div class="card-content">
                         <div class="row">
-                            <div class="col s12">
-                                <ul class="tabs">
-                                    <li class="tab col s3"><a href="#tab-cliente">Cliente</a></li>
-                                    <li class="tab col s3 disabled"><a href="#tab-servicos">Serviços</a></li>
-                                    <li class="tab col s3 disabled"><a href="#tab-produtos">Produtos</a></li>
-                                    <li class="tab col s3 disabled"><a href="#tab-pagamento">Pagamento</a></li>
-                                </ul>
-                            </div>
                             <div id="tab-cliente" class="col s12">
-                                <form id="cliente-create" class="col s12" method="POST" action="{{ route('cliente.store') }}">
+                                <form id="comanda-create" class="col s12" method="POST" action="{{ route('comanda.store') }}">
                                     <div class="input-field col s12 m7">
                                         <div class="row">
                                             <div class="input-field col s12">
-                                                <i class="material-icons prefix">contacts</i>
-                                                <input type="text" id="autocomplete-input" class="autocomplete" autofocus>
-                                                <label for="autocomplete-input">Selecione...</label>
-
-                                                <div class="col s12">
-                                                    <span class="secondary-title">Ou caso não encontre um cliente você pode cadastrá-lo agora!</span>
-                                                </div>
+                                                {{--<i class="material-icons prefix">contacts</i>--}}
+                                                <select class="js-states browser-default" tabindex="-1"
+                                                        id="id_cliente_cadastrado" name="id_cliente_cadastrado">
+                                                    <option value="">Selecione</option>
+                                                    @forelse($clientes as $cliente)
+                                                        <option value="{{ $cliente->id_cliente }}">{{ $cliente->no_cliente }}</option>
+                                                    @empty
+                                                        <option value="">Nenhum cliente cadastrado</option>
+                                                    @endforelse
+                                                </select>
+                                                @if ($errors->has('no_cliente_cadastrado'))
+                                                    <span class="invalid-feedback" role="alert">
+                                                    <strong>{{ $errors->first('no_cliente_cadastrado') }}</strong>
+                                                </span>
+                                                @endif
                                             </div>
                                         </div>
                                     </div>
-
                                     <div class="col s12">
                                         <div class="divider"></div>
                                     </div>
-
+                                    <div class="col s12">
+                                        <span class="secondary-title">Caso não encontre o cliente desejado, você pode cadastrá-lo agora!</span>
+                                    </div>
                                     @include('cliente.create-form')
                                     <div class="col s12 m6 left-align m-t-sm">
                                         @if (Route::has('comanda.index'))
@@ -64,12 +71,9 @@
                 </div>
             </div>
         </div>
-        <script>
-            let teste = @json($clientes);
-        </script>
         <script src="{{ asset('plugins/jquery-validation/jquery.validate.min.js') }}" defer></script>
         <script src="{{ asset('plugins/jquery-inputmask/jquery.inputmask.bundle.js') }}" defer></script>
+        <script src="{{ asset('plugins/select2/js/select2.min.js') }}" defer></script>
         <script src="{{ asset('js/custom/comanda.create.js') }}" defer></script>
-
     </main>
 @endsection

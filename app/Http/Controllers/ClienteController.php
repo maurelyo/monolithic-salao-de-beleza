@@ -74,12 +74,7 @@ class ClienteController extends Controller
     {
         $this->validator($request->all())->validate();
         $this->businessValidator->dtNascimentoIsValid($request->dt_nascimento);
-        Cliente::create([
-            'no_cliente' => $request->no_cliente,
-            'dt_nascimento' => \DateTime::createFromFormat('d/m/Y', $request->dt_nascimento),
-            'no_email' => $request->no_email,
-            'nu_telefone' => $request->nu_telefone,
-        ]);
+        $this->cadastrarCliente($request);
         return redirect()->route('cliente.index');
     }
 
@@ -93,5 +88,19 @@ class ClienteController extends Controller
     {
         Cliente::where('id_cliente', $cliente->id_cliente)->update(['in_ativo' => false]);
         return redirect()->route('cliente.index');
+    }
+
+    /**
+     * @param Request $request
+     * @return mixed
+     */
+    public function cadastrarCliente(Request $request)
+    {
+        return Cliente::create([
+            'no_cliente' => $request->no_cliente,
+            'dt_nascimento' => \DateTime::createFromFormat('d/m/Y', $request->dt_nascimento),
+            'no_email' => $request->no_email,
+            'nu_telefone' => $request->nu_telefone,
+        ]);
     }
 }

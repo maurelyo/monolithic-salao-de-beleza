@@ -27,13 +27,17 @@ class ComandaController extends Controller
     /**
      * Get a validator for an incoming registration request.
      *
-     * @param  array  $data
+     * @param  array $data
      * @return \Illuminate\Contracts\Validation\Validator
      */
     protected function validator(array $data)
     {
         return Validator::make($data, [
-            'id_cliente' => 'required|uuid',
+            'id_cliente_cadastrado' => ['required_if:no_cliente,' . null, 'uuid', 'nullable'],
+            'no_cliente' => ['required_if:id_cliente_cadastrado,' . null, 'nullable', 'string', 'max:200', 'unique:tb_cliente'],
+            'dt_nascimento' => ['required_if:id_cliente_cadastrado,' . null, 'date', 'nullable'],
+            'no_email' => ['required_if:id_cliente_cadastrado,' . null, 'email', 'min:5', 'max:150', 'nullable'],
+            'nu_telefone' => ['required_if:id_cliente_cadastrado,' . null, 'string', 'min:15', 'max:15', 'nullable']
         ]);
     }
 
@@ -45,17 +49,16 @@ class ComandaController extends Controller
      */
     public function index($arrParams = array())
     {
-//        $comandas = Comanda::where('in_ativo', true)->get();
         $comandas = DB::table('tb_comanda')
             ->select(
                 'tb_comanda.id_comanda'
-                ,'tb_cliente.no_cliente'
-                ,'tb_servico.no_servico'
-                ,'users.name as no_profissional'
-                ,'tb_produto.no_produto'
-                ,'tb_comanda.created_at'
-                ,'tb_comanda.in_pago'
-                ,'tb_comanda.vl_total'
+                , 'tb_cliente.no_cliente'
+                , 'tb_servico.no_servico'
+                , 'users.name as no_profissional'
+                , 'tb_produto.no_produto'
+                , 'tb_comanda.created_at'
+                , 'tb_comanda.in_pago'
+                , 'tb_comanda.vl_total'
             )
             ->leftJoin('tb_cliente', 'tb_comanda.id_cliente', '=', 'tb_cliente.id_cliente')
             ->leftJoin('tb_comanda_servico', 'tb_comanda.id_comanda', '=', 'tb_comanda_servico.id_comanda')
@@ -78,12 +81,7 @@ class ComandaController extends Controller
     public function create()
     {
         if ($this->isCaixaAberto()) {
-            $colection = Cliente::select('id_cliente', 'no_cliente')->where('in_ativo', true)->orderBy('no_cliente')->get();
-            $clientes = array();
-            foreach ($colection as $cliente) {
-                $clientes[] = ['label' => $cliente->no_cliente, 'value' => $cliente->id_cliente];
-            }
-            return view('comanda.create', ['caixa' => $this->getIdCaixaAberto(), 'clientes' => $clientes]);
+            return view('comanda.create',  $this->getSelectCliente());
         } else {
             return view('caixa.create');
         }
@@ -97,10 +95,28 @@ class ComandaController extends Controller
      */
     public function store(Request $request)
     {
-        Comanda::create([
-            'id_cliente' => $request->id_cliente,
+        $this->validator($request->all())->validate();
+        if (isset($request->id_cliente_cadastrado) && !empty($request->id_cliente_cadastrado)) {
+            $cliente = Cliente::find($request->id_cliente_cadastrado);
+        } else {
+            $clienteController = new ClienteController();
+            $cliente = $clienteController->cadastrarCliente($request);
+        }
+        $comanda = Comanda::create([
+            'id_caixa' => $this->getIdCaixaAberto(),
+            'id_cliente' => $cliente->id_cliente,
+            'in_pago' => false,
             'id_usuario' => Auth::user()->getAuthIdentifier(),
         ]);
-        return $this->index();
+        return view('comanda.create',  array_merge($this->getSelectCliente(), ['id_comanda' => $comanda->id_comanda]));
+    }
+
+    /**
+     * @return array
+     */
+    private function getSelectCliente()
+    {
+        $collection = Cliente::select('id_cliente', 'no_cliente')->where('in_ativo', true)->orderBy('no_cliente')->get();
+        return ['clientes' => $collection];
     }
 }
