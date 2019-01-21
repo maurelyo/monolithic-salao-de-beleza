@@ -3,9 +3,8 @@
           action="{{ route('comanda_pagamento.store', $comanda) }}">
         @csrf
         <div class="input-field col s12 m5">
-            <select class="js-states browser-default" tabindex="-1"
-                    id="id_tipo_pagamento" name="id_tipo_pagamento">
-                <option value="">Selecione</option>
+            <select id="id_tipo_pagamento" name="id_tipo_pagamento">
+                <option value="">Forma de pagamento</option>
                 @foreach($tipoPagamentos as $tipoPagamento)
                     <option value="{{ $tipoPagamento->id_tipo_pagamento }}">{{ $tipoPagamento->no_tipo_pagamento }}</option>
                 @endforeach
@@ -45,8 +44,8 @@
         <table id="comanda-pagamento-index" class="display responsive-table highlight">
             <thead>
             <tr>
-                <th>Serviço</th>
-                <th>Quantidade</th>
+                <th>Forma de pagamento</th>
+                <th>Valor</th>
                 <th></th>
             </tr>
             </thead>
@@ -87,8 +86,7 @@
     @if (Route::has('comanda.edit') && isset($comanda))
         <a class="waves-effect waves-light btn"
            href="{{ route('comanda.index') }}">
-            <i class="material-icons right">arrow_forward</i>
-            Finalizar comanda
+            Fechar comanda
         </a>
     @endif
 </div>

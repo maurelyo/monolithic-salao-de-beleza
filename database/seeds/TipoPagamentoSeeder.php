@@ -16,7 +16,7 @@ class TipoPagamentoSeeder extends Seeder
             'Dinheiro',
             'Cartão de Débito',
             'Cartão de Crédito',
-            'Depósito'
+            'Transferência Bancária'
         ];
         foreach ($array as $value) {
             DB::table('tb_tipo_pagamento')->insert(
