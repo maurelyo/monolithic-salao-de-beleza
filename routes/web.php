@@ -60,6 +60,18 @@ Route::get('/caixa/{caixa}', 'CaixaController@show')->name('caixa.show');
 Route::get('/comanda', 'ComandaController@index')->name('comanda.index');
 Route::get('/comanda/cadastrar', 'ComandaController@create')->name('comanda.create');
 Route::post('/comanda/cadastrar', 'ComandaController@store')->name('comanda.store');
+
+Route::get('/comanda/{comanda}/cliente', 'ComandaController@edit')->name('comanda.edit');
+Route::post('/comanda/{comanda}/cliente', 'ComandaController@update')->name('comanda.update');
+
+Route::get('/comanda/{comanda}/servico', 'ComandaServicoController@edit')->name('comanda_servico.edit');
+Route::post('/comanda/{comanda}/servico', 'ComandaServicoController@store')->name('comanda_servico.store');
+Route::get('/comanda/{comanda}/servico/{comandaServico}', 'ComandaServicoController@destroy')->name('comanda_servico.destroy');
+
+Route::get('/comanda/{comanda}/produto', 'ComandaProdutoController@create')->name('comanda_produto.create');
+Route::post('/comanda/{comanda}/produto', 'ComandaProdutoController@store')->name('comanda_produto.store');
+
+Route::get('/comanda/{comanda}/pagamento', 'ComandaProdutoController@create')->name('comanda_pagamento.create');
+Route::post('/comanda/{comanda}/pagamento', 'ComandaProdutoController@store')->name('comanda_pagamento.store');
+
 Route::get('/comanda/{comanda}', 'ComandaController@destroy')->name('comanda.destroy');
-Route::get('/comanda/{comanda}/editar', 'ComandaController@edit')->name('comanda.edit');
-Route::get('/comanda/{comanda}', 'ComandaController@show')->name('comanda.show');

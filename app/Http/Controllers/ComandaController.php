@@ -78,12 +78,13 @@ class ComandaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create(Comanda $comanda = null)
     {
         if ($this->isCaixaAberto()) {
-            return view('comanda.create',  $this->getSelectCliente());
+            $arrParams = isset($comanda) ? ['comanda' => $comanda] : [];
+            return view('comanda.create',  array_merge($arrParams, $this->getSelectCliente()));
         } else {
-            return view('caixa.create');
+            return redirect()->route('caixa.create');
         }
     }
 
@@ -108,15 +109,39 @@ class ComandaController extends Controller
             'in_pago' => false,
             'id_usuario' => Auth::user()->getAuthIdentifier(),
         ]);
-        return view('comanda.create',  array_merge($this->getSelectCliente(), ['id_comanda' => $comanda->id_comanda]));
+        return redirect()->route('comanda_servico.edit', $comanda);
     }
 
     /**
      * @return array
      */
-    private function getSelectCliente()
+    public function getSelectCliente()
     {
-        $collection = Cliente::select('id_cliente', 'no_cliente')->where('in_ativo', true)->orderBy('no_cliente')->get();
+        $collection = Cliente::select('id_cliente', 'no_cliente', 'nu_telefone')->where('in_ativo', true)->orderBy('no_cliente')->get();
         return ['clientes' => $collection];
+    }
+
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  \App\Comanda  $comanda
+     * @return \Illuminate\Http\Response
+     */
+    public function edit(Comanda $comanda)
+    {
+        return view('comanda.create',  array_merge($this->getSelectCliente(), ['comanda' => $comanda]));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  \App\Comanda  $comanda
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, Comanda $comanda)
+    {
+        //
     }
 }

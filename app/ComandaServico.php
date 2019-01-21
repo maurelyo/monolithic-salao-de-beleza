@@ -7,6 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
 
+/**
+ * Class ComandaServico
+ * @package App
+ */
 class ComandaServico extends Model
 {
     use Uuids;
