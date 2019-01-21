@@ -41,11 +41,13 @@
                                     </td>
                                     <td class="right-align">{{ number_format($comanda->vl_total, 2, ',', '.') }}</td>
                                     <td>
-                                        {{--<a href="{{ route('comanda.edit', $comanda) }}"--}}
-                                           {{--class="waves-effect waves-teal btn-flat btn-floating tooltipped"--}}
-                                           {{--data-position="bottom" data-tooltip="Editar">--}}
-                                            {{--<i class="material-icons grey-text">edit</i>--}}
-                                        {{--</a>--}}
+                                        @if (Route::has('comanda.edit'))
+                                            <a href="{{ route('comanda.edit', $comanda->id_comanda) }}"
+                                               class="waves-effect waves-teal btn-flat btn-floating tooltipped"
+                                               data-position="bottom" data-tooltip="Detalhar">
+                                                <i class="material-icons grey-text">find_in_page</i>
+                                            </a>
+                                        @endif
                                         {{--<a href="{{ route('comanda.destroy', $comanda) }}"--}}
                                            {{--class="waves-effect waves-red btn-flat btn-floating tooltipped"--}}
                                            {{--data-position="bottom" data-tooltip="Excluir">--}}

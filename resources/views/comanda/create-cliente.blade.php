@@ -5,8 +5,13 @@
                 id="id_cliente_cadastrado" name="id_cliente_cadastrado">
             <option value="">Selecione</option>
             @forelse($clientes as $cliente)
-                <option value="{{ $cliente->id_cliente }}">{{ $cliente->no_cliente }}
-                    - {{ $cliente->nu_telefone }}</option>
+                @if(isset($comanda) && isset($comanda->id_cliente) && $comanda->id_cliente == $cliente->id_cliente)
+                    <option selected="selected" value="{{ $cliente->id_cliente }}">{{ $cliente->no_cliente }}
+                        - {{ $cliente->nu_telefone }}</option>
+                @else
+                    <option value="{{ $cliente->id_cliente }}">{{ $cliente->no_cliente }}
+                        - {{ $cliente->nu_telefone }}</option>
+                @endif
             @empty
                 <option value="">Nenhum cliente cadastrado</option>
             @endforelse

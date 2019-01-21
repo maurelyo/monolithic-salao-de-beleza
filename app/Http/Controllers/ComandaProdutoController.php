@@ -2,84 +2,69 @@
 
 namespace App\Http\Controllers;
 
+use App\Comanda;
 use App\ComandaProduto;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
 
 class ComandaProdutoController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Create a new controller instance.
      *
-     * @return \Illuminate\Http\Response
+     * @return void
      */
-    public function index()
+    public function __construct()
     {
-        //
+        $this->middleware('auth');
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Get a validator for an incoming registration request.
      *
-     * @return \Illuminate\Http\Response
+     * @param  array $data
+     * @return \Illuminate\Contracts\Validation\Validator
      */
-    public function create()
+    protected function validator(array $data)
     {
-        //
+        return Validator::make($data, [
+            'id_produto' => ['required', 'uuid'],
+            'nu_quantidade' => ['required', 'integer'],
+        ]);
     }
 
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
+     * @param Request $request
+     * @param Comanda $comanda
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(Request $request, Comanda $comanda)
     {
-        //
+        $this->validator($request->all())->validate();
+        ComandaProduto::create([
+            'id_comanda' => $comanda->id_comanda,
+            'id_produto' => $request->id_produto,
+            'id_profissional' => $request->id_profissional,
+            'nu_quantidade' => $request->nu_quantidade,
+            'id_usuario' => Auth::user()->getAuthIdentifier(),
+        ]);
+        return redirect()->route('comanda.edit', [$comanda, 'tab_active' => 'tab-produto']);
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  \App\ComandaProduto  $comandaProduto
-     * @return \Illuminate\Http\Response
-     */
-    public function show(ComandaProduto $comandaProduto)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  \App\ComandaProduto  $comandaProduto
-     * @return \Illuminate\Http\Response
-     */
-    public function edit(ComandaProduto $comandaProduto)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\ComandaProduto  $comandaProduto
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, ComandaProduto $comandaProduto)
-    {
-        //
-    }
 
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\ComandaProduto  $comandaProduto
-     * @return \Illuminate\Http\Response
+     * @param Comanda $comanda
+     * @param ComandaProduto $comandaProduto
+     * @return \Illuminate\Http\RedirectResponse
      */
-    public function destroy(ComandaProduto $comandaProduto)
+    public function destroy(Comanda $comanda, ComandaProduto $comandaProduto)
     {
-        //
+        ComandaProduto::where('id_comanda_produto', $comandaProduto->id_comanda_produto)->delete();
+        return redirect()->route('comanda.edit', [$comanda, 'tab_active' => 'tab-produto']);
     }
 }

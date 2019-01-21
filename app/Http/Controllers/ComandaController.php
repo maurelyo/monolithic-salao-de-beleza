@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Cliente;
 use App\Comanda;
+use App\ComandaProduto;
 use App\ComandaServico;
+use App\Produto;
 use App\Profissional;
 use App\Servico;
 use App\Traits\Caixa;
@@ -136,14 +138,21 @@ class ComandaController extends Controller
             ->join('tb_servico', 'tb_servico.id_servico', '=', 'tb_comanda_servico.id_servico')
             ->join('tb_profissional', 'tb_profissional.id_profissional', '=', 'tb_comanda_servico.id_profissional')
             ->join('users', 'tb_profissional.id_usuario', '=', 'users.id')
-            ->where('tb_comanda_servico.id_comanda', '=', $comanda->id_comanda)->get();
+            ->where('tb_comanda_servico.id_comanda', '=', $comanda->id_comanda)
+            ->orderBy('tb_comanda_servico.created_at', 'DESC')->get();
+        $comandaProdutos = ComandaProduto::select('id_comanda_produto', 'no_produto', 'nu_quantidade')
+            ->join('tb_produto', 'tb_produto.id_produto', '=', 'tb_comanda_produto.id_produto')
+            ->where('tb_comanda_produto.id_comanda', '=', $comanda->id_comanda)
+            ->orderBy('tb_comanda_produto.created_at', 'DESC')->get();
 
         return view('comanda.create', array_merge([
             'active' => $request->tab_active,
             'comanda' => $comanda,
-            'servicos' => Servico::where('in_ativo', true)->get(),
+            'servicos' => Servico::where('in_ativo', true)->orderBy('no_servico')->get(),
+            'produtos' => Produto::where('in_ativo', true)->orderBy('no_produto')->get(),
             'profissionals' => Profissional::where('in_ativo', true)->get(),
-            'comandaServicos' => $comandaServicos
+            'comandaServicos' => $comandaServicos,
+            'comandaProdutos' => $comandaProdutos
         ], $this->getSelectCliente()));
     }
 }

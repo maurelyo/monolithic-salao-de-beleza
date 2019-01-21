@@ -42,8 +42,8 @@
                    value="{{ old('nu_quantidade') ? old('nu_quantidade') : 1 }}">
             @if ($errors->has('nu_quantidade'))
                 <span class="invalid-feedback" role="alert">
-                                                        <strong>{{ $errors->first('nu_quantidade') }}</strong>
-                                                    </span>
+                    <strong>{{ $errors->first('nu_quantidade') }}</strong>
+                </span>
             @endif
         </div>
         <div class="input-field col s12 m1">
