@@ -41,7 +41,11 @@
                                     @include('comanda.create-produto')
                                 @endif
                             </div>
-                            <div id="tab-pagamento" class="col s12">Test 4</div>
+                            <div id="tab-pagamento" class="col s12">
+                                @if(isset($comanda) && isset($produtos) && isset($comandaProdutos))
+                                    @include('comanda.create-pagamento')
+                                @endif
+                            </div>
                         </div>
                     </div>
                 </div>

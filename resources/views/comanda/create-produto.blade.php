@@ -2,15 +2,13 @@
     <form id="comanda-produto-create" class="col s12" method="POST"
           action="{{ route('comanda_produto.store', $comanda) }}">
         @csrf
-        <div class="input-field col s12 m5">
+        <div class="input-field col s12 m10">
             <select class="js-states browser-default" tabindex="-1"
                     id="id_produto" name="id_produto">
                 <option value="">Selecione</option>
-                @forelse($produtos as $produto)
+                @foreach($produtos as $produto)
                     <option value="{{ $produto->id_produto }}">{{ $produto->no_produto }}</option>
-                @empty
-                    <option value="">Nenhum serviço cadastrado</option>
-                @endforelse
+                @endforeach
             </select>
             @if ($errors->has('id_produto'))
                 <span class="invalid-feedback" role="alert">
@@ -79,7 +77,7 @@
 <div class="col s12 m6 left-align m-t-sm">
     @if (Route::has('comanda.edit') && isset($comanda))
         <a class="waves-effect waves-grey btn-flat"
-           href="{{ route('comanda.edit', [$comanda, 'tab_active' => 'tab-produto']) }}">
+           href="{{ route('comanda.edit', [$comanda, 'tab_active' => 'tab-servico']) }}">
             <i class="material-icons left">arrow_back</i>
             Anterior
         </a>

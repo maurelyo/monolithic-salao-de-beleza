@@ -70,8 +70,7 @@ class ProdutoController extends Controller
 
     /**
      * @param Request $request
-     * @return \Illuminate\Contracts\Support\Renderable
-     * @throws \Illuminate\Validation\ValidationException
+     * @return \Illuminate\Http\RedirectResponse
      */
     public function store(Request $request)
     {

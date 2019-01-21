@@ -6,11 +6,9 @@
             <select class="js-states browser-default" tabindex="-1"
                     id="id_servico" name="id_servico">
                 <option value="">Selecione</option>
-                @forelse($servicos as $servico)
+                @foreach($servicos as $servico)
                     <option value="{{ $servico->id_servico }}">{{ $servico->no_servico }}</option>
-                @empty
-                    <option value="">Nenhum serviço cadastrado</option>
-                @endforelse
+                @endforeach
             </select>
             @if ($errors->has('id_servico'))
                 <span class="invalid-feedback" role="alert">

@@ -4,11 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Cliente;
 use App\Comanda;
+use App\ComandaPagamento;
 use App\ComandaProduto;
 use App\ComandaServico;
 use App\Produto;
 use App\Profissional;
 use App\Servico;
+use App\TipoPagamento;
 use App\Traits\Caixa;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -93,10 +95,8 @@ class ComandaController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
-     *
      * @param Request $request
-     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     * @return \Illuminate\Http\RedirectResponse
      */
     public function store(Request $request)
     {
@@ -107,13 +107,8 @@ class ComandaController extends Controller
             $clienteController = new ClienteController();
             $cliente = $clienteController->cadastrarCliente($request);
         }
-        $comanda = Comanda::create([
-            'id_caixa' => $this->getIdCaixaAberto(),
-            'id_cliente' => $cliente->id_cliente,
-            'in_pago' => false,
-            'id_usuario' => Auth::user()->getAuthIdentifier(),
-        ]);
-        return redirect()->route('comanda_servico.edit', $comanda);
+        $comanda = $this->cadastrarComanda($cliente);
+        return $this->redirect($comanda);
     }
 
     /**
@@ -144,6 +139,10 @@ class ComandaController extends Controller
             ->join('tb_produto', 'tb_produto.id_produto', '=', 'tb_comanda_produto.id_produto')
             ->where('tb_comanda_produto.id_comanda', '=', $comanda->id_comanda)
             ->orderBy('tb_comanda_produto.created_at', 'DESC')->get();
+        $comandaPagamentos = ComandaPagamento::select('id_comanda_pagamento', 'no_tipo_pagamento', 'vl_pagamento')
+            ->join('tb_tipo_pagamento', 'tb_tipo_pagamento.id_tipo_pagamento', '=', 'tb_comanda_pagamento.id_tipo_pagamento')
+            ->where('tb_comanda_pagamento.id_comanda', '=', $comanda->id_comanda)
+            ->orderBy('tb_comanda_pagamento.created_at', 'DESC')->get();
 
         return view('comanda.create', array_merge([
             'active' => $request->tab_active,
@@ -151,8 +150,65 @@ class ComandaController extends Controller
             'servicos' => Servico::where('in_ativo', true)->orderBy('no_servico')->get(),
             'produtos' => Produto::where('in_ativo', true)->orderBy('no_produto')->get(),
             'profissionals' => Profissional::where('in_ativo', true)->get(),
+            'tipoPagamentos' => TipoPagamento::where('in_ativo', true)->orderBy('no_tipo_pagamento')->get(),
             'comandaServicos' => $comandaServicos,
-            'comandaProdutos' => $comandaProdutos
+            'comandaProdutos' => $comandaProdutos,
+            'comandaPagamentos' => $comandaPagamentos,
         ], $this->getSelectCliente()));
+    }
+
+    /**
+     * @param Request $request
+     * @param Comanda $comanda
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function update(Request $request, Comanda $comanda)
+    {
+        $this->validator($request->all())->validate();
+        if ($request->id_cliente_cadastrado === $comanda->id_cliente) {
+            return $this->redirect($comanda);
+        }
+        if (isset($request->id_cliente_cadastrado) && !empty($request->id_cliente_cadastrado)) {
+            $cliente = Cliente::find($request->id_cliente_cadastrado);
+        } else {
+            $clienteController = new ClienteController();
+            $cliente = $clienteController->cadastrarCliente($request);
+        }
+        $this->alterarComandaCliente($comanda, $cliente);
+        return $this->redirect($comanda);
+    }
+
+    /**
+     * @param Cliente $cliente
+     * @return mixed
+     */
+    private function cadastrarComanda(Cliente $cliente)
+    {
+        return Comanda::create([
+            'id_caixa' => $this->getIdCaixaAberto(),
+            'id_cliente' => $cliente->id_cliente,
+            'in_pago' => false,
+            'id_usuario' => Auth::user()->getAuthIdentifier(),
+        ]);
+    }
+
+    /**
+     * @param Comanda $comanda
+     * @param Cliente $cliente
+     * @return bool
+     */
+    private function alterarComandaCliente(Comanda $comanda, Cliente $cliente)
+    {
+        $comanda->id_cliente =$cliente->id_cliente;
+        return $comanda->save();
+    }
+
+    /**
+     * @param Comanda $comanda
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function redirect(Comanda $comanda)
+    {
+        return redirect()->route('comanda.edit', [$comanda, 'tab_active' => 'tab-servico']);
     }
 }

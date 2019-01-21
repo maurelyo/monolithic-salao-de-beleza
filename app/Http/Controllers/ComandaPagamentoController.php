@@ -2,84 +2,68 @@
 
 namespace App\Http\Controllers;
 
+use App\Comanda;
 use App\ComandaPagamento;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
 
 class ComandaPagamentoController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Create a new controller instance.
      *
-     * @return \Illuminate\Http\Response
+     * @return void
      */
-    public function index()
+    public function __construct()
     {
-        //
+        $this->middleware('auth');
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Get a validator for an incoming registration request.
      *
-     * @return \Illuminate\Http\Response
+     * @param  array $data
+     * @return \Illuminate\Contracts\Validation\Validator
      */
-    public function create()
+    protected function validator(array $data)
     {
-        //
+        return Validator::make($data, [
+            'id_tipo_pagamento' => ['required', 'uuid'],
+            'vl_pagamento' => ['required', 'numeric'],
+        ]);
     }
 
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
+     * @param Request $request
+     * @param Comanda $comanda
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(Request $request, Comanda $comanda)
     {
-        //
+        $this->validator($request->all())->validate();
+        ComandaPagamento::create([
+            'id_comanda' => $comanda->id_comanda,
+            'id_tipo_pagamento' => $request->id_tipo_pagamento,
+            'vl_pagamento' => (float) substr_replace($request->vl_pagamento, '.', -2, 0),
+            'id_usuario' => Auth::user()->getAuthIdentifier(),
+        ]);
+        return redirect()->route('comanda.edit', [$comanda, 'tab_active' => 'tab-pagamento']);
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  \App\ComandaPagamento  $comandaPagamento
-     * @return \Illuminate\Http\Response
-     */
-    public function show(ComandaPagamento $comandaPagamento)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  \App\ComandaPagamento  $comandaPagamento
-     * @return \Illuminate\Http\Response
-     */
-    public function edit(ComandaPagamento $comandaPagamento)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\ComandaPagamento  $comandaPagamento
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, ComandaPagamento $comandaPagamento)
-    {
-        //
-    }
 
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\ComandaPagamento  $comandaPagamento
-     * @return \Illuminate\Http\Response
+     * @param Comanda $comanda
+     * @param ComandaPagamento $comandaPagamento
+     * @return \Illuminate\Http\RedirectResponse
      */
-    public function destroy(ComandaPagamento $comandaPagamento)
+    public function destroy(Comanda $comanda, ComandaPagamento $comandaPagamento)
     {
-        //
+        ComandaPagamento::where('id_comanda_pagamento', $comandaPagamento->id_comanda_pagamento)->delete();
+        return redirect()->route('comanda.edit', [$comanda, 'tab_active' => 'tab-pagamento']);
     }
 }

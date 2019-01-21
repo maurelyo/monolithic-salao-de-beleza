@@ -59,12 +59,16 @@ Route::get('/caixa/{caixa}', 'CaixaController@show')->name('caixa.show');
 //Comanda Resource
 Route::get('/comanda', 'ComandaController@index')->name('comanda.index');
 Route::get('/comanda/cadastrar', 'ComandaController@create')->name('comanda.create');
-Route::post('/comanda/cadastrar', 'ComandaController@store')->name('comanda.store');
-Route::get('/comanda/{comanda}', 'ComandaController@destroy')->name('comanda.destroy');
 Route::get('/comanda/{comanda}', 'ComandaController@edit')->name('comanda.edit');
+
+Route::post('/comanda/cadastrar', 'ComandaController@store')->name('comanda.store');
+Route::put('/comanda/{comanda}', 'ComandaController@update')->name('comanda.update');
 
 Route::post('/comanda/{comanda}/servico', 'ComandaServicoController@store')->name('comanda_servico.store');
 Route::get('/comanda/{comanda}/servico/{comandaServico}', 'ComandaServicoController@destroy')->name('comanda_servico.destroy');
 
 Route::post('/comanda/{comanda}/produto', 'ComandaProdutoController@store')->name('comanda_produto.store');
 Route::get('/comanda/{comanda}/produto/{comandaProduto}', 'ComandaProdutoController@destroy')->name('comanda_produto.destroy');
+
+Route::post('/comanda/{comanda}/pagamento', 'ComandaPagamentoController@store')->name('comanda_pagamento.store');
+Route::get('/comanda/{comanda}/pagamento/{comandaPagamento}', 'ComandaPagamentoController@destroy')->name('comanda_pagamento.destroy');

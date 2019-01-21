@@ -1,10 +1,14 @@
 <form id="comanda-create" class="col s12" method="POST"
-      action="{{ route('comanda.store') }}">
+      action="{{ isset($comanda) ? route('comanda.update', $comanda) : route('comanda.store') }}">
+    @csrf
+    @if(isset($comanda))
+        @method('PUT')
+    @endif
     <div class="input-field col s12 m7">
         <select class="js-states browser-default" tabindex="-1"
                 id="id_cliente_cadastrado" name="id_cliente_cadastrado">
             <option value="">Selecione</option>
-            @forelse($clientes as $cliente)
+            @foreach($clientes as $cliente)
                 @if(isset($comanda) && isset($comanda->id_cliente) && $comanda->id_cliente == $cliente->id_cliente)
                     <option selected="selected" value="{{ $cliente->id_cliente }}">{{ $cliente->no_cliente }}
                         - {{ $cliente->nu_telefone }}</option>
@@ -12,9 +16,7 @@
                     <option value="{{ $cliente->id_cliente }}">{{ $cliente->no_cliente }}
                         - {{ $cliente->nu_telefone }}</option>
                 @endif
-            @empty
-                <option value="">Nenhum cliente cadastrado</option>
-            @endforelse
+            @endforeach
         </select>
         @if ($errors->has('no_cliente_cadastrado'))
             <span class="invalid-feedback" role="alert">
