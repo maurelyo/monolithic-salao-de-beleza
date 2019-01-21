@@ -70,7 +70,7 @@
             <tbody>
                 @forelse($comandaServicos as $comandaServico)
                     <tr>
-                        <td>{{ $comandaServico->no_servico }}</td>
+                        <td>{{ $comandaServico->no_produto }}</td>
                         <td>{{ $comandaServico->no_profissional }}</td>
                         <td>{{ $comandaServico->nu_quantidade }}</td>
                         <td>

@@ -50,6 +50,40 @@
                     </div>
                 </div>
             </div>
+            @if(isset($comanda) && isset($comandaSubtotal))
+                <div class="col s12 m12 l4">
+                    <div class="card">
+                        <div class="card-content">
+                            <div class="card-options">
+                                <ul>
+                                    <li>
+                                        @if (Route::has('comanda.index'))
+                                            <a href="{{ route('comanda.index') }}" class="tooltipped"
+                                               data-position="bottom" data-tooltip="Fechar">
+                                                <i class="material-icons">close</i>
+                                            </a>
+                                        @endif
+                                    </li>
+                                </ul>
+                            </div>
+                            <span class="card-title">Subtotal</span>
+                            <div class="row">
+                                <div class="stats-info">
+                                    <ul>
+                                        @forelse($comandaSubtotal as $item)
+                                            <li>{{ $item->no_produto }}
+                                                <div class="percent-info blue-text text-darken-3 right">{{ number_format($item->vl_venda, 2, ',', '.') }}</div>
+                                            </li>
+                                        @empty
+                                            <li class="center-align">Nenhum item na comanda.</li>
+                                        @endforelse
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @endif
         </div>
         <script src="{{ asset('plugins/jquery-validation/jquery.validate.min.js') }}" defer></script>
         <script src="{{ asset('plugins/jquery-inputmask/jquery.inputmask.bundle.js') }}" defer></script>

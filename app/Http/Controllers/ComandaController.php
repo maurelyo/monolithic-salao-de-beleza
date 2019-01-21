@@ -129,13 +129,13 @@ class ComandaController extends Controller
      */
     public function edit(Request $request, Comanda $comanda)
     {
-        $comandaServicos = ComandaServico::select('id_comanda_servico', 'no_servico', 'users.name as no_profissional', 'nu_quantidade')
+        $comandaServicos = ComandaServico::select('id_comanda_servico', 'no_servico as no_produto', 'users.name as no_profissional', 'nu_quantidade', 'tb_servico.vl_venda')
             ->join('tb_servico', 'tb_servico.id_servico', '=', 'tb_comanda_servico.id_servico')
             ->join('tb_profissional', 'tb_profissional.id_profissional', '=', 'tb_comanda_servico.id_profissional')
             ->join('users', 'tb_profissional.id_usuario', '=', 'users.id')
             ->where('tb_comanda_servico.id_comanda', '=', $comanda->id_comanda)
             ->orderBy('tb_comanda_servico.created_at', 'DESC')->get();
-        $comandaProdutos = ComandaProduto::select('id_comanda_produto', 'no_produto', 'nu_quantidade')
+        $comandaProdutos = ComandaProduto::select('id_comanda_produto', 'no_produto', 'nu_quantidade', 'tb_produto.vl_venda')
             ->join('tb_produto', 'tb_produto.id_produto', '=', 'tb_comanda_produto.id_produto')
             ->where('tb_comanda_produto.id_comanda', '=', $comanda->id_comanda)
             ->orderBy('tb_comanda_produto.created_at', 'DESC')->get();
@@ -154,6 +154,7 @@ class ComandaController extends Controller
             'comandaServicos' => $comandaServicos,
             'comandaProdutos' => $comandaProdutos,
             'comandaPagamentos' => $comandaPagamentos,
+            'comandaSubtotal' => $comandaServicos->merge($comandaProdutos)
         ], $this->getSelectCliente()));
     }
 
