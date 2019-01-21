@@ -77,10 +77,10 @@
                         <td>{{ $comandaServico->nu_quantidade }}</td>
                         <td>
                             @if (Route::has('comanda_servico.destroy') && isset($comanda) && isset($comandaServico))
-                                <a class="waves-effect waves-red btn-flat btn-floating tooltipped"
-                                   data-position="bottom" data-tooltip="Excluir"
+                                <a class="waves-effect waves-red btn-flat btn-floating tooltipped btn-small"
+                                   data-position="bottom" data-tooltip="Remover"
                                    href="{{ route('comanda_servico.destroy', [$comanda, $comandaServico]) }}">
-                                    <i class="material-icons grey-text">delete_outline</i>
+                                    <i class="material-icons grey-text">remove_circle</i>
                                 </a>
                             @endif
                         </td>
@@ -95,17 +95,20 @@
     </div>
 </div>
 <div class="col s12 m6 left-align m-t-sm">
-    @if (Route::has('comanda.edit'))
+    @if (Route::has('comanda.edit') && isset($comanda))
         <a class="waves-effect waves-grey btn-flat"
-           href="{{ route('comanda.edit', $comanda) }}">
+           href="{{ route('comanda.edit', [$comanda, 'tab_active' => 'tab-cliente']) }}">
             <i class="material-icons left">arrow_back</i>
             Anterior
         </a>
     @endif
 </div>
 <div class="col s12 m6 right-align m-t-sm">
-    <button type="submit" class="waves-effect waves-light btn">
-        <i class="material-icons right">arrow_forward</i>
-        Produtos
-    </button>
+    @if (Route::has('comanda.edit') && isset($comanda))
+        <a class="waves-effect waves-light btn"
+           href="{{ route('comanda.edit', [$comanda, 'tab_active' => 'tab-produto']) }}">
+            <i class="material-icons right">arrow_forward</i>
+            Próximo
+        </a>
+    @endif
 </div>

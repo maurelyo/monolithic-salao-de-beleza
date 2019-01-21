@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Cliente;
 use App\Comanda;
+use App\ComandaServico;
+use App\Profissional;
+use App\Servico;
 use App\Traits\Caixa;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -78,11 +81,10 @@ class ComandaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create(Comanda $comanda = null)
+    public function create()
     {
         if ($this->isCaixaAberto()) {
-            $arrParams = isset($comanda) ? ['comanda' => $comanda] : [];
-            return view('comanda.create',  array_merge($arrParams, $this->getSelectCliente()));
+            return view('comanda.create', $this->getSelectCliente());
         } else {
             return redirect()->route('caixa.create');
         }
@@ -124,24 +126,24 @@ class ComandaController extends Controller
 
     /**
      * Show the form for editing the specified resource.
-     *
-     * @param  \App\Comanda  $comanda
-     * @return \Illuminate\Http\Response
+     * @param Request $request
+     * @param Comanda $comanda
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
-    public function edit(Comanda $comanda)
+    public function edit(Request $request, Comanda $comanda)
     {
-        return view('comanda.create',  array_merge($this->getSelectCliente(), ['comanda' => $comanda]));
-    }
+        $comandaServicos = ComandaServico::select('id_comanda_servico', 'no_servico', 'users.name as no_profissional', 'nu_quantidade')
+            ->join('tb_servico', 'tb_servico.id_servico', '=', 'tb_comanda_servico.id_servico')
+            ->join('tb_profissional', 'tb_profissional.id_profissional', '=', 'tb_comanda_servico.id_profissional')
+            ->join('users', 'tb_profissional.id_usuario', '=', 'users.id')
+            ->where('tb_comanda_servico.id_comanda', '=', $comanda->id_comanda)->get();
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Comanda  $comanda
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, Comanda $comanda)
-    {
-        //
+        return view('comanda.create', array_merge([
+            'active' => $request->tab_active,
+            'comanda' => $comanda,
+            'servicos' => Servico::where('in_ativo', true)->get(),
+            'profissionals' => Profissional::where('in_ativo', true)->get(),
+            'comandaServicos' => $comandaServicos
+        ], $this->getSelectCliente()));
     }
 }

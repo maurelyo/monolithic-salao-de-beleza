@@ -1,25 +1,21 @@
 <form id="comanda-create" class="col s12" method="POST"
       action="{{ route('comanda.store') }}">
     <div class="input-field col s12 m7">
-        <div class="row">
-            <div class="input-field col s12">
-                <select class="js-states browser-default" tabindex="-1"
-                        id="id_cliente_cadastrado" name="id_cliente_cadastrado">
-                    <option value="">Selecione</option>
-                    @forelse($clientes as $cliente)
-                        <option value="{{ $cliente->id_cliente }}">{{ $cliente->no_cliente }}
-                            - {{ $cliente->nu_telefone }}</option>
-                    @empty
-                        <option value="">Nenhum cliente cadastrado</option>
-                    @endforelse
-                </select>
-                @if ($errors->has('no_cliente_cadastrado'))
-                    <span class="invalid-feedback" role="alert">
-                                                        <strong>{{ $errors->first('no_cliente_cadastrado') }}</strong>
-                                                    </span>
-                @endif
-            </div>
-        </div>
+        <select class="js-states browser-default" tabindex="-1"
+                id="id_cliente_cadastrado" name="id_cliente_cadastrado">
+            <option value="">Selecione</option>
+            @forelse($clientes as $cliente)
+                <option value="{{ $cliente->id_cliente }}">{{ $cliente->no_cliente }}
+                    - {{ $cliente->nu_telefone }}</option>
+            @empty
+                <option value="">Nenhum cliente cadastrado</option>
+            @endforelse
+        </select>
+        @if ($errors->has('no_cliente_cadastrado'))
+            <span class="invalid-feedback" role="alert">
+                <strong>{{ $errors->first('no_cliente_cadastrado') }}</strong>
+            </span>
+        @endif
     </div>
     <div class="col s12">
         <div class="divider"></div>
@@ -40,7 +36,7 @@
     <div class="col s12 m6 right-align m-t-sm">
         <button type="submit" class="waves-effect waves-light btn">
             <i class="material-icons right">arrow_forward</i>
-            Serviços
+            Próximo
         </button>
     </div>
 </form>
