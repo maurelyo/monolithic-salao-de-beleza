@@ -16,7 +16,7 @@
             @endif
         </div>
         <div class="input-field col s12 m4">
-            <label for="vl_pagamento">Valor</label>
+            <label for="vl_pagamento">Valor (R$)</label>
             <input id="vl_pagamento" type="text" data-length="20" maxlength="20"
                    class="validate form-control{{ $errors->has('vl_pagamento') ? ' is-invalid' : '' }}"
                    name="vl_pagamento"
@@ -45,7 +45,7 @@
             <thead>
             <tr>
                 <th>Forma de pagamento</th>
-                <th>Valor</th>
+                <th class="right-align">Valor (R$)</th>
                 <th></th>
             </tr>
             </thead>
@@ -53,8 +53,8 @@
             @forelse($comandaPagamentos as $comandaPagamento)
                 <tr>
                     <td>{{ $comandaPagamento->no_tipo_pagamento }}</td>
-                    <td>{{ $comandaPagamento->vl_pagamento }}</td>
-                    <td>
+                    <td class="right-align">{{ number_format($comandaPagamento->vl_pagamento, 2, ',', '.') }}</td>
+                    <td class="right-align">
                         @if (Route::has('comanda_pagamento.destroy') && isset($comanda) && isset($comandaPagamento))
                             <a class="waves-effect waves-red btn-flat btn-floating tooltipped btn-small"
                                data-position="bottom" data-tooltip="Remover"

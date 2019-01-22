@@ -60,12 +60,12 @@
     <div class="col s12">
         <table id="comanda-servico-index" class="display responsive-table highlight">
             <thead>
-            <tr>
-                <th>Serviço</th>
-                <th>Profissional</th>
-                <th>Quantidade</th>
-                <th></th>
-            </tr>
+                <tr>
+                    <th>Serviço</th>
+                    <th>Profissional</th>
+                    <th>Quantidade</th>
+                    <th></th>
+                </tr>
             </thead>
             <tbody>
                 @forelse($comandaServicos as $comandaServico)

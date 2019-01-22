@@ -15,14 +15,14 @@
             <div class="col s12 m12 l8">
                 <div class="card">
                     <ul class="tabs">
-                        <li class="tab col s3"><a href="#tab-cliente">1. Cliente</a></li>
-                        <li class="tab col s3 {{ isset($comanda) ? '' : 'disabled' }}"><a
+                        <li class="tab col s3 {{ isset($active) && $active != 'tab-cliente' ? 'disabled' : '' }}"><a href="#tab-cliente">1. Cliente</a></li>
+                        <li class="tab col s3 {{ isset($active) && $active == 'tab-servico' ? '' : 'disabled' }}"><a
                                     class="{{ isset($active) && $active == 'tab-servico' ? 'active' : '' }}"
                                     href="#tab-servico">2. Serviços</a></li>
-                        <li class="tab col s3 {{ isset($comanda) ? '' : 'disabled' }}"><a
+                        <li class="tab col s3 {{ isset($active) && $active == 'tab-produto' ? '' : 'disabled' }}"><a
                                     class="{{ isset($active) && $active == 'tab-produto' ? 'active' : '' }}"
                                     href="#tab-produto">3. Produtos</a></li>
-                        <li class="tab col s3 {{ isset($comanda) ? '' : 'disabled' }}"><a
+                        <li class="tab col s3 {{ isset($active) && $active == 'tab-pagamento' ? '' : 'disabled' }}"><a
                                     class="{{ isset($active) && $active == 'tab-pagamento' ? 'active' : '' }}"
                                     href="#tab-pagamento">4. Pagamento</a></li>
                     </ul>
@@ -50,36 +50,59 @@
                     </div>
                 </div>
             </div>
-            @if(isset($comanda) && isset($comandaSubtotal))
-                <div class="col s12 m12 l4">
-                    <div class="card">
+            @if(isset($comanda) && isset($comandaResumo))
+                <div class="col s12 m12 l2">
+                    <div class="card stats-card">
+                        <div class="card-content">
+                            <span class="card-title">Total</span>
+                            <span class="stats-counter">R$<span class="counter">{{ number_format($subtotal, 2, ',', '.') }}</span></span>
+                            <div class="col s12"><small>R${{ number_format($subtotalCartao, 2, ',', '.') }} cartão</small></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col s12 m12 l2">
+                    <div class="card stats-card">
                         <div class="card-content">
                             <div class="card-options">
                                 <ul>
-                                    <li>
-                                        @if (Route::has('comanda.index'))
-                                            <a href="{{ route('comanda.index') }}" class="tooltipped"
-                                               data-position="bottom" data-tooltip="Fechar">
-                                                <i class="material-icons">close</i>
-                                            </a>
-                                        @endif
-                                    </li>
+                                    <li class="red-text"><span class="badge lighten-1 {{ $total > 0 ? 'red' : 'green' }}"> {{ $total > 0 ? 'receber' : 'pago' }}</span></li>
                                 </ul>
                             </div>
-                            <span class="card-title">Subtotal</span>
-                            <div class="row">
-                                <div class="stats-info">
-                                    <ul>
-                                        @forelse($comandaSubtotal as $item)
-                                            <li>{{ $item->no_produto }}
-                                                <div class="percent-info blue-text text-darken-3 right">{{ number_format($item->vl_venda, 2, ',', '.') }}</div>
-                                            </li>
-                                        @empty
-                                            <li class="center-align">Nenhum item na comanda.</li>
-                                        @endforelse
-                                    </ul>
-                                </div>
-                            </div>
+                            <span class="card-title">Faltam</span>
+                            <span class="stats-counter">R$<span class="counter">{{ number_format($total, 2, ',', '.') }}</span></span>
+                            <div class="col s12"><small>R${{ number_format($totalCartao, 2, ',', '.') }} cartão</small></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col s12 l4">
+                    <div class="card">
+                        <div class="card-content">
+                            <span class="card-title">Resumo da comanda</span>
+                            <table class="no-m-l no-m-r highlight">
+                                <thead>
+                                <tr>
+                                    <th class="center-align">Qtde.</th>
+                                    <th>Descrição</th>
+                                    <th class="center-align">Unitário<br>(R$)</th>
+                                    <th class="right-align">Total<br>(R$)</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+
+                                @forelse($comandaResumo as $item)
+                                    <tr class="no-m-t no-m-b">
+                                        <td class="center-align">{{ $item->nu_quantidade }}</td>
+                                        <td>{{ $item->no_produto }}</td>
+                                        <td class="valor-extrato right-align">{{ number_format($item->vl_venda, 2, ',', '.') }}</td>
+                                        <td class="valor-extrato blue-text text-darken-3 right-align">{{ number_format($item->nu_total, 2, ',', '.') }}</td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td class="center-align">Nenhum item na comanda.</td>
+                                    </tr>
+                                @endforelse
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>

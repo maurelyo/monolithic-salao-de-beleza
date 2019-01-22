@@ -62,3 +62,8 @@
     background-color: rgba(227, 52, 47, 0.9);
     border-radius: 0.25rem;
 }
+
+.valor-extrato {
+    font-size: 13px;
+    font-weight: 700;
+}
