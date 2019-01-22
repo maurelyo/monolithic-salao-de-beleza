@@ -8,32 +8,10 @@
                 @auth
                     <a href="javascript:void(0);" class="account-settings-link">
                         <p>{{ Auth::user()->name }}</p>
-                        <span>{{ Auth::user()->email }}<i class="material-icons right">arrow_drop_down</i></span>
+                        <span>{{ Auth::user()->email }}</span>
                     </a>
                 @endauth
             </div>
-        </div>
-        <div class="sidebar-account-settings">
-            <ul>
-                <li class="no-padding">
-                    <a class="waves-effect waves-grey"><i class="material-icons">mail_outline</i>Inbox</a>
-                </li>
-                <li class="no-padding">
-                    <a class="waves-effect waves-grey"><i class="material-icons">star_border</i>Starred<span
-                                class="new badge">18</span></a>
-                </li>
-                <li class="no-padding">
-                    <a class="waves-effect waves-grey"><i class="material-icons">done</i>Sent Mail</a>
-                </li>
-                <li class="no-padding">
-                    <a class="waves-effect waves-grey"><i class="material-icons">history</i>History<span
-                                class="new grey lighten-1 badge">3 new</span></a>
-                </li>
-                <li class="divider"></li>
-                <li class="no-padding">
-                    <a class="waves-effect waves-grey"><i class="material-icons">exit_to_app</i>Sign Out</a>
-                </li>
-            </ul>
         </div>
         <ul class="sidebar-menu collapsible collapsible-accordion" data-collapsible="accordion">
             <li class="no-padding active">
