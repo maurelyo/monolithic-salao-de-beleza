@@ -17,5 +17,16 @@ $(document).ready(function () {
         placeholder: '0',
         _radixDance: true,
         numericInput: true,
-    });  //static mask
+    });
+    $('.counter').each(function () {
+        $(this).prop('Counter',0).animate({
+            Counter: $(this).text()
+        }, {
+            duration: 3500,
+            easing: 'swing',
+            step: function (now) {
+                $(this).text(now.toFixed(2));
+            }
+        });
+    });
 });

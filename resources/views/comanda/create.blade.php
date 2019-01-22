@@ -54,8 +54,13 @@
                 <div class="col s12 m12 l2">
                     <div class="card stats-card">
                         <div class="card-content">
+                            <div class="card-options">
+                                <ul>
+                                    <li class="red-text"><span class="badge cyan lighten-1">pagar</span></li>
+                                </ul>
+                            </div>
                             <span class="card-title">Total</span>
-                            <span class="stats-counter">R$<span class="counter">{{ number_format($subtotal, 2, ',', '.') }}</span></span>
+                            <span class="stats-counter">R$<span class="counter">{{ $subtotal }}</span></span>
                             <div class="col s12"><small>R${{ number_format($subtotalCartao, 2, ',', '.') }} cartão</small></div>
                         </div>
                     </div>
@@ -69,7 +74,7 @@
                                 </ul>
                             </div>
                             <span class="card-title">Faltam</span>
-                            <span class="stats-counter">R$<span class="counter">{{ number_format($total, 2, ',', '.') }}</span></span>
+                            <span class="stats-counter">R$<span class="counter">{{ $total }}</span></span>
                             <div class="col s12"><small>R${{ number_format($totalCartao, 2, ',', '.') }} cartão</small></div>
                         </div>
                     </div>
@@ -111,6 +116,7 @@
         <script src="{{ asset('plugins/jquery-validation/jquery.validate.min.js') }}" defer></script>
         <script src="{{ asset('plugins/jquery-inputmask/jquery.inputmask.bundle.js') }}" defer></script>
         <script src="{{ asset('plugins/select2/js/select2.min.js') }}" defer></script>
+        <script src="{{ asset('plugins/counter-up-master/jquery.counterup.min.js') }}" defer></script>
         <script src="{{ asset('js/custom/comanda.create.js') }}" defer></script>
     </main>
 @endsection
