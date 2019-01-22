@@ -83,31 +83,41 @@
                     <div class="card">
                         <div class="card-content">
                             <span class="card-title">Resumo da comanda</span>
-                            <table class="no-m-l no-m-r highlight">
-                                <thead>
-                                <tr>
-                                    <th class="center-align">Qtde.</th>
-                                    <th>Descrição</th>
-                                    <th class="center-align">Unitário<br>(R$)</th>
-                                    <th class="right-align">Total<br>(R$)</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-
-                                @forelse($comandaResumo as $item)
-                                    <tr class="no-m-t no-m-b">
-                                        <td class="center-align">{{ $item->nu_quantidade }}</td>
-                                        <td>{{ $item->no_produto }}</td>
-                                        <td class="valor-extrato right-align">{{ number_format($item->vl_venda, 2, ',', '.') }}</td>
-                                        <td class="valor-extrato blue-text text-darken-3 right-align">{{ number_format($item->nu_total, 2, ',', '.') }}</td>
-                                    </tr>
-                                @empty
+                            <div class="row">
+                                <table class="no-m-l no-m-r highlight table-border-bottom">
+                                    <thead>
                                     <tr>
-                                        <td class="center-align">Nenhum item na comanda.</td>
+                                        <th class="center-align">Qtde.</th>
+                                        <th>Descrição</th>
+                                        <th class="center-align">Unitário<br>(R$)</th>
+                                        <th class="right-align">Total<br>(R$)</th>
                                     </tr>
-                                @endforelse
-                                </tbody>
-                            </table>
+                                    </thead>
+                                    <tbody>
+
+                                    @forelse($comandaResumo as $item)
+                                        <tr class="no-m-t no-m-b">
+                                            <td class="center-align">{{ $item->nu_quantidade }}</td>
+                                            <td>{{ $item->no_produto }}</td>
+                                            <td class="valor-extrato right-align">{{ number_format($item->vl_venda, 2, ',', '.') }}</td>
+                                            <td class="valor-extrato blue-text text-darken-3 right-align">{{ number_format($item->nu_total, 2, ',', '.') }}</td>
+                                        </tr>
+                                    @empty
+                                        <tr>
+                                            <td class="center-align">Nenhum item na comanda.</td>
+                                        </tr>
+                                    @endforelse
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="row">
+                                    @if (Route::has('comanda.edit') && isset($comanda))
+                                        <a class="waves-effect waves-light btn btn-full-width"
+                                           href="{{ route('comanda.index') }}">
+                                            Fechar comanda
+                                        </a>
+                                    @endif
+                            </div>
                         </div>
                     </div>
                 </div>

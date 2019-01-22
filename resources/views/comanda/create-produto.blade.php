@@ -2,7 +2,10 @@
     <form id="comanda-produto-create" class="col s12" method="POST"
           action="{{ route('comanda_produto.store', $comanda) }}">
         @csrf
-        <div class="input-field col s12 m10">
+        <div class="input-field col s2 m1 m-t-lg center-align">
+            <i class="material-icons prefix">local_mall</i>
+        </div>
+        <div class="input-field col s10 m8">
             <select class="js-states browser-default" tabindex="-1"
                     id="id_produto" name="id_produto">
                 <option value="">Selecione</option>
@@ -28,11 +31,10 @@
                                                     </span>
             @endif
         </div>
-        <div class="input-field col s12 m1">
+        <div class="input-field col s12 m2">
             <button type="submit"
-                    class="waves-effect waves-light btn btn-floating tooltipped"
-                    data-position="bottom" data-tooltip="Adicionar">
-                <i class="material-icons right">add</i>
+                    class="waves-effect waves-light btn green lighten-1">
+                Adicionar
             </button>
         </div>
     </form>
@@ -42,11 +44,11 @@
 </div>
 <div class="row">
     <div class="col s12">
-        <table id="comanda-produto-index" class="display responsive-table highlight">
+        <table id="comanda-produto-index" class="display responsive-table highlight table-border-bottom">
             <thead>
             <tr>
                 <th>Serviço</th>
-                <th>Quantidade</th>
+                <th class="center-align">Quantidade</th>
                 <th></th>
             </tr>
             </thead>
@@ -54,13 +56,13 @@
             @forelse($comandaProdutos as $comandaProduto)
                 <tr>
                     <td>{{ $comandaProduto->no_produto }}</td>
-                    <td>{{ $comandaProduto->nu_quantidade }}</td>
-                    <td>
+                    <td class="center-align">{{ $comandaProduto->nu_quantidade }}</td>
+                    <td class="right-align">
                         @if (Route::has('comanda_produto.destroy') && isset($comanda) && isset($comandaProduto))
                             <a class="waves-effect waves-red btn-flat btn-floating tooltipped btn-small"
                                data-position="bottom" data-tooltip="Remover"
                                href="{{ route('comanda_produto.destroy', [$comanda, $comandaProduto]) }}">
-                                <i class="material-icons grey-text">remove_circle</i>
+                                <i class="material-icons grey-text">close</i>
                             </a>
                         @endif
                     </td>
@@ -79,7 +81,7 @@
         <a class="waves-effect waves-grey btn-flat"
            href="{{ route('comanda.edit', [$comanda, 'tab_active' => 'tab-servico']) }}">
             <i class="material-icons left">arrow_back</i>
-            Anterior
+            Serviços
         </a>
     @endif
 </div>
@@ -88,7 +90,7 @@
         <a class="waves-effect waves-light btn"
            href="{{ route('comanda.edit', [$comanda, 'tab_active' => 'tab-pagamento']) }}">
             <i class="material-icons right">arrow_forward</i>
-            Próximo
+            Pagamento
         </a>
     @endif
 </div>

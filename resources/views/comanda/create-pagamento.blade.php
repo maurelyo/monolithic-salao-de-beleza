@@ -2,7 +2,10 @@
     <form id="comanda-pagamento-create" class="col s12" method="POST"
           action="{{ route('comanda_pagamento.store', $comanda) }}">
         @csrf
-        <div class="input-field col s12 m5">
+        <div class="input-field col s2 m2 m-t-lg center-align">
+            <i class="material-icons prefix">attach_money</i>
+        </div>
+        <div class="input-field col s10 m4">
             <select id="id_tipo_pagamento" name="id_tipo_pagamento">
                 <option value="">Forma de pagamento</option>
                 @foreach($tipoPagamentos as $tipoPagamento)
@@ -27,11 +30,10 @@
                 </span>
             @endif
         </div>
-        <div class="input-field col s12 m1">
+        <div class="input-field col s12 m2">
             <button type="submit"
-                    class="waves-effect waves-light btn btn-floating tooltipped"
-                    data-position="bottom" data-tooltip="Adicionar">
-                <i class="material-icons right">add</i>
+                    class="waves-effect waves-light btn green lighten-1">
+                Adicionar
             </button>
         </div>
     </form>
@@ -41,7 +43,7 @@
 </div>
 <div class="row">
     <div class="col s12">
-        <table id="comanda-pagamento-index" class="display responsive-table highlight">
+        <table id="comanda-pagamento-index" class="display responsive-table highlight table-border-bottom">
             <thead>
             <tr>
                 <th>Forma de pagamento</th>
@@ -59,7 +61,7 @@
                             <a class="waves-effect waves-red btn-flat btn-floating tooltipped btn-small"
                                data-position="bottom" data-tooltip="Remover"
                                href="{{ route('comanda_pagamento.destroy', [$comanda, $comandaPagamento]) }}">
-                                <i class="material-icons grey-text">remove_circle</i>
+                                <i class="material-icons grey-text">close</i>
                             </a>
                         @endif
                     </td>
@@ -78,15 +80,7 @@
         <a class="waves-effect waves-grey btn-flat"
            href="{{ route('comanda.edit', [$comanda, 'tab_active' => 'tab-produto']) }}">
             <i class="material-icons left">arrow_back</i>
-            Anterior
-        </a>
-    @endif
-</div>
-<div class="col s12 m6 right-align m-t-sm">
-    @if (Route::has('comanda.edit') && isset($comanda))
-        <a class="waves-effect waves-light btn"
-           href="{{ route('comanda.index') }}">
-            Fechar comanda
+            Produtos
         </a>
     @endif
 </div>

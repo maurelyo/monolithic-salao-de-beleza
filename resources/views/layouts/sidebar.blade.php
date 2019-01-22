@@ -43,12 +43,12 @@
                 </a>
             </li>
             <li><div class="divider"></div></li>
-            <li class="no-padding">
-                <a class="collapsible-header waves-effect waves-grey"
-                   href="{{ route('home') }}">
-                    <i class="material-icons">today</i>Agenda
-                </a>
-            </li>
+            {{--<li class="no-padding">--}}
+                {{--<a class="collapsible-header waves-effect waves-grey"--}}
+                   {{--href="{{ route('home') }}">--}}
+                    {{--<i class="material-icons">today</i>Agenda--}}
+                {{--</a>--}}
+            {{--</li>--}}
             <li class="no-padding">
                 <a class="collapsible-header waves-effect waves-grey"
                    href="{{ route('cliente.index') }}">
@@ -101,11 +101,11 @@
                     </ul>
                 </div>
             </li>
-            <li class="no-padding">
-                <a class="collapsible-header waves-effect waves-grey" href="{{ route('relatorio') }}">
-                    <i class="material-icons">trending_up</i>Relatórios
-                </a>
-            </li>
+            {{--<li class="no-padding">--}}
+                {{--<a class="collapsible-header waves-effect waves-grey" href="{{ route('relatorio') }}">--}}
+                    {{--<i class="material-icons">trending_up</i>Relatórios--}}
+                {{--</a>--}}
+            {{--</li>--}}
         </ul>
     </div>
 </aside>

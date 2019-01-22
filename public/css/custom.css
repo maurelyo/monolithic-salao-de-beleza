@@ -5,22 +5,16 @@
     background-size: cover;
 }
 
-.fixed-action-btn .btn-floating i:hover[content=add] {
-    /* Safari */
-    -webkit-transform: rotate(-90deg);
+.fixed-action-btn .btn-floating i.material-icons {
+    height: 55px;
+    transform: rotate(0);
+    transition: transform .3s ease 0s;
+    width: 55px;
+}
 
-    /* Firefox */
-    -moz-transform: rotate(-90deg);
-
-    /* IE */
-    -ms-transform: rotate(-90deg);
-
-    /* Opera */
-    -o-transform: rotate(-90deg);
-
-    -webkit-animation:spin 5s ease infinite;
-    -moz-animation:spin 5s ease infinite;
-    animation:spin 5s ease infinite;
+.fixed-action-btn .btn-floating i.material-icons:hover {
+    transform: rotate(90deg);
+    margin-left: -1px;
 }
 
 .valid-feedback {
@@ -66,4 +60,12 @@
 .valor-extrato {
     font-size: 13px;
     font-weight: 700;
+}
+
+.table-border-bottom tr {
+    border-bottom: 1px solid #f2f2f2;
+}
+
+.btn-full-width {
+    width: 100%;
 }

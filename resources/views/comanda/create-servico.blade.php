@@ -2,7 +2,10 @@
     <form id="comanda-servico-create" class="col s12" method="POST"
           action="{{ route('comanda_servico.store', $comanda) }}">
         @csrf
-        <div class="input-field col s12 m5">
+        <div class="input-field col s2 m1 m-t-lg center-align">
+            <i class="material-icons prefix">category</i>
+        </div>
+        <div class="input-field col s10 m4">
             <select class="js-states browser-default" tabindex="-1"
                     id="id_servico" name="id_servico">
                 <option value="">Selecione</option>
@@ -16,7 +19,7 @@
                                                     </span>
             @endif
         </div>
-        <div class="input-field col s12 m5">
+        <div class="input-field col s12 m4">
             <select class="js-states browser-default" tabindex="-1"
                     id="id_profissional" name="id_profissional">
                 <option value="">Selecione</option>
@@ -44,11 +47,10 @@
                 </span>
             @endif
         </div>
-        <div class="input-field col s12 m1">
+        <div class="input-field col s12 m2">
             <button type="submit"
-                    class="waves-effect waves-light btn btn-floating tooltipped"
-                    data-position="bottom" data-tooltip="Adicionar">
-                <i class="material-icons right">add</i>
+                    class="waves-effect waves-light btn green lighten-1">
+                Adicionar
             </button>
         </div>
     </form>
@@ -58,12 +60,12 @@
 </div>
 <div class="row">
     <div class="col s12">
-        <table id="comanda-servico-index" class="display responsive-table highlight">
+        <table id="comanda-servico-index" class="display responsive-table highlight table-border-bottom">
             <thead>
                 <tr>
                     <th>Serviço</th>
                     <th>Profissional</th>
-                    <th>Quantidade</th>
+                    <th class="center-align">Quantidade</th>
                     <th></th>
                 </tr>
             </thead>
@@ -72,13 +74,13 @@
                     <tr>
                         <td>{{ $comandaServico->no_produto }}</td>
                         <td>{{ $comandaServico->no_profissional }}</td>
-                        <td>{{ $comandaServico->nu_quantidade }}</td>
-                        <td>
+                        <td class="center-align">{{ $comandaServico->nu_quantidade }}</td>
+                        <td class="right-align">
                             @if (Route::has('comanda_servico.destroy') && isset($comanda) && isset($comandaServico))
                                 <a class="waves-effect waves-red btn-flat btn-floating tooltipped btn-small"
                                    data-position="bottom" data-tooltip="Remover"
                                    href="{{ route('comanda_servico.destroy', [$comanda, $comandaServico]) }}">
-                                    <i class="material-icons grey-text">remove_circle</i>
+                                    <i class="material-icons grey-text">close</i>
                                 </a>
                             @endif
                         </td>
@@ -97,7 +99,7 @@
         <a class="waves-effect waves-grey btn-flat"
            href="{{ route('comanda.edit', [$comanda, 'tab_active' => 'tab-cliente']) }}">
             <i class="material-icons left">arrow_back</i>
-            Anterior
+            Cliente
         </a>
     @endif
 </div>
@@ -106,7 +108,7 @@
         <a class="waves-effect waves-light btn"
            href="{{ route('comanda.edit', [$comanda, 'tab_active' => 'tab-produto']) }}">
             <i class="material-icons right">arrow_forward</i>
-            Próximo
+            Produtos
         </a>
     @endif
 </div>

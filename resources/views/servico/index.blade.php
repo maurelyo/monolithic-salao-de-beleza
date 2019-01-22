@@ -61,7 +61,7 @@
             </div>
             <div class="fixed-action-btn" style="bottom: 45px; right: 24px;">
                 <a class="btn-floating btn-large red tooltipped"
-                   data-position="left" data-tooltip="Novo servico"
+                   data-position="left" data-tooltip="Novo serviço"
                    href="{{ route('servico.create') }}">
                     <i class="large material-icons">add</i>
                 </a>

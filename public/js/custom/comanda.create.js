@@ -1,6 +1,4 @@
 $(document).ready(function () {
-    // $('.tabs').tabs();
-    // console.log(clientes);
     $('select#id_cliente_cadastrado').select2({placeholder: 'Pesquisar cliente'});
     $('select#id_servico').select2({placeholder: 'Selecionar serviço'});
     $('select#id_profissional').select2({placeholder: 'Selecionar profissional'});
@@ -10,7 +8,7 @@ $(document).ready(function () {
     $('#nu_telefone').inputmask({"mask": "(99) 99999-9999", showMaskOnHover: false}); //specifying options
     $('#vl_pagamento').inputmask({
         // "mask": "[.999]9,99", showMaskOnHover: false, numericInput: true
-        mask: "R$ 9.999,99",
+        mask: "R$ 99.999,99",
         showMaskOnHover: false,
         removeMaskOnSubmit: true,
         positionCaretOnClick: "radixFocus",
