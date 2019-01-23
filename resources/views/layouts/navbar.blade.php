@@ -7,8 +7,11 @@
                     <span class="material-design-hamburger__layer"></span>
                 </a>
             </section>
-            <div class="header-title col s3 m3">
-                <span class="chapter-title">BIBI<strong>NOGUEIRA - intratec</strong></span>
+            <div class="header-title col s3 m3 m-t-xxs">
+                <span class="chapter-title">
+                    <img class="hide-on-small-and-down" src="{{ asset('images/admin-logo.png') }}" alt="">
+                    <img src="{{ asset('images/admin-text.min.png') }}" alt="">
+                </span>
             </div>
             <form class="left search col s6 hide-on-small-and-down">
                 <div class="input-field">

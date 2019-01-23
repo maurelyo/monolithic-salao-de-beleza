@@ -60,13 +60,6 @@
                     </div>
                 </div>
             </div>
-            <div class="fixed-action-btn" style="bottom: 45px; right: 24px;">
-                <a class="btn-floating btn-large red tooltipped"
-                   data-position="left" data-tooltip="Novo caixa"
-                   href="{{ route('caixa.create') }}">
-                    <i class="large material-icons">add</i>
-                </a>
-            </div>
         </div>
 {{--        <script src="{{ asset('js/custom/caixa.index.js') }}" defer></script>--}}
     </main>

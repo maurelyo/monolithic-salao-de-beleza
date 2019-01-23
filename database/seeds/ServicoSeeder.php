@@ -22,8 +22,8 @@ class ServicoSeeder extends Seeder
             ['no_servico' =>'Alongamento - Manutenção', 'vl_venda' => 80, 'vl_venda_cartao' => 100, 'nu_duracao_aproximada' => 120, 'nu_comissao_percentual' => 30],
             ['no_servico' =>'Alongamento - Vinda de outro profissional', 'vl_venda' => 100, 'vl_venda_cartao' => 120, 'nu_duracao_aproximada' => 120, 'nu_comissao_percentual' => 30],
             ['no_servico' =>'Unha quebrada - Fora da manutenção', 'vl_venda' => 15, 'vl_venda_cartao' => 20, 'nu_duracao_aproximada' => 20, 'nu_comissao_percentual' => 30],
-            ['no_servico' =>'Unha quebrada - Dia de manutenção', 'vl_venda' => 5, 'vl_venda_cartao' => 5, 'nu_duracao_aproximada' => 1, 'nu_comissao_percentual' => 30],
-            ['no_servico' =>'Joínha', 'vl_venda' => 2.5, 'vl_venda_cartao' => 2.5, 'nu_duracao_aproximada' => 1, 'nu_comissao_percentual' => 100],
+            ['no_servico' =>'Unha quebrada - Dia de manutenção', 'vl_venda' => 5, 'vl_venda_cartao' => 5, 'nu_duracao_aproximada' => 2, 'nu_comissao_percentual' => 30],
+            ['no_servico' =>'Joínha', 'vl_venda' => 2.5, 'vl_venda_cartao' => 2.5, 'nu_duracao_aproximada' => 2, 'nu_comissao_percentual' => 100],
         ];
         foreach ($array as $value) {
             DB::table('tb_servico')->insert(

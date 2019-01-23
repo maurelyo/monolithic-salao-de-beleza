@@ -57,7 +57,7 @@
                 <a class="btn-floating btn-large red tooltipped"
                    data-position="left" data-tooltip="Novo profissional"
                    href="{{ route('profissional.create') }}">
-                    <i class="large material-icons">add</i>
+                    <i class="large material-icons rotate">add</i>
                 </a>
             </div>
         </div>

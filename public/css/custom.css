@@ -5,14 +5,14 @@
     background-size: cover;
 }
 
-.fixed-action-btn .btn-floating i.material-icons {
+.rotate {
     height: 55px;
     transform: rotate(0);
     transition: transform .3s ease 0s;
     width: 55px;
 }
 
-.fixed-action-btn .btn-floating i.material-icons:hover {
+.rotate:hover {
     transform: rotate(90deg);
     margin-left: -1px;
 }

@@ -55,7 +55,7 @@
                 <a class="btn-floating btn-large red tooltipped"
                    data-position="left" data-tooltip="Novo cliente"
                    href="{{ route('cliente.create') }}">
-                    <i class="large material-icons">add</i>
+                    <i class="large material-icons rotate">add</i>
                 </a>
             </div>
         </div>

@@ -67,7 +67,7 @@
                 <a class="btn-floating btn-large red tooltipped"
                    data-position="left" data-tooltip="Nova comanda"
                    href="{{ route('comanda.create') }}">
-                    <i class="large material-icons">add</i>
+                    <i class="large material-icons rotate">add</i>
                 </a>
             </div>
         </div>
