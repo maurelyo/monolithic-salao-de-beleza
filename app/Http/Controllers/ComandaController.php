@@ -50,6 +50,20 @@ class ComandaController extends Controller
     }
 
     /**
+     * Get a validator for an incoming registration request.
+     *
+     * @param  array $data
+     * @return \Illuminate\Contracts\Validation\Validator
+     */
+    protected function validatorFecharComanda(array $data)
+    {
+        return Validator::make($data, [
+            'in_pago' => ['boolean', 'required'],
+            'vl_total' => ['numeric', 'required'],
+        ]);
+    }
+
+    /**
      * Display a listing of the resource.
      *
      * @param array $arrParams
@@ -57,27 +71,40 @@ class ComandaController extends Controller
      */
     public function index($arrParams = array())
     {
+//        $servicos = DB::table('tb_servico')
+//            ->select('id_servico', 'no_servico')
+//            ->leftJoin('tb_comanda_servico', 'tb_comanda.id_comanda', '=', 'tb_comanda_servico.id_comanda')
+//            ->where('in_ativo', true);
         $comandas = DB::table('tb_comanda')
             ->select(
                 'tb_comanda.id_comanda'
                 , 'tb_cliente.no_cliente'
-                , 'tb_servico.no_servico'
-                , 'users.name as no_profissional'
-                , 'tb_produto.no_produto'
+//                , DB::raw('MAX(tb_servico.no_servico) as no_servico')
+//                , DB::raw('MAX(users.name) as no_profissional')
+//                , DB::raw('MAX(tb_produto.no_produto) as no_produto')
                 , 'tb_comanda.created_at'
                 , 'tb_comanda.in_pago'
                 , 'tb_comanda.vl_total'
             )
             ->leftJoin('tb_cliente', 'tb_comanda.id_cliente', '=', 'tb_cliente.id_cliente')
-            ->leftJoin('tb_comanda_servico', 'tb_comanda.id_comanda', '=', 'tb_comanda_servico.id_comanda')
-            ->leftJoin('tb_servico', 'tb_comanda_servico.id_servico', '=', 'tb_servico.id_servico')
-            ->leftJoin('tb_profissional', 'tb_comanda_servico.id_profissional', '=', 'tb_profissional.id_profissional')
-            ->leftJoin('users', 'tb_profissional.id_usuario', '=', 'users.id')
-            ->leftJoin('tb_comanda_produto', 'tb_comanda.id_comanda', '=', 'tb_comanda_produto.id_comanda')
-            ->leftJoin('tb_produto', 'tb_comanda_produto.id_produto', '=', 'tb_produto.id_produto')
+//            ->leftJoin('tb_comanda_servico', 'tb_comanda.id_comanda', '=', 'tb_comanda_servico.id_comanda')
+//            ->leftJoin('tb_servico', 'tb_comanda_servico.id_servico', '=', 'tb_servico.id_servico')
+//            ->joinSub($servicos, 'servicos', function ($join) {
+//                $join->on('tb_comanda_servico.id_servico', '=', 'servicos.id_servico');
+//            })
+//            ->leftJoin('tb_profissional', 'tb_comanda_servico.id_profissional', '=', 'tb_profissional.id_profissional')
+//            ->leftJoin('users', 'tb_profissional.id_usuario', '=', 'users.id')
+//            ->leftJoin('tb_comanda_produto', 'tb_comanda.id_comanda', '=', 'tb_comanda_produto.id_comanda')
+//            ->leftJoin('tb_produto', 'tb_comanda_produto.id_produto', '=', 'tb_produto.id_produto')
+//            ->groupBy(['tb_comanda.id_comanda', 'tb_cliente.no_cliente', 'tb_comanda.created_at', 'tb_comanda.in_pago',
+//                'tb_comanda.vl_total', 'no_servico'])
             ->where([
                 ['tb_comanda.in_ativo', '=', true],
             ])->orderBy('tb_comanda.created_at', 'DESC')->get();
+
+
+
+
         return view('comanda.index', array_merge(['comandas' => $comandas], $arrParams));
     }
 
@@ -141,7 +168,13 @@ class ComandaController extends Controller
             $subtotal += $valorItem;
             $subtotalCartao += $item->nu_quantidade * $item->vl_venda_cartao;
         }
+        $booPagametoComCartao = false;
         foreach ($comandaPagamentos as $key => $item) {
+            if ($item->id_tipo_pagamento === TipoPagamento::ID_CARTAO_DEBITO ||
+                $item->id_tipo_pagamento === TipoPagamento::ID_CARTAO_CREDITO
+            ) {
+                $booPagametoComCartao = true;
+            }
             $valorPago += $item->vl_pagamento;
         }
 
@@ -156,10 +189,10 @@ class ComandaController extends Controller
             'comandaProdutos' => $comandaProdutos,
             'comandaPagamentos' => $comandaPagamentos,
             'comandaResumo' => $comandaResumo,
-            'subtotal' => $subtotal,
-            'subtotalCartao' => $subtotalCartao,
-            'total' => $subtotal - $valorPago,
-            'totalCartao' => $subtotalCartao - $valorPago,
+            'subtotal' => $booPagametoComCartao ? $subtotalCartao : $subtotal,
+            'subtotalOpcao' => $booPagametoComCartao ? $subtotal : $subtotalCartao,
+            'total' => $booPagametoComCartao ? $subtotalCartao - $valorPago : $subtotal - $valorPago,
+            'booPagametoComCartao' => $booPagametoComCartao,
         ], $this->getSelectCliente()));
     }
 
@@ -170,6 +203,13 @@ class ComandaController extends Controller
      */
     public function update(Request $request, Comanda $comanda)
     {
+        if ($request->in_pago) {
+            $this->validatorFecharComanda($request->all())->validate();
+            $comanda->vl_total =  (float) substr_replace($request->vl_total, '.', -2, 0);
+            $comanda->in_pago = true;
+            $comanda->save();
+            return redirect('comanda');
+        }
         $this->validator($request->all())->validate();
         if ($request->id_cliente_cadastrado === $comanda->id_cliente) {
             return $this->redirect($comanda);
@@ -225,7 +265,7 @@ class ComandaController extends Controller
     private function listarComandaServico(Comanda $comanda): Collection
     {
         return ComandaServico::select('id_comanda_servico', 'no_servico as no_produto', 'users.name as no_profissional',
-            'nu_quantidade', 'tb_servico.vl_venda', 'tb_servico.vl_venda_cartao')
+            'nu_quantidade', 'tb_comanda_servico.vl_venda', 'tb_comanda_servico.vl_venda_cartao')
             ->join('tb_servico', 'tb_servico.id_servico', '=', 'tb_comanda_servico.id_servico')
             ->join('tb_profissional', 'tb_profissional.id_profissional', '=', 'tb_comanda_servico.id_profissional')
             ->join('users', 'tb_profissional.id_usuario', '=', 'users.id')
@@ -239,7 +279,7 @@ class ComandaController extends Controller
      */
     private function listarComandaProduto(Comanda $comanda): Collection
     {
-        return ComandaProduto::select('id_comanda_produto', 'no_produto', 'nu_quantidade', 'tb_produto.vl_venda', 'tb_produto.vl_venda_cartao')
+        return ComandaProduto::select('id_comanda_produto', 'no_produto', 'nu_quantidade', 'tb_comanda_produto.vl_venda', 'tb_comanda_produto.vl_venda_cartao')
             ->join('tb_produto', 'tb_produto.id_produto', '=', 'tb_comanda_produto.id_produto')
             ->where('tb_comanda_produto.id_comanda', $comanda->id_comanda)
             ->orderBy('tb_comanda_produto.created_at', 'DESC')->get();
@@ -251,7 +291,7 @@ class ComandaController extends Controller
      */
     private function listarComandaPagamento(Comanda $comanda): Collection
     {
-        return ComandaPagamento::select('id_comanda_pagamento', 'no_tipo_pagamento', 'vl_pagamento')
+        return ComandaPagamento::select('id_comanda_pagamento', 'tb_comanda_pagamento.id_tipo_pagamento', 'no_tipo_pagamento', 'vl_pagamento')
             ->join('tb_tipo_pagamento', 'tb_tipo_pagamento.id_tipo_pagamento', '=', 'tb_comanda_pagamento.id_tipo_pagamento')
             ->where('tb_comanda_pagamento.id_comanda', $comanda->id_comanda)
             ->orderBy('tb_comanda_pagamento.created_at', 'DESC')->get();

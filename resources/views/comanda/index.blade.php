@@ -14,9 +14,9 @@
                             <tr>
                                 <th class="center-align">ID</th>
                                 <th>Cliente</th>
-                                <th>Serviço(s)</th>
-                                <th>Profissional</th>
-                                <th>Produto(s)</th>
+                                {{--<th>Serviço(s)</th>--}}
+                                {{--<th>Profissional</th>--}}
+                                {{--<th>Produto(s)</th>--}}
                                 <th>Data</th>
                                 <th class="center-align">Pago</th>
                                 <th class="right-align">Valor Total (R$)</th>
@@ -28,9 +28,9 @@
                                 <tr>
                                     <td class="center-align">#{{ strtoupper(substr($comanda->id_comanda, 1, 5)) }}</td>
                                     <td>{{ $comanda->no_cliente }}</td>
-                                    <td>@if($comanda->no_servico) {{$comanda->no_servico}} @else <i>Não informado</i> @endif</td>
-                                    <td>@if($comanda->no_profissional) {{$comanda->no_profissional}} @else <i>Não informado</i> @endif</td>
-                                    <td>@if($comanda->no_produto) {{$comanda->no_produto}} @else <i>Não informado</i> @endif</td>
+                                    {{--<td>@if($comanda->no_servico) {{$comanda->no_servico}} @else <i>Não informado</i> @endif</td>--}}
+{{--                                    <td>@if($comanda->no_profissional) {{$comanda->no_profissional}} @else <i>Não informado</i> @endif</td>--}}
+{{--                                    <td>@if($comanda->no_produto) {{$comanda->no_produto}} @else <i>Não informado</i> @endif</td>--}}
                                     <td>{{ date('d M, H:i', strtotime($comanda->created_at))}}</td>
                                     <td class="center-align">
                                         @if($comanda->in_pago)
@@ -40,12 +40,12 @@
                                         @endif
                                     </td>
                                     <td class="right-align">{{ number_format($comanda->vl_total, 2, ',', '.') }}</td>
-                                    <td>
-                                        @if (Route::has('comanda.edit'))
+                                    <td class="right-align">
+                                        @if (Route::has('comanda.edit') && !$comanda->in_pago)
                                             <a href="{{ route('comanda.edit', $comanda->id_comanda) }}"
                                                class="waves-effect waves-teal btn-flat btn-floating tooltipped"
-                                               data-position="bottom" data-tooltip="Detalhar">
-                                                <i class="material-icons grey-text">find_in_page</i>
+                                               data-position="bottom" data-tooltip="Alterar">
+                                                <i class="material-icons grey-text">edit</i>
                                             </a>
                                         @endif
                                         {{--<a href="{{ route('comanda.destroy', $comanda) }}"--}}

@@ -39,7 +39,7 @@ class ComandaProduto extends Model
      * @var array
      */
     protected $fillable = [
-        'id_comanda', 'id_produto', 'nu_quantidade', 'id_usuario'
+        'id_comanda', 'id_produto', 'vl_venda', 'vl_venda_cartao', 'nu_quantidade', 'id_usuario'
     ];
 
     /**

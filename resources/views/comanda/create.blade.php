@@ -60,8 +60,8 @@
                                 </ul>
                             </div>
                             <span class="card-title">Total</span>
-                            <span class="stats-counter">R$<span class="counter">{{ $subtotal }}</span></span>
-                            <div class="col s12"><small>R${{ number_format($subtotalCartao, 2, ',', '.') }} cartão</small></div>
+                            <span class="stats-counter">R$<span class="counter">{{ $subtotal }}</span><small>{{ $booPagametoComCartao ? 'cartão' : 'dinheiro' }}</small></span>
+                            <div class="col s12 center-align"><span>R${{ number_format($subtotalOpcao, 2, ',', '.') }} {{ $booPagametoComCartao ? 'dinheiro' : 'cartão' }}</span></div>
                         </div>
                     </div>
                 </div>
@@ -75,7 +75,7 @@
                             </div>
                             <span class="card-title">Faltam</span>
                             <span class="stats-counter">R$<span class="counter">{{ $total }}</span></span>
-                            <div class="col s12"><small>R${{ number_format($totalCartao, 2, ',', '.') }} cartão</small></div>
+                            <div class="col s12"><small>&nbsp;</small></div>
                         </div>
                     </div>
                 </div>
@@ -111,9 +111,11 @@
                                 </table>
                             </div>
                             <div class="row">
-                                    @if (Route::has('comanda.edit') && isset($comanda))
-                                        <a class="waves-effect waves-light btn btn-full-width"
-                                           href="{{ route('comanda.index') }}">
+                                    @if (Route::has('comanda.update') && isset($comanda) && !$comanda->in_pago)
+                                    <a class="waves-effect waves-light btn btn-full-width {{$total > 0 ? 'disabled tooltipped' : '' }}"
+                                       onclick="event.preventDefault(); document.getElementById('fechar-comanda-form').submit();"
+                                       href="#"
+                                       data-position="top" data-tooltip="Falta valor a receber">
                                             Fechar comanda
                                         </a>
                                     @endif
@@ -121,6 +123,14 @@
                         </div>
                     </div>
                 </div>
+                @if (Route::has('comanda.update') && isset($comanda))
+                    <form id="fechar-comanda-form" action="{{ route('comanda.update', $comanda) }}" method="POST" style="display: none;">
+                        @csrf
+                        @method('PUT')
+                        <input type="hidden" id="vl_total" name="vl_total" value="{{ $subtotal }}">
+                        <input type="hidden" id="in_pago" name="in_pago" value="1">
+                    </form>
+                @endif
             @endif
         </div>
         <script src="{{ asset('plugins/jquery-validation/jquery.validate.min.js') }}" defer></script>

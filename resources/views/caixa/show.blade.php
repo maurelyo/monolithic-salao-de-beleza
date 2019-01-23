@@ -13,7 +13,7 @@
                                 </ul>
                             </div>
                             <span class="card-title">Serviços realizados</span>
-                            <span class="stats-counter">$<span class="counter">48190</span><small>Neste caixa</small></span>
+                            <span class="stats-counter">R$<span class="counter">48190</span><small>Neste caixa</small></span>
                         </div>
                         <div id="sparkline-bar"></div>
                     </div>
@@ -22,7 +22,7 @@
                     <div class="card stats-card">
                         <div class="card-content">
                             <span class="card-title">Produtos vendidos</span>
-                            <span class="stats-counter"><span class="counter">83710</span><small>Neste caixa</small></span>
+                            <span class="stats-counter">R$<span class="counter">83710</span><small>Neste caixa</small></span>
                         </div>
                         <div id="sparkline-line"></div>
                     </div>
@@ -85,7 +85,6 @@
                             <table class="responsive-table bordered highlight">
                                 <thead>
                                 <tr>
-                                    <th>ID</th>
                                     <th>Categoria</th>
                                     <th>Justificativa</th>
                                     <th>Horário</th>
@@ -95,7 +94,6 @@
                                 <tbody>
                                 @forelse ($saidas as $saida)
                                     <tr>
-                                        <td>#{{ strtoupper(substr($saida->id_retirada, 1, 5)) }}</td>
                                         <td>{{ $saida->no_tipo_retirada }}</td>
                                         <td>{{ $saida->name }}</td>
                                         <td>{{ date('d M, H:i', strtotime($saida->created_at)) }}</td>
@@ -141,12 +139,12 @@
         <script src="{{ asset('plugins/counter-up-master/jquery.counterup.min.js') }}" defer></script>
         <script src="{{ asset('plugins/jquery-sparkline/jquery.sparkline.min.js') }}" defer></script>
         <script src="{{ asset('plugins/chart.js/chart.min.js') }}" defer></script>
-        <script src="{{ asset('plugins/flot/jquery.flot.min.js') }}" defer></script>
-        <script src="{{ asset('plugins/flot/jquery.flot.time.min.js') }}" defer></script>
-        <script src="{{ asset('plugins/flot/jquery.flot.symbol.min.js') }}" defer></script>
-        <script src="{{ asset('plugins/flot/jquery.flot.resize.min.js') }}" defer></script>
-        <script src="{{ asset('plugins/flot/jquery.flot.tooltip.min.js') }}" defer></script>
-        <script src="{{ asset('plugins/curvedlines/curvedLines.js') }}" defer></script>
+{{--        <script src="{{ asset('plugins/flot/jquery.flot.min.js') }}" defer></script>--}}
+        {{--<script src="{{ asset('plugins/flot/jquery.flot.time.min.js') }}" defer></script>--}}
+        {{--<script src="{{ asset('plugins/flot/jquery.flot.symbol.min.js') }}" defer></script>--}}
+        {{--<script src="{{ asset('plugins/flot/jquery.flot.resize.min.js') }}" defer></script>--}}
+        {{--<script src="{{ asset('plugins/flot/jquery.flot.tooltip.min.js') }}" defer></script>--}}
+{{--        <script src="{{ asset('plugins/curvedlines/curvedLines.js') }}" defer></script>--}}
         <script src="{{ asset('plugins/peity/jquery.peity.min.js') }}" defer></script>
         <script src="{{ asset('js/custom/caixa.show.js') }}" defer></script>
     </main>

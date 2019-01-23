@@ -51,7 +51,7 @@ class ComandaServicoController extends Controller
             'id_comanda' => $comanda->id_comanda,
             'id_servico' => $servico->id_servico,
             'id_profissional' => $request->id_profissional,
-            'vl_venda' => $servico->vl_venda,
+            'vl_venda' => $servico->nu_desconto_promocional ? ($servico->nu_desconto_promocional/100) * $servico->vl_venda : $servico->vl_venda,
             'vl_venda_cartao' => $servico->vl_venda_cartao,
             'nu_quantidade' => $request->nu_quantidade,
             'id_usuario' => Auth::user()->getAuthIdentifier(),

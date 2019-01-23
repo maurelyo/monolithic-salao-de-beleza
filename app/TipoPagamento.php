@@ -9,6 +9,9 @@ class TipoPagamento extends Model
 {
     use Uuids;
 
+    const ID_CARTAO_DEBITO = '5e414f90-1f1e-11e9-9f00-055d4c49c992';
+    const ID_CARTAO_CREDITO = '5e41bd40-1f1e-11e9-9566-6f378dcef533';
+
     /**
      * @var string
      */

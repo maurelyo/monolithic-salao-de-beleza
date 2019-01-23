@@ -122,8 +122,11 @@ class CaixaController extends Controller
 //                $join->on('tb_comanda.id_comanda', '=', 'cp.id_comanda');
 //            })
 //            ->leftJoin('tb_cliente', 'tb_comanda.id_cliente', '=', 'tb_cliente.id_cliente')
-//            ->select('tb_comanda.id_comanda', 'tb_comanda.vl_total', 'tb_comanda.in_pago', 'tb_cliente.no_cliente',
-//                'cp.vl_total_pagamento')
+//            ->select('id_caixa', DB::raw('SUM(vl_pagamento) as vl_total_pagamento')
+//            ->where([
+//                ['tb_comanda.id_caixa', '=', $caixa->id_caixa],
+//                ['tb_comanda.in_pago', '=', true],
+//            ])
 //            ->get();
         return view('caixa.show', [
             'caixa' => $caixa,
