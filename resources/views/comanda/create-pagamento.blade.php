@@ -80,7 +80,7 @@
         <a class="waves-effect waves-grey btn-flat"
            href="{{ route('comanda.edit', [$comanda, 'tab_active' => 'tab-produto']) }}">
             <i class="material-icons left">arrow_back</i>
-            Produtos
+            Anterior
         </a>
     @endif
 </div>

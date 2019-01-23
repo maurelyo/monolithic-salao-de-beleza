@@ -50,7 +50,7 @@
         <div class="col s12 m6 right-align m-t-sm">
             <button type="submit" class="waves-effect waves-light btn">
                 <i class="material-icons right">arrow_forward</i>
-                Serviços
+                Próximo
             </button>
         </div>
     </div>

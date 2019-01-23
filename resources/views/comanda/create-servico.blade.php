@@ -99,7 +99,7 @@
         <a class="waves-effect waves-grey btn-flat"
            href="{{ route('comanda.edit', [$comanda, 'tab_active' => 'tab-cliente']) }}">
             <i class="material-icons left">arrow_back</i>
-            Cliente
+            Anterior
         </a>
     @endif
 </div>
@@ -108,7 +108,7 @@
         <a class="waves-effect waves-light btn"
            href="{{ route('comanda.edit', [$comanda, 'tab_active' => 'tab-produto']) }}">
             <i class="material-icons right">arrow_forward</i>
-            Produtos
+            Próximo
         </a>
     @endif
 </div>

@@ -15,8 +15,8 @@
             </select>
             @if ($errors->has('id_produto'))
                 <span class="invalid-feedback" role="alert">
-                                                        <strong>{{ $errors->first('id_produto') }}</strong>
-                                                    </span>
+                    <strong>{{ $errors->first('id_produto') }}</strong>
+                </span>
             @endif
         </div>
         <div class="input-field col s12 m1">
@@ -27,8 +27,8 @@
                    value="{{ old('nu_quantidade') ? old('nu_quantidade') : 1 }}">
             @if ($errors->has('nu_quantidade'))
                 <span class="invalid-feedback" role="alert">
-                                                        <strong>{{ $errors->first('nu_quantidade') }}</strong>
-                                                    </span>
+                    <strong>{{ $errors->first('nu_quantidade') }}</strong>
+                </span>
             @endif
         </div>
         <div class="input-field col s12 m2">
@@ -81,7 +81,7 @@
         <a class="waves-effect waves-grey btn-flat"
            href="{{ route('comanda.edit', [$comanda, 'tab_active' => 'tab-servico']) }}">
             <i class="material-icons left">arrow_back</i>
-            Serviços
+            Anterior
         </a>
     @endif
 </div>
@@ -90,7 +90,7 @@
         <a class="waves-effect waves-light btn"
            href="{{ route('comanda.edit', [$comanda, 'tab_active' => 'tab-pagamento']) }}">
             <i class="material-icons right">arrow_forward</i>
-            Pagamento
+            Próximo
         </a>
     @endif
 </div>
