@@ -67,13 +67,12 @@ class ClienteController extends Controller
 
     /**
      * @param Request $request
-     * @return \Illuminate\Contracts\Support\Renderable
+     * @return \Illuminate\Http\RedirectResponse
      * @throws \Illuminate\Validation\ValidationException
      */
     public function store(Request $request)
     {
         $this->validator($request->all())->validate();
-        $this->businessValidator->dtNascimentoIsValid($request->dt_nascimento);
         $this->cadastrarCliente($request);
         return redirect()->route('cliente.index');
     }
@@ -93,9 +92,11 @@ class ClienteController extends Controller
     /**
      * @param Request $request
      * @return mixed
+     * @throws \Illuminate\Validation\ValidationException
      */
     public function cadastrarCliente(Request $request)
     {
+        $this->businessValidator->dtNascimentoIsValid($request->dt_nascimento);
         return Cliente::create([
             'no_cliente' => $request->no_cliente,
             'dt_nascimento' => \DateTime::createFromFormat('d/m/Y', $request->dt_nascimento),

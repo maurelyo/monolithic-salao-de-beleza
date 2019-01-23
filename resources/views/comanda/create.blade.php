@@ -104,7 +104,7 @@
                                         </tr>
                                     @empty
                                         <tr>
-                                            <td class="center-align">Nenhum item na comanda.</td>
+                                            <td colspan="4" class="center-align">Nenhum item na comanda.</td>
                                         </tr>
                                     @endforelse
                                     </tbody>
@@ -129,6 +129,7 @@
                         @method('PUT')
                         <input type="hidden" id="vl_total" name="vl_total" value="{{ $subtotal }}">
                         <input type="hidden" id="in_pago" name="in_pago" value="1">
+                        <input type="hidden" id="in_pago_cartao" name="in_pago_cartao" value="{{ $booPagametoComCartao ? 1 : 0 }}">
                     </form>
                 @endif
             @endif

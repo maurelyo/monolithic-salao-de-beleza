@@ -18,6 +18,10 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
+/**
+ * Class ComandaController
+ * @package App\Http\Controllers
+ */
 class ComandaController extends Controller
 {
     use Caixa;
@@ -43,8 +47,8 @@ class ComandaController extends Controller
         return Validator::make($data, [
             'id_cliente_cadastrado' => ['required_if:no_cliente,' . null, 'uuid', 'nullable'],
             'no_cliente' => ['required_if:id_cliente_cadastrado,' . null, 'nullable', 'string', 'max:200', 'unique:tb_cliente'],
-            'dt_nascimento' => ['required_if:id_cliente_cadastrado,' . null, 'date', 'nullable'],
-            'no_email' => ['required_if:id_cliente_cadastrado,' . null, 'email', 'min:5', 'max:150', 'nullable'],
+            'dt_nascimento' => ['required_if:id_cliente_cadastrado,' . null, 'string', 'min:10', 'max:10', 'nullable'],
+            'no_email' => ['email', 'min:5', 'max:150', 'nullable'],
             'nu_telefone' => ['required_if:id_cliente_cadastrado,' . null, 'string', 'min:15', 'max:15', 'nullable']
         ]);
     }
@@ -59,6 +63,7 @@ class ComandaController extends Controller
     {
         return Validator::make($data, [
             'in_pago' => ['boolean', 'required'],
+            'in_pago_cartao' => ['boolean', 'required'],
             'vl_total' => ['numeric', 'required'],
         ]);
     }
@@ -125,6 +130,7 @@ class ComandaController extends Controller
     /**
      * @param Request $request
      * @return \Illuminate\Http\RedirectResponse
+     * @throws \Illuminate\Validation\ValidationException
      */
     public function store(Request $request)
     {
@@ -199,7 +205,8 @@ class ComandaController extends Controller
     /**
      * @param Request $request
      * @param Comanda $comanda
-     * @return \Illuminate\Http\RedirectResponse
+     * @return \Illuminate\Http\RedirectResponse|\Illuminate\Routing\Redirector
+     * @throws \Illuminate\Validation\ValidationException
      */
     public function update(Request $request, Comanda $comanda)
     {
@@ -207,6 +214,7 @@ class ComandaController extends Controller
             $this->validatorFecharComanda($request->all())->validate();
             $comanda->vl_total =  (float) substr_replace($request->vl_total, '.', -2, 0);
             $comanda->in_pago = true;
+            $comanda->in_pago_cartao = $request->in_pago_cartao;
             $comanda->save();
             return redirect('comanda');
         }

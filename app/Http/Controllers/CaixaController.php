@@ -4,10 +4,16 @@ namespace App\Http\Controllers;
 
 use App\Caixa;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
+use stdClass;
 
+/**
+ * Class CaixaController
+ * @package App\Http\Controllers
+ */
 class CaixaController extends Controller
 {
     /**
@@ -23,14 +29,14 @@ class CaixaController extends Controller
     /**
      * Get a validator for an incoming registration request.
      *
-     * @param  array  $data
+     * @param  array $data
      * @return \Illuminate\Contracts\Validation\Validator
      */
     protected function validator(array $data)
     {
         return Validator::make($data, [
-            'vl_inicial' => 'required',
-            'ds_observacao' => 'required|string|max:1000',
+            'vl_inicial' => ['required', 'numeric'],
+            'ds_observacao' => ['required', 'string', 'max:1000'],
         ]);
     }
 
@@ -65,7 +71,7 @@ class CaixaController extends Controller
     public function store(Request $request)
     {
         Caixa::create([
-            'vl_inicial' => (float) substr_replace($request->vl_inicial, '.', -2, 0),
+            'vl_inicial' => (float)substr_replace($request->vl_inicial, '.', -2, 0),
             'ds_observacao' => $request->ds_observacao,
             'id_usuario' => Auth::user()->getAuthIdentifier(),
         ]);
@@ -75,20 +81,83 @@ class CaixaController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\Caixa  $caixa
+     * @param  \App\Caixa $caixa
      * @return \Illuminate\Http\Response
      */
     public function show(Caixa $caixa)
     {
-        $caixa = Caixa::find($caixa->id_caixa);
+        $entradas = $this->listarEntrada($caixa);
+        $saidas = $this->listarRetirada($caixa);
+        $totalPagamento = $this->getTotalPagamento($caixa);
+        $totalServico = $this->getTotalServicoCaixa($caixa);
+        $totalProduto = $this->getTotalProdutoCaixa($caixa);
 
-        $entradas = DB::table('tb_comanda_pagamento')
+        return view('caixa.show', [
+            'caixa' => $caixa,
+            'entradas' => $entradas,
+            'saidas' => $saidas,
+            'saldo' => $totalPagamento ? $totalPagamento->vl_total_pagamento + $caixa->vl_inicial : 0,
+            'saldoServico' => $totalServico ? $totalServico->vl_total : 0,
+            'saldoProduto' => $totalProduto ? $totalProduto->vl_total : 0,
+        ]);
+    }
+
+    /**
+     * @param Caixa $caixa
+     * @return null|stdClass
+     */
+    private function getTotalPagamento(Caixa $caixa): ?stdClass
+    {
+        $comandasPagamentoSubQuery = DB::table('tb_comanda_pagamento')
+            ->select('id_comanda', DB::raw('SUM(vl_pagamento) as vl_pagamento'))
+            ->groupBy('id_comanda');
+        return DB::table('tb_comanda')
+            ->select('id_caixa', DB::raw('SUM(cp.vl_pagamento) as vl_total_pagamento'))
+            ->joinSub($comandasPagamentoSubQuery, 'cp', function ($join) {
+                $join->on('tb_comanda.id_comanda', '=', 'cp.id_comanda');
+            })
+            ->groupBy('id_caixa')
+            ->where([
+                ['tb_comanda.id_caixa', '=', $caixa->id_caixa],
+                ['tb_comanda.in_pago', '=', true],
+            ])->first();
+    }
+
+    /**
+     * @param Caixa $caixa
+     * @return Collection
+     */
+    private function listarRetirada(Caixa $caixa): Collection
+    {
+        return DB::table('tb_retirada')
+            ->select(
+                'tb_retirada.id_retirada'
+                , 'tb_tipo_retirada.no_tipo_retirada'
+                , 'users.name'
+                , 'tb_retirada.created_at'
+                , 'tb_retirada.vl_total'
+            )
+            ->leftJoin('tb_profissional', 'tb_profissional.id_profissional', '=', 'tb_retirada.id_profissional')
+            ->leftJoin('tb_tipo_retirada', 'tb_tipo_retirada.id_tipo_retirada', '=', 'tb_retirada.id_tipo_retirada')
+            ->leftJoin('users', 'tb_profissional.id_usuario', '=', 'users.id')
+            ->where([
+                ['tb_retirada.id_caixa', '=', $caixa->id_caixa],
+            ])->orderBy('tb_retirada.created_at', 'DESC')->get();
+    }
+
+    /**
+     * @param Caixa $caixa
+     * @return Collection
+     */
+    private function listarEntrada(Caixa $caixa): Collection
+    {
+        return DB::table('tb_comanda_pagamento')
             ->select(
                 'tb_comanda_pagamento.id_comanda_pagamento'
-                ,'tb_tipo_pagamento.no_tipo_pagamento'
-                ,'tb_cliente.no_cliente'
-                ,'tb_comanda_pagamento.created_at'
-                ,'tb_comanda_pagamento.vl_pagamento'
+                , 'tb_tipo_pagamento.no_tipo_pagamento'
+                , 'tb_cliente.no_cliente'
+                , 'tb_comanda_pagamento.created_at'
+                , 'tb_comanda_pagamento.vl_pagamento'
             )
             ->leftJoin('tb_comanda', 'tb_comanda.id_comanda', '=', 'tb_comanda_pagamento.id_comanda')
             ->leftJoin('tb_cliente', 'tb_cliente.id_cliente', '=', 'tb_comanda.id_cliente')
@@ -97,75 +166,41 @@ class CaixaController extends Controller
                 ['tb_comanda.id_caixa', '=', $caixa->id_caixa],
                 ['tb_comanda.in_pago', '=', true],
             ])->orderBy('tb_comanda_pagamento.created_at', 'DESC')->get();
+    }
 
-        $saidas = DB::table('tb_retirada')
+    /**
+     * @param Caixa $caixa
+     * @return null|stdClass
+     */
+    private function getTotalServicoCaixa(Caixa $caixa): stdClass
+    {
+        return DB::table('tb_comanda_servico')
             ->select(
-                'tb_retirada.id_retirada'
-                ,'tb_tipo_retirada.no_tipo_retirada'
-                ,'users.name'
-                ,'tb_retirada.created_at'
-                ,'tb_retirada.vl_total'
-            )
-            ->leftJoin('tb_profissional', 'tb_profissional.id_profissional', '=', 'tb_retirada.id_profissional')
-            ->leftJoin('tb_tipo_retirada', 'tb_tipo_retirada.id_tipo_retirada', '=', 'tb_retirada.id_tipo_retirada')
-            ->leftJoin('users', 'tb_profissional.id_usuario', '=', 'users.id')
-            ->where([
-                ['tb_retirada.id_caixa', '=', $caixa->id_caixa],
-            ])->orderBy('tb_retirada.created_at', 'DESC')->get();
-
-//        $comandasPagamento = DB::table('tb_comanda_pagamento')
-//            ->select('id_comanda', DB::raw('SUM(vl_pagamento) as vl_total_pagamento'))
-//            ->groupBy('id_comanda');
-//
-//        $comandas = DB::table('tb_comanda')
-//            ->joinSub($comandasPagamento, 'cp', function ($join) {
-//                $join->on('tb_comanda.id_comanda', '=', 'cp.id_comanda');
-//            })
-//            ->leftJoin('tb_cliente', 'tb_comanda.id_cliente', '=', 'tb_cliente.id_cliente')
-//            ->select('id_caixa', DB::raw('SUM(vl_pagamento) as vl_total_pagamento')
-//            ->where([
-//                ['tb_comanda.id_caixa', '=', $caixa->id_caixa],
-//                ['tb_comanda.in_pago', '=', true],
-//            ])
-//            ->get();
-        return view('caixa.show', [
-            'caixa' => $caixa,
-            'entradas' => $entradas,
-            'saidas' => $saidas,
-        ]);
+                DB::raw('SUM(CASE 
+                        WHEN tb_comanda.in_pago_cartao = true THEN tb_comanda_servico.nu_quantidade * tb_comanda_servico.vl_venda_cartao
+                         ELSE tb_comanda_servico.nu_quantidade * tb_comanda_servico.vl_venda
+                        END) as vl_total')
+            )->join('tb_servico', 'tb_servico.id_servico', '=', 'tb_comanda_servico.id_servico')
+            ->join('tb_comanda', 'tb_comanda.id_comanda', '=', 'tb_comanda_servico.id_comanda')
+            ->join('tb_caixa', 'tb_comanda.id_caixa', '=', 'tb_caixa.id_caixa')
+            ->where([['tb_caixa.id_caixa', $caixa->id_caixa], ['tb_comanda.in_pago', true]])->first();
     }
 
     /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  \App\Caixa  $caixa
-     * @return \Illuminate\Http\Response
+     * @param Caixa $caixa
+     * @return null|stdClass
      */
-    public function edit(Caixa $caixa)
+    private function getTotalProdutoCaixa(Caixa $caixa): stdClass
     {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Caixa  $caixa
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, Caixa $caixa)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  \App\Caixa  $caixa
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy(Caixa $caixa)
-    {
-        //
+        return DB::table('tb_comanda_produto')
+            ->select(
+                DB::raw('SUM(CASE 
+                        WHEN tb_comanda.in_pago_cartao = true THEN tb_comanda_produto.nu_quantidade * tb_comanda_produto.vl_venda_cartao
+                         ELSE tb_comanda_produto.nu_quantidade * tb_comanda_produto.vl_venda
+                        END) as vl_total')
+            )->join('tb_produto', 'tb_produto.id_produto', '=', 'tb_comanda_produto.id_produto')
+            ->join('tb_comanda', 'tb_comanda.id_comanda', '=', 'tb_comanda_produto.id_comanda')
+            ->join('tb_caixa', 'tb_comanda.id_caixa', '=', 'tb_caixa.id_caixa')
+            ->where([['tb_caixa.id_caixa', $caixa->id_caixa], ['tb_comanda.in_pago', true]])->first();
     }
 }

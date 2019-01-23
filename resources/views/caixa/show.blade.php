@@ -13,7 +13,7 @@
                                 </ul>
                             </div>
                             <span class="card-title">Serviços realizados</span>
-                            <span class="stats-counter">R$<span class="counter">48190</span><small>Neste caixa</small></span>
+                            <span class="stats-counter">R$<span class="counter">{{ $saldoServico }}</span><small>Neste caixa</small></span>
                         </div>
                         <div id="sparkline-bar"></div>
                     </div>
@@ -22,7 +22,7 @@
                     <div class="card stats-card">
                         <div class="card-content">
                             <span class="card-title">Produtos vendidos</span>
-                            <span class="stats-counter">R$<span class="counter">83710</span><small>Neste caixa</small></span>
+                            <span class="stats-counter">R$<span class="counter">{{ $saldoProduto }}</span><small>Neste caixa</small></span>
                         </div>
                         <div id="sparkline-line"></div>
                     </div>
@@ -31,7 +31,7 @@
                     <div class="card stats-card">
                         <div class="card-content">
                             <span class="card-title">Saldo</span>
-                            <span class="stats-counter"><span class="counter">23230</span><small>Parcial</small></span>
+                            <span class="stats-counter">R$<span class="counter">{{ $saldo }}</span></span>
                             <div class="percent-info green-text">8% <i class="material-icons">trending_up</i></div>
                         </div>
                         <div class="progress stats-card-progress">

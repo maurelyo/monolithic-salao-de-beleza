@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Comanda;
 use App\ComandaProduto;
 use App\Produto;
+use App\Utils\Utils;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
@@ -50,7 +51,7 @@ class ComandaProdutoController extends Controller
             'id_comanda' => $comanda->id_comanda,
             'id_produto' => $produto->id_produto,
             'id_profissional' => $request->id_profissional,
-            'vl_venda' => $produto->nu_desconto_promocional ? ($produto->nu_desconto_promocional/100) * $produto->vl_venda : $produto->vl_venda,
+            'vl_venda' =>  Utils::calcularValorComDesconto($produto),
             'vl_venda_cartao' => $produto->vl_venda_cartao,
             'nu_quantidade' => $request->nu_quantidade,
             'id_usuario' => Auth::user()->getAuthIdentifier(),
