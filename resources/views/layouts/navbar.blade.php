@@ -1,5 +1,5 @@
 <header class="mn-header navbar-fixed">
-    <nav class="blue-grey darken-4">
+    <nav class="teal lighten-2">
         <div class="nav-wrapper row">
             <section class="material-design-hamburger navigation-toggle">
                 <a href="javascript:void(0)" data-activates="slide-out"

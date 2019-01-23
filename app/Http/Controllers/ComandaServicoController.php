@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Comanda;
 use App\ComandaServico;
+use App\Servico;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
@@ -45,10 +46,13 @@ class ComandaServicoController extends Controller
     public function store(Request $request, Comanda $comanda)
     {
         $this->validator($request->all())->validate();
+        $servico = Servico::find($request->id_servico);
         ComandaServico::create([
             'id_comanda' => $comanda->id_comanda,
-            'id_servico' => $request->id_servico,
+            'id_servico' => $servico->id_servico,
             'id_profissional' => $request->id_profissional,
+            'vl_venda' => $servico->vl_venda,
+            'vl_venda_cartao' => $servico->vl_venda_cartao,
             'nu_quantidade' => $request->nu_quantidade,
             'id_usuario' => Auth::user()->getAuthIdentifier(),
         ]);

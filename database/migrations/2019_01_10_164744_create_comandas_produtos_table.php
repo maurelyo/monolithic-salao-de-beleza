@@ -18,6 +18,8 @@ class CreateComandasProdutosTable extends Migration
             $table->primary('id_comanda_produto');
             $table->uuid('id_comanda');
             $table->uuid('id_produto');
+            $table->float('vl_venda');
+            $table->float('vl_venda_cartao');
             $table->integer('nu_quantidade');
             $table->integer('id_usuario');
             $table->foreign('id_comanda')->references('id_comanda')->on('tb_comanda');
