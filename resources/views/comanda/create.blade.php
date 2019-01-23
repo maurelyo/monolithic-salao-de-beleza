@@ -112,12 +112,18 @@
                             </div>
                             <div class="row">
                                     @if (Route::has('comanda.update') && isset($comanda) && !$comanda->in_pago)
-                                    <a class="waves-effect waves-light btn btn-full-width {{$total > 0 ? 'disabled tooltipped' : '' }}"
-                                       onclick="event.preventDefault(); document.getElementById('fechar-comanda-form').submit();"
-                                       href="#"
-                                       data-position="top" data-tooltip="Falta valor a receber">
+                                    @if ($total > 0)
+                                        <a class="waves-effect waves-light btn btn-full-width disabled tooltipped"
+                                           href="#"
+                                           data-position="top" data-tooltip="Falta valor a receber">
                                             Fechar comanda
                                         </a>
+                                    @else
+                                        <a class="waves-effect waves-light btn btn-full-width" href="#"
+                                           onclick="event.preventDefault(); document.getElementById('fechar-comanda-form').submit();">
+                                            Fechar comanda
+                                        </a>
+                                    @endif
                                     @endif
                             </div>
                         </div>

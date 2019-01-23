@@ -212,7 +212,7 @@ class ComandaController extends Controller
     {
         if ($request->in_pago) {
             $this->validatorFecharComanda($request->all())->validate();
-            $comanda->vl_total =  (float) substr_replace($request->vl_total, '.', -2, 0);
+            $comanda->vl_total = (float) $request->vl_total;
             $comanda->in_pago = true;
             $comanda->in_pago_cartao = $request->in_pago_cartao;
             $comanda->save();
