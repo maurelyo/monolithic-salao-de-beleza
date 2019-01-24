@@ -64,11 +64,13 @@
                 </div>
             </div>
             <div class="fixed-action-btn" style="bottom: 45px; right: 24px;">
-                <a class="btn-floating btn-large red tooltipped"
-                   data-position="left" data-tooltip="Nova comanda"
-                   href="{{ route('comanda.create') }}">
-                    <i class="large material-icons rotate">add</i>
-                </a>
+                @if (Route::has('comanda.create'))
+                    <a class="btn-floating btn-large red tooltipped"
+                       data-position="left" data-tooltip="Nova comanda"
+                       href="{{ route('comanda.create') }}">
+                        <i class="large material-icons rotate">add</i>
+                    </a>
+                @endif
             </div>
         </div>
     </main>

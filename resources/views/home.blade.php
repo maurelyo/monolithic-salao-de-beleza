@@ -206,6 +206,5 @@
         <script src="{{ asset('plugins/curvedlines/curvedLines.js') }}" defer></script>
         <script src="{{ asset('plugins/peity/jquery.peity.min.js') }}" defer></script>
         <script src="{{ asset('js/pages/dashboard.js') }}" defer></script>
-        <script src="{{ asset('js/custom.js') }}" defer></script>
     </main>
 @endsection

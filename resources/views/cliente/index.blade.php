@@ -31,16 +31,18 @@
                                     <td>{{ $cliente->nu_telefone}}</td>
                                     <td>{{ date('d/m/Y', strtotime($cliente->created_at))}}</td>
                                     <td>
-                                        <a href="{{ route('cliente.edit', $cliente) }}"
-                                           class="waves-effect waves-teal btn-flat btn-floating tooltipped"
-                                           data-position="bottom" data-tooltip="Editar">
-                                            <i class="material-icons grey-text">edit</i>
-                                        </a>
-                                        <a href="{{ route('cliente.destroy', $cliente) }}"
-                                           class="waves-effect waves-red btn-flat btn-floating tooltipped"
-                                           data-position="bottom" data-tooltip="Excluir">
-                                            <i class="material-icons grey-text">delete_outline</i>
-                                        </a>
+                                        {{--<a href="{{ route('cliente.edit', $cliente) }}"--}}
+                                           {{--class="waves-effect waves-teal btn-flat btn-floating tooltipped"--}}
+                                           {{--data-position="bottom" data-tooltip="Editar">--}}
+                                            {{--<i class="material-icons grey-text">edit</i>--}}
+                                        {{--</a>--}}
+                                        @if (Route::has('cliente.destroy'))
+                                            <a href="{{ route('cliente.destroy', $cliente) }}"
+                                               class="waves-effect waves-red btn-flat btn-floating tooltipped"
+                                               data-position="bottom" data-tooltip="Excluir">
+                                                <i class="material-icons grey-text">delete_outline</i>
+                                            </a>
+                                        @endif
                                     </td>
                                 </tr>
                             @empty
@@ -52,11 +54,13 @@
                 </div>
             </div>
             <div class="fixed-action-btn" style="bottom: 45px; right: 24px;">
-                <a class="btn-floating btn-large red tooltipped"
-                   data-position="left" data-tooltip="Novo cliente"
-                   href="{{ route('cliente.create') }}">
-                    <i class="large material-icons rotate">add</i>
-                </a>
+                @if (Route::has('cliente.create'))
+                    <a class="btn-floating btn-large red tooltipped"
+                       data-position="left" data-tooltip="Novo cliente"
+                       href="{{ route('cliente.create') }}">
+                        <i class="large material-icons rotate">add</i>
+                    </a>
+                @endif
             </div>
         </div>
     </main>

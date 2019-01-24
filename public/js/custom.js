@@ -1,5 +1,11 @@
-$( document ).ready(function() {
-
-    setTimeout(function(){ Materialize.toast('Bem-vinda a lojinha da Bibi!', 4000) }, 4000);
-    
+$(document).ready(function () {
+    $('.money-mask').inputmask('currency', {
+        showMaskOnHover: false,
+        removeMaskOnSubmit: true,
+        positionCaretOnClick: "radixFocus",
+        _radixDance: true,
+        numericInput: true,
+        radixPoint: ',',
+        prefix: 'R$ '
+    });
 });

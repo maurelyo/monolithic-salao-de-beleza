@@ -7,7 +7,7 @@ $( document ).ready(function() {
             duration: 3500,
             easing: 'swing',
             step: function (now) {
-                $(this).text(now.toFixed(2));
+                $(this).text(now.toFixed(2).replace('.', ','));
             }
         });
     });

@@ -42,7 +42,7 @@
                                             <i class="material-icons prefix">attach_money</i>
                                             <label for="vl_custo">Custo (opcional)</label>
                                             <input id="vl_custo" type="text"
-                                                   class="validate form-control{{ $errors->has('vl_custo') ? ' is-invalid' : '' }}"
+                                                   class="money-mask validate form-control{{ $errors->has('vl_custo') ? ' is-invalid' : '' }}"
                                                    name="vl_custo"  value="{{ old('vl_custo') }}">
                                             @if ($errors->has('vl_custo'))
                                                 <span class="invalid-feedback" role="alert">
@@ -53,7 +53,7 @@
                                         <div class="input-field col s12 m4">
                                             <label for="vl_venda">Venda em dinheiro</label>
                                             <input id="vl_venda" type="text"
-                                                   class="validate form-control{{ $errors->has('vl_venda') ? ' is-invalid' : '' }}"
+                                                   class="money-mask validate form-control{{ $errors->has('vl_venda') ? ' is-invalid' : '' }}"
                                                    name="vl_venda"  value="{{ old('vl_venda') }}" required>
                                             @if ($errors->has('vl_venda'))
                                                 <span class="invalid-feedback" role="alert">
@@ -64,7 +64,7 @@
                                         <div class="input-field col s12 m4">
                                             <label for="vl_venda_cartao">Venda em cartão</label>
                                             <input id="vl_venda_cartao" type="text"
-                                                   class="validate form-control{{ $errors->has('vl_venda_cartao') ? ' is-invalid' : '' }}"
+                                                   class="money-mask validate form-control{{ $errors->has('vl_venda_cartao') ? ' is-invalid' : '' }}"
                                                    name="vl_venda_cartao"  value="{{ old('vl_venda_cartao') }}" required>
                                             @if ($errors->has('vl_venda_cartao'))
                                                 <span class="invalid-feedback" role="alert">
@@ -112,8 +112,8 @@
                                                       maxlength="500" data-length="500"></textarea>
                                             @if ($errors->has('ds_observacao'))
                                                 <span class="invalid-feedback" role="alert">
-                                                <strong>{{ $errors->first('ds_observacao') }}</strong>
-                                            </span>
+                                                    <strong>{{ $errors->first('ds_observacao') }}</strong>
+                                                </span>
                                             @endif
                                         </div>
                                     </div>
@@ -128,9 +128,11 @@
                                     @endif
                                 </div>
                                 <div class="col s12 m6 right-align m-t-sm">
-                                    <button type="submit" class="waves-effect waves-light btn">
-                                        Cadastrar
-                                    </button>
+                                    @if (Route::has('produto.store'))
+                                        <button type="submit" class="waves-effect waves-light btn">
+                                            Cadastrar
+                                        </button>
+                                    @endif
                                 </div>
                             </form>
                         </div>
@@ -139,7 +141,5 @@
             </div>
         </div>
         <script src="{{ asset('plugins/jquery-validation/jquery.validate.min.js') }}" defer></script>
-        <script src="{{ asset('plugins/jquery-inputmask/jquery.inputmask.bundle.js') }}" defer></script>
-        <script src="{{ asset('js/custom/produto.create.js') }}" defer></script>
     </main>
 @endsection

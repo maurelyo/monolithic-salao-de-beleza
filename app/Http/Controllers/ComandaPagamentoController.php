@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Comanda;
 use App\ComandaPagamento;
+use App\Utils\Utils;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
@@ -30,7 +31,7 @@ class ComandaPagamentoController extends Controller
     {
         return Validator::make($data, [
             'id_tipo_pagamento' => ['required', 'uuid'],
-            'vl_pagamento' => ['required', 'numeric'],
+            'vl_pagamento' => ['required', 'string'],
         ]);
     }
 
@@ -47,7 +48,7 @@ class ComandaPagamentoController extends Controller
         ComandaPagamento::create([
             'id_comanda' => $comanda->id_comanda,
             'id_tipo_pagamento' => $request->id_tipo_pagamento,
-            'vl_pagamento' => (float) substr_replace($request->vl_pagamento, '.', -2, 0),
+            'vl_pagamento' => Utils::replaceVirgulaPonto($request->vl_pagamento),
             'id_usuario' => Auth::user()->getAuthIdentifier(),
         ]);
         return redirect()->route('comanda.edit', [$comanda, 'tab_active' => 'tab-pagamento']);

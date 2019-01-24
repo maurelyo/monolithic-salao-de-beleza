@@ -42,7 +42,7 @@
                                             <i class="material-icons prefix">attach_money</i>
                                             <label for="vl_venda">Valor em dinheiro</label>
                                             <input id="vl_venda" type="text"
-                                                   class="validate form-control{{ $errors->has('vl_venda') ? ' is-invalid' : '' }}"
+                                                   class="money-mask validate form-control{{ $errors->has('vl_venda') ? ' is-invalid' : '' }}"
                                                    name="vl_venda"  value="{{ old('vl_venda') }}" required>
                                             @if ($errors->has('vl_venda'))
                                                 <span class="invalid-feedback" role="alert">
@@ -53,7 +53,7 @@
                                         <div class="input-field col s12 m6">
                                             <label for="vl_venda_cartao">Valor em cartão</label>
                                             <input id="vl_venda_cartao" type="text"
-                                                   class="validate form-control{{ $errors->has('vl_venda_cartao') ? ' is-invalid' : '' }}"
+                                                   class="money-mask validate form-control{{ $errors->has('vl_venda_cartao') ? ' is-invalid' : '' }}"
                                                    name="vl_venda_cartao"  value="{{ old('vl_venda_cartao') }}" required>
                                             @if ($errors->has('vl_venda_cartao'))
                                                 <span class="invalid-feedback" role="alert">
@@ -125,9 +125,11 @@
                                     @endif
                                 </div>
                                 <div class="col s12 m6 right-align m-t-sm">
-                                    <button type="submit" class="waves-effect waves-light btn">
-                                        Cadastrar
-                                    </button>
+                                    @if (Route::has('servico.store'))
+                                        <button type="submit" class="waves-effect waves-light btn">
+                                            Cadastrar
+                                        </button>
+                                    @endif
                                 </div>
                             </form>
                         </div>
@@ -136,7 +138,5 @@
             </div>
         </div>
         <script src="{{ asset('plugins/jquery-validation/jquery.validate.min.js') }}" defer></script>
-        <script src="{{ asset('plugins/jquery-inputmask/jquery.inputmask.bundle.js') }}" defer></script>
-        <script src="{{ asset('js/custom/servico.create.js') }}" defer></script>
     </main>
 @endsection

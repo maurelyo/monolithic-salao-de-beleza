@@ -40,7 +40,7 @@ class ClienteController extends Controller
         return Validator::make($data, [
             'no_cliente' => ['required', 'string', 'max:255', 'unique:tb_cliente'],
             'dt_nascimento' => ['required', 'date'],
-            'no_email' => ['required', 'email', 'min:5', 'max:150', 'nullable'],
+            'no_email' => ['required', 'email', 'min:5', 'max:150', 'nullable', 'unique:tb_cliente'],
             'nu_telefone' => ['required', 'string', 'min:15', 'max:15']
         ]);
     }
@@ -72,7 +72,6 @@ class ClienteController extends Controller
      */
     public function store(Request $request)
     {
-        $this->validator($request->all())->validate();
         $this->cadastrarCliente($request);
         return redirect()->route('cliente.index');
     }
@@ -96,6 +95,7 @@ class ClienteController extends Controller
      */
     public function cadastrarCliente(Request $request)
     {
+        $this->validator($request->all())->validate();
         $this->businessValidator->dtNascimentoIsValid($request->dt_nascimento);
         return Cliente::create([
             'no_cliente' => $request->no_cliente,

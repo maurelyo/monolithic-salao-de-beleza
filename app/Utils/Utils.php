@@ -21,4 +21,14 @@ class Utils
             return $objeto->vl_venda;
         }
     }
+
+    /**
+     * @param $strValor
+     * @return mixed
+     */
+    public static function replaceVirgulaPonto(?string $strValor): ?string
+    {
+        if (isset($strValor) && !empty($strValor))
+            return str_replace(',', '.', $strValor);
+    }
 }

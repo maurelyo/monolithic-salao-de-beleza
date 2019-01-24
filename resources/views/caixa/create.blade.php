@@ -29,7 +29,7 @@
                                             <i class="material-icons prefix">monetization_on</i>
                                             <label for="vl_inicial">Dinheiro na gaveta</label>
                                             <input id="vl_inicial" type="text" maxlength="200"
-                                                   class="required validate form-control{{ $errors->has('vl_inicial') ? ' is-invalid' : '' }}"
+                                                   class="money-mask required validate form-control{{ $errors->has('vl_inicial') ? ' is-invalid' : '' }}"
                                                    data-length="200"
                                                    name="vl_inicial" value="{{ old('vl_inicial') }}" required autofocus>
                                             @if ($errors->has('vl_inicial'))
@@ -75,7 +75,6 @@
             </div>
         </div>
         <script src="{{ asset('plugins/jquery-validation/jquery.validate.min.js') }}" defer></script>
-        <script src="{{ asset('plugins/jquery-inputmask/jquery.inputmask.bundle.js') }}" defer></script>
         <script src="{{ asset('js/custom/caixa.create.js') }}" defer></script>
     </main>
 @endsection

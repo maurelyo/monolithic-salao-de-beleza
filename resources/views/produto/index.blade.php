@@ -39,16 +39,18 @@
                                     <td class="right-align">{{ number_format($produto->vl_venda, 2, ',', '.') }}</td>
                                     <td class="right-align">{{ number_format($produto->vl_venda_cartao, 2, ',', '.') }}</td>
                                     <td>
-                                        <a href="{{ route('produto.edit', $produto) }}"
-                                           class="waves-effect waves-teal btn-flat btn-floating tooltipped"
-                                           data-position="bottom" data-tooltip="Editar">
-                                            <i class="material-icons grey-text">edit</i>
-                                        </a>
-                                        <a href="{{ route('produto.destroy', $produto) }}"
-                                           class="waves-effect waves-red btn-flat btn-floating tooltipped"
-                                           data-position="bottom" data-tooltip="Excluir">
-                                            <i class="material-icons grey-text">delete_outline</i>
-                                        </a>
+                                        {{--<a href="{{ route('produto.edit', $produto) }}"--}}
+                                           {{--class="waves-effect waves-teal btn-flat btn-floating tooltipped"--}}
+                                           {{--data-position="bottom" data-tooltip="Editar">--}}
+                                            {{--<i class="material-icons grey-text">edit</i>--}}
+                                        {{--</a>--}}
+                                        @if (Route::has('produto.destroy'))
+                                            <a href="{{ route('produto.destroy', $produto) }}"
+                                               class="waves-effect waves-red btn-flat btn-floating tooltipped"
+                                               data-position="bottom" data-tooltip="Excluir">
+                                                <i class="material-icons grey-text">delete_outline</i>
+                                            </a>
+                                        @endif
                                     </td>
                                 </tr>
                             @empty
@@ -64,11 +66,13 @@
                 </div>
             </div>
             <div class="fixed-action-btn" style="bottom: 45px; right: 24px;">
-                <a class="btn-floating btn-large red tooltipped"
-                   data-position="left" data-tooltip="Novo produto"
-                   href="{{ route('produto.create') }}">
-                    <i class="large material-icons rotate">add</i>
-                </a>
+                @if (Route::has('produto.create'))
+                    <a class="btn-floating btn-large red tooltipped"
+                       data-position="left" data-tooltip="Novo produto"
+                       href="{{ route('produto.create') }}">
+                        <i class="large material-icons rotate">add</i>
+                    </a>
+                @endif
             </div>
         </div>
     </main>

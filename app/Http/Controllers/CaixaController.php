@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Caixa;
+use App\Utils\Utils;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
@@ -35,8 +36,8 @@ class CaixaController extends Controller
     protected function validator(array $data)
     {
         return Validator::make($data, [
-            'vl_inicial' => ['required', 'numeric'],
-            'ds_observacao' => ['required', 'string', 'max:1000'],
+            'vl_inicial' => ['required', 'string'],
+            'ds_observacao' => ['nullable', 'string', 'max:1000'],
         ]);
     }
 
@@ -70,12 +71,13 @@ class CaixaController extends Controller
      */
     public function store(Request $request)
     {
+        $this->validator($request->all())->validate();
         Caixa::create([
-            'vl_inicial' => (float)substr_replace($request->vl_inicial, '.', -2, 0),
+            'vl_inicial' => Utils::replaceVirgulaPonto($request->vl_inicial),
             'ds_observacao' => $request->ds_observacao,
             'id_usuario' => Auth::user()->getAuthIdentifier(),
         ]);
-        return $this->index();
+        return redirect('caixa');
     }
 
     /**

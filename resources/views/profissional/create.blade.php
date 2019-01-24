@@ -123,9 +123,11 @@
                                     @endif
                                 </div>
                                 <div class="col s12 m6 right-align m-t-sm">
+                                    @if (Route::has('profissional.store'))
                                     <button type="submit" class="waves-effect waves-light btn">
                                         Cadastrar
                                     </button>
+                                    @endif
                                 </div>
                             </form>
                         </div>
@@ -134,7 +136,6 @@
             </div>
         </div>
         <script src="{{ asset('plugins/jquery-validation/jquery.validate.min.js') }}" defer></script>
-        <script src="{{ asset('plugins/jquery-inputmask/jquery.inputmask.bundle.js') }}" defer></script>
         <script src="{{ asset('js/custom/profissional.create.js') }}" defer></script>
     </main>
 @endsection

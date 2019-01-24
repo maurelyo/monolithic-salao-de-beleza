@@ -14,6 +14,8 @@
     <script src="{{ asset('plugins/materialize/js/materialize.min.js') }}" defer></script>
     <script src="{{ asset('plugins/material-preloader/js/materialPreloader.min.js') }}" defer></script>
     <script src="{{ asset('plugins/jquery-blockui/jquery.blockui.js') }}" defer></script>
+    <script src="{{ asset('plugins/jquery-inputmask/jquery.inputmask.bundle.js') }}" defer></script>
+    <script src="{{ asset('js/custom.js') }}" defer></script>
 
     <!-- Theme Scripts-->
     <script src="{{ asset('js/alpha.min.js') }}" defer></script>

@@ -21,7 +21,7 @@
         <div class="input-field col s12 m4">
             <label for="vl_pagamento">Valor (R$)</label>
             <input id="vl_pagamento" type="text" data-length="20" maxlength="20"
-                   class="validate form-control{{ $errors->has('vl_pagamento') ? ' is-invalid' : '' }}"
+                   class="money-mask validate form-control{{ $errors->has('vl_pagamento') ? ' is-invalid' : '' }}"
                    name="vl_pagamento"
                    value="{{ old('vl_pagamento') }}">
             @if ($errors->has('vl_pagamento'))

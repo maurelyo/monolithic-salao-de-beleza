@@ -6,16 +6,6 @@ $(document).ready(function () {
     $('#no_cliente').characterCounter();
     $('#dt_nascimento').inputmask({"mask": "99/99/9999", showMaskOnHover: false});  //static mask
     $('#nu_telefone').inputmask({"mask": "(99) 99999-9999", showMaskOnHover: false}); //specifying options
-    $('#vl_pagamento').inputmask({
-        // "mask": "[.999]9,99", showMaskOnHover: false, numericInput: true
-        mask: "R$ 99.999,99",
-        showMaskOnHover: false,
-        removeMaskOnSubmit: true,
-        positionCaretOnClick: "radixFocus",
-        placeholder: '0',
-        _radixDance: true,
-        numericInput: true,
-    });
     $('.counter').each(function () {
         $(this).prop('Counter',0).animate({
             Counter: $(this).text()
@@ -23,7 +13,7 @@ $(document).ready(function () {
             duration: 2000,
             easing: 'swing',
             step: function (now) {
-                $(this).text(now.toFixed(2));
+                $(this).text(now.toFixed(2).replace('.', ','));
             }
         });
     });

@@ -33,16 +33,18 @@
                                     <td>{{ $profissional->nu_telefone}}</td>
                                     <td>{{ date('d/m/Y', strtotime($profissional->created_at))}}</td>
                                     <td>
-                                        <a href="{{ route('profissional.edit', $profissional) }}"
-                                           class="waves-effect waves-teal btn-flat btn-floating tooltipped"
-                                           data-position="bottom" data-tooltip="Editar">
-                                            <i class="material-icons grey-text">edit</i>
-                                        </a>
-                                        <a href="{{ route('profissional.destroy', $profissional) }}"
-                                           class="waves-effect waves-red btn-flat btn-floating tooltipped"
-                                           data-position="bottom" data-tooltip="Excluir">
-                                            <i class="material-icons grey-text">delete_outline</i>
-                                        </a>
+                                        {{--<a href="{{ route('profissional.edit', $profissional) }}"--}}
+                                           {{--class="waves-effect waves-teal btn-flat btn-floating tooltipped"--}}
+                                           {{--data-position="bottom" data-tooltip="Editar">--}}
+                                            {{--<i class="material-icons grey-text">edit</i>--}}
+                                        {{--</a>--}}
+                                        @if (Route::has('profissional.destroy'))
+                                            <a href="{{ route('profissional.destroy', $profissional) }}"
+                                               class="waves-effect waves-red btn-flat btn-floating tooltipped"
+                                               data-position="bottom" data-tooltip="Excluir">
+                                                <i class="material-icons grey-text">delete_outline</i>
+                                            </a>
+                                        @endif
                                     </td>
                                 </tr>
                             @empty
