@@ -47,7 +47,7 @@ class CaixaController extends Controller
      */
     public function index()
     {
-        $caixas = Caixa::where('in_ativo', true)->whereNotNull('dt_fechamento')->get();
+        $caixas = Caixa::where('in_ativo', true)->whereNotNull('dt_fechamento')->orderBy('dt_fechamento', 'DESC')->get();
         return view('caixa.index', [
             'caixas' => $caixas,
         ]);
@@ -72,12 +72,12 @@ class CaixaController extends Controller
     public function store(Request $request)
     {
         $this->validator($request->all())->validate();
-        Caixa::create([
+        $caixa = Caixa::create([
             'vl_inicial' => Utils::replaceVirgulaPonto($request->vl_inicial),
             'ds_observacao' => $request->ds_observacao,
             'id_usuario' => Auth::user()->getAuthIdentifier(),
         ]);
-        return redirect('caixa');
+        return redirect()->route('caixa.show', $caixa);
     }
 
     /**
