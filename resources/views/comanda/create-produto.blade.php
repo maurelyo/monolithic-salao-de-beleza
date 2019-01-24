@@ -68,7 +68,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="4" class="center-align red-text text-lighten-3">Nenhum registro encontrado.</td>
+                    <td colspan="4" class="center-align red-text text-lighten-3">Nenhum produto adicionado.</td>
                 </tr>
             @endforelse
             </tbody>

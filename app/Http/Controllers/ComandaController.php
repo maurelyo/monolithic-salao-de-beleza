@@ -216,6 +216,9 @@ class ComandaController extends Controller
      */
     private function calcularTaxaCartao($subtotal, $subtotalCartao, $arrPagamentoComDinheiro, $arrPagamentoComCartao)
     {
+        if ($subtotal === 0) {
+            return $subtotal;
+        }
         $valorPagoCartao = array_sum($arrPagamentoComCartao);
         $valorPagoDinheiro = array_sum($arrPagamentoComDinheiro);
         $taxa = $subtotalCartao - $subtotal;
