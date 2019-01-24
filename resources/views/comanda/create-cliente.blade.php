@@ -33,7 +33,7 @@
     </div>
     <div class="row">
         <div class="col s12">
-            <span class="secondary-title">Caso não encontre o cliente desejado, você pode cadastrá-lo agora!</span>
+            <span class="secondary-title">Caso não encontre a cliente desejada, você pode cadastrá-la agora!</span>
         </div>
     </div>
     @include('cliente.create-form')
