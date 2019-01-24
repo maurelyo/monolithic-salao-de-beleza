@@ -127,7 +127,7 @@
                             </div>
                             <div class="row">
                                     @if (Route::has('comanda.update') && isset($comanda) && !$comanda->in_pago)
-                                    @if ($total > 0)
+                                    @if (($booPagametoComCartao && $totalOpcao > 0) || (!$booPagametoComCartao && $total > 0))
                                         <a class="waves-effect waves-light btn btn-full-width disabled tooltipped"
                                            href="#"
                                            data-position="top" data-tooltip="Falta valor a receber">
