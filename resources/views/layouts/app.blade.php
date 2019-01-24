@@ -21,9 +21,9 @@
     <script src="{{ asset('js/alpha.min.js') }}" defer></script>
 
     <!-- Fonts -->
-    <link rel="dns-prefetch" href="//fonts.gstatic.com">
+    <link href="//fonts.gstatic.com" rel="dns-prefetch">
     <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet" type="text/css">
-    <link href="http://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" type="text/css">
 
     <!-- Styles -->
     <link rel="shortcut icon" type="image/png" href="{{ asset('images/icons8-nails-480.png') }}"/>
@@ -180,15 +180,6 @@
             <div id="sidebar-chat-tab" class="col s12 sidebar-messages right-sidebar-panel">
                 <div class="sidebar-account-settings show" style="display: block;">
                     <ul>
-                        {{--<li class="no-padding">--}}
-                            {{--<a class="waves-effect waves-grey"><i class="material-icons">mail_outline</i>Inbox</a>--}}
-                        {{--</li>--}}
-                        {{--<li class="no-padding">--}}
-                            {{--<a class="waves-effect waves-grey"><i class="material-icons">star_border</i>Starred<span class="new badge">18</span></a>--}}
-                        {{--</li>--}}
-                        {{--<li class="no-padding">--}}
-                            {{--<a class="waves-effect waves-grey"><i class="material-icons">done</i>Sent Mail</a>--}}
-                        {{--</li>--}}
                         {{--<li class="no-padding">--}}
                             {{--<a class="waves-effect waves-grey"><i class="material-icons">history</i>Histórico<span class="new grey lighten-1 badge">3 novos</span></a>--}}
                         {{--</li>--}}

@@ -75,21 +75,3 @@
         </table>
     </div>
 </div>
-<div class="col s12 m6 left-align m-t-sm">
-    @if (Route::has('comanda.edit') && isset($comanda))
-        <a class="waves-effect waves-grey btn-flat"
-           href="{{ route('comanda.edit', [$comanda, 'tab_active' => 'tab-servico']) }}">
-            <i class="material-icons left">arrow_back</i>
-            Anterior
-        </a>
-    @endif
-</div>
-<div class="col s12 m6 right-align m-t-sm">
-    @if (Route::has('comanda.edit') && isset($comanda))
-        <a class="waves-effect waves-light btn"
-           href="{{ route('comanda.edit', [$comanda, 'tab_active' => 'tab-pagamento']) }}">
-            <i class="material-icons right">arrow_forward</i>
-            Próximo
-        </a>
-    @endif
-</div>

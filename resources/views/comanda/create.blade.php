@@ -47,6 +47,17 @@
                                 @endif
                             </div>
                         </div>
+                        <div class="row">
+                            <div class="col s12 m6 left-align m-t-sm">
+                                @if (Route::has('comanda.index'))
+                                    <a class="waves-effect waves-grey btn-flat"
+                                       href="{{ route('comanda.index') }}">
+                                        <i class="material-icons left">arrow_back</i>
+                                        Voltar
+                                    </a>
+                                @endif
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -60,8 +71,8 @@
                                 </ul>
                             </div>
                             <span class="card-title">Total</span>
-                            <span class="stats-counter">R$<span class="counter">{{ $subtotal }}</span><small>{{ $booPagametoComCartao ? 'cartão' : 'dinheiro' }}</small></span>
-                            <div class="col s12 center-align"><span>R${{ number_format($subtotalOpcao, 2, ',', '.') }} {{ $booPagametoComCartao ? 'dinheiro' : 'cartão' }}</span></div>
+                            <span class="stats-counter">R$<span class="counter">{{ $subtotal }}</span><small>dinheiro</small></span>
+                            <div class="col s12 center-align"><span>R${{ number_format($subtotalOpcao, 2, ',', '.') }} cartão</span></div>
                         </div>
                     </div>
                 </div>
