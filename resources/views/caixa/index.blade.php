@@ -20,37 +20,38 @@
                         <table id="caixa-index" class="display responsive-table striped highligh">
                             <thead>
                             <tr>
-                                <th></th>
-                                <th>Data de abertura</th>
-                                <th>Data de fechamento</th>
-                                <th>Valor inicial</th>
-                                <th>Valor fechamento</th>
+                                <th class="center-align">ID</th>
+                                <th class="center-align">Data de abertura</th>
+                                <th class="center-align">Data de fechamento</th>
                                 <th>Observações</th>
-                                <th></th>
+                                <th class="right-align">Valor inicial (R$)</th>
+                                <th class="right-align">Valor fechamento (R$)</th>
+                                <th class="right-align">Saldo (R$)</th>
+                                {{--<th></th>--}}
                             </tr>
                             </thead>
                             <tbody>
                             @forelse ($caixas as $caixa)
                                 <tr>
-                                    <td></td>
-                                    <td>{{ date('d/m/Y', strtotime($caixa->created_at))}}</td>
-                                    <td>{{ date('d/m/Y', strtotime($caixa->dt_fechamento))}}</td>
+                                    <td class="center-align">#{{ strtoupper(substr($caixa->id_caixa, 1, 5)) }}</td>
+                                    <td class="center-align">{{ date('d M, H:i', strtotime($caixa->created_at))}}</td>
+                                    <td class="center-align">{{ date('d M, H:i', strtotime($caixa->dt_fechamento))}}</td>
+                                    <td>@if($caixa->ds_observacao){{$caixa->ds_observacao}}@else<i>Sem comentários</i>@endif</td>
                                     <td class="right-align">{{ number_format($caixa->vl_inicial, 2, ',', '.') }}</td>
                                     <td class="right-align">{{ number_format($caixa->vl_final, 2, ',', '.') }}</td>
-                                    <td>{{ $caixa->ds_observacao}}</td>
-                                    <td>{{ date('d/m/Y', strtotime($caixa->created_at))}}</td>
-                                    <td>
-                                        <a href="{{ route('caixa.edit', $caixa) }}"
-                                           class="waves-effect waves-teal btn-flat btn-floating tooltipped"
-                                           data-position="bottom" data-tooltip="Editar">
-                                            <i class="material-icons grey-text">edit</i>
-                                        </a>
-                                        <a href="{{ route('caixa.destroy', $caixa) }}"
-                                           class="waves-effect waves-red btn-flat btn-floating tooltipped"
-                                           data-position="bottom" data-tooltip="Excluir">
-                                            <i class="material-icons grey-text">delete_outline</i>
-                                        </a>
-                                    </td>
+                                    <td class="right-align">{{ number_format($caixa->vl_final, 2, ',', '.') }}</td>
+                                    {{--<td>--}}
+                                        {{--<a href="{{ route('caixa.edit', $caixa) }}"--}}
+                                           {{--class="waves-effect waves-teal btn-flat btn-floating tooltipped"--}}
+                                           {{--data-position="bottom" data-tooltip="Editar">--}}
+                                            {{--<i class="material-icons grey-text">edit</i>--}}
+                                        {{--</a>--}}
+                                        {{--<a href="{{ route('caixa.destroy', $caixa) }}"--}}
+                                           {{--class="waves-effect waves-red btn-flat btn-floating tooltipped"--}}
+                                           {{--data-position="bottom" data-tooltip="Excluir">--}}
+                                            {{--<i class="material-icons grey-text">delete_outline</i>--}}
+                                        {{--</a>--}}
+                                    {{--</td>--}}
                                 </tr>
                             @empty
                                 <tr><td colspan="8" class="center-align red-text text-lighten-3">Nenhum registro encontrado.</td></tr>

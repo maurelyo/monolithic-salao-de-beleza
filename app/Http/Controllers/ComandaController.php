@@ -186,7 +186,8 @@ class ComandaController extends Controller
             }
             $valorPago += $item->vl_pagamento;
         }
-
+        $total = ($subtotal - $valorPago) >= 0 ? $subtotal - $valorPago : 0;
+        $totalOpcao = $this->calcularTaxaCartao($subtotal, $subtotalCartao, $arrPagamentoComDinheiro, $arrPagamentoComCartao);
         return view('comanda.create', array_merge([
             'active' => $request->tab_active,
             'comanda' => $comanda,
@@ -200,10 +201,11 @@ class ComandaController extends Controller
             'comandaResumo' => $comandaResumo,
             'subtotal' => $subtotal,
             'subtotalOpcao' => $subtotalCartao,
-            'total' => ($subtotal - $valorPago) >= 0 ? $subtotal - $valorPago : 0,
-            'totalOpcao' => $this->calcularTaxaCartao($subtotal, $subtotalCartao, $arrPagamentoComDinheiro, $arrPagamentoComCartao),
+            'total' => $total,
+            'totalOpcao' => $totalOpcao,
             'booPagametoComCartao' => sizeof($arrPagamentoComCartao) > 0,
             'totalPago' => $valorPago,
+            'booPago' => ((sizeof($arrPagamentoComCartao) > 0) && $totalOpcao > 0) || ((!sizeof($arrPagamentoComCartao) > 0) && $total > 0),
         ], $this->getSelectCliente()));
     }
 

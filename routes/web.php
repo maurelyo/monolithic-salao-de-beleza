@@ -50,11 +50,12 @@ Route::get('/servico/{servico}/editar', 'ServicoController@edit')->name('servico
 
 //Caixa Resource
 Route::get('/caixa', 'CaixaController@index')->name('caixa.index');
+
 Route::get('/caixa/cadastrar', 'CaixaController@create')->name('caixa.create');
 Route::post('/caixa/cadastrar', 'CaixaController@store')->name('caixa.store');
-Route::get('/caixa/{caixa}', 'CaixaController@destroy')->name('caixa.destroy');
-Route::get('/caixa/{caixa}/editar', 'CaixaController@edit')->name('caixa.edit');
+
 Route::get('/caixa/{caixa}', 'CaixaController@show')->name('caixa.show');
+Route::put('/caixa/{caixa}', 'CaixaController@update')->name('caixa.update');
 
 //Comanda Resource
 Route::get('/comanda', 'ComandaController@index')->name('comanda.index');

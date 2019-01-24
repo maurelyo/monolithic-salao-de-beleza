@@ -43,14 +43,14 @@ class CaixaController extends Controller
 
     /**
      * Display a listing of the resource.
-     *
-     * @param array $arrParams
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
-    public function index($arrParams = array())
+    public function index()
     {
         $caixas = Caixa::where('in_ativo', true)->whereNotNull('dt_fechamento')->get();
-        return view('caixa.index', array_merge(['caixas' => $caixas], $arrParams));
+        return view('caixa.index', [
+            'caixas' => $caixas,
+        ]);
     }
 
     /**
@@ -98,11 +98,40 @@ class CaixaController extends Controller
             'caixa' => $caixa,
             'entradas' => $entradas,
             'saidas' => $saidas,
-            'saldo' => $totalPagamento ? $totalPagamento->vl_total_pagamento + $caixa->vl_inicial : 0,
+            'saldoSaida' => $this->getSaldoSaida($caixa, $saidas),
+            'saldo' => $this->getSaldo($caixa, $totalPagamento),
             'saldoServico' => $totalServico ? $totalServico->vl_total : 0,
             'saldoProduto' => $totalProduto ? $totalProduto->vl_total : 0,
         ]);
     }
+
+    /**
+     * @param $totalPagamento
+     * @param $caixa
+     * @return mixed
+     */
+    private function getSaldo(Caixa $caixa, $totalPagamento = null)
+    {
+        $totalPagamento = $totalPagamento ?? $this->getTotalPagamento($caixa);
+        $saldoSaida = $saldoSaida ?? $this->getSaldoSaida($caixa);
+        return $totalPagamento ? $totalPagamento->vl_total_pagamento + $caixa->vl_inicial - $saldoSaida : $saldoSaida;
+    }
+
+    /**
+     * @param Caixa $caixa
+     * @param null $saidas
+     * @return int
+     */
+    private function getSaldoSaida(Caixa $caixa, $saidas = null)
+    {
+        $saidas = $saidas ?? $this->listarRetirada($caixa);
+        $saldoSaida = 0;
+        foreach ($saidas as $item) {
+            $saldoSaida += $item->vl_total;
+        }
+        return $saldoSaida;
+    }
+
 
     /**
      * @param Caixa $caixa
@@ -178,10 +207,7 @@ class CaixaController extends Controller
     {
         return DB::table('tb_comanda_servico')
             ->select(
-                DB::raw('SUM(CASE 
-                        WHEN tb_comanda.in_pago_cartao = true THEN tb_comanda_servico.nu_quantidade * tb_comanda_servico.vl_venda_cartao
-                         ELSE tb_comanda_servico.nu_quantidade * tb_comanda_servico.vl_venda
-                        END) as vl_total')
+                DB::raw('SUM(tb_comanda_servico.nu_quantidade * tb_comanda_servico.vl_venda) as vl_total')
             )->join('tb_servico', 'tb_servico.id_servico', '=', 'tb_comanda_servico.id_servico')
             ->join('tb_comanda', 'tb_comanda.id_comanda', '=', 'tb_comanda_servico.id_comanda')
             ->join('tb_caixa', 'tb_comanda.id_caixa', '=', 'tb_caixa.id_caixa')
@@ -196,13 +222,22 @@ class CaixaController extends Controller
     {
         return DB::table('tb_comanda_produto')
             ->select(
-                DB::raw('SUM(CASE 
-                        WHEN tb_comanda.in_pago_cartao = true THEN tb_comanda_produto.nu_quantidade * tb_comanda_produto.vl_venda_cartao
-                         ELSE tb_comanda_produto.nu_quantidade * tb_comanda_produto.vl_venda
-                        END) as vl_total')
+                DB::raw('SUM(tb_comanda_produto.nu_quantidade * tb_comanda_produto.vl_venda) as vl_total')
             )->join('tb_produto', 'tb_produto.id_produto', '=', 'tb_comanda_produto.id_produto')
             ->join('tb_comanda', 'tb_comanda.id_comanda', '=', 'tb_comanda_produto.id_comanda')
             ->join('tb_caixa', 'tb_comanda.id_caixa', '=', 'tb_caixa.id_caixa')
             ->where([['tb_caixa.id_caixa', $caixa->id_caixa], ['tb_comanda.in_pago', true]])->first();
+    }
+
+    /**
+     * @param Caixa $caixa
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function update(Caixa $caixa)
+    {
+        $caixa->vl_final = $this->getSaldo($caixa);
+        $caixa->dt_fechamento = new \DateTime();
+        $caixa->save();
+        return redirect()->route('caixa.index');
     }
 }

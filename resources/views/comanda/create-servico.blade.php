@@ -62,10 +62,10 @@
         <table id="comanda-servico-index" class="display responsive-table highlight table-border-bottom">
             <thead>
                 <tr>
-                    <th>Serviço</th>
-                    <th>Profissional</th>
-                    <th class="center-align">Quantidade</th>
-                    <th></th>
+                    <th>Descrição</th>
+                    <th>Profissional que realizou o atendimento</th>
+                    <th class="right-align">Quantidade</th>
+                    <th class="fixed-width-action"></th>
                 </tr>
             </thead>
             <tbody>
@@ -73,7 +73,7 @@
                     <tr>
                         <td>{{ $comandaServico->no_produto }}</td>
                         <td>{{ $comandaServico->no_profissional }}</td>
-                        <td class="center-align">{{ $comandaServico->nu_quantidade }}</td>
+                        <td class="right-align">{{ $comandaServico->nu_quantidade }}</td>
                         <td class="right-align">
                             @if (Route::has('comanda_servico.destroy') && isset($comanda) && isset($comandaServico))
                                 <a class="waves-effect waves-red btn-flat btn-floating tooltipped btn-small"

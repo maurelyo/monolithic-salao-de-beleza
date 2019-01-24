@@ -46,16 +46,16 @@
         <table id="comanda-produto-index" class="display responsive-table highlight table-border-bottom">
             <thead>
             <tr>
-                <th>Serviço</th>
-                <th class="center-align">Quantidade</th>
-                <th></th>
+                <th>Descrição</th>
+                <th class="right-align">Quantidade</th>
+                <th class="fixed-width-action"></th>
             </tr>
             </thead>
             <tbody>
             @forelse($comandaProdutos as $comandaProduto)
                 <tr>
                     <td>{{ $comandaProduto->no_produto }}</td>
-                    <td class="center-align">{{ $comandaProduto->nu_quantidade }}</td>
+                    <td class="right-align">{{ $comandaProduto->nu_quantidade }}</td>
                     <td class="right-align">
                         @if (Route::has('comanda_produto.destroy') && isset($comanda) && isset($comandaProduto))
                             <a class="waves-effect waves-red btn-flat btn-floating tooltipped btn-small"

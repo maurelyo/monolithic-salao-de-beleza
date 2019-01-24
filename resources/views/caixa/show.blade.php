@@ -1,10 +1,9 @@
 @extends('layouts.app')
 
 @section('content')
-    <main class="mn-inner inner-active-sidebar">
-        <div class="middle-content">
+    <main class="mn-inner">
             <div class="row no-m-t no-m-b">
-                <div class="col s12 m12 l4">
+                <div class="col s12 m12 l3">
                     <div class="card stats-card">
                         <div class="card-content">
                             <div class="card-options">
@@ -13,24 +12,33 @@
                                 </ul>
                             </div>
                             <span class="card-title">Serviços realizados</span>
-                            <span class="stats-counter">R$<span class="counter">{{ $saldoServico }}</span><small>Neste caixa</small></span>
+                            <span class="stats-counter">R$<span class="counter">{{ $saldoServico }}</span><small>Sem taxas do cartão</small></span>
                         </div>
                         <div id="sparkline-bar"></div>
                     </div>
                 </div>
-                <div class="col s12 m12 l4">
+                <div class="col s12 m12 l3">
                     <div class="card stats-card">
                         <div class="card-content">
                             <span class="card-title">Produtos vendidos</span>
-                            <span class="stats-counter">R$<span class="counter">{{ $saldoProduto }}</span><small>Neste caixa</small></span>
+                            <span class="stats-counter">R$<span class="counter">{{ $saldoProduto }}</span><small>Sem taxas do cartão</small></span>
                         </div>
                         <div id="sparkline-line"></div>
                     </div>
                 </div>
-                <div class="col s12 m12 l4">
+                <div class="col s12 m12 l3">
                     <div class="card stats-card">
                         <div class="card-content">
-                            <span class="card-title">Saldo</span>
+                            <span class="card-title">Saídas</span>
+                            <span class="stats-counter">R$<span class="counter">{{ $saldoSaida }}</span><small>Subtotal</small></span>
+                        </div>
+                        <div id="sparkline-line"></div>
+                    </div>
+                </div>
+                <div class="col s12 m12 l3">
+                    <div class="card stats-card">
+                        <div class="card-content">
+                            <span class="card-title">Saldo Total</span>
                             <span class="stats-counter">R$<span class="counter">{{ $saldo }}</span></span>
                             <div class="percent-info green-text">8% <i class="material-icons">trending_up</i></div>
                         </div>
@@ -44,9 +52,6 @@
                 <div class="col s12 m12 l6">
                     <div class="card invoices-card">
                         <div class="card-content">
-                            <div class="card-options">
-                                <input type="text" class="expand-search" placeholder="Pesquisar" autocomplete="off">
-                            </div>
                             <span class="card-title">Entradas</span>
                             <table class="responsive-table bordered highlight">
                                 <thead>
@@ -78,9 +83,6 @@
                 <div class="col s12 m12 l6">
                     <div class="card invoices-card">
                         <div class="card-content">
-                            <div class="card-options">
-                                <input type="text" class="expand-search" placeholder="Pesquisar" autocomplete="off">
-                            </div>
                             <span class="card-title">Saídas</span>
                             <table class="responsive-table bordered highlight">
                                 <thead>
@@ -108,26 +110,42 @@
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="inner-sidebar">
-            <span class="inner-sidebar-title">Próximos clientes</span>
-            <div class="message-list">
-                <div class="info-item message-item">{{--<img class="circle" src="assets/images/profile-image-2.png" alt="">--}}<div class="message-info"><div class="message-author">Ned Flanders</div><small>Daqui 3 horas</small></div></div>
-                <div class="info-item message-item">{{--<img class="circle" src="assets/images/profile-image.png" alt="">--}}<div class="message-info"><div class="message-author">Peter Griffin</div><small>Daqui 4 horas</small></div></div>
-                <div class="info-item message-item">{{--<img class="circle" src="assets/images/profile-image-1.png" alt="">--}}<div class="message-info"><div class="message-author">Lisa Simpson</div><small>Amanhã</small></div></div>
-            </div>
-            <div class="inner-sidebar-divider"></div>
-        </div>
         <div class="fixed-action-btn" style="bottom: 45px; right: 24px;">
             <a class="btn-floating btn-large red">
                 <i class="large material-icons">menu</i>
             </a>
             <ul>
-                <li><a class="btn-floating red tooltipped" data-position="left" data-tooltip="Fechar o caixa"><i class="material-icons">archive</i></a></li>
-                <li><a class="btn-floating yellow darken-1 tooltipped" data-position="left" data-tooltip="Nova retirada"><i class="material-icons">input</i></a></li>
-                <li><a class="btn-floating green tooltipped" data-position="left" data-tooltip="Nova comanda (venda)"><i class="material-icons">add_shopping_cart</i></a></li>
+                <li>
+                    @if (Route::has('caixa.update'))
+                        <a class="btn-floating red tooltipped"
+                           onclick="event.preventDefault(); document.getElementById('fechar-caixa-form').submit();"
+                           href="{{ route('caixa.update', $caixa) }}">
+                            <i class="large material-icons">archive</i>
+                        </a>
+                    @endif
+                <li>
+                    @if (Route::has('caixa.update'))
+                        <a class="btn-floating yellow darken-1 tooltipped"
+                           data-position="left" data-tooltip="Nova retirada"
+                           href="{{ route('caixa.update', $caixa) }}">
+                            <i class="large material-icons">input</i>
+                        </a>
+                    @endif
+                <li>
+
+                    @if (Route::has('comanda.create'))
+                        <a class="btn-floating green tooltipped"
+                           data-position="left" data-tooltip="Nova comanda"
+                           href="{{ route('comanda.create') }}">
+                            <i class="large material-icons">add_shopping_cart</i>
+                        </a>
+                    @endif
             </ul>
         </div>
+        <form id="fechar-caixa-form" action="{{ route('caixa.update', $caixa) }}" method="POST" style="display: none;">
+            @csrf
+            @method('PUT')
+        </form>
 
         <!-- Styles -->
         <link href="{{ asset('plugins/weather-icons-master/css/weather-icons.min.css') }}" rel="stylesheet">

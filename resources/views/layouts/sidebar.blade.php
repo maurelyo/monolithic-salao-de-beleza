@@ -71,7 +71,13 @@
                 <div class="collapsible-body">
                     <ul>
                         @if(App\Traits\Caixa::isCaixaAberto())
-                            <li><a href="{{ route('caixa.show', App\Traits\Caixa::getIdCaixaAberto()) }}">Gaveta do caixa</a></li>
+                            <li>
+                                @if (Route::has('caixa.show'))
+                                    <a href="{{ route('caixa.show', App\Traits\Caixa::getIdCaixaAberto()) }}">
+                                        Gaveta do caixa
+                                    </a>
+                                @endif
+                            </li>
                         @else
                             <li><a href="{{ route('caixa.create') }}">Abrir novo caixa</a></li>
                         @endif

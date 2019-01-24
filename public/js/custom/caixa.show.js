@@ -1,7 +1,7 @@
-$( document ).ready(function() {
+$(document).ready(function () {
     // CounterUp Plugin
     $('.counter').each(function () {
-        $(this).prop('Counter',0).animate({
+        $(this).prop('Counter', 0).animate({
             Counter: $(this).text()
         }, {
             duration: 3500,
@@ -12,7 +12,7 @@ $( document ).ready(function() {
         });
     });
 
-    var DrawSparkline = function() {
+    var DrawSparkline = function () {
 
         var linePoints = [0, 1, 3, 2, 1, 1, 4, 1, 2, 0, 3, 1, 3, 4, 1, 0, 2, 3, 6, 3, 4, 2, 7, 5, 2, 4, 1, 2, 6, 13, 4, 2];
         $('#sparkline-line').sparkline(linePoints, {

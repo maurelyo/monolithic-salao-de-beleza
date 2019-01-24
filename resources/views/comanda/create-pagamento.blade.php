@@ -47,7 +47,7 @@
             <tr>
                 <th>Forma de pagamento</th>
                 <th class="right-align">Valor (R$)</th>
-                <th></th>
+                <th class="fixed-width-action"></th>
             </tr>
             </thead>
             <tbody>
@@ -71,13 +71,15 @@
                 </tr>
             @endforelse
             </tbody>
-            <tfoot>
-            <tr class="grey lighten-4">
-                <td class="right-align"><strong>Total pago</strong></td>
-                <td class="right-align"><strong>{{ number_format($totalPago, 2, ',', '.') }}</strong></td>
-                <td>&nbsp;</td>
-            </tr>
-            </tfoot>
         </table>
+    </div>
+</div>
+<div class="row">
+    <div class="col s12 right-align">
+        <div class="text-right m-r-xxl">
+            <h6 class="m-r-xxl"><b>Subtotal</b></h6>
+            <h5 class="m-r-xxl">{{ number_format($totalPago, 2, ',', '.') }}</h5>
+        </div>
+        <div class="divider"></div>
     </div>
 </div>

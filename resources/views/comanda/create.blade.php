@@ -71,8 +71,11 @@
                                 </ul>
                             </div>
                             <span class="card-title">Total</span>
-                            <span class="stats-counter">R$<span class="counter">{{ $subtotal }}</span><small>dinheiro</small></span>
-                            <div class="col s12 center-align"><span>R${{ number_format($subtotalOpcao, 2, ',', '.') }} cartão</span></div>
+                            <h6 class="m-t-sm blue-grey-text"><b>Pagamento em cartão</b></h6>
+                            <h5 class="">R$ {{ number_format($subtotalOpcao, 2, ',', '.') }}</h5>
+                            <div class="divider"></div>
+                            <h6 class="m-t-md text-success blue-grey-text"><b>Pagamento em dinheiro</b></h6>
+                            <h4 class="text-success stats-counter">R$ <span class="counter">{{ $subtotal }}</span></h4>
                         </div>
                     </div>
                 </div>
@@ -82,15 +85,19 @@
                             <div class="card-options">
                                 <ul>
                                     <li class="red-text">
-                                        <span class="badge lighten-1 {{ ($booPagametoComCartao && $totalOpcao > 0) || (!$booPagametoComCartao && $total > 0) ? 'red' : 'green' }}">
-                                             {{ ($booPagametoComCartao && $totalOpcao > 0) || (!$booPagametoComCartao && $total > 0) ? 'receber' : 'pago' }}
+                                        <span class="badge lighten-1 {{ $booPago ? 'red' : 'green' }}">
+                                             {{ $booPago ? 'receber' : 'pago' }}
                                         </span>
                                     </li>
                                 </ul>
                             </div>
                             <span class="card-title">Faltam</span>
-                            <span class="stats-counter">R$<span class="counter">{{ $total }}</span><small>dinheiro</small></span>
-                            <div class="col s12 center-align"><span>R${{ number_format($totalOpcao, 2, ',', '.') }} cartão</span></div>
+
+                            <h6 class="m-t-sm blue-grey-text"><b>Receber com taxa</b></h6>
+                            <h5 class="">R$ {{ number_format($totalOpcao, 2, ',', '.') }}</h5>
+                            <div class="divider"></div>
+                            <h6 class="m-t-md text-success blue-grey-text"><b>Receber sem taxa</b></h6>
+                            <h4 class="text-success stats-counter">R$ <span class="counter">{{ $total }}</span></h4>
                         </div>
                     </div>
                 </div>
@@ -114,8 +121,8 @@
                                         <tr class="no-m-t no-m-b">
                                             <td class="center-align">{{ $item->nu_quantidade }}</td>
                                             <td>{{ $item->no_produto }}</td>
-                                            <td class="valor-extrato right-align">{{ number_format($item->vl_venda, 2, ',', '.') }}</td>
-                                            <td class="valor-extrato blue-text text-darken-3 right-align">{{ number_format($item->nu_total, 2, ',', '.') }}</td>
+                                            <td class="valor-extrato center-align">{{ number_format($item->vl_venda, 2, ',', '.') }}</td>
+                                            <td class="valor-extrato blue-grey-text right-align">{{ number_format($item->nu_total, 2, ',', '.') }}</td>
                                         </tr>
                                     @empty
                                         <tr>
@@ -127,7 +134,7 @@
                             </div>
                             <div class="row">
                                     @if (Route::has('comanda.update') && isset($comanda) && !$comanda->in_pago)
-                                    @if (($booPagametoComCartao && $totalOpcao > 0) || (!$booPagametoComCartao && $total > 0))
+                                    @if ($booPago)
                                         <a class="waves-effect waves-light btn btn-full-width disabled tooltipped"
                                            href="#"
                                            data-position="top" data-tooltip="Falta valor a receber">
