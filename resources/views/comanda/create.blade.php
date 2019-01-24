@@ -148,7 +148,7 @@
                     <form id="fechar-comanda-form" action="{{ route('comanda.update', $comanda) }}" method="POST" style="display: none;">
                         @csrf
                         @method('PUT')
-                        <input type="hidden" id="vl_total" name="vl_total" value="{{ $subtotal }}">
+                        <input type="hidden" id="vl_total" name="vl_total" value="{{ $totalPago }}">
                         <input type="hidden" id="in_pago" name="in_pago" value="1">
                         <input type="hidden" id="in_pago_cartao" name="in_pago_cartao" value="{{ $booPagametoComCartao ? 1 : 0 }}">
                     </form>
