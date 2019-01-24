@@ -7,7 +7,7 @@
     <div class="row">
         <div class="input-field col s12 m7">
             <select class="js-states browser-default" tabindex="-1"
-                    id="id_cliente_cadastrado" name="id_cliente_cadastrado">
+                    id="id_cliente_cadastrado" name="id_cliente_cadastrado" style="width: 100% !important">
                 <option value="">Selecione</option>
                 @foreach($clientes as $cliente)
                     @if(isset($comanda) && isset($comanda->id_cliente) && $comanda->id_cliente == $cliente->id_cliente)

@@ -15,14 +15,14 @@
             <div class="col s12 m12 l8">
                 <div class="card">
                     <ul class="tabs">
-                        <li class="tab col s3 {{ isset($active) && $active != 'tab-cliente' ? 'disabled' : '' }}"><a href="#tab-cliente">1. Cliente</a></li>
-                        <li class="tab col s3 {{ isset($active) && $active == 'tab-servico' ? '' : 'disabled' }}"><a
+                        <li class="tab col s3"><a href="#tab-cliente">1. Cliente</a></li>
+                        <li class="tab col s3 {{ isset($comanda) ? '' : 'disabled' }}"><a
                                     class="{{ isset($active) && $active == 'tab-servico' ? 'active' : '' }}"
                                     href="#tab-servico">2. Serviços</a></li>
-                        <li class="tab col s3 {{ isset($active) && $active == 'tab-produto' ? '' : 'disabled' }}"><a
+                        <li class="tab col s3  {{ isset($comanda) ? '' : 'disabled' }}"><a
                                     class="{{ isset($active) && $active == 'tab-produto' ? 'active' : '' }}"
                                     href="#tab-produto">3. Produtos</a></li>
-                        <li class="tab col s3 {{ isset($active) && $active == 'tab-pagamento' ? '' : 'disabled' }}"><a
+                        <li class="tab col s3 {{ isset($comanda) ? '' : 'disabled' }}"><a
                                     class="{{ isset($active) && $active == 'tab-pagamento' ? 'active' : '' }}"
                                     href="#tab-pagamento">4. Pagamento</a></li>
                     </ul>

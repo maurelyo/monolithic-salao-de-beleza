@@ -2,12 +2,9 @@
     <form id="comanda-servico-create" class="col s12" method="POST"
           action="{{ route('comanda_servico.store', $comanda) }}">
         @csrf
-        <div class="input-field col s2 m1 m-t-lg center-align">
-            <i class="material-icons prefix">category</i>
-        </div>
-        <div class="input-field col s10 m4">
+        <div class="input-field col s10 m5">
             <select class="js-states browser-default" tabindex="-1"
-                    id="id_servico" name="id_servico">
+                    id="id_servico" name="id_servico" style="width: 100% !important">
                 <option value="">Selecione</option>
                 @foreach($servicos as $servico)
                     <option value="{{ $servico->id_servico }}">{{ $servico->no_servico }}</option>
@@ -19,9 +16,9 @@
                                                     </span>
             @endif
         </div>
-        <div class="input-field col s12 m4">
+        <div class="input-field col s12 m5">
             <select class="js-states browser-default" tabindex="-1"
-                    id="id_profissional" name="id_profissional">
+                    id="id_profissional" name="id_profissional" style="width: 100% !important">
                 <option value="">Selecione</option>
                 @forelse($profissionals as $profissional)
                     <option value="{{ $profissional->id_profissional }}">{{ $profissional->user->name }}</option>
@@ -47,11 +44,13 @@
                 </span>
             @endif
         </div>
-        <div class="input-field col s12 m2">
-            <button type="submit"
-                    class="waves-effect waves-light btn green lighten-1">
-                Adicionar
+        <div class="input-field col s12 m1 right-align">
+            @if (Route::has('comanda_servico.store'))
+            <button type="submit" class="waves-effect waves-light btn-floating green lighten-1 tooltipped"
+                    data-position="bottom" data-tooltip="Adicionar">
+                <i class="material-icons">add</i>
             </button>
+            @endif
         </div>
     </form>
 </div>

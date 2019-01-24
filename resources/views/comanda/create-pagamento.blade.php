@@ -2,10 +2,7 @@
     <form id="comanda-pagamento-create" class="col s12" method="POST"
           action="{{ route('comanda_pagamento.store', $comanda) }}">
         @csrf
-        <div class="input-field col s2 m2 m-t-lg center-align">
-            <i class="material-icons prefix">attach_money</i>
-        </div>
-        <div class="input-field col s10 m4">
+        <div class="input-field col s12 m7">
             <select id="id_tipo_pagamento" name="id_tipo_pagamento">
                 <option value="">Forma de pagamento</option>
                 @foreach($tipoPagamentos as $tipoPagamento)
@@ -30,11 +27,13 @@
                 </span>
             @endif
         </div>
-        <div class="input-field col s12 m2">
-            <button type="submit"
-                    class="waves-effect waves-light btn green lighten-1">
-                Adicionar
-            </button>
+        <div class="input-field col s6 m1 right-align">
+            @if (Route::has('comanda_pagamento.store'))
+                <button type="submit" class="waves-effect waves-light btn-floating green lighten-1 tooltipped"
+                        data-position="bottom" data-tooltip="Adicionar">
+                    <i class="material-icons">add</i>
+                </button>
+            @endif
         </div>
     </form>
 </div>

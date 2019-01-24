@@ -2,12 +2,9 @@
     <form id="comanda-produto-create" class="col s12" method="POST"
           action="{{ route('comanda_produto.store', $comanda) }}">
         @csrf
-        <div class="input-field col s2 m1 m-t-lg center-align">
-            <i class="material-icons prefix">local_mall</i>
-        </div>
-        <div class="input-field col s10 m8">
+        <div class="input-field col s12 m10">
             <select class="js-states browser-default" tabindex="-1"
-                    id="id_produto" name="id_produto">
+                    id="id_produto" name="id_produto" style="width: 100% !important">
                 <option value="">Selecione</option>
                 @foreach($produtos as $produto)
                     <option value="{{ $produto->id_produto }}">{{ $produto->no_produto }}</option>
@@ -19,7 +16,7 @@
                 </span>
             @endif
         </div>
-        <div class="input-field col s12 m1">
+        <div class="input-field col s6 m1">
             <label for="nu_quantidade">Quantidade</label>
             <input id="nu_quantidade" type="number" data-length="20" maxlength="20"
                    class="validate form-control{{ $errors->has('nu_quantidade') ? ' is-invalid' : '' }}"
@@ -31,11 +28,13 @@
                 </span>
             @endif
         </div>
-        <div class="input-field col s12 m2">
-            <button type="submit"
-                    class="waves-effect waves-light btn green lighten-1">
-                Adicionar
-            </button>
+        <div class="input-field col s6 m1 right-align">
+            @if (Route::has('comanda_produto.store'))
+                <button type="submit" class="waves-effect waves-light btn-floating green lighten-1 tooltipped"
+                        data-position="bottom" data-tooltip="Adicionar">
+                    <i class="material-icons">add</i>
+                </button>
+            @endif
         </div>
     </form>
 </div>
