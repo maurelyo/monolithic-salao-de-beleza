@@ -81,12 +81,16 @@
                         <div class="card-content">
                             <div class="card-options">
                                 <ul>
-                                    <li class="red-text"><span class="badge lighten-1 {{ $total > 0 ? 'red' : 'green' }}"> {{ $total > 0 ? 'receber' : 'pago' }}</span></li>
+                                    <li class="red-text">
+                                        <span class="badge lighten-1 {{ ($booPagametoComCartao && $totalOpcao > 0) || (!$booPagametoComCartao && $total > 0) ? 'red' : 'green' }}">
+                                             {{ ($booPagametoComCartao && $totalOpcao > 0) || (!$booPagametoComCartao && $total > 0) ? 'receber' : 'pago' }}
+                                        </span>
+                                    </li>
                                 </ul>
                             </div>
                             <span class="card-title">Faltam</span>
-                            <span class="stats-counter">R$<span class="counter">{{ $total }}</span></span>
-                            <div class="col s12"><small>&nbsp;</small></div>
+                            <span class="stats-counter">R$<span class="counter">{{ $total }}</span><small>dinheiro</small></span>
+                            <div class="col s12 center-align"><span>R${{ number_format($totalOpcao, 2, ',', '.') }} cartão</span></div>
                         </div>
                     </div>
                 </div>

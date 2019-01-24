@@ -71,6 +71,13 @@
                 </tr>
             @endforelse
             </tbody>
+            <tfoot>
+            <tr class="grey lighten-4">
+                <td class="right-align"><strong>Total pago</strong></td>
+                <td class="right-align"><strong>{{ number_format($totalPago, 2, ',', '.') }}</strong></td>
+                <td>&nbsp;</td>
+            </tr>
+            </tfoot>
         </table>
     </div>
 </div>

@@ -167,19 +167,22 @@ class ComandaController extends Controller
         $comandaProdutos = $this->listarComandaProduto($comanda);
         $comandaPagamentos = $this->listarComandaPagamento($comanda);
         $comandaResumo = $comandaServicos->merge($comandaProdutos);
-        $subtotal = $subtotalCartao = $totalCartao = $valorPago = 0;
+        $subtotal = $subtotalCartao = $valorPago = 0;
         foreach ($comandaResumo as $key => $item) {
             $valorItem = $item->nu_quantidade * $item->vl_venda;
             $comandaResumo[$key]->nu_total = $valorItem;
             $subtotal += $valorItem;
             $subtotalCartao += $item->nu_quantidade * $item->vl_venda_cartao;
         }
-        $booPagametoComCartao = false;
+        $arrPagamentoComCartao = array();
+        $arrPagamentoComDinheiro = array();
         foreach ($comandaPagamentos as $key => $item) {
             if ($item->id_tipo_pagamento === TipoPagamento::ID_CARTAO_DEBITO ||
                 $item->id_tipo_pagamento === TipoPagamento::ID_CARTAO_CREDITO
             ) {
-                $booPagametoComCartao = true;
+                $arrPagamentoComCartao[] = $item->vl_pagamento;
+            } else {
+                $arrPagamentoComDinheiro[] = $item->vl_pagamento;
             }
             $valorPago += $item->vl_pagamento;
         }
@@ -195,11 +198,30 @@ class ComandaController extends Controller
             'comandaProdutos' => $comandaProdutos,
             'comandaPagamentos' => $comandaPagamentos,
             'comandaResumo' => $comandaResumo,
-            'subtotal' => $booPagametoComCartao ? $subtotalCartao : $subtotal,
-            'subtotalOpcao' => $booPagametoComCartao ? $subtotal : $subtotalCartao,
-            'total' => $booPagametoComCartao ? $subtotalCartao - $valorPago : $subtotal - $valorPago,
-            'booPagametoComCartao' => $booPagametoComCartao,
+            'subtotal' => $subtotal,
+            'subtotalOpcao' => $subtotalCartao,
+            'total' => ($subtotal - $valorPago) >= 0 ? $subtotal - $valorPago : 0,
+            'totalOpcao' => $this->calcularTaxaCartao($subtotal, $subtotalCartao, $arrPagamentoComDinheiro, $arrPagamentoComCartao),
+            'booPagametoComCartao' => sizeof($arrPagamentoComCartao) > 0,
+            'totalPago' => $valorPago,
         ], $this->getSelectCliente()));
+    }
+
+    /**
+     * @param $subtotal
+     * @param $subtotalCartao
+     * @param $arrPagamentoComDinheiro
+     * @param $arrPagamentoComCartao
+     * @return float|int
+     */
+    private function calcularTaxaCartao($subtotal, $subtotalCartao, $arrPagamentoComDinheiro, $arrPagamentoComCartao)
+    {
+        $valorPagoCartao = array_sum($arrPagamentoComCartao);
+        $valorPagoDinheiro = array_sum($arrPagamentoComDinheiro);
+        $taxa = $subtotalCartao - $subtotal;
+        $percentualRestante = 100 - (($valorPagoDinheiro * 100)/$subtotal);
+        $valorTaxaCartao = (($percentualRestante/100) * $taxa) + ($subtotal - $valorPagoDinheiro) - $valorPagoCartao;
+        return $valorTaxaCartao < 0 ? 0 : $valorTaxaCartao;
     }
 
     /**
