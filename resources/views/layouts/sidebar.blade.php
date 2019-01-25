@@ -14,12 +14,11 @@
             </div>
         </div>
         <ul class="sidebar-menu collapsible collapsible-accordion" data-collapsible="accordion">
+            @if (Route::has('caixa.create'))
             <li class="no-padding active">
-                <a class="waves-effect waves-grey active"
-                   href="{{ route('home') }}">
-                    <i class="material-icons">home</i>Página inicial
-                </a>
+                    <a href="{{ route('caixa.create') }}"><i class="material-icons">home</i>Página inicial</a>
             </li>
+            @endif
             <li><div class="divider"></div></li>
             {{--<li class="no-padding">--}}
                 {{--<a class="collapsible-header waves-effect waves-grey"--}}

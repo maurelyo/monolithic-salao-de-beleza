@@ -73,3 +73,10 @@ Route::get('/comanda/{comanda}/produto/{comandaProduto}', 'ComandaProdutoControl
 
 Route::post('/comanda/{comanda}/pagamento', 'ComandaPagamentoController@store')->name('comanda_pagamento.store');
 Route::get('/comanda/{comanda}/pagamento/{comandaPagamento}', 'ComandaPagamentoController@destroy')->name('comanda_pagamento.destroy');
+
+//Retirada Resource
+Route::get('/retirada', 'RetiradaController@index')->name('retirada.index');
+Route::get('/retirada/cadastrar', 'RetiradaController@create')->name('retirada.create');
+Route::post('/retirada/cadastrar', 'RetiradaController@store')->name('retirada.store');
+Route::get('/retirada/{retirada}', 'RetiradaController@destroy')->name('retirada.destroy');
+Route::get('/retirada/{retirada}/editar', 'RetiradaController@edit')->name('retirada.edit');

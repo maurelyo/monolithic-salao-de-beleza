@@ -2,7 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Caixa;
+use App\Caixa as CaixaEntity;
+use App\Traits\Caixa;
 use App\Utils\Utils;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -17,6 +18,8 @@ use stdClass;
  */
 class CaixaController extends Controller
 {
+    use Caixa;
+
     /**
      * Create a new controller instance.
      *
@@ -47,7 +50,7 @@ class CaixaController extends Controller
      */
     public function index()
     {
-        $caixas = Caixa::where('in_ativo', true)->whereNotNull('dt_fechamento')->orderBy('dt_fechamento', 'DESC')->get();
+        $caixas = CaixaEntity::where('in_ativo', true)->whereNotNull('dt_fechamento')->orderBy('dt_fechamento', 'DESC')->get();
         return view('caixa.index', [
             'caixas' => $caixas,
         ]);
@@ -60,7 +63,11 @@ class CaixaController extends Controller
      */
     public function create()
     {
-        return view('caixa.create');
+        if ($this->isCaixaAberto()) {
+            return redirect()->route('caixa.show', $this->getIdCaixaAberto());
+        } else {
+            return view('caixa.create');
+        }
     }
 
     /**
@@ -72,7 +79,7 @@ class CaixaController extends Controller
     public function store(Request $request)
     {
         $this->validator($request->all())->validate();
-        $caixa = Caixa::create([
+        $caixa = CaixaEntity::create([
             'vl_inicial' => Utils::replaceVirgulaPonto($request->vl_inicial),
             'ds_observacao' => $request->ds_observacao,
             'id_usuario' => Auth::user()->getAuthIdentifier(),
@@ -83,10 +90,10 @@ class CaixaController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\Caixa $caixa
+     * @param  CaixaEntity $caixa
      * @return \Illuminate\Http\Response
      */
-    public function show(Caixa $caixa)
+    public function show(CaixaEntity $caixa)
     {
         $entradas = $this->listarEntrada($caixa);
         $saidas = $this->listarRetirada($caixa);
@@ -110,7 +117,7 @@ class CaixaController extends Controller
      * @param $caixa
      * @return mixed
      */
-    private function getSaldo(Caixa $caixa, $totalPagamento = null)
+    private function getSaldo(CaixaEntity $caixa, $totalPagamento = null)
     {
         $totalPagamento = $totalPagamento ?? $this->getTotalPagamento($caixa);
         $saldoSaida = $saldoSaida ?? $this->getSaldoSaida($caixa);
@@ -118,11 +125,11 @@ class CaixaController extends Controller
     }
 
     /**
-     * @param Caixa $caixa
+     * @param CaixaEntity $caixa
      * @param null $saidas
      * @return int
      */
-    private function getSaldoSaida(Caixa $caixa, $saidas = null)
+    private function getSaldoSaida(CaixaEntity $caixa, $saidas = null)
     {
         $saidas = $saidas ?? $this->listarRetirada($caixa);
         $saldoSaida = 0;
@@ -134,10 +141,10 @@ class CaixaController extends Controller
 
 
     /**
-     * @param Caixa $caixa
+     * @param CaixaEntity $caixa
      * @return null|stdClass
      */
-    private function getTotalPagamento(Caixa $caixa): ?stdClass
+    private function getTotalPagamento(CaixaEntity $caixa): ?stdClass
     {
         $comandasPagamentoSubQuery = DB::table('tb_comanda_pagamento')
             ->select('id_comanda', DB::raw('SUM(vl_pagamento) as vl_pagamento'))
@@ -155,10 +162,10 @@ class CaixaController extends Controller
     }
 
     /**
-     * @param Caixa $caixa
+     * @param CaixaEntity $caixa
      * @return Collection
      */
-    private function listarRetirada(Caixa $caixa): Collection
+    private function listarRetirada(CaixaEntity $caixa): Collection
     {
         return DB::table('tb_retirada')
             ->select(
@@ -177,10 +184,10 @@ class CaixaController extends Controller
     }
 
     /**
-     * @param Caixa $caixa
+     * @param CaixaEntity $caixa
      * @return Collection
      */
-    private function listarEntrada(Caixa $caixa): Collection
+    private function listarEntrada(CaixaEntity $caixa): Collection
     {
         return DB::table('tb_comanda_pagamento')
             ->select(
@@ -200,10 +207,10 @@ class CaixaController extends Controller
     }
 
     /**
-     * @param Caixa $caixa
+     * @param CaixaEntity $caixa
      * @return null|stdClass
      */
-    private function getTotalServicoCaixa(Caixa $caixa): stdClass
+    private function getTotalServicoCaixa(CaixaEntity $caixa): stdClass
     {
         return DB::table('tb_comanda_servico')
             ->select(
@@ -215,10 +222,10 @@ class CaixaController extends Controller
     }
 
     /**
-     * @param Caixa $caixa
+     * @param CaixaEntity $caixa
      * @return null|stdClass
      */
-    private function getTotalProdutoCaixa(Caixa $caixa): stdClass
+    private function getTotalProdutoCaixa(CaixaEntity $caixa): stdClass
     {
         return DB::table('tb_comanda_produto')
             ->select(
@@ -230,10 +237,10 @@ class CaixaController extends Controller
     }
 
     /**
-     * @param Caixa $caixa
+     * @param CaixaEntity $caixa
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function update(Caixa $caixa)
+    public function update(CaixaEntity $caixa)
     {
         $caixa->vl_final = $this->getSaldo($caixa);
         $caixa->dt_fechamento = new \DateTime();

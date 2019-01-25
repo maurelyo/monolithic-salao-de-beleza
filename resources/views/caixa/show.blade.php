@@ -115,31 +115,34 @@
                 <i class="large material-icons">menu</i>
             </a>
             <ul>
+                @if (Route::has('caixa.update'))
                 <li>
-                    @if (Route::has('caixa.update'))
-                        <a class="btn-floating red tooltipped"
-                           onclick="event.preventDefault(); document.getElementById('fechar-caixa-form').submit();"
-                           href="{{ route('caixa.update', $caixa) }}">
-                            <i class="large material-icons">archive</i>
-                        </a>
-                    @endif
+                    <a class="btn-floating red tooltipped"
+                       data-position="left" data-tooltip="Fechar caixa"
+                       onclick="event.preventDefault(); document.getElementById('fechar-caixa-form').submit();"
+                       href="{{ route('caixa.update', $caixa) }}">
+                        <i class="large material-icons">archive</i>
+                    </a>
+                </li>
+                @endif
+                @if (Route::has('retirada.create'))
                 <li>
-                    @if (Route::has('caixa.update'))
-                        <a class="btn-floating yellow darken-1 tooltipped"
-                           data-position="left" data-tooltip="Nova retirada"
-                           href="{{ route('caixa.update', $caixa) }}">
-                            <i class="large material-icons">input</i>
-                        </a>
-                    @endif
+                    <a class="btn-floating yellow darken-1 tooltipped"
+                       data-position="left" data-tooltip="Nova retirada"
+                       href="{{ route('retirada.create') }}">
+                        <i class="large material-icons">input</i>
+                    </a>
+                </li>
+                @endif
+                @if (Route::has('comanda.create'))
                 <li>
-
-                    @if (Route::has('comanda.create'))
-                        <a class="btn-floating green tooltipped"
-                           data-position="left" data-tooltip="Nova comanda"
-                           href="{{ route('comanda.create') }}">
-                            <i class="large material-icons">add_shopping_cart</i>
-                        </a>
-                    @endif
+                    <a class="btn-floating green tooltipped"
+                       data-position="left" data-tooltip="Nova comanda"
+                       href="{{ route('comanda.create') }}">
+                        <i class="large material-icons">add_shopping_cart</i>
+                    </a>
+                </li>
+                @endif
             </ul>
         </div>
         <form id="fechar-caixa-form" action="{{ route('caixa.update', $caixa) }}" method="POST" style="display: none;">
