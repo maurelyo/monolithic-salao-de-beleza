@@ -59,7 +59,7 @@
                                     <th>ID</th>
                                     <th>Forma de pagamento</th>
                                     <th>Cliente</th>
-                                    <th>Horário</th>
+                                    <th class="center-align">Horário</th>
                                     <th class="right-align">Valor (R$)</th>
                                 </tr>
                                 </thead>
@@ -69,7 +69,7 @@
                                         <td>#{{ strtoupper(substr($entrada->id_comanda_pagamento, 1, 5)) }}</td>
                                         <td>{{ $entrada->no_tipo_pagamento }}</td>
                                         <td>{{ $entrada->no_cliente }}</td>
-                                        <td>{{ date('d M, H:i', strtotime($entrada->created_at)) }}</td>
+                                        <td class="center-align">{{ date('d M, H:i', strtotime($entrada->created_at)) }}</td>
                                         <td class="right-align blue-text text-darken-4">{{ number_format($entrada->vl_pagamento, 2, ',', '.') }}</td>
                                     </tr>
                                 @empty
@@ -87,9 +87,9 @@
                             <table class="responsive-table bordered highlight">
                                 <thead>
                                 <tr>
-                                    <th>Categoria</th>
+                                    <th>Motivo</th>
                                     <th>Justificativa</th>
-                                    <th>Horário</th>
+                                    <th class="center-align">Horário</th>
                                     <th class="right-align">Valor (R$)</th>
                                 </tr>
                                 </thead>
@@ -97,8 +97,8 @@
                                 @forelse ($saidas as $saida)
                                     <tr>
                                         <td>{{ $saida->no_tipo_retirada }}</td>
-                                        <td>{{ $saida->name }}</td>
-                                        <td>{{ date('d M, H:i', strtotime($saida->created_at)) }}</td>
+                                        <td>{{ $saida->ds_observacao }}</td>
+                                        <td class="center-align">{{ date('d M, H:i', strtotime($saida->created_at)) }}</td>
                                         <td class="right-align red-text text-darken-4">{{ number_format($saida->vl_total, 2, ',', '.') }}</td>
                                     </tr>
                                 @empty

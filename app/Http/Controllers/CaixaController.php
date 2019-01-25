@@ -171,7 +171,14 @@ class CaixaController extends Controller
             ->select(
                 'tb_retirada.id_retirada'
                 , 'tb_tipo_retirada.no_tipo_retirada'
-                , 'users.name'
+                , DB::raw('
+                    CASE WHEN 
+                    tb_retirada.id_profissional IS NULL THEN
+                        tb_retirada.ds_observacao
+                    ELSE
+                        CONCAT (\'(\', users.name, \') \', tb_retirada.ds_observacao)
+                    END as ds_observacao
+                ')
                 , 'tb_retirada.created_at'
                 , 'tb_retirada.vl_total'
             )

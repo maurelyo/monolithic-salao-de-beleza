@@ -37,7 +37,7 @@ class RetiradaController extends Controller
             'id_tipo_retirada' => ['required', 'uuid'],
             'id_profissional' => ['nullable', 'uuid'],
             'vl_total' => ['required', 'string'],
-            'ds_observacao' => ['required', 'string', 'max:1000'],
+            'ds_observacao' => ['required', 'string', 'min:1', 'max:1000'],
         ]);
     }
     /**
