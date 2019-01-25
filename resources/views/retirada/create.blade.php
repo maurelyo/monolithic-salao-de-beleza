@@ -24,12 +24,32 @@
                                   action="{{ route('retirada.store') }}">
                                 @csrf
                                 <div class="row">
+                                    <div class="input-field col s12">
+                                        <select class="js-states browser-default" tabindex="-1"
+                                                id="id_profissional" name="id_profissional" style="width: 100% !important;">
+                                            <option value="">Selecionar</option>
+                                            @foreach($profissionals as $profissional)
+                                                @if($profissional->id_profissional == old('id_profissional') )
+                                                    <option value="{{ $profissional->id_profissional }}" selected="selected">{{ $profissional->user->name }}</option>
+                                                @else
+                                                    <option value="{{ $profissional->id_profissional }}">{{ $profissional->user->name }}</option>
+                                                @endif
+                                            @endforeach
+                                        </select>
+                                        @if ($errors->has('id_profissional'))
+                                            <span class="invalid-feedback" role="alert">
+                                            <strong>{{ $errors->first('id_profissional') }}</strong>
+                                        </span>
+                                        @endif
+                                    </div>
+                                </div>
+                                <div class="row">
                                     <div class="input-field col s12 m8">
                                         <i class="material-icons prefix">description</i>
+                                        {{--<label for="id_tipo_retirada">Valor</label>--}}
                                         <select id="id_tipo_retirada" name="id_tipo_retirada"
                                                 class="form-control{{ $errors->has('id_tipo_retirada') ? ' is-invalid' : '' }}">
-                                            <option value="">Selecionar motivo</option>
-
+                                            <option value="" disabled selected>Selecione o motivo</option>
                                             @foreach($tipoRetiradas as $tipoRetirada)
 
                                                 @if($tipoRetirada->id_tipo_retirada == old('id_tipo_retirada') )
@@ -54,26 +74,6 @@
                                         @if ($errors->has('vl_total'))
                                             <span class="invalid-feedback" role="alert">
                                             <strong>{{ $errors->first('vl_total') }}</strong>
-                                        </span>
-                                        @endif
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="input-field col s12">
-                                        <select class="js-states browser-default" tabindex="-1"
-                                                id="id_profissional" name="id_profissional" style="width: 100% !important">
-                                            <option value="">Selecionar</option>
-                                            @foreach($profissionals as $profissional)
-                                                @if($profissional->id_profissional == old('id_profissional') )
-                                                    <option value="{{ $profissional->id_profissional }}" selected="selected">{{ $profissional->user->name }}</option>
-                                                @else
-                                                    <option value="{{ $profissional->id_profissional }}">{{ $profissional->user->name }}</option>
-                                                @endif
-                                            @endforeach
-                                        </select>
-                                        @if ($errors->has('id_profissional'))
-                                            <span class="invalid-feedback" role="alert">
-                                            <strong>{{ $errors->first('id_profissional') }}</strong>
                                         </span>
                                         @endif
                                     </div>

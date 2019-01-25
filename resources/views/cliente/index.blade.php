@@ -2,6 +2,7 @@
 
 @section('content')
     <main class="mn-inner">
+        <script src="{{ asset('js/custom/cliente.index.js') }}" defer></script>
         <div class="row">
             <div class="col s12">
                 <div class="page-title">Clientes</div>
@@ -27,7 +28,9 @@
                                     <td></td>
                                     <td>{{ $cliente->no_cliente }}</td>
                                     <td>{{ date('d/m/Y', strtotime($cliente->dt_nascimento))}}</td>
-                                    <td>{{ $cliente->no_email}}</td>
+                                    <td>
+                                        @if($cliente->no_email){{$cliente->no_email}}@else<i>Não informado</i>@endif
+                                    </td>
                                     <td>{{ $cliente->nu_telefone}}</td>
                                     <td>{{ date('d/m/Y', strtotime($cliente->created_at))}}</td>
                                     <td>
@@ -37,8 +40,8 @@
                                             {{--<i class="material-icons grey-text">edit</i>--}}
                                         {{--</a>--}}
                                         @if (Route::has('cliente.destroy'))
-                                            <a href="{{ route('cliente.destroy', $cliente) }}"
-                                               class="waves-effect waves-red btn-flat btn-floating tooltipped"
+                                            <a data-url="{{ route("cliente.destroy", $cliente->id_cliente) }}"
+                                               class="modal-confirmacao waves-effect waves-red btn-flat btn-floating tooltipped"
                                                data-position="bottom" data-tooltip="Excluir">
                                                 <i class="material-icons grey-text">delete_outline</i>
                                             </a>

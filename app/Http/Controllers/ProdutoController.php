@@ -85,18 +85,20 @@ class ProdutoController extends Controller
             'nu_desconto_promocional' => $request->nu_desconto_promocional,
             'ds_observacao' => $request->ds_observacao,
         ]);
+        $request->session()->flash('message', ['text' => 'Cadastro realizado com sucesso!', 'class' => 'green']);
         return redirect()->route('produto.index');
     }
 
     /**
      * Remove the specified resource from storage.
-     *
      * @param Produto $produto
-     * @return \Illuminate\Contracts\Support\Renderable
+     * @param Request $request
+     * @return \Illuminate\Http\RedirectResponse
      */
-    public function destroy(Produto $produto)
+    public function destroy(Produto $produto, Request $request)
     {
         Produto::where('id_produto', $produto->id_produto)->update(['in_ativo' => false]);
+        $request->session()->flash('message', ['text' => 'Cadastro excluído com sucesso!', 'class' => 'green']);
         return redirect()->route('produto.index');
     }
 }

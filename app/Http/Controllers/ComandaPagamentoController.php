@@ -51,6 +51,7 @@ class ComandaPagamentoController extends Controller
             'vl_pagamento' => Utils::replaceVirgulaPonto($request->vl_pagamento),
             'id_usuario' => Auth::user()->getAuthIdentifier(),
         ]);
+        $request->session()->flash('message', ['text' => 'Pagamento adicionado com sucesso!', 'class' => 'green']);
         return redirect()->route('comanda.edit', [$comanda, 'tab_active' => 'tab-pagamento']);
     }
 
@@ -60,11 +61,13 @@ class ComandaPagamentoController extends Controller
      *
      * @param Comanda $comanda
      * @param ComandaPagamento $comandaPagamento
+     * @param Request $request
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function destroy(Comanda $comanda, ComandaPagamento $comandaPagamento)
+    public function destroy(Comanda $comanda, ComandaPagamento $comandaPagamento, Request $request)
     {
         ComandaPagamento::where('id_comanda_pagamento', $comandaPagamento->id_comanda_pagamento)->delete();
+        $request->session()->flash('message', ['text' => 'Pagamento removido com sucesso!', 'class' => 'green']);
         return redirect()->route('comanda.edit', [$comanda, 'tab_active' => 'tab-pagamento']);
     }
 }

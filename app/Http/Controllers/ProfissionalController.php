@@ -91,18 +91,20 @@ class ProfissionalController extends Controller
             'dt_nascimento' =>  \DateTime::createFromFormat('d/m/Y', $request->dt_nascimento),
             'nu_telefone' => $request->nu_telefone,
         ]);
+        $request->session()->flash('message', ['text' => 'Cadastro realizado com sucesso!', 'class' => 'green']);
         return redirect()->route('profissional.index');
     }
 
     /**
      * Remove the specified resource from storage.
-     *
-     * @param  \App\Profissional  $profissional
-     * @return \Illuminate\Http\Response
+     * @param Profissional $profissional
+     * @param Request $request
+     * @return \Illuminate\Http\RedirectResponse
      */
-    public function destroy(Profissional $profissional)
+    public function destroy(Profissional $profissional, Request $request)
     {
         Profissional::where('id_profissional', $profissional->id_profissional)->update(['in_ativo' => false]);
+        $request->session()->flash('message', ['text' => 'Cadastro excluído com sucesso!', 'class' => 'green']);
         return redirect()->route('profissional.index');
     }
 }

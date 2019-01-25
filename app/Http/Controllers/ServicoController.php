@@ -85,18 +85,20 @@ class ServicoController extends Controller
             'nu_comissao_percentual' => $request->nu_comissao_percentual,
             'ds_observacao' => $request->ds_observacao,
         ]);
+        $request->session()->flash('message', ['text' => 'Cadastro realizado com sucesso!', 'class' => 'green']);
         return redirect()->route('servico.index');
     }
 
     /**
      * Remove the specified resource from storage.
-     *
      * @param Servico $servico
-     * @return \Illuminate\Contracts\Support\Renderable
+     * @param Request $request
+     * @return \Illuminate\Http\RedirectResponse
      */
-    public function destroy(Servico $servico)
+    public function destroy(Servico $servico, Request $request)
     {
         Servico::where('id_servico', $servico->id_servico)->update(['in_ativo' => false]);
+        $request->session()->flash('message', ['text' => 'Cadastro excluído com sucesso!', 'class' => 'green']);
         return redirect()->route('servico.index');
     }
 }

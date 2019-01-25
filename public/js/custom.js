@@ -8,7 +8,7 @@ $(document).ready(function () {
         radixPoint: ',',
         prefix: 'R$ '
     });
-    if (message) {
-        alert(message);
+    if (message && message.text && message.class) {
+        Materialize.toast(message.text, 5000, message.class);
     }
 });

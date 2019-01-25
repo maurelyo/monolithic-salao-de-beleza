@@ -84,6 +84,7 @@ class CaixaController extends Controller
             'ds_observacao' => $request->ds_observacao,
             'id_usuario' => Auth::user()->getAuthIdentifier(),
         ]);
+        $request->session()->flash('message', ['text' => 'Cadastro realizado com sucesso!', 'class' => 'green']);
         return redirect()->route('caixa.show', $caixa);
     }
 
@@ -245,13 +246,15 @@ class CaixaController extends Controller
 
     /**
      * @param CaixaEntity $caixa
+     * @param Request $request
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function update(CaixaEntity $caixa)
+    public function update(CaixaEntity $caixa, Request $request)
     {
         $caixa->vl_final = $this->getSaldo($caixa);
         $caixa->dt_fechamento = new \DateTime();
         $caixa->save();
+        $request->session()->flash('message', ['text' => 'Caixa fechado com sucesso!', 'class' => 'green']);
         return redirect()->route('caixa.index');
     }
 }

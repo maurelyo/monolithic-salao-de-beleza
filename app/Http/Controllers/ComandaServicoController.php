@@ -57,20 +57,22 @@ class ComandaServicoController extends Controller
             'nu_quantidade' => $request->nu_quantidade,
             'id_usuario' => Auth::user()->getAuthIdentifier(),
         ]);
+        $request->session()->flash('message', ['text' => 'Serviço adicionado com sucesso!', 'class' => 'green']);
         return redirect()->route('comanda.edit', [$comanda, 'tab_active' => 'tab-servico']);
     }
 
 
     /**
      * Remove the specified resource from storage.
-     *
      * @param Comanda $comanda
      * @param ComandaServico $comandaServico
+     * @param Request $request
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function destroy(Comanda $comanda, ComandaServico $comandaServico)
+    public function destroy(Comanda $comanda, ComandaServico $comandaServico, Request $request)
     {
         ComandaServico::where('id_comanda_servico', $comandaServico->id_comanda_servico)->delete();
+        $request->session()->flash('message', ['text' => 'Serviço removido com sucesso!', 'class' => 'green']);
         return redirect()->route('comanda.edit', [$comanda, 'tab_active' => 'tab-servico']);
     }
 }

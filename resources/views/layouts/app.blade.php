@@ -15,7 +15,8 @@
     <script src="{{ asset('plugins/material-preloader/js/materialPreloader.min.js') }}" defer></script>
     <script src="{{ asset('plugins/jquery-blockui/jquery.blockui.js') }}" defer></script>
     <script src="{{ asset('plugins/jquery-inputmask/jquery.inputmask.bundle.js') }}" defer></script>
-    <script src="{{ asset('js/custom.js') }}" defer></script>
+    <script src="{{ asset('plugins/google-code-prettify/prettify.js') }}" defer></script>
+    <script src="{{ asset('plugins/sweetalert/sweetalert.min.js') }}" defer></script>
 
     <!-- Theme Scripts-->
     <script src="{{ asset('js/alpha.min.js') }}" defer></script>
@@ -31,6 +32,8 @@
     <link href="{{ asset('plugins/material-preloader/css/materialPreloader.min.css') }}" rel="stylesheet">
     <link href="{{ asset('plugins/datatables/css/jquery.dataTables.min.css') }}" rel="stylesheet">
     <link href="{{ asset('plugins/select2/css/select2.css') }}" rel="stylesheet">
+    <link href="{{ asset('plugins/google-code-prettify/prettify.css') }}" rel="stylesheet">
+    <link href="{{ asset('plugins/sweetalert/sweetalert.css') }}" rel="stylesheet">
 
     <!-- Theme Styles-->
     <link href="{{ asset('css/alpha.min.css') }}" rel="stylesheet">
@@ -197,6 +200,13 @@
     <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
         @csrf
     </form>
+    <script type="text/javascript" defer>
+        var message = null;
+        @if(session()->has('message'))
+            message = @json(session()->get('message'));
+        @endif
+    </script>
+    <script src="{{ asset('js/custom.js') }}" defer></script>
 </div>
 @endauth
 @guest

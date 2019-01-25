@@ -56,20 +56,22 @@ class ComandaProdutoController extends Controller
             'nu_quantidade' => $request->nu_quantidade,
             'id_usuario' => Auth::user()->getAuthIdentifier(),
         ]);
+        $request->session()->flash('message', ['text' => 'Produto adicionado com sucesso!', 'class' => 'green']);
         return redirect()->route('comanda.edit', [$comanda, 'tab_active' => 'tab-produto']);
     }
 
 
     /**
      * Remove the specified resource from storage.
-     *
      * @param Comanda $comanda
      * @param ComandaProduto $comandaProduto
+     * @param Request $request
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function destroy(Comanda $comanda, ComandaProduto $comandaProduto)
+    public function destroy(Comanda $comanda, ComandaProduto $comandaProduto, Request $request)
     {
         ComandaProduto::where('id_comanda_produto', $comandaProduto->id_comanda_produto)->delete();
+        $request->session()->flash('message', ['text' => 'Produto removido com sucesso!', 'class' => 'green']);
         return redirect()->route('comanda.edit', [$comanda, 'tab_active' => 'tab-produto']);
     }
 }

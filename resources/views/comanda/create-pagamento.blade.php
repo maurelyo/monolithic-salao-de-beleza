@@ -4,7 +4,7 @@
         @csrf
         <div class="input-field col s12 m7">
             <select id="id_tipo_pagamento" name="id_tipo_pagamento">
-                <option value="">Forma de pagamento</option>
+                <option value="" disabled selected>Selecione a forma de pagamento</option>
                 @foreach($tipoPagamentos as $tipoPagamento)
                     <option value="{{ $tipoPagamento->id_tipo_pagamento }}">{{ $tipoPagamento->no_tipo_pagamento }}</option>
                 @endforeach

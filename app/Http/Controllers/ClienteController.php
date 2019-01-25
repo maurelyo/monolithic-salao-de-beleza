@@ -39,7 +39,7 @@ class ClienteController extends Controller
     {
         return Validator::make($data, [
             'no_cliente' => ['required', 'string', 'max:255', 'unique:tb_cliente'],
-            'dt_nascimento' => ['required', 'date'],
+            'dt_nascimento' => ['required', 'string', 'min:10', 'max:10'],
             'no_email' => ['email', 'min:5', 'max:150', 'nullable', 'unique:tb_cliente'],
             'nu_telefone' => ['required', 'string', 'min:15', 'max:15']
         ]);
@@ -78,13 +78,14 @@ class ClienteController extends Controller
 
     /**
      * Remove the specified resource from storage.
-     *
      * @param Cliente $cliente
-     * @return \Illuminate\Contracts\Support\Renderable
+     * @param Request $request
+     * @return \Illuminate\Http\RedirectResponse
      */
-    public function destroy(Cliente $cliente)
+    public function destroy(Cliente $cliente, Request $request)
     {
         Cliente::where('id_cliente', $cliente->id_cliente)->update(['in_ativo' => false]);
+        $request->session()->flash('message', ['text' => 'Cadastro excluído com sucesso!', 'class' => 'green']);
         return redirect()->route('cliente.index');
     }
 
@@ -97,7 +98,7 @@ class ClienteController extends Controller
     {
         $this->validator($request->all())->validate();
         $this->businessValidator->dtNascimentoIsValid($request->dt_nascimento);
-        $request->session()->flash('message', 'Cliente cadastrado com sucesso!');
+        $request->session()->flash('message', ['text' => 'Cadastro realizado com sucesso!', 'class' => 'green']);
         return Cliente::create([
             'no_cliente' => $request->no_cliente,
             'dt_nascimento' => \DateTime::createFromFormat('d/m/Y', $request->dt_nascimento),

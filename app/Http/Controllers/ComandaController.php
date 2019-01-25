@@ -115,14 +115,15 @@ class ComandaController extends Controller
 
     /**
      * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
+     * @param Request $request
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\Http\RedirectResponse|\Illuminate\View\View
      */
-    public function create()
+    public function create(Request $request)
     {
         if ($this->isCaixaAberto()) {
             return view('comanda.create', $this->getSelectCliente());
         } else {
+            $request->session()->flash('message', ['text' => 'Favor abrir o caixa.', 'class' => 'red']);
             return redirect()->route('caixa.create');
         }
     }
@@ -142,6 +143,7 @@ class ComandaController extends Controller
             $cliente = $clienteController->cadastrarCliente($request);
         }
         $comanda = $this->cadastrarComanda($cliente);
+        $request->session()->flash('message', ['text' => 'Cadastro realizado com sucesso!', 'class' => 'green']);
         return $this->redirect($comanda);
     }
 
@@ -243,6 +245,7 @@ class ComandaController extends Controller
             $comanda->in_pago = true;
             $comanda->in_pago_cartao = $request->in_pago_cartao;
             $comanda->save();
+            $request->session()->flash('message', ['text' => 'Comanda fechada com sucesso!', 'class' => 'green']);
             return redirect('comanda');
         }
         $this->validator($request->all())->validate();
@@ -256,6 +259,7 @@ class ComandaController extends Controller
             $cliente = $clienteController->cadastrarCliente($request);
         }
         $this->alterarComandaCliente($comanda, $cliente);
+        $request->session()->flash('message', ['text' => 'Comanda atualizada com sucesso!', 'class' => 'green']);
         return $this->redirect($comanda);
     }
 
