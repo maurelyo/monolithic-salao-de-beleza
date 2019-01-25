@@ -8,4 +8,7 @@ $(document).ready(function () {
         radixPoint: ',',
         prefix: 'R$ '
     });
+    if (message) {
+        alert(message);
+    }
 });

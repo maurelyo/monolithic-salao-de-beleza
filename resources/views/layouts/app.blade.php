@@ -180,10 +180,6 @@
             <div id="sidebar-chat-tab" class="col s12 sidebar-messages right-sidebar-panel">
                 <div class="sidebar-account-settings show" style="display: block;">
                     <ul>
-                        {{--<li class="no-padding">--}}
-                            {{--<a class="waves-effect waves-grey"><i class="material-icons">history</i>Histórico<span class="new grey lighten-1 badge">3 novos</span></a>--}}
-                        {{--</li>--}}
-                        {{--<li class="divider"></li>--}}
                         <li class="no-padding">
                             <a class="waves-effect waves-grey" href="{{ route('logout') }}"
                                onclick="event.preventDefault(); document.getElementById('logout-form').submit();">

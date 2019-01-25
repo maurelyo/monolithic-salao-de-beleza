@@ -45,4 +45,12 @@ class Caixa extends Model
     protected $fillable = [
         'vl_inicial', 'vl_final', 'dt_fechamento', 'ds_observacao', 'in_ativo', 'id_usuario',
     ];
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     */
+    public function user()
+    {
+        return $this->hasOne('App\User', 'id', 'id_usuario');
+    }
 }

@@ -23,10 +23,11 @@
                                 <th class="center-align">ID</th>
                                 <th class="center-align">Data de abertura</th>
                                 <th class="center-align">Data de fechamento</th>
+                                <th class="center-align">Quem executou</th>
                                 <th>Observações</th>
-                                <th class="right-align">Valor inicial (R$)</th>
-                                <th class="right-align">Valor fechamento (R$)</th>
-                                <th class="right-align">Saldo (R$)</th>
+                                <th class="right-align">Dinheiro na gaveta (R$)</th>
+                                <th class="right-align">Subtotal (R$)</th>
+                                <th class="right-align">Saldo total (R$)</th>
                                 {{--<th></th>--}}
                             </tr>
                             </thead>
@@ -36,9 +37,10 @@
                                     <td class="center-align">#{{ strtoupper(substr($caixa->id_caixa, 1, 5)) }}</td>
                                     <td class="center-align">{{ date('d M, H:i', strtotime($caixa->created_at))}}</td>
                                     <td class="center-align">{{ date('d M, H:i', strtotime($caixa->dt_fechamento))}}</td>
+                                    <td class="center-align">{{ $caixa->user->name }}</td>
                                     <td>@if($caixa->ds_observacao){{$caixa->ds_observacao}}@else<i>Sem comentários</i>@endif</td>
                                     <td class="right-align">{{ number_format($caixa->vl_inicial, 2, ',', '.') }}</td>
-                                    <td class="right-align">{{ number_format($caixa->vl_final, 2, ',', '.') }}</td>
+                                    <td class="right-align">{{ number_format($caixa->vl_final - $caixa->vl_inicial, 2, ',', '.') }}</td>
                                     <td class="right-align">{{ number_format($caixa->vl_final, 2, ',', '.') }}</td>
                                     {{--<td>--}}
                                         {{--<a href="{{ route('caixa.edit', $caixa) }}"--}}

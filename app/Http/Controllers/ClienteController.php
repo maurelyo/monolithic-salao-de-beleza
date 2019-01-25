@@ -40,7 +40,7 @@ class ClienteController extends Controller
         return Validator::make($data, [
             'no_cliente' => ['required', 'string', 'max:255', 'unique:tb_cliente'],
             'dt_nascimento' => ['required', 'date'],
-            'no_email' => ['required', 'email', 'min:5', 'max:150', 'nullable', 'unique:tb_cliente'],
+            'no_email' => ['email', 'min:5', 'max:150', 'nullable', 'unique:tb_cliente'],
             'nu_telefone' => ['required', 'string', 'min:15', 'max:15']
         ]);
     }
@@ -97,6 +97,7 @@ class ClienteController extends Controller
     {
         $this->validator($request->all())->validate();
         $this->businessValidator->dtNascimentoIsValid($request->dt_nascimento);
+        $request->session()->flash('message', 'Cliente cadastrado com sucesso!');
         return Cliente::create([
             'no_cliente' => $request->no_cliente,
             'dt_nascimento' => \DateTime::createFromFormat('d/m/Y', $request->dt_nascimento),
