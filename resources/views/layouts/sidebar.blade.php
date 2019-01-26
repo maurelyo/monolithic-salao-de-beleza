@@ -15,7 +15,7 @@
         </div>
         <ul class="sidebar-menu collapsible collapsible-accordion" data-collapsible="accordion">
             @if (Route::has('caixa.create'))
-            <li class="no-padding active">
+            <li class="no-padding{{ Request::is('home*') ? ' active' : ''}}">
                     <a href="{{ route('caixa.create') }}"><i class="material-icons">home</i>Página inicial</a>
             </li>
             @endif
@@ -26,45 +26,41 @@
                     {{--<i class="material-icons">today</i>Agenda--}}
                 {{--</a>--}}
             {{--</li>--}}
-            <li class="no-padding">
-                <a class="collapsible-header waves-effect waves-grey"
-                   href="{{ route('cliente.index') }}">
+            <li class="no-padding{{ Request::is('cliente*') ? ' active' : '' }}">
+                <a href="{{ route('cliente.index') }}">
                     <i class="material-icons">contacts</i>Clientes
                 </a>
             </li>
-            <li class="no-padding">
-                <a class="collapsible-header waves-effect waves-grey"
-                   href="{{ route('profissional.index') }}">
+            <li class="no-padding{{ Request::is('profissional*') ? ' active' : ''}}">
+                <a href="{{ route('profissional.index') }}">
                     <i class="material-icons">group</i>Profissionais
                 </a>
             </li>
-            <li class="no-padding">
-                <a class="collapsible-header waves-effect waves-grey"
-                   href="{{ route('servico.index') }}">
+            <li class="no-padding{{ Request::is('servico*') ? ' active' : '' }}">
+                <a href="{{ route('servico.index') }}">
                     <i class="material-icons">category</i>Serviços
                 </a>
             </li>
-            <li class="no-padding">
-                <a class="collapsible-header waves-effect waves-grey"
-                   href="{{ route('produto.index') }}">
+            <li class="no-padding{{ Request::is('produto*') ? ' active' : ''}}">
+                <a href="{{ route('produto.index') }}">
                     <i class="material-icons">local_mall</i>Produtos
                 </a>
             </li>
             <li><div class="divider"></div></li>
-            <li class="no-padding">
-                <a class="collapsible-header waves-effect waves-grey tooltipped"
+            <li class="no-padding{{ Request::is('comanda*') ? ' active' : ''}}">
+                <a class="collapsible-header waves-effect waves-grey tooltipped{{ Request::is('comanda*') ? ' active' : ''}}"
                    data-position="top" data-tooltip="Vendas">
                     <i class="material-icons">add_shopping_cart</i>Comandas<i class="nav-drop-icon material-icons">keyboard_arrow_right</i>
                 </a>
                 <div class="collapsible-body">
                     <ul>
-                        <li><a href="{{ route('comanda.create') }}">Nova comanda</a></li>
-                        <li><a href="{{ route('comanda.index') }}">Histórico de vendas</a></li>
+                        <li><a href="{{ route('comanda.create') }}" class="{{ Request::is('comanda/cadastrar*') ? ' active-page' : ''}}">Nova comanda</a></li>
+                        <li><a href="{{ route('comanda.index') }}" class="{{ Request::is('comanda') ? ' active-page' : ''}}">Histórico de vendas</a></li>
                     </ul>
                 </div>
             </li>
-            <li class="no-padding">
-                <a class="collapsible-header waves-effect waves-grey">
+            <li class="no-padding{{ Request::is('caixa*') ? ' active' : ''}}">
+                <a class="collapsible-header waves-effect waves-grey{{ Request::is('caixa*') ? ' active' : ''}}">
                     <i class="material-icons">monetization_on</i>Caixa<i class="nav-drop-icon material-icons">keyboard_arrow_right</i>
                 </a>
                 <div class="collapsible-body">
@@ -72,15 +68,16 @@
                         @if(App\Traits\Caixa::isCaixaAberto())
                             <li>
                                 @if (Route::has('caixa.show'))
-                                    <a href="{{ route('caixa.show', App\Traits\Caixa::getIdCaixaAberto()) }}">
+                                    <a href="{{ route('caixa.show', App\Traits\Caixa::getIdCaixaAberto()) }}"
+                                       class="{{ Request::is('caixa/*') ? ' active-page' : ''}}">
                                         Gaveta do caixa
                                     </a>
                                 @endif
                             </li>
                         @else
-                            <li><a href="{{ route('caixa.create') }}">Abrir novo caixa</a></li>
+                            <li><a href="{{ route('caixa.create') }}" class="{{ Request::is('caixa/cadastrar') ? ' active-page' : ''}}">Abrir novo caixa</a></li>
                         @endif
-                        <li><a href="{{ route('caixa.index') }}">Caixas antigos</a></li>
+                        <li><a href="{{ route('caixa.index') }}" class="{{ Request::is('caixa') ? ' active-page' : ''}}">Caixas antigos</a></li>
                     </ul>
                 </div>
             </li>
