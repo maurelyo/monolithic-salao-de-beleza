@@ -17,8 +17,8 @@
                                 {{--<th>Serviço(s)</th>--}}
                                 {{--<th>Profissional</th>--}}
                                 {{--<th>Produto(s)</th>--}}
-                                <th>Data</th>
                                 <th class="center-align">Pago</th>
+                                <th class="center-align">Última atualização</th>
                                 <th class="right-align">Valor Total (R$)</th>
                                 <th></th>
                             </tr>
@@ -31,7 +31,6 @@
                                     {{--<td>@if($comanda->no_servico) {{$comanda->no_servico}} @else <i>Não informado</i> @endif</td>--}}
 {{--                                    <td>@if($comanda->no_profissional) {{$comanda->no_profissional}} @else <i>Não informado</i> @endif</td>--}}
 {{--                                    <td>@if($comanda->no_produto) {{$comanda->no_produto}} @else <i>Não informado</i> @endif</td>--}}
-                                    <td>{{ date('d M, H:i', strtotime($comanda->created_at))}}</td>
                                     <td class="center-align">
                                         @if($comanda->in_pago)
                                             <i class="material-icons green-text text-lighten-1">check_circle</i>
@@ -39,20 +38,25 @@
                                             <i class="material-icons amber-text text-darken-3">warning</i>
                                         @endif
                                     </td>
+                                    <td class="center-align">{{ date('d/m/Y \à\s H:i', strtotime($comanda->updated_at))}}</td>
                                     <td class="right-align">{{ number_format($comanda->vl_total, 2, ',', '.') }}</td>
-                                    <td class="right-align">
-                                        @if (Route::has('comanda.edit') && !$comanda->in_pago)
-                                            <a href="{{ route('comanda.edit', $comanda->id_comanda) }}"
-                                               class="waves-effect waves-teal btn-flat btn-floating tooltipped"
-                                               data-position="bottom" data-tooltip="Alterar">
-                                                <i class="material-icons grey-text">edit</i>
-                                            </a>
-                                        @endif
-                                        {{--<a href="{{ route('comanda.destroy', $comanda) }}"--}}
-                                           {{--class="waves-effect waves-red btn-flat btn-floating tooltipped"--}}
-                                           {{--data-position="bottom" data-tooltip="Excluir">--}}
-                                            {{--<i class="material-icons grey-text">delete_outline</i>--}}
-                                        {{--</a>--}}
+                                    <td>
+                                        <div class="acoes-listagem">
+                                            <div class="show-on-hover">
+                                                @if (Route::has('comanda.edit') && !$comanda->in_pago)
+                                                    <a href="{{ route('comanda.edit', $comanda->id_comanda) }}"
+                                                       class="waves-effect waves-teal btn-flat btn-floating tooltipped"
+                                                       data-position="bottom" data-tooltip="Ver e editar comanda">
+                                                        <i class="material-icons grey-text text-darken-1">add_shopping_cart</i>
+                                                    </a>
+                                                @endif
+                                                {{--<a href="{{ route('comanda.destroy', $comanda) }}"--}}
+                                                {{--class="waves-effect waves-red btn-flat btn-floating tooltipped"--}}
+                                                {{--data-position="bottom" data-tooltip="Excluir">--}}
+                                                {{--<i class="material-icons grey-text text-darken-1">delete_outline</i>--}}
+                                                {{--</a>--}}
+                                            </div>
+                                        </div>
                                     </td>
                                 </tr>
                             @empty

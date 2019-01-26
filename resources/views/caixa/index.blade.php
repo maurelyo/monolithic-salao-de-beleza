@@ -23,10 +23,10 @@
                                 <th class="center-align">ID</th>
                                 <th class="center-align">Data de abertura</th>
                                 <th class="center-align">Data de fechamento</th>
-                                <th class="center-align">Quem executou</th>
+                                <th>Responsável</th>
                                 <th>Observações</th>
-                                <th class="right-align">Dinheiro na gaveta (R$)</th>
-                                <th class="right-align">Subtotal (R$)</th>
+                                <th class="right-align">Dinheiro inicial na gaveta (R$)</th>
+                                <th class="right-align">Subtotal vendas (R$)</th>
                                 <th class="right-align">Saldo total (R$)</th>
                                 {{--<th></th>--}}
                             </tr>
@@ -35,9 +35,9 @@
                             @forelse ($caixas as $caixa)
                                 <tr>
                                     <td class="center-align">#{{ strtoupper(substr($caixa->id_caixa, 1, 5)) }}</td>
-                                    <td class="center-align">{{ date('d M, H:i', strtotime($caixa->created_at))}}</td>
-                                    <td class="center-align">{{ date('d M, H:i', strtotime($caixa->dt_fechamento))}}</td>
-                                    <td class="center-align">{{ $caixa->user->name }}</td>
+                                    <td class="center-align">{{ date('d/m/Y \à\s H:i', strtotime($caixa->created_at))}}</td>
+                                    <td class="center-align">{{ date('d/m/Y \à\s H:i', strtotime($caixa->dt_fechamento))}}</td>
+                                    <td>{{ $caixa->user->name }}</td>
                                     <td>@if($caixa->ds_observacao){{$caixa->ds_observacao}}@else<i>Sem comentários</i>@endif</td>
                                     <td class="right-align">{{ number_format($caixa->vl_inicial, 2, ',', '.') }}</td>
                                     <td class="right-align">{{ number_format($caixa->vl_final - $caixa->vl_inicial, 2, ',', '.') }}</td>
@@ -46,12 +46,12 @@
                                         {{--<a href="{{ route('caixa.edit', $caixa) }}"--}}
                                            {{--class="waves-effect waves-teal btn-flat btn-floating tooltipped"--}}
                                            {{--data-position="bottom" data-tooltip="Editar">--}}
-                                            {{--<i class="material-icons grey-text">edit</i>--}}
+                                            {{--<i class="material-icons grey-text text-darken-1">edit</i>--}}
                                         {{--</a>--}}
                                         {{--<a href="{{ route('caixa.destroy', $caixa) }}"--}}
                                            {{--class="waves-effect waves-red btn-flat btn-floating tooltipped"--}}
                                            {{--data-position="bottom" data-tooltip="Excluir">--}}
-                                            {{--<i class="material-icons grey-text">delete_outline</i>--}}
+                                            {{--<i class="material-icons grey-text text-darken-1">delete_outline</i>--}}
                                         {{--</a>--}}
                                     {{--</td>--}}
                                 </tr>

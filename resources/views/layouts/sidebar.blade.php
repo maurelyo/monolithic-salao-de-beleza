@@ -50,7 +50,7 @@
             <li class="no-padding{{ Request::is('comanda*') ? ' active' : ''}}">
                 <a class="collapsible-header waves-effect waves-grey tooltipped{{ Request::is('comanda*') ? ' active' : ''}}"
                    data-position="top" data-tooltip="Vendas">
-                    <i class="material-icons">add_shopping_cart</i>Comandas<i class="nav-drop-icon material-icons">keyboard_arrow_right</i>
+                    <i class="material-icons">shopping_cart</i>Comandas<i class="nav-drop-icon material-icons">keyboard_arrow_right</i>
                 </a>
                 <div class="collapsible-body">
                     <ul>

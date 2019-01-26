@@ -33,18 +33,22 @@
                                     <td class="center-align">{{ date('d/m/Y', strtotime($cliente->dt_nascimento))}}</td>
                                     <td class="center-align">{{ date('d/m/Y \à\s H:i', strtotime($cliente->updated_at))}}</td>
                                     <td>
-                                        {{--<a href="{{ route('cliente.edit', $cliente) }}"--}}
-                                           {{--class="waves-effect waves-teal btn-flat btn-floating tooltipped"--}}
-                                           {{--data-position="bottom" data-tooltip="Editar">--}}
-                                            {{--<i class="material-icons grey-text">edit</i>--}}
-                                        {{--</a>--}}
-                                        @if (Route::has('cliente.destroy'))
-                                            <a data-url="{{ route("cliente.destroy", $cliente) }}"
-                                               class="modal-confirmacao waves-effect waves-red btn-flat btn-floating tooltipped"
-                                               data-position="bottom" data-tooltip="Excluir">
-                                                <i class="material-icons grey-text">delete_outline</i>
-                                            </a>
-                                        @endif
+                                        <div class="acoes-listagem">
+                                            <div class="show-on-hover">
+                                                {{--<a href="{{ route('cliente.edit', $cliente) }}"--}}
+                                                {{--class="waves-effect waves-teal btn-flat btn-floating tooltipped"--}}
+                                                {{--data-position="bottom" data-tooltip="Editar">--}}
+                                                {{--<i class="material-icons grey-text text-darken-1">edit</i>--}}
+                                                {{--</a>--}}
+                                                @if (Route::has('cliente.destroy'))
+                                                    <a data-url="{{ route("cliente.destroy", $cliente) }}"
+                                                       class="modal-confirmacao waves-effect waves-red btn-flat btn-floating tooltipped"
+                                                       data-position="bottom" data-tooltip="Excluir">
+                                                        <i class="material-icons grey-text text-darken-1">delete_outline</i>
+                                                    </a>
+                                                @endif
+                                            </div>
+                                        </div>
                                     </td>
                                 </tr>
                             @empty

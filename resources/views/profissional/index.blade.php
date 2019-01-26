@@ -33,18 +33,22 @@
                                     <td class="center-align">@if($profissional->co_cnpj) {{$profissional->co_cnpj}} @else <i>Não informado</i> @endif</td>
                                     <td class="center-align">{{ date('d/m/Y \à\s H:i', strtotime($profissional->updated_at))}}</td>
                                     <td>
-                                        {{--<a href="{{ route('profissional.edit', $profissional) }}"--}}
-                                           {{--class="waves-effect waves-teal btn-flat btn-floating tooltipped"--}}
-                                           {{--data-position="bottom" data-tooltip="Editar">--}}
-                                            {{--<i class="material-icons grey-text">edit</i>--}}
-                                        {{--</a>--}}
-                                        @if (Route::has('profissional.destroy'))
-                                            <a data-url="{{ route('profissional.destroy', $profissional) }}"
-                                               class="modal-confirmacao waves-effect waves-red btn-flat btn-floating tooltipped"
-                                               data-position="bottom" data-tooltip="Excluir">
-                                                <i class="material-icons grey-text">delete_outline</i>
-                                            </a>
-                                        @endif
+                                        <div class="acoes-listagem">
+                                            <div class="show-on-hover">
+                                                {{--<a href="{{ route('profissional.edit', $profissional) }}"--}}
+                                                {{--class="waves-effect waves-teal btn-flat btn-floating tooltipped"--}}
+                                                {{--data-position="bottom" data-tooltip="Editar">--}}
+                                                {{--<i class="material-icons grey-text text-darken-1">edit</i>--}}
+                                                {{--</a>--}}
+                                                @if (Route::has('profissional.destroy'))
+                                                    <a data-url="{{ route('profissional.destroy', $profissional) }}"
+                                                       class="modal-confirmacao waves-effect waves-red btn-flat btn-floating tooltipped"
+                                                       data-position="bottom" data-tooltip="Excluir">
+                                                        <i class="material-icons grey-text text-darken-1">delete_outline</i>
+                                                    </a>
+                                                @endif
+                                            </div>
+                                        </div>
                                     </td>
                                 </tr>
                             @empty

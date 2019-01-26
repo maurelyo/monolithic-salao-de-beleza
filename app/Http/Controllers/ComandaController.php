@@ -87,7 +87,7 @@ class ComandaController extends Controller
 //                , DB::raw('MAX(tb_servico.no_servico) as no_servico')
 //                , DB::raw('MAX(users.name) as no_profissional')
 //                , DB::raw('MAX(tb_produto.no_produto) as no_produto')
-                , 'tb_comanda.created_at'
+                , 'tb_comanda.updated_at'
                 , 'tb_comanda.in_pago'
                 , 'tb_comanda.vl_total'
             )

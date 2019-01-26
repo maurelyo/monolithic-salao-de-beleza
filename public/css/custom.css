@@ -81,3 +81,17 @@ h4.stats-counter {
 .avatar-center {
     margin: 0 -30px 0 30px;
 }
+
+.acoes-listagem {
+    min-width: 100px;
+    min-height: 37px;
+}
+
+table > tbody > tr:hover > td > .acoes-listagem > .show-on-hover {
+    display:block;
+}
+
+table > tbody > tr > td >  .acoes-listagem > .show-on-hover {
+    display: none;
+    text-align: center;
+}

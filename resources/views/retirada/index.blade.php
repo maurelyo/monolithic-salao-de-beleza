@@ -39,18 +39,22 @@
                                     <td class="right-align">{{ number_format($produto->vl_venda, 2, ',', '.') }}</td>
                                     <td class="right-align">{{ number_format($produto->vl_venda_cartao, 2, ',', '.') }}</td>
                                     <td>
-                                        {{--<a href="{{ route('produto.edit', $produto) }}"--}}
-                                           {{--class="waves-effect waves-teal btn-flat btn-floating tooltipped"--}}
-                                           {{--data-position="bottom" data-tooltip="Editar">--}}
-                                            {{--<i class="material-icons grey-text">edit</i>--}}
-                                        {{--</a>--}}
-                                        @if (Route::has('produto.destroy'))
-                                            <a href="{{ route('produto.destroy', $produto) }}"
-                                               class="waves-effect waves-red btn-flat btn-floating tooltipped"
-                                               data-position="bottom" data-tooltip="Excluir">
-                                                <i class="material-icons grey-text">delete_outline</i>
-                                            </a>
-                                        @endif
+                                        <div class="acoes-listagem">
+                                            <div class="show-on-hover">
+                                                {{--<a href="{{ route('produto.edit', $produto) }}"--}}
+                                                {{--class="waves-effect waves-teal btn-flat btn-floating tooltipped"--}}
+                                                {{--data-position="bottom" data-tooltip="Editar">--}}
+                                                {{--<i class="material-icons grey-text text-darken-1">edit</i>--}}
+                                                {{--</a>--}}
+                                                @if (Route::has('produto.destroy'))
+                                                    <a href="{{ route('produto.destroy', $produto) }}"
+                                                       class="waves-effect waves-red btn-flat btn-floating tooltipped"
+                                                       data-position="bottom" data-tooltip="Excluir">
+                                                        <i class="material-icons grey-text text-darken-1">delete_outline</i>
+                                                    </a>
+                                                @endif
+                                            </div>
+                                        </div>
                                     </td>
                                 </tr>
                             @empty
