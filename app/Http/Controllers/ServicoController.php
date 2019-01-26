@@ -56,7 +56,7 @@ class ServicoController extends Controller
      */
     public function index()
     {
-        $servicos = Servico::where('in_ativo', true)->get();
+        $servicos = Servico::where('in_ativo', true)->orderBy('no_servico')->get();
         return view('servico.index', ['servicos' => $servicos]);
     }
     /**

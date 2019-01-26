@@ -2,7 +2,6 @@
 
 @section('content')
     <main class="mn-inner">
-        <script src="{{ asset('js/custom/cliente.index.js') }}" defer></script>
         <div class="row">
             <div class="col s12">
                 <div class="page-title">Clientes</div>
@@ -15,24 +14,24 @@
                             <tr>
                                 <th></th>
                                 <th>Nome</th>
-                                <th>Data de nascimento</th>
                                 <th>E-mail</th>
-                                <th>Número de celular</th>
-                                <th>Cliente desde</th>
+                                <th class="center-align">Número de telefone</th>
+                                <th class="center-align">Data de nascimento</th>
+                                <th class="center-align">Última atualização</th>
                                 <th></th>
                             </tr>
                             </thead>
                             <tbody>
                             @forelse ($clientes as $cliente)
                                 <tr>
-                                    <td></td>
+                                    <td><span class="avatar-center z-depth-1 circle search-circle">{{ substr($cliente->no_cliente, 0, 1) }}</span></td>
                                     <td>{{ $cliente->no_cliente }}</td>
-                                    <td>{{ date('d/m/Y', strtotime($cliente->dt_nascimento))}}</td>
                                     <td>
                                         @if($cliente->no_email){{$cliente->no_email}}@else<i>Não informado</i>@endif
                                     </td>
-                                    <td>{{ $cliente->nu_telefone}}</td>
-                                    <td>{{ date('d/m/Y', strtotime($cliente->created_at))}}</td>
+                                    <td class="center-align">{{ $cliente->nu_telefone}}</td>
+                                    <td class="center-align">{{ date('d/m/Y', strtotime($cliente->dt_nascimento))}}</td>
+                                    <td class="center-align">{{ date('d/m/Y \à\s H:i', strtotime($cliente->updated_at))}}</td>
                                     <td>
                                         {{--<a href="{{ route('cliente.edit', $cliente) }}"--}}
                                            {{--class="waves-effect waves-teal btn-flat btn-floating tooltipped"--}}
@@ -40,7 +39,7 @@
                                             {{--<i class="material-icons grey-text">edit</i>--}}
                                         {{--</a>--}}
                                         @if (Route::has('cliente.destroy'))
-                                            <a data-url="{{ route("cliente.destroy", $cliente->id_cliente) }}"
+                                            <a data-url="{{ route("cliente.destroy", $cliente) }}"
                                                class="modal-confirmacao waves-effect waves-red btn-flat btn-floating tooltipped"
                                                data-position="bottom" data-tooltip="Excluir">
                                                 <i class="material-icons grey-text">delete_outline</i>
@@ -66,5 +65,6 @@
                 @endif
             </div>
         </div>
+        <script src="{{ asset('js/custom/confirmacao.js') }}" defer></script>
     </main>
 @endsection

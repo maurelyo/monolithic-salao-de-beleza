@@ -9,29 +9,29 @@
             <div class="col s12 m12 l12">
                 <div class="card">
                     <div class="card-content">
-                        <table id="profissional-index" class="display responsive-table striped highligh">
+                        <table id="profissional-index" class="display responsive-table striped highlight">
                             <thead>
                             <tr>
                                 <th></th>
-                                <th>CNPJ</th>
                                 <th>Nome</th>
-                                <th>Data de nascimento</th>
                                 <th>E-mail</th>
-                                <th>Número de celular</th>
-                                <th>Data de admissão</th>
+                                <th>Número de telefone</th>
+                                <th class="center-align">Data de nascimento</th>
+                                <th class="center-align">CNPJ</th>
+                                <th class="center-align">Última atualização</th>
                                 <th></th>
                             </tr>
                             </thead>
                             <tbody>
                             @forelse ($profissionals as $profissional)
                                 <tr>
-                                    <td></td>
-                                    <td>@if($profissional->co_cnpj) {{$profissional->co_cnpj}} @else <i>Não informado</i> @endif</td>
+                                    <td><span class="avatar-center z-depth-1 circle search-circle">{{ substr($profissional->user->name, 0, 1) }}</span></td>
                                     <td>{{ $profissional->user->name }}</td>
-                                    <td>{{ date('d/m/Y', strtotime($profissional->dt_nascimento))}}</td>
                                     <td>{{ $profissional->user->email}}</td>
                                     <td>{{ $profissional->nu_telefone}}</td>
-                                    <td>{{ date('d/m/Y', strtotime($profissional->created_at))}}</td>
+                                    <td class="center-align">{{ date('d/m/Y', strtotime($profissional->dt_nascimento))}}</td>
+                                    <td class="center-align">@if($profissional->co_cnpj) {{$profissional->co_cnpj}} @else <i>Não informado</i> @endif</td>
+                                    <td class="center-align">{{ date('d/m/Y \à\s H:i', strtotime($profissional->updated_at))}}</td>
                                     <td>
                                         {{--<a href="{{ route('profissional.edit', $profissional) }}"--}}
                                            {{--class="waves-effect waves-teal btn-flat btn-floating tooltipped"--}}
@@ -39,8 +39,8 @@
                                             {{--<i class="material-icons grey-text">edit</i>--}}
                                         {{--</a>--}}
                                         @if (Route::has('profissional.destroy'))
-                                            <a href="{{ route('profissional.destroy', $profissional) }}"
-                                               class="waves-effect waves-red btn-flat btn-floating tooltipped"
+                                            <a data-url="{{ route('profissional.destroy', $profissional) }}"
+                                               class="modal-confirmacao waves-effect waves-red btn-flat btn-floating tooltipped"
                                                data-position="bottom" data-tooltip="Excluir">
                                                 <i class="material-icons grey-text">delete_outline</i>
                                             </a>
@@ -63,5 +63,6 @@
                 </a>
             </div>
         </div>
+        <script src="{{ asset('js/custom/confirmacao.js') }}" defer></script>
     </main>
 @endsection

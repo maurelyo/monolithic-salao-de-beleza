@@ -77,3 +77,7 @@ h4.stats-counter {
 .fixed-width-action {
     width: 10px;
 }
+
+.avatar-center {
+    margin: 0 -30px 0 30px;
+}

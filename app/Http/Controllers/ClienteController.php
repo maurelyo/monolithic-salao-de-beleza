@@ -52,7 +52,7 @@ class ClienteController extends Controller
      */
     public function index()
     {
-        $clientes = Cliente::where('in_ativo', true)->get();
+        $clientes = Cliente::where('in_ativo', true)->orderBy('no_cliente')->get();
         return view('cliente.index', ['clientes' => $clientes]);
     }
     /**

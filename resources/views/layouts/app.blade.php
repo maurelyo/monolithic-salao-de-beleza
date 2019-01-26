@@ -36,7 +36,7 @@
     <link href="{{ asset('plugins/sweetalert/sweetalert.css') }}" rel="stylesheet">
 
     <!-- Theme Styles-->
-    <link href="{{ asset('css/alpha.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/alpha.css') }}" rel="stylesheet">
     <link href="{{ asset('css/custom.css') }}" rel="stylesheet">
 
     <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
@@ -58,10 +58,10 @@
                     <div class="row">
                         <div class="col s12">
                             <div class="left">
-                                <p class="search-results-title">Quick search results</p>
+                                <p class="search-results-title">Resultados da pesquisa rápida</p>
                                 <p class="search-filter left">
                                     <input type="checkbox" class="filled-in" id="filled-in-box" checked/>
-                                    <label for="filled-in-box">Google search</label>
+                                    <label for="filled-in-box">Pesquisa Google</label>
                                 </p>
                             </div>
                         </div>
@@ -135,7 +135,7 @@
                             <div class="col s9">
                                         <span class="search-result-text">
                                             <span class="search-text search-result-highlight"></span> on Twitter<br><span
-                                                    class="secondary-search-text"><a href="#">View website</a></span>
+                                                    class="secondary-search-text"><a href="https://twitter.com/search?l=&q=asdf&src=typd&lang=pt">View website</a></span>
                                         </span>
                             </div>
                         </div>

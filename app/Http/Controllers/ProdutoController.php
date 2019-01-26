@@ -56,7 +56,7 @@ class ProdutoController extends Controller
      */
     public function index()
     {
-        $produtos = Produto::where('in_ativo', true)->get();
+        $produtos = Produto::where('in_ativo', true)->orderBy('no_produto')->get();
         return view('produto.index', ['produtos' => $produtos]);
     }
     /**

@@ -14,9 +14,9 @@
                             <tr>
                                 <th class="center-align">Código de barras</th>
                                 <th>Descrição</th>
-                                <th class="center-align">Data de cadastro</th>
                                 <th>Comentário</th>
                                 <th class="center-align">Desconto promocional</th>
+                                <th class="center-align">Última atualização</th>
                                 <th class="right-align">Valor em Dinheiro (R$)</th>
                                 <th class="right-align">Valor em Cartão (R$)</th>
                                 <th></th>
@@ -29,13 +29,13 @@
                                         @if($produto->co_produto){{$produto->co_produto}}@else<i>Não informado</i>@endif
                                     </td>
                                     <td>{{ $produto->no_produto }}</td>
-                                    <td class="center-align">{{ date('d/m/Y', strtotime($produto->created_at))}}</td>
                                     <td>
                                          @if($produto->ds_observacao){{$produto->ds_observacao}}@else<i>Sem comentários</i>@endif
                                     </td>
                                     <td class="center-align">
                                         @if($produto->nu_desconto_promocional){{$produto->nu_desconto_promocional}} %@else<i>Não informado</i>@endif
                                     </td>
+                                    <td class="center-align">{{ date('d/m/Y \à\s H:i', strtotime($produto->updated_at))}}</td>
                                     <td class="right-align">{{ number_format($produto->vl_venda, 2, ',', '.') }}</td>
                                     <td class="right-align">{{ number_format($produto->vl_venda_cartao, 2, ',', '.') }}</td>
                                     <td>
@@ -45,8 +45,8 @@
                                             {{--<i class="material-icons grey-text">edit</i>--}}
                                         {{--</a>--}}
                                         @if (Route::has('produto.destroy'))
-                                            <a href="{{ route('produto.destroy', $produto) }}"
-                                               class="waves-effect waves-red btn-flat btn-floating tooltipped"
+                                            <a data-url="{{ route('produto.destroy', $produto) }}"
+                                               class="modal-confirmacao waves-effect waves-red btn-flat btn-floating tooltipped"
                                                data-position="bottom" data-tooltip="Excluir">
                                                 <i class="material-icons grey-text">delete_outline</i>
                                             </a>
@@ -75,5 +75,6 @@
                 @endif
             </div>
         </div>
+        <script src="{{ asset('js/custom/confirmacao.js') }}" defer></script>
     </main>
 @endsection

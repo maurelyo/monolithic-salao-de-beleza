@@ -27,7 +27,8 @@ class ServicoSeeder extends Seeder
         ];
         foreach ($array as $value) {
             DB::table('tb_servico')->insert(
-                array_merge(['id_servico' => Uuid::generate()->string], $value)
+                array_merge(['id_servico' => Uuid::generate()->string, 'created_at' => new DateTime(),
+                    'updated_at' => new DateTime()], $value)
             );
         }
     }
