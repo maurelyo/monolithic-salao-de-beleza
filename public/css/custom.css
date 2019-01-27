@@ -95,3 +95,19 @@ table > tbody > tr > td >  .acoes-listagem > .show-on-hover {
     display: none;
     text-align: center;
 }
+
+.badge-off {
+    color: #fff;
+    background-color: #26a69a;
+    border-radius: 2px;
+    min-width: 3rem;
+    padding: 0 6px;
+    text-align: center;
+    line-height: 22px;
+    height: 22px;
+    float: right;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    font-weight: 300;
+    font-size: 0.8rem;
+}

@@ -188,8 +188,11 @@ class ComandaController extends Controller
             }
             $valorPago += $item->vl_pagamento;
         }
-        $total = ($subtotal - $valorPago) >= 0 ? $subtotal - $valorPago : 0;
+        $booCartao = sizeof($arrPagamentoComCartao) > 0;
         $totalOpcao = $this->calcularTaxaCartao($subtotal, $subtotalCartao, $arrPagamentoComDinheiro, $arrPagamentoComCartao);
+        $totalDesconto = $this->calcularDescontoDinheiro($subtotal, $subtotalCartao, $arrPagamentoComDinheiro, $arrPagamentoComCartao);
+        $total = $booCartao ?  $totalOpcao - $valorPago : $subtotal - $valorPago;
+        $booPago = $booCartao ? $totalOpcao <= 0 : $total <= 0;
         return view('comanda.create', array_merge([
             'active' => $request->tab_active,
             'comanda' => $comanda,
@@ -203,12 +206,24 @@ class ComandaController extends Controller
             'comandaResumo' => $comandaResumo,
             'subtotal' => $subtotal,
             'subtotalOpcao' => $subtotalCartao,
-            'total' => $total,
-            'totalOpcao' => $totalOpcao,
-            'booPagametoComCartao' => sizeof($arrPagamentoComCartao) > 0,
+            'total' => $totalDesconto < 0 ? 0 : $totalDesconto,
+            'totalOpcao' => $totalOpcao < 0 ? 0 : $totalOpcao,
+            'booPagametoComCartao' => $booCartao,
             'totalPago' => $valorPago,
-            'booPago' => ((sizeof($arrPagamentoComCartao) > 0) && $totalOpcao > 0) || ((!sizeof($arrPagamentoComCartao) > 0) && $total > 0),
+            'troco' => $booPago ? $booCartao ? abs($totalOpcao) : abs($total) : 0,
+            'booPago' => $booPago,
         ], $this->getSelectCliente()));
+    }
+
+    private function calcularDescontoDinheiro($subtotal, $subtotalCartao, $arrPagamentoComDinheiro, $arrPagamentoComCartao)
+    {
+        $valorPagoCartao = array_sum($arrPagamentoComCartao);
+        $valorPagoDinheiro = array_sum($arrPagamentoComDinheiro);
+        if ($subtotal === 0) return $subtotal;
+        if ($valorPagoCartao === 0) return $subtotal - $valorPagoDinheiro;
+        $taxa = $subtotalCartao - $subtotal;
+        $percentualRestante = 100 - (($valorPagoCartao * 100)/$subtotalCartao);
+        return round((($percentualRestante/100) * $taxa) + ($subtotal - $valorPagoCartao) - $valorPagoDinheiro, 2);
     }
 
     /**
@@ -220,15 +235,12 @@ class ComandaController extends Controller
      */
     private function calcularTaxaCartao($subtotal, $subtotalCartao, $arrPagamentoComDinheiro, $arrPagamentoComCartao)
     {
-        if ($subtotal === 0) {
-            return $subtotal;
-        }
+        if ($subtotal === 0) return $subtotal;
         $valorPagoCartao = array_sum($arrPagamentoComCartao);
         $valorPagoDinheiro = array_sum($arrPagamentoComDinheiro);
         $taxa = $subtotalCartao - $subtotal;
         $percentualRestante = 100 - (($valorPagoDinheiro * 100)/$subtotal);
-        $valorTaxaCartao = (($percentualRestante/100) * $taxa) + ($subtotal - $valorPagoDinheiro) - $valorPagoCartao;
-        return $valorTaxaCartao < 0 ? 0 : $valorTaxaCartao;
+        return round((($percentualRestante/100) * $taxa) + ($subtotal - $valorPagoDinheiro) - $valorPagoCartao, 2);
     }
 
     /**
@@ -304,7 +316,7 @@ class ComandaController extends Controller
     private function listarComandaServico(Comanda $comanda): Collection
     {
         return ComandaServico::select('id_comanda_servico', 'no_servico as no_produto', 'users.name as no_profissional',
-            'nu_quantidade', 'tb_comanda_servico.vl_venda', 'tb_comanda_servico.vl_venda_cartao')
+            'nu_quantidade', 'tb_comanda_servico.vl_venda', 'tb_comanda_servico.vl_venda_cartao', 'tb_servico.nu_desconto_promocional')
             ->join('tb_servico', 'tb_servico.id_servico', '=', 'tb_comanda_servico.id_servico')
             ->join('tb_profissional', 'tb_profissional.id_profissional', '=', 'tb_comanda_servico.id_profissional')
             ->join('users', 'tb_profissional.id_usuario', '=', 'users.id')
@@ -318,7 +330,8 @@ class ComandaController extends Controller
      */
     private function listarComandaProduto(Comanda $comanda): Collection
     {
-        return ComandaProduto::select('id_comanda_produto', 'no_produto', 'nu_quantidade', 'tb_comanda_produto.vl_venda', 'tb_comanda_produto.vl_venda_cartao')
+        return ComandaProduto::select('id_comanda_produto', 'no_produto', 'nu_quantidade', 'tb_comanda_produto.vl_venda',
+            'tb_comanda_produto.vl_venda_cartao', 'tb_produto.nu_desconto_promocional')
             ->join('tb_produto', 'tb_produto.id_produto', '=', 'tb_comanda_produto.id_produto')
             ->where('tb_comanda_produto.id_comanda', $comanda->id_comanda)
             ->orderBy('tb_comanda_produto.created_at', 'DESC')->get();
