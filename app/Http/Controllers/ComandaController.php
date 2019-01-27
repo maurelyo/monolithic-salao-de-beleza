@@ -65,6 +65,8 @@ class ComandaController extends Controller
             'in_pago' => ['boolean', 'required'],
             'in_pago_cartao' => ['boolean', 'required'],
             'vl_total' => ['numeric', 'required'],
+            'vl_pago' => ['numeric', 'required'],
+            'vl_troco' => ['numeric', 'nullable'],
         ]);
     }
 
@@ -105,7 +107,7 @@ class ComandaController extends Controller
 //                'tb_comanda.vl_total', 'no_servico'])
             ->where([
                 ['tb_comanda.in_ativo', '=', true],
-            ])->orderBy('tb_comanda.created_at', 'DESC')->get();
+            ])->orderBy('tb_comanda.updated_at', 'DESC')->get();
 
 
 
@@ -254,6 +256,8 @@ class ComandaController extends Controller
         if ($request->in_pago) {
             $this->validatorFecharComanda($request->all())->validate();
             $comanda->vl_total = (float) $request->vl_total;
+            $comanda->vl_pago = (float) $request->vl_pago;
+            $comanda->vl_troco = (float) $request->vl_troco;
             $comanda->in_pago = true;
             $comanda->in_pago_cartao = $request->in_pago_cartao;
             $comanda->save();

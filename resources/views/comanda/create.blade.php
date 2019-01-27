@@ -65,11 +65,6 @@
                 <div class="col s12 m12 l2">
                     <div class="card stats-card">
                         <div class="card-content">
-                            <div class="card-options">
-                                <ul>
-                                    <li class="red-text"><span class="badge cyan lighten-1">pagar</span></li>
-                                </ul>
-                            </div>
                             <span class="card-title">Total</span>
                             <h6 class="m-t-sm blue-grey-text"><b>Pagamento cartão</b></h6>
                             <h5 class="">R$ {{ number_format($subtotalOpcao, 2, ',', '.') }}</h5>
@@ -171,7 +166,9 @@
                     <form id="fechar-comanda-form" action="{{ route('comanda.update', $comanda) }}" method="POST" style="display: none;">
                         @csrf
                         @method('PUT')
-                        <input type="hidden" id="vl_total" name="vl_total" value="{{ $totalPago }}">
+                        <input type="hidden" id="vl_total" name="vl_total" value="{{ $totalPago - $troco }}">
+                        <input type="hidden" id="vl_pago" name="vl_pago" value="{{ $totalPago }}">
+                        <input type="hidden" id="vl_troco" name="vl_troco" value="{{ $troco }}">
                         <input type="hidden" id="in_pago" name="in_pago" value="1">
                         <input type="hidden" id="in_pago_cartao" name="in_pago_cartao" value="{{ $booPagametoComCartao ? 1 : 0 }}">
                     </form>

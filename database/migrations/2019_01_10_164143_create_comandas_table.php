@@ -19,6 +19,8 @@ class CreateComandasTable extends Migration
             $table->uuid('id_caixa');
             $table->uuid('id_cliente');
             $table->float('vl_total')->nullable();
+            $table->float('vl_pago')->nullable();
+            $table->float('vl_troco')->nullable();
             $table->boolean('in_ativo')->default(true);
             $table->boolean('in_pago')->default(false);
             $table->boolean('in_pago_cartao')->nullable()->default(null);
