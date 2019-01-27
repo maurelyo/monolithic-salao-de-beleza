@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Caixa as CaixaEntity;
+use App\TipoPagamento;
 use App\Traits\Caixa;
 use App\Utils\Utils;
 use Illuminate\Http\Request;
@@ -151,7 +152,7 @@ class CaixaController extends Controller
             ->select('id_comanda', DB::raw('SUM(vl_pagamento) as vl_pagamento'))
             ->groupBy('id_comanda');
         return DB::table('tb_comanda')
-            ->select('id_caixa', DB::raw('SUM(cp.vl_pagamento) as vl_total_pagamento'))
+            ->select('id_caixa', DB::raw('SUM(cp.vl_pagamento) - SUM(tb_comanda.vl_troco) as vl_total_pagamento'))
             ->joinSub($comandasPagamentoSubQuery, 'cp', function ($join) {
                 $join->on('tb_comanda.id_comanda', '=', 'cp.id_comanda');
             })
@@ -203,7 +204,14 @@ class CaixaController extends Controller
                 , 'tb_tipo_pagamento.no_tipo_pagamento'
                 , 'tb_cliente.no_cliente'
                 , 'tb_comanda_pagamento.created_at'
-                , 'tb_comanda_pagamento.vl_pagamento'
+                , DB::raw('CASE WHEN
+                        tb_tipo_pagamento.id_tipo_pagamento = \'' . TipoPagamento::ID_DINHEIRO . '\' THEN
+                        tb_comanda_pagamento.vl_pagamento - tb_comanda.vl_troco
+                    ELSE
+                        tb_comanda_pagamento.vl_pagamento
+                    END as vl_pagamento
+                ')
+//                , 'tb_comanda_pagamento.vl_pagamento'
             )
             ->leftJoin('tb_comanda', 'tb_comanda.id_comanda', '=', 'tb_comanda_pagamento.id_comanda')
             ->leftJoin('tb_cliente', 'tb_cliente.id_cliente', '=', 'tb_comanda.id_cliente')

@@ -11,6 +11,7 @@ class TipoPagamento extends Model
 
     const ID_CARTAO_DEBITO = '5e414f90-1f1e-11e9-9f00-055d4c49c992';
     const ID_CARTAO_CREDITO = '5e41bd40-1f1e-11e9-9566-6f378dcef533';
+    const ID_DINHEIRO = '5e4024a0-1f1e-11e9-8698-b5fc957293b1';
 
     /**
      * @var string
