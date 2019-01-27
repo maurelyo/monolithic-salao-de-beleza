@@ -195,6 +195,9 @@ class ComandaController extends Controller
         $totalDesconto = $this->calcularDescontoDinheiro($subtotal, $subtotalCartao, $arrPagamentoComDinheiro, $arrPagamentoComCartao);
         $total = $booCartao ?  $totalOpcao - $valorPago : $subtotal - $valorPago;
         $booPago = $booCartao ? $totalOpcao <= 0 : $total <= 0;
+        if ($totalDesconto < 0 || $booPago) {
+            $totalDesconto = 0;
+        }
         return view('comanda.create', array_merge([
             'active' => $request->tab_active,
             'comanda' => $comanda,
@@ -208,7 +211,7 @@ class ComandaController extends Controller
             'comandaResumo' => $comandaResumo,
             'subtotal' => $subtotal,
             'subtotalOpcao' => $subtotalCartao,
-            'total' => $totalDesconto < 0 ? 0 : $totalDesconto,
+            'total' => $totalDesconto,
             'totalOpcao' => $totalOpcao < 0 ? 0 : $totalOpcao,
             'booPagametoComCartao' => $booCartao,
             'totalPago' => $valorPago,
@@ -225,6 +228,12 @@ class ComandaController extends Controller
         if ($valorPagoCartao === 0) return $subtotal - $valorPagoDinheiro;
         $taxa = $subtotalCartao - $subtotal;
         $percentualRestante = 100 - (($valorPagoCartao * 100)/$subtotalCartao);
+//        var_dump($taxa);
+//        var_dump($percentualRestante);
+//        var_dump($valorPagoCartao);
+//        var_dump($subtotalCartao);
+//        var_dump((($percentualRestante/100) * $taxa) + ($subtotal - $valorPagoCartao) - $valorPagoDinheiro);
+//        die;
         return round((($percentualRestante/100) * $taxa) + ($subtotal - $valorPagoCartao) - $valorPagoDinheiro, 2);
     }
 
