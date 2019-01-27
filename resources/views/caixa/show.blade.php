@@ -56,7 +56,7 @@
                             <table class="responsive-table bordered highlight">
                                 <thead>
                                 <tr>
-                                    <th>ID</th>
+                                    <th class="center-align">ID</th>
                                     <th>Forma de pagamento</th>
                                     <th>Cliente</th>
                                     <th class="center-align">Horário</th>
@@ -66,7 +66,7 @@
                                 <tbody>
                                 @forelse ($entradas as $entrada)
                                     <tr>
-                                        <td>#{{ strtoupper(substr($entrada->id_comanda_pagamento, 1, 5)) }}</td>
+                                        <td class="center-align">#{{ strtoupper(substr($entrada->id_comanda, 1, 5)) }}</td>
                                         <td>{{ $entrada->no_tipo_pagamento }}</td>
                                         <td>{{ $entrada->no_cliente }}</td>
                                         <td class="center-align">{{ date('d M, H:i', strtotime($entrada->created_at)) }}</td>

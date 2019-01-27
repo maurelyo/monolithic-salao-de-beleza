@@ -200,26 +200,27 @@ class CaixaController extends Controller
     {
         return DB::table('tb_comanda_pagamento')
             ->select(
-                'tb_comanda_pagamento.id_comanda_pagamento'
+                'tb_comanda.id_comanda'
                 , 'tb_tipo_pagamento.no_tipo_pagamento'
                 , 'tb_cliente.no_cliente'
-                , 'tb_comanda_pagamento.created_at'
+                , DB::raw('MAX(tb_comanda_pagamento.created_at) as created_at')
                 , DB::raw('CASE WHEN
                         tb_tipo_pagamento.id_tipo_pagamento = \'' . TipoPagamento::ID_DINHEIRO . '\' THEN
-                        tb_comanda_pagamento.vl_pagamento - tb_comanda.vl_troco
+                        SUM(tb_comanda_pagamento.vl_pagamento) - tb_comanda.vl_troco
                     ELSE
-                        tb_comanda_pagamento.vl_pagamento
+                        SUM(tb_comanda_pagamento.vl_pagamento)
                     END as vl_pagamento
                 ')
-//                , 'tb_comanda_pagamento.vl_pagamento'
             )
             ->leftJoin('tb_comanda', 'tb_comanda.id_comanda', '=', 'tb_comanda_pagamento.id_comanda')
             ->leftJoin('tb_cliente', 'tb_cliente.id_cliente', '=', 'tb_comanda.id_cliente')
             ->leftJoin('tb_tipo_pagamento', 'tb_tipo_pagamento.id_tipo_pagamento', '=', 'tb_comanda_pagamento.id_tipo_pagamento')
+            ->groupBy('tb_comanda.id_comanda', 'tb_tipo_pagamento.no_tipo_pagamento', 'tb_cliente.no_cliente',
+                'vl_troco', 'tb_tipo_pagamento.id_tipo_pagamento')
             ->where([
                 ['tb_comanda.id_caixa', '=', $caixa->id_caixa],
                 ['tb_comanda.in_pago', '=', true],
-            ])->orderBy('tb_comanda_pagamento.created_at', 'DESC')->get();
+            ])->orderBy('created_at', 'DESC')->get();
     }
 
     /**

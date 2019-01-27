@@ -79,7 +79,7 @@ class ProdutoController extends Controller
         Produto::create([
             'co_produto' => $request->co_produto,
             'no_produto' => $request->no_produto,
-            'vl_custo' => Utils::replaceVirgulaPonto($request->vl_custo),
+            'vl_custo' => $request->vl_custo ? Utils::replaceVirgulaPonto($request->vl_custo) : $request->vl_custo,
             'vl_venda' => Utils::replaceVirgulaPonto($request->vl_venda),
             'vl_venda_cartao' => Utils::replaceVirgulaPonto($request->vl_venda_cartao),
             'nu_desconto_promocional' => $request->nu_desconto_promocional,
