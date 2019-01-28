@@ -14,7 +14,7 @@
                             <tr>
                                 <th class="center-align">ID</th>
                                 <th>Descrição</th>
-                                <th class="center-align">Duração aproximada</th>
+                                <th class="center-align">Duração aproximada<br>(minutos)</th>
                                 <th>Comentário</th>
                                 <th class="center-align">Desconto promocional</th>
                                 <th class="center-align">Comissão Bibi</th>
@@ -29,11 +29,11 @@
                                 <tr>
                                     <td class="center-align">#{{ strtoupper(substr($servico->id_servico, 1, 5)) }}</td>
                                     <td>{{ $servico->no_servico}}</td>
-                                    <td class="center-align">@if($servico->nu_duracao_aproximada) {{$servico->nu_duracao_aproximada}} minutos @else <i>Não informado</i> @endif</td>
+                                    <td class="center-align">@if($servico->nu_duracao_aproximada){{$servico->nu_duracao_aproximada}}@else <i>Não informado</i> @endif</td>
                                     <td>
                                         @if($servico->ds_observacao){{$servico->ds_observacao}}@else<i>Sem comentários</i>@endif
                                     </td>
-                                    <td class="center-align">@if($servico->nu_desconto_promocional) {{$servico->nu_desconto_promocional}} % @else <i>Sem desconto</i> @endif</td>
+                                    <td class="center-align">@if($servico->nu_desconto_promocional) {{$servico->nu_desconto_promocional}} % @else - @endif</td>
                                     <td class="center-align">{{$servico->nu_comissao_percentual}} %</td>
                                     <td class="center-align">{{ date('d/m/Y \à\s H:i', strtotime($servico->updated_at))}}</td>
                                     <td class="right-align">{{ number_format($servico->vl_venda, 2, ',', '.') }}</td>
@@ -60,7 +60,7 @@
                                     </td>
                                 </tr>
                             @empty
-                                <tr><td colspan="8" class="center-align red-text text-lighten-3">Nenhum registro encontrado.</td></tr>
+                                <tr><td colspan="10" class="center-align red-text text-lighten-3">Nenhum registro encontrado.</td></tr>
                             @endforelse
                             </tbody>
                         </table>

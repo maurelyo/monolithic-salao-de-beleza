@@ -37,7 +37,7 @@
                                     <td class="right-align {{ $caixa->vl_final < 0 ? 'red-text text-darken-4' : 'blue-text text-darken-4' }}">{{ number_format($caixa->vl_final, 2, ',', '.') }}</td>
                                 </tr>
                             @empty
-                                <tr><td colspan="8" class="center-align red-text text-lighten-3">Nenhum registro encontrado.</td></tr>
+                                <tr><td colspan="9" class="center-align red-text text-lighten-3">Nenhum registro encontrado.</td></tr>
                             @endforelse
                             </tbody>
                         </table>

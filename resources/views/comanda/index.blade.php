@@ -60,7 +60,7 @@
                                     </td>
                                 </tr>
                             @empty
-                                <tr><td colspan="8" class="center-align red-text text-lighten-3">Nenhum registro encontrado.</td></tr>
+                                <tr><td colspan="6" class="center-align red-text text-lighten-3">Nenhum registro encontrado.</td></tr>
                             @endforelse
                             </tbody>
                         </table>

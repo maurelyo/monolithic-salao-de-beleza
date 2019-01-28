@@ -56,7 +56,7 @@
                             <table class="responsive-table bordered highlight">
                                 <thead>
                                 <tr>
-                                    <th class="center-align">ID</th>
+                                    <th class="center-align">Comanda</th>
                                     <th>Forma de pagamento</th>
                                     <th>Cliente</th>
                                     <th class="center-align">Horário</th>

@@ -26,14 +26,14 @@
                             @forelse ($produtos as $produto)
                                 <tr>
                                     <td class="center-align">
-                                        @if($produto->co_produto){{$produto->co_produto}}@else<i>Não informado</i>@endif
+                                        @if($produto->co_produto){{$produto->co_produto}}@else - @endif
                                     </td>
                                     <td>{{ $produto->no_produto }}</td>
                                     <td>
                                          @if($produto->ds_observacao){{$produto->ds_observacao}}@else<i>Sem comentários</i>@endif
                                     </td>
                                     <td class="center-align">
-                                        @if($produto->nu_desconto_promocional){{$produto->nu_desconto_promocional}} %@else<i>Não informado</i>@endif
+                                        @if($produto->nu_desconto_promocional){{$produto->nu_desconto_promocional}} %@else - @endif
                                     </td>
                                     <td class="center-align">{{ date('d/m/Y \à\s H:i', strtotime($produto->updated_at))}}</td>
                                     <td class="right-align">{{ number_format($produto->vl_venda, 2, ',', '.') }}</td>
