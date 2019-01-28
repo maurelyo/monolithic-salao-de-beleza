@@ -117,15 +117,15 @@
             <ul>
                 @if (Route::has('caixa.update'))
                 <li>
-                    <a class="btn-floating red tooltipped" data-position="left" data-tooltip="Fechar caixa"
+                    <a class="btn-floating yellow darken-1 tooltipped" data-position="left" data-tooltip="Fechar o caixa"
                        id="btn-fechar-caixa">
-                        <i class="large material-icons">archive</i>
+                        <i class="large material-icons blue-grey-text text-darken-4">archive</i>
                     </a>
                 </li>
                 @endif
                 @if (Route::has('retirada.create'))
                 <li>
-                    <a class="btn-floating yellow darken-1 tooltipped"
+                    <a class="btn-floating red tooltipped"
                        data-position="left" data-tooltip="Nova retirada"
                        href="{{ route('retirada.create') }}">
                         <i class="large material-icons">input</i>
@@ -154,7 +154,6 @@
         <link href="{{ asset('plugins/metrojs/MetroJs.min.css') }}" rel="stylesheet">
 
         <!-- Scripts -->
-        {{--<script src="{{ asset('plugins/jquery/jquery-2.2.0.min.js') }}" defer></script>--}}
         <script src="{{ asset('plugins/waypoints/jquery.waypoints.min.js') }}" defer></script>
         <script src="{{ asset('plugins/counter-up-master/jquery.counterup.min.js') }}" defer></script>
         <script src="{{ asset('plugins/jquery-sparkline/jquery.sparkline.min.js') }}" defer></script>

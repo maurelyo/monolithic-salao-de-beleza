@@ -1,14 +1,6 @@
 @extends('layouts.app')
 
 @section('content')
-    {{--<script>--}}
-        {{--$(document).ready(function () {--}}
-            {{--@if(isset($booCaixaAberto))--}}
-            {{--alert(123);--}}
-            {{--Materialize.toast('O caixa já está aberto', 4000)--}}
-            {{--@endif--}}
-        {{--});--}}
-    {{--</script>--}}
     <main class="mn-inner">
         <div class="row">
             <div class="col s12">
@@ -23,12 +15,12 @@
                                 <th class="center-align">ID</th>
                                 <th class="center-align">Data de abertura</th>
                                 <th class="center-align">Data de fechamento</th>
-                                <th>Responsável</th>
+                                <th class="center-align">Responsável</th>
                                 <th>Observações</th>
-                                <th class="right-align">Dinheiro inicial na gaveta (R$)</th>
-                                <th class="right-align">Subtotal vendas (R$)</th>
-                                <th class="right-align">Saldo total (R$)</th>
-                                {{--<th></th>--}}
+                                <th class="right-align">Saldo inicial (R$)</th>
+                                <th class="right-align">Entrada (R$)</th>
+                                <th class="right-align">Saída (R$)</th>
+                                <th class="right-align">Acumulado (R$)</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -37,23 +29,12 @@
                                     <td class="center-align">#{{ strtoupper(substr($caixa->id_caixa, 1, 5)) }}</td>
                                     <td class="center-align">{{ date('d/m/Y \à\s H:i', strtotime($caixa->created_at))}}</td>
                                     <td class="center-align">{{ date('d/m/Y \à\s H:i', strtotime($caixa->dt_fechamento))}}</td>
-                                    <td>{{ $caixa->user->name }}</td>
+                                    <td class="center-align">{{ $caixa->no_usuario }}</td>
                                     <td>@if($caixa->ds_observacao){{$caixa->ds_observacao}}@else<i>Sem comentários</i>@endif</td>
                                     <td class="right-align">{{ number_format($caixa->vl_inicial, 2, ',', '.') }}</td>
-                                    <td class="right-align">{{ number_format($caixa->vl_final - $caixa->vl_inicial, 2, ',', '.') }}</td>
-                                    <td class="right-align">{{ number_format($caixa->vl_final, 2, ',', '.') }}</td>
-                                    {{--<td>--}}
-                                        {{--<a href="{{ route('caixa.edit', $caixa) }}"--}}
-                                           {{--class="waves-effect waves-teal btn-flat btn-floating tooltipped"--}}
-                                           {{--data-position="bottom" data-tooltip="Editar">--}}
-                                            {{--<i class="material-icons grey-text text-darken-1">edit</i>--}}
-                                        {{--</a>--}}
-                                        {{--<a href="{{ route('caixa.destroy', $caixa) }}"--}}
-                                           {{--class="waves-effect waves-red btn-flat btn-floating tooltipped"--}}
-                                           {{--data-position="bottom" data-tooltip="Excluir">--}}
-                                            {{--<i class="material-icons grey-text text-darken-1">delete_outline</i>--}}
-                                        {{--</a>--}}
-                                    {{--</td>--}}
+                                    <td class="right-align">{{ number_format($caixa->vl_total, 2, ',', '.') }}</td>
+                                    <td class="right-align">{{ number_format($caixa->vl_total_retirada, 2, ',', '.') }}</td>
+                                    <td class="right-align {{ $caixa->vl_final < 0 ? 'red-text text-darken-4' : 'blue-text text-darken-4' }}">{{ number_format($caixa->vl_final, 2, ',', '.') }}</td>
                                 </tr>
                             @empty
                                 <tr><td colspan="8" class="center-align red-text text-lighten-3">Nenhum registro encontrado.</td></tr>
@@ -64,6 +45,5 @@
                 </div>
             </div>
         </div>
-{{--        <script src="{{ asset('js/custom/caixa.index.js') }}" defer></script>--}}
     </main>
 @endsection

@@ -51,7 +51,27 @@ class CaixaController extends Controller
      */
     public function index()
     {
-        $caixas = CaixaEntity::where('in_ativo', true)->whereNotNull('dt_fechamento')->orderBy('dt_fechamento', 'DESC')->get();
+        $retiradasSubQuery = DB::table('tb_retirada')
+            ->select('id_caixa', DB::raw('SUM(vl_total) as vl_total_retirada'))
+            ->where('in_ativo', true)
+            ->groupBy('id_caixa');
+        $caixas = DB::table('tb_caixa as ca')
+            ->select('ca.id_caixa', 'ca.created_at', 'ca.dt_fechamento', 'ca.ds_observacao', 'ca.vl_inicial',
+                'ca.vl_final', 'us.name as no_usuario'
+                , DB::raw('SUM(co.vl_total) as vl_total')
+                , DB::raw('vl_total_retirada')
+            )
+            ->leftJoin('tb_comanda as co', 'co.id_caixa', '=', 'ca.id_caixa')
+            ->leftJoin('users as us', 'us.id', '=', 'ca.id_usuario')
+            ->joinSub($retiradasSubQuery, 're', function ($join) {
+                $join->on('re.id_caixa', '=', 'ca.id_caixa');
+            })
+            ->groupBy('ca.id_caixa', 'ca.created_at', 'ca.dt_fechamento', 'ca.ds_observacao', 'ca.vl_inicial',
+                'ca.vl_final', 're.vl_total_retirada', 'us.name')
+            ->where(['ca.in_ativo' => true, 'co.in_ativo' => true])
+            ->whereNotNull('ca.dt_fechamento')
+            ->orderBy('ca.updated_at', 'DESC')
+            ->get();
         return view('caixa.index', [
             'caixas' => $caixas,
         ]);
