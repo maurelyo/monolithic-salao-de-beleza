@@ -46,4 +46,28 @@ class Produto extends Model
         'co_produto', 'no_produto', 'vl_custo', 'vl_venda', 'vl_venda_cartao',
         'nu_desconto_promocional', 'ds_observacao', 'in_ativo',
     ];
+
+    /**
+     * @return string
+     */
+    public function getVlCusto()
+    {
+        return number_format($this->vl_custo, 2, ',', '.');
+    }
+
+    /**
+     * @return string
+     */
+    public function getVlVenda()
+    {
+        return number_format($this->vl_venda, 2, ',', '.');
+    }
+
+    /**
+     * @return string
+     */
+    public function getVlVendaCartao()
+    {
+        return number_format($this->vl_venda_cartao, 2, ',', '.');
+    }
 }

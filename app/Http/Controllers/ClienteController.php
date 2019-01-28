@@ -134,7 +134,6 @@ class ClienteController extends Controller
         ]);
     }
 
-
     /**
      * @param Cliente $cliente
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View

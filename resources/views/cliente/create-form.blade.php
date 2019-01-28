@@ -22,8 +22,8 @@
             <label for="no_email">E-mail (opcional)</label>
             @if ($errors->has('no_email'))
                 <span class="invalid-feedback" role="alert">
-                                                        <strong>{{ $errors->first('no_email') }}</strong>
-                                                    </span>
+                    <strong>{{ $errors->first('no_email') }}</strong>
+                </span>
             @endif
         </div>
     </div>
@@ -38,8 +38,8 @@
             <label for="dt_nascimento">Data de nascimento</label>
             @if ($errors->has('dt_nascimento'))
                 <span class="invalid-feedback" role="alert">
-                                                        <strong>{{ $errors->first('dt_nascimento') }}</strong>
-                                                    </span>
+                    <strong>{{ $errors->first('dt_nascimento') }}</strong>
+                </span>
             @endif
         </div>
         <div class="input-field col s12">
@@ -50,8 +50,8 @@
             <label for="nu_telefone">Celular</label>
             @if ($errors->has('nu_telefone'))
                 <span class="invalid-feedback" role="alert">
-                                                        <strong>{{ $errors->first('nu_telefone') }}</strong>
-                                                    </span>
+                    <strong>{{ $errors->first('nu_telefone') }}</strong>
+                </span>
             @endif
         </div>
     </div>
