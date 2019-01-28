@@ -190,7 +190,7 @@ class CaixaController extends Controller
      * @param CaixaEntity $caixa
      * @return Collection
      */
-    private function listarRetirada(CaixaEntity $caixa): Collection
+    private function listarRetirada(CaixaEntity $caixa)
     {
         return DB::table('tb_retirada')
             ->select(
@@ -217,9 +217,9 @@ class CaixaController extends Controller
 
     /**
      * @param CaixaEntity $caixa
-     * @return Collection
+     * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator
      */
-    private function listarEntrada(CaixaEntity $caixa): Collection
+    private function listarEntrada(CaixaEntity $caixa)
     {
         return DB::table('tb_comanda_pagamento')
             ->select(
@@ -243,7 +243,7 @@ class CaixaController extends Controller
             ->where([
                 ['tb_comanda.id_caixa', '=', $caixa->id_caixa],
                 ['tb_comanda.in_pago', '=', true],
-            ])->orderBy('created_at', 'DESC')->get();
+            ])->orderBy('created_at', 'DESC')->paginate(self::PAGE_SIZE);
     }
 
     /**

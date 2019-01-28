@@ -121,7 +121,6 @@ table > tbody > tr > td >  .acoes-listagem > .show-on-hover {
     display: inline-block;
     font-size: 30px;
     padding: 0 5px;
-    line-height: 30px;
     border-radius: 2px;
     text-align: center;
 }
