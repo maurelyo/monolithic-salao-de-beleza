@@ -17,4 +17,20 @@ $(document).ready(function () {
             }
         });
     });
+    $('#btn-fechar-comanda').on("click", function(){
+        swal({
+            title: "Tem certeza?",
+            text: "Você não poderá mais alterar esta comanda!",
+            type: "warning",
+            showCancelButton: true,
+            cancelButtonText: "Cancelar",
+            confirmButtonText: "Finalizar",
+            confirmButtonColor: "#26a69a",
+            closeOnConfirm: false
+        }, function (confirm) {
+            if (confirm) {
+                $('#fechar-comanda-form').submit();
+            }
+        });
+    });
 });

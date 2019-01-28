@@ -260,6 +260,10 @@ class CaixaController extends Controller
      */
     public function update(CaixaEntity $caixa, Request $request)
     {
+        Validator::make($request->all(), [
+            'ds_observacao' => ['nullable', 'string', 'max:1000'],
+        ])->validate();
+        $caixa->ds_observacao = $request->ds_observacao;
         $caixa->vl_final = $this->getSaldo($caixa);
         $caixa->dt_fechamento = new \DateTime();
         $caixa->save();

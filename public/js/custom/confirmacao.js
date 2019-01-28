@@ -3,8 +3,8 @@ $(document).ready(function () {
         $(this).on("click", function(){
             var url = $(this).data('url');
             swal({
-                title: "Confirmação",
-                text: "Tem certeza que deseja excluir este registro?",
+                title: "Tem certeza?",
+                text: "Você está prestes a excluir definitivamente este registro!",
                 type: "warning",
                 showCancelButton: true,
                 cancelButtonText: "Cancelar",

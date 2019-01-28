@@ -43,4 +43,23 @@ $(document).ready(function () {
     };
 
     DrawSparkline();
+
+    $('#btn-fechar-caixa').on("click", function(){
+        swal({
+            title: "Tem certeza?",
+            text: "Você não poderá mais alterar este caixa!",
+            type: "input",
+            showCancelButton: true,
+            cancelButtonText: "Cancelar",
+            confirmButtonText: "Fechar",
+            confirmButtonColor: "#26a69a",
+            closeOnConfirm: false,
+            inputPlaceholder: "Observação"
+        }, function (confirm) {
+            if (confirm !== false) {
+                $('#ds_observacao').val(confirm);
+                $('#fechar-caixa-form').submit();
+            }
+        });
+    });
 });

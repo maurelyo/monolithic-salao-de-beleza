@@ -146,15 +146,14 @@
                             <div class="row">
                                     @if (Route::has('comanda.update') && isset($comanda) && !$comanda->in_pago)
                                     @if ($booPago)
-                                        <a class="waves-effect waves-light btn btn-full-width" href="#"
-                                           onclick="event.preventDefault(); document.getElementById('fechar-comanda-form').submit();">
-                                            Fechar comanda
+                                        <a class="waves-effect waves-light btn btn-full-width" id="btn-fechar-comanda">
+                                            Finalizar comanda
                                         </a>
                                     @else
                                         <a class="waves-effect waves-light btn btn-full-width disabled tooltipped"
                                            href="#"
                                            data-position="top" data-tooltip="Falta valor a receber">
-                                            Fechar comanda
+                                            Finalizar comanda
                                         </a>
                                     @endif
                                     @endif

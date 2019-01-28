@@ -117,10 +117,8 @@
             <ul>
                 @if (Route::has('caixa.update'))
                 <li>
-                    <a class="btn-floating red tooltipped"
-                       data-position="left" data-tooltip="Fechar caixa"
-                       onclick="event.preventDefault(); document.getElementById('fechar-caixa-form').submit();"
-                       href="{{ route('caixa.update', $caixa) }}">
+                    <a class="btn-floating red tooltipped" data-position="left" data-tooltip="Fechar caixa"
+                       id="btn-fechar-caixa">
                         <i class="large material-icons">archive</i>
                     </a>
                 </li>
@@ -148,6 +146,7 @@
         <form id="fechar-caixa-form" action="{{ route('caixa.update', $caixa) }}" method="POST" style="display: none;">
             @csrf
             @method('PUT')
+            <input type="hidden" id="ds_observacao" name="ds_observacao" value="">
         </form>
 
         <!-- Styles -->

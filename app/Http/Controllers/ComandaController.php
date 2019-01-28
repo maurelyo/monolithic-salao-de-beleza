@@ -270,7 +270,7 @@ class ComandaController extends Controller
             $comanda->in_pago = true;
             $comanda->in_pago_cartao = $request->in_pago_cartao;
             $comanda->save();
-            $request->session()->flash('message', ['text' => 'Comanda fechada com sucesso!', 'class' => 'green']);
+            $request->session()->flash('message', ['text' => 'Comanda finalizada com sucesso!', 'class' => 'green']);
             return redirect('comanda');
         }
         $this->validator($request->all())->validate();
