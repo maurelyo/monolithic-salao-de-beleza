@@ -3,6 +3,7 @@
 namespace App;
 
 use App\Traits\Uuids;
+use DateTime;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
@@ -52,5 +53,14 @@ class Profissional extends Model
     public function user()
     {
         return $this->hasOne('App\User', 'id', 'id_usuario');
+    }
+
+    /**
+     * @return string
+     */
+    public function getDtNascimento()
+    {
+        $date = new DateTime($this->dt_nascimento);
+        return $date->format('d-m-Y');
     }
 }

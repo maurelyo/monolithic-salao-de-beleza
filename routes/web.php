@@ -26,6 +26,7 @@ Route::get('/cliente/cadastrar', 'ClienteController@create')->name('cliente.crea
 Route::post('/cliente/cadastrar', 'ClienteController@store')->name('cliente.store');
 Route::get('/cliente/{cliente}', 'ClienteController@destroy')->name('cliente.destroy');
 Route::get('/cliente/{cliente}/editar', 'ClienteController@edit')->name('cliente.edit');
+Route::put('/cliente/{cliente}', 'ClienteController@update')->name('cliente.update');
 
 //Profissional Resource
 Route::get('/profissional', 'ProfissionalController@index')->name('profissional.index');
@@ -33,6 +34,7 @@ Route::get('/profissional/cadastrar', 'ProfissionalController@create')->name('pr
 Route::post('/profissional/cadastrar', 'ProfissionalController@store')->name('profissional.store');
 Route::get('/profissional/{profissional}', 'ProfissionalController@destroy')->name('profissional.destroy');
 Route::get('/profissional/{profissional}/editar', 'ProfissionalController@edit')->name('profissional.edit');
+Route::put('/profissional/{profissional}', 'ProfissionalController@update')->name('profissional.update');
 
 //Produto Resource
 Route::get('/produto', 'ProdutoController@index')->name('produto.index');
@@ -40,6 +42,7 @@ Route::get('/produto/cadastrar', 'ProdutoController@create')->name('produto.crea
 Route::post('/produto/cadastrar', 'ProdutoController@store')->name('produto.store');
 Route::get('/produto/{produto}', 'ProdutoController@destroy')->name('produto.destroy');
 Route::get('/produto/{produto}/editar', 'ProdutoController@edit')->name('produto.edit');
+Route::put('/produto/{produto}', 'ProdutoController@update')->name('produto.update');
 
 //Servico Resource
 Route::get('/servico', 'ServicoController@index')->name('servico.index');
@@ -47,6 +50,7 @@ Route::get('/servico/cadastrar', 'ServicoController@create')->name('servico.crea
 Route::post('/servico/cadastrar', 'ServicoController@store')->name('servico.store');
 Route::get('/servico/{servico}', 'ServicoController@destroy')->name('servico.destroy');
 Route::get('/servico/{servico}/editar', 'ServicoController@edit')->name('servico.edit');
+Route::put('/servico/{servico}', 'ServicoController@update')->name('servico.update');
 
 //Caixa Resource
 Route::get('/caixa', 'CaixaController@index')->name('caixa.index');

@@ -18,9 +18,13 @@
                                 </li>
                             </ul>
                         </div>
-                        <span class="card-title">Novo cliente</span>
+                        <span class="card-title">{{ isset($cliente) ? 'Editar' : 'Novo' }} cliente</span>
                         <div class="row">
-                            <form id="cliente-create" class="col s12" method="POST" action="{{ route('cliente.store') }}">
+                            <form id="cliente-create" class="col s12" method="POST"
+                                  action=" {{ isset($cliente) ? route('cliente.update', $cliente) : route('cliente.store') }}">
+                                @if(isset($cliente))
+                                    @method('PUT')
+                                @endif
                                 @include('cliente.create-form')
                                 <div class="col s12 m6 left-align m-t-sm">
                                     @if (Route::has('cliente.index'))
@@ -34,7 +38,7 @@
                                 <div class="col s12 m6 right-align m-t-sm">
                                     @if (Route::has('cliente.store'))
                                         <button type="submit" class="waves-effect waves-light btn">
-                                            Cadastrar
+                                            {{ isset($cliente) ? 'Atualizar' : 'Cadastrar' }}
                                         </button>
                                     @endif
                                 </div>

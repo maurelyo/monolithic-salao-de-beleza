@@ -3,6 +3,7 @@
 namespace App;
 
 use App\Traits\Uuids;
+use DateTime;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
@@ -45,4 +46,13 @@ class Cliente extends Model
     protected $fillable = [
         'no_cliente', 'dt_nascimento', 'no_email', 'nu_telefone', 'tx_foto', 'in_ativo'
     ];
+
+    /**
+     * @return string
+     */
+    public function getDtNascimento()
+    {
+        $date = new DateTime($this->dt_nascimento);
+        return $date->format('d-m-Y');
+    }
 }
