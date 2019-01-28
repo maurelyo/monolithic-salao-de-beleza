@@ -230,12 +230,6 @@ class ComandaController extends Controller
         if ($valorPagoCartao === 0) return $subtotal - $valorPagoDinheiro;
         $taxa = $subtotalCartao - $subtotal;
         $percentualRestante = 100 - (($valorPagoCartao * 100)/$subtotalCartao);
-//        var_dump($taxa);
-//        var_dump($percentualRestante);
-//        var_dump($valorPagoCartao);
-//        var_dump($subtotalCartao);
-//        var_dump((($percentualRestante/100) * $taxa) + ($subtotal - $valorPagoCartao) - $valorPagoDinheiro);
-//        die;
         return round((($percentualRestante/100) * $taxa) + ($subtotal - $valorPagoCartao) - $valorPagoDinheiro, 2);
     }
 
@@ -362,5 +356,22 @@ class ComandaController extends Controller
             ->join('tb_tipo_pagamento', 'tb_tipo_pagamento.id_tipo_pagamento', '=', 'tb_comanda_pagamento.id_tipo_pagamento')
             ->where('tb_comanda_pagamento.id_comanda', $comanda->id_comanda)
             ->orderBy('tb_comanda_pagamento.created_at', 'DESC')->get();
+    }
+
+    /**
+     * @param Comanda $comanda
+     * @return array
+     */
+    public function show(Comanda $comanda)
+    {
+        $comandaServicos = $this->listarComandaServico($comanda);
+        $comandaProdutos = $this->listarComandaProduto($comanda);
+        $comandaPagamentos = $this->listarComandaPagamento($comanda);
+        $comandaResumo = $comandaServicos->merge($comandaProdutos);
+        return [
+            'comanda' => $comanda,
+            'comandaResumo' => $comandaResumo,
+            'comandaPagamentos' => $comandaPagamentos,
+        ];
     }
 }

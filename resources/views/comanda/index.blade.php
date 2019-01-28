@@ -50,11 +50,13 @@
                                                         <i class="material-icons grey-text text-darken-1">add_shopping_cart</i>
                                                     </a>
                                                 @endif
-                                                {{--<a href="{{ route('comanda.destroy', $comanda) }}"--}}
-                                                {{--class="waves-effect waves-red btn-flat btn-floating tooltipped"--}}
-                                                {{--data-position="bottom" data-tooltip="Excluir">--}}
-                                                {{--<i class="material-icons grey-text text-darken-1">delete_outline</i>--}}
-                                                {{--</a>--}}
+                                                @if (Route::has('comanda.show') && $comanda->in_pago)
+                                                    <a data-url="{{ route('comanda.show', $comanda->id_comanda) }}"
+                                                       class="btn-ver-recibo waves-effect waves-teal btn-flat btn-floating tooltipped"
+                                                       data-position="bottom" data-tooltip="Ver recibo">
+                                                        <i class="material-icons grey-text text-darken-1">receipt</i>
+                                                    </a>
+                                                @endif
                                             </div>
                                         </div>
                                     </td>
@@ -82,5 +84,6 @@
                 @endif
             </div>
         </div>
+        <script src="{{ asset('js/custom/comanda.index.js') }}" defer></script>
     </main>
 @endsection
