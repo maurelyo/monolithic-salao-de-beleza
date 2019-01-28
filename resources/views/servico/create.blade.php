@@ -23,7 +23,7 @@
                             <form id="servico-create" class="col s12" method="POST"
                                   action="{{ route('servico.store') }}">
                                 @csrf
-                                <div class="input-field col s12 m8">
+                                <div class="input-field col s12 m7">
                                     <div class="row">
                                         <div class="input-field col s12">
                                             <i class="material-icons prefix">notes</i>
@@ -75,7 +75,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="input-field col s12 m4">
+                                <div class="input-field col s12 m5">
                                     <div class="row">
                                         <div class="input-field col s12">
                                             <i class="material-icons prefix">supervised_user_circle</i>

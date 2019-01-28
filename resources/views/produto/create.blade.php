@@ -23,7 +23,7 @@
                             <form id="produto-create" class="col s12" method="POST"
                                   action="{{ route('produto.store') }}">
                                 @csrf
-                                <div class="input-field col s12 m8">
+                                <div class="input-field col s12 m7">
                                     <div class="row">
                                         <div class="input-field col s12">
                                             <i class="material-icons prefix">notes</i>
@@ -38,20 +38,9 @@
                                                 </span>
                                             @endif
                                         </div>
-                                        <div class="input-field col s12 m4">
+                                        <div class="input-field col s12 m6">
                                             <i class="material-icons prefix">attach_money</i>
-                                            <label for="vl_custo">Custo (opcional)</label>
-                                            <input id="vl_custo" type="text"
-                                                   class="money-mask validate form-control{{ $errors->has('vl_custo') ? ' is-invalid' : '' }}"
-                                                   name="vl_custo"  value="{{ old('vl_custo') }}">
-                                            @if ($errors->has('vl_custo'))
-                                                <span class="invalid-feedback" role="alert">
-                                                    <strong>{{ $errors->first('vl_custo') }}</strong>
-                                                </span>
-                                            @endif
-                                        </div>
-                                        <div class="input-field col s12 m4">
-                                            <label for="vl_venda">Venda em dinheiro</label>
+                                            <label for="vl_venda">Valor em dinheiro</label>
                                             <input id="vl_venda" type="text"
                                                    class="money-mask validate form-control{{ $errors->has('vl_venda') ? ' is-invalid' : '' }}"
                                                    name="vl_venda"  value="{{ old('vl_venda') }}" required>
@@ -61,8 +50,8 @@
                                                 </span>
                                             @endif
                                         </div>
-                                        <div class="input-field col s12 m4">
-                                            <label for="vl_venda_cartao">Venda em cartão</label>
+                                        <div class="input-field col s12 m6">
+                                            <label for="vl_venda_cartao">Valor em cartão</label>
                                             <input id="vl_venda_cartao" type="text"
                                                    class="money-mask validate form-control{{ $errors->has('vl_venda_cartao') ? ' is-invalid' : '' }}"
                                                    name="vl_venda_cartao"  value="{{ old('vl_venda_cartao') }}" required>
@@ -72,9 +61,21 @@
                                                 </span>
                                             @endif
                                         </div>
+                                        <div class="input-field col s12">
+                                            <i class="material-icons prefix">comment</i>
+                                            <label for="ds_observacao">Comentário (opcional)</label>
+                                            <textarea id="ds_observacao" name="ds_observacao"
+                                                      class="materialize-textarea validate form-control{{ $errors->has('ds_observacao') ? ' is-invalid' : '' }}"
+                                                      maxlength="500" data-length="500"></textarea>
+                                            @if ($errors->has('ds_observacao'))
+                                                <span class="invalid-feedback" role="alert">
+                                                    <strong>{{ $errors->first('ds_observacao') }}</strong>
+                                                </span>
+                                            @endif
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="input-field col s12 m4">
+                                <div class="input-field col s12 m5">
                                     <div class="row">
                                         <div class="input-field col s12">
                                             <i class="material-icons prefix" style="transform: rotate(90deg); margin-top: 10px;">line_weight</i>
@@ -100,20 +101,16 @@
                                                 </span>
                                             @endif
                                         </div>
-                                    </div>
-                                </div>
-                                <div class="input-field col s12">
-                                    <div class="row">
                                         <div class="input-field col s12">
-                                            <i class="material-icons prefix">comment</i>
-                                            <label for="ds_observacao">Comentário (opcional)</label>
-                                            <textarea id="ds_observacao" name="ds_observacao"
-                                                      class="materialize-textarea validate form-control{{ $errors->has('ds_observacao') ? ' is-invalid' : '' }}"
-                                                      maxlength="500" data-length="500"></textarea>
-                                            @if ($errors->has('ds_observacao'))
+                                            <i class="material-icons prefix">attach_money</i>
+                                            <label for="vl_custo">Custo (opcional)</label>
+                                            <input id="vl_custo" type="text"
+                                                   class="money-mask validate form-control{{ $errors->has('vl_custo') ? ' is-invalid' : '' }}"
+                                                   name="vl_custo"  value="{{ old('vl_custo') }}">
+                                            @if ($errors->has('vl_custo'))
                                                 <span class="invalid-feedback" role="alert">
-                                                    <strong>{{ $errors->first('ds_observacao') }}</strong>
-                                                </span>
+                                                <strong>{{ $errors->first('vl_custo') }}</strong>
+                                            </span>
                                             @endif
                                         </div>
                                     </div>
