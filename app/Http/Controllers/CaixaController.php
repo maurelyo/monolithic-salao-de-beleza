@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Caixa as CaixaEntity;
+use App\Comanda;
 use App\TipoPagamento;
 use App\Traits\Caixa;
 use App\Utils\Utils;
@@ -283,6 +284,11 @@ class CaixaController extends Controller
         Validator::make($request->all(), [
             'ds_observacao' => ['nullable', 'string', 'max:1000'],
         ])->validate();
+        $comanda = Comanda::where(['id_caixa' => $caixa->id_caixa, 'in_pago' => false])->count();
+        if ($comanda) {
+            $request->session()->flash('message', ['text' => 'Finalize todas as comandas do caixa e tente novamente!', 'class' => 'red']);
+            return redirect()->route('comanda.index');
+        }
         $caixa->ds_observacao = $request->ds_observacao;
         $caixa->vl_final = $this->getSaldo($caixa);
         $caixa->dt_fechamento = new \DateTime();
