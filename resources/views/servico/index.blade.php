@@ -41,11 +41,13 @@
                                     <td>
                                         <div class="acoes-listagem">
                                             <div class="show-on-hover">
-                                                {{--<a href="{{ route('servico.edit', $servico) }}"--}}
-                                                {{--class="waves-effect waves-teal btn-flat btn-floating tooltipped"--}}
-                                                {{--data-position="bottom" data-tooltip="Editar">--}}
-                                                {{--<i class="material-icons grey-text text-darken-1">edit</i>--}}
-                                                {{--</a>--}}
+                                                @if (Route::has('servico.edit'))
+                                                    <a href="{{ route("servico.edit", $servico) }}"
+                                                       class="waves-effect waves-red btn-flat btn-floating tooltipped"
+                                                       data-position="bottom" data-tooltip="Editar">
+                                                        <i class="material-icons grey-text text-darken-1">edit</i>
+                                                    </a>
+                                                @endif
                                                 @if (Route::has('servico.destroy'))
                                                     <a data-url="{{ route('servico.destroy', $servico) }}"
                                                        class="modal-confirmacao waves-effect waves-red btn-flat btn-floating tooltipped"

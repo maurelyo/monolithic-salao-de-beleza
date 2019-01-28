@@ -46,4 +46,20 @@ class Servico extends Model
         'no_servico', 'vl_venda', 'vl_venda_cartao', 'nu_desconto_promocional', 'nu_duracao_aproximada',
         'nu_comissao_percentual', 'ds_observacao', 'in_ativo',
     ];
+
+    /**
+     * @return string
+     */
+    public function getVlVenda()
+    {
+        return number_format($this->vl_venda, 2, ',', '.');
+    }
+
+    /**
+     * @return string
+     */
+    public function getVlVendaCartao()
+    {
+        return number_format($this->vl_venda_cartao, 2, ',', '.');
+    }
 }
