@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Produto;
 use App\Profissional;
 use App\Retirada;
 use App\TipoRetirada;
@@ -36,6 +37,7 @@ class RetiradaController extends Controller
         return Validator::make($data, [
             'id_tipo_retirada' => ['required', 'uuid'],
             'id_profissional' => ['nullable', 'uuid'],
+            'id_produto' => ['nullable', 'uuid'],
             'vl_total' => ['required', 'string'],
             'ds_observacao' => ['required', 'string', 'min:1', 'max:1000'],
         ]);
@@ -60,6 +62,7 @@ class RetiradaController extends Controller
         return view('retirada.create', [
             'tipoRetiradas' => TipoRetirada::where('in_ativo', true)->get(),
             'profissionals' => Profissional::where('in_ativo', true)->get(),
+            'produtos' => Produto::where('in_ativo', true)->orderBy('no_produto')->get(),
         ]);
     }
 

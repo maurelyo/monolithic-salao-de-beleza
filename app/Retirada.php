@@ -39,7 +39,8 @@ class Retirada extends Model
      * @var array
      */
     protected $fillable = [
-        'id_caixa', 'id_tipo_retirada', 'id_profissional', 'vl_total', 'ds_observacao', 'in_ativo', 'id_usuario'
+        'id_caixa', 'id_tipo_retirada', 'id_profissional', 'id_produto', 'vl_total', 'ds_observacao', 'in_ativo',
+        'id_usuario'
     ];
 
     /**

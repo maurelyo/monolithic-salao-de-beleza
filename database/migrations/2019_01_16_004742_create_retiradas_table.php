@@ -19,6 +19,7 @@ class CreateRetiradasTable extends Migration
             $table->uuid('id_caixa');
             $table->uuid('id_tipo_retirada');
             $table->uuid('id_profissional')->nullable();
+            $table->uuid('id_produto')->nullable();
             $table->float('vl_total');
             $table->text('ds_observacao')->nullable();
             $table->boolean('in_ativo')->default(true);

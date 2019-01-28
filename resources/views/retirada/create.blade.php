@@ -24,7 +24,7 @@
                                   action="{{ route('retirada.store') }}">
                                 @csrf
                                 <div class="row">
-                                    <div class="input-field col s12">
+                                    <div class="input-field col s12 m6">
                                         <select class="js-states browser-default" tabindex="-1"
                                                 id="id_profissional" name="id_profissional" style="width: 100% !important;">
                                             <option value="">Selecionar</option>
@@ -39,6 +39,26 @@
                                         @if ($errors->has('id_profissional'))
                                             <span class="invalid-feedback" role="alert">
                                             <strong>{{ $errors->first('id_profissional') }}</strong>
+                                        </span>
+                                        @endif
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="input-field col s12 m6">
+                                        <select class="js-states browser-default" tabindex="-1"
+                                                id="id_produto" name="id_produto" style="width: 100% !important;">
+                                            <option value="">Selecionar</option>
+                                            @foreach($produtos as $produto)
+                                                @if($produto->id_produto == old('id_produto') )
+                                                    <option value="{{ $produto->id_produto }}" selected="selected">{{ $produto->co_produto . ' - ' . $produto->no_produto }}</option>
+                                                @else
+                                                    <option value="{{ $produto->id_produto }}">{{ $produto->co_produto . ' - ' . $produto->no_produto }}</option>
+                                                @endif
+                                            @endforeach
+                                        </select>
+                                        @if ($errors->has('id_produto'))
+                                            <span class="invalid-feedback" role="alert">
+                                            <strong>{{ $errors->first('id_produto') }}</strong>
                                         </span>
                                         @endif
                                     </div>
