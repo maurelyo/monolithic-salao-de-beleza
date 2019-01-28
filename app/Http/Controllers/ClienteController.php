@@ -13,6 +13,8 @@ use Illuminate\Support\Facades\Validator;
  */
 class ClienteController extends Controller
 {
+    const PAGE_SIZE = 10;
+
     /**
      * @var BusinessValidator
      */
@@ -52,7 +54,7 @@ class ClienteController extends Controller
      */
     public function index()
     {
-        $clientes = Cliente::where('in_ativo', true)->orderBy('no_cliente')->get();
+        $clientes = Cliente::where('in_ativo', true)->orderBy('no_cliente')->paginate(self::PAGE_SIZE);
         return view('cliente.index', ['clientes' => $clientes]);
     }
     /**

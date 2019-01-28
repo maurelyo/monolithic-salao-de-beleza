@@ -14,6 +14,8 @@ use Illuminate\Support\Facades\Validator;
  */
 class ProdutoController extends Controller
 {
+    const PAGE_SIZE = 10;
+
     /**
      * @var BusinessValidator
      */
@@ -56,7 +58,7 @@ class ProdutoController extends Controller
      */
     public function index()
     {
-        $produtos = Produto::where('in_ativo', true)->orderBy('no_produto')->get();
+        $produtos = Produto::where('in_ativo', true)->orderBy('no_produto')->paginate(self::PAGE_SIZE);
         return view('produto.index', ['produtos' => $produtos]);
     }
     /**

@@ -15,6 +15,8 @@ use Illuminate\Support\Facades\Validator;
  */
 class ProfissionalController extends Controller
 {
+    const PAGE_SIZE = 10;
+
     /**
      * @var BusinessValidator
      */
@@ -56,7 +58,7 @@ class ProfissionalController extends Controller
      */
     public function index()
     {
-        $profissionals = Profissional::where('in_ativo', true)->get();
+        $profissionals = Profissional::where('in_ativo', true)->paginate(self::PAGE_SIZE);
         return view('profissional.index', ['profissionals' => $profissionals]);
     }
 

@@ -79,7 +79,7 @@ h4.stats-counter {
 }
 
 .avatar-center {
-    margin: 0 -30px 0 30px;
+    margin: 0 -5px 0 15px;
 }
 
 .acoes-listagem {
@@ -110,4 +110,45 @@ table > tbody > tr > td >  .acoes-listagem > .show-on-hover {
     box-sizing: border-box;
     font-weight: 300;
     font-size: 0.8rem;
+}
+
+.pagination > li.page-item {
+    cursor: default;
+    color: #666 !important;
+    border: 1px solid transparent;
+    background: transparent;
+    box-shadow: none;
+    display: inline-block;
+    font-size: 30px;
+    padding: 0 5px;
+    line-height: 30px;
+    border-radius: 2px;
+    text-align: center;
+}
+
+.pagination > .active > span.page-link {
+    background: #607d8b !important;
+    border: 0;
+    color: #fff !important;
+    box-shadow: none;
+    display: inline-block;
+    font-size: 1.2rem;
+    padding: 0 10px;
+    line-height: 30px;
+    border-radius: 2px;
+    text-align: center;
+    background: 0 0;
+}
+
+.pagination > li.page-item > a.page-link[rel="next"],a.page-link[rel="prev"] {
+    color: #333 !important;
+    border: 1px solid transparent;
+    background: transparent;
+    box-shadow: none;
+    display: inline-block;
+    font-size: 30px;
+    padding: 0 5px;
+    line-height: 30px;
+    border-radius: 2px;
+    text-align: center;
 }

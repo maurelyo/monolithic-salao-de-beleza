@@ -22,6 +22,8 @@ class CaixaController extends Controller
 {
     use Caixa;
 
+    const PAGE_SIZE = 10;
+
     /**
      * Create a new controller instance.
      *
@@ -72,7 +74,7 @@ class CaixaController extends Controller
             ->where(['ca.in_ativo' => true, 'co.in_ativo' => true])
             ->whereNotNull('ca.dt_fechamento')
             ->orderBy('ca.updated_at', 'DESC')
-            ->get();
+            ->paginate(self::PAGE_SIZE);
         return view('caixa.index', [
             'caixas' => $caixas,
         ]);

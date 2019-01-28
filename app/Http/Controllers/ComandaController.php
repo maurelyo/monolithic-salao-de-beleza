@@ -26,6 +26,8 @@ class ComandaController extends Controller
 {
     use Caixa;
 
+    const PAGE_SIZE = 10;
+
     /**
      * Create a new controller instance.
      *
@@ -107,7 +109,7 @@ class ComandaController extends Controller
 //                'tb_comanda.vl_total', 'no_servico'])
             ->where([
                 ['tb_comanda.in_ativo', '=', true],
-            ])->orderBy('tb_comanda.updated_at', 'DESC')->get();
+            ])->orderBy('tb_comanda.updated_at', 'DESC')->paginate(self::PAGE_SIZE);
 
 
 

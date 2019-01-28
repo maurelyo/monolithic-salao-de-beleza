@@ -14,6 +14,8 @@ use Illuminate\Support\Facades\Validator;
  */
 class ServicoController extends Controller
 {
+    const PAGE_SIZE = 10;
+
     /**
      * @var BusinessValidator
      */
@@ -56,7 +58,7 @@ class ServicoController extends Controller
      */
     public function index()
     {
-        $servicos = Servico::where('in_ativo', true)->orderBy('no_servico')->get();
+        $servicos = Servico::where('in_ativo', true)->orderBy('no_servico')->paginate(self::PAGE_SIZE);
         return view('servico.index', ['servicos' => $servicos]);
     }
     /**

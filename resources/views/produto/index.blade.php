@@ -66,6 +66,11 @@
                             @endforelse
                             </tbody>
                         </table>
+                        <div class="row">
+                            <div class="col s12 center-align">
+                                {{ $produtos->links() }}
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
