@@ -9,13 +9,13 @@
             <select class="js-states browser-default" tabindex="-1"
                     id="id_cliente_cadastrado" name="id_cliente_cadastrado" style="width: 100% !important">
                 <option value="">Selecione</option>
-                @foreach($clientes as $cliente)
-                    @if(isset($comanda) && isset($comanda->id_cliente) && $comanda->id_cliente == $cliente->id_cliente)
-                        <option selected="selected" value="{{ $cliente->id_cliente }}">{{ $cliente->no_cliente }}
-                            - {{ $cliente->nu_telefone }}</option>
+                @foreach($clientesSelect as $clienteSelect)
+                    @if(isset($comanda) && isset($comanda->id_cliente) && $comanda->id_cliente == $clienteSelect->id_cliente)
+                        <option selected="selected" value="{{ $clienteSelect->id_cliente }}">{{ $clienteSelect->no_cliente }}
+                            - {{ $clienteSelect->nu_telefone }}</option>
                     @else
-                        <option value="{{ $cliente->id_cliente }}">{{ $cliente->no_cliente }}
-                            - {{ $cliente->nu_telefone }}</option>
+                        <option value="{{ $clienteSelect->id_cliente }}">{{ $clienteSelect->no_cliente }}
+                            - {{ $clienteSelect->nu_telefone }}</option>
                     @endif
                 @endforeach
             </select>

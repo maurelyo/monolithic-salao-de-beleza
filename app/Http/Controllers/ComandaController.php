@@ -157,7 +157,7 @@ class ComandaController extends Controller
     public function getSelectCliente()
     {
         $collection = Cliente::select('id_cliente', 'no_cliente', 'nu_telefone')->where('in_ativo', true)->orderBy('no_cliente')->get();
-        return ['clientes' => $collection];
+        return ['clientesSelect' => $collection];
     }
 
 
