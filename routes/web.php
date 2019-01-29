@@ -63,12 +63,12 @@ Route::put('/caixa/{caixa}', 'CaixaController@update')->name('caixa.update');
 
 //Comanda Resource
 Route::get('/comanda', 'ComandaController@index')->name('comanda.index');
-Route::get('/comanda/cadastrar', 'ComandaController@create')->name('comanda.create');
 Route::get('/comanda/{comanda}', 'ComandaController@edit')->name('comanda.edit');
-Route::get('/comanda/{comanda}', 'ComandaController@show')->name('comanda.show');
-
-Route::post('/comanda/cadastrar', 'ComandaController@store')->name('comanda.store');
 Route::put('/comanda/{comanda}', 'ComandaController@update')->name('comanda.update');
+Route::get('/comanda/{comanda}/detalhar', 'ComandaController@show')->name('comanda.show');
+
+Route::get('/comanda/cadastrar', 'ComandaController@create')->name('comanda.create');
+Route::post('/comanda/cadastrar', 'ComandaController@store')->name('comanda.store');
 
 Route::post('/comanda/{comanda}/servico', 'ComandaServicoController@store')->name('comanda_servico.store');
 Route::get('/comanda/{comanda}/servico/{comandaServico}', 'ComandaServicoController@destroy')->name('comanda_servico.destroy');
