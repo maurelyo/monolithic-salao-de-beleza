@@ -20,10 +20,13 @@
                 @endforeach
             </select>
             @if ($errors->has('no_cliente_cadastrado'))
-                <span class="invalid-feedback" role="alert">
+            <span class="invalid-feedback" role="alert">
                 <strong>{{ $errors->first('no_cliente_cadastrado') }}</strong>
             </span>
             @endif
+        </div>
+        <div class="input-field col s12 m5 m-t-md">
+            <a id="btn-limpar-cliente-select" class="waves-effect waves-teal btn-flat">Limpar</a>
         </div>
     </div>
     <div class="row">
