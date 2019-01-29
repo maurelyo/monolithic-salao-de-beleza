@@ -26,7 +26,8 @@
             @endif
         </div>
         <div class="input-field col s12 m5 m-t-md">
-            <a id="btn-limpar-cliente-select" class="waves-effect waves-teal btn-flat">Limpar</a>
+            <a id="btn-limpar-cliente-select"
+               class="waves-effect waves-grey btn-flat grey-text text-darken-1 m-l-n-md">Limpar</a>
         </div>
     </div>
     <div class="row">
