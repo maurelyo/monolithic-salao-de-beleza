@@ -101,7 +101,7 @@ class ProdutoController extends Controller
     public function destroy(Produto $produto, Request $request)
     {
         Produto::where('id_produto', $produto->id_produto)->update(['in_ativo' => false]);
-        $request->session()->flash('message', ['text' => 'Cadastro excluído com sucesso!', 'class' => 'green']);
+        $request->session()->flash('message', ['text' => 'Produto excluído com sucesso!', 'class' => 'green']);
         return redirect()->route('produto.index');
     }
 
