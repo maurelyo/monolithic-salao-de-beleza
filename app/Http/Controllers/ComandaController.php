@@ -366,12 +366,20 @@ class ComandaController extends Controller
     {
         $comandaServicos = $this->listarComandaServico($comanda);
         $comandaProdutos = $this->listarComandaProduto($comanda);
-        $comandaPagamentos = $this->listarComandaPagamento($comanda);
         $comandaResumo = $comandaServicos->merge($comandaProdutos);
+        $valorSubtotal = 0;
+        foreach ($comandaResumo as $item) {
+            $valorSubtotal += $item->nu_quantidade * $item->vl_venda;
+        }
+        $taxaCartao = $comanda->vl_total - $valorSubtotal;
         return [
             'comanda' => $comanda,
             'comandaResumo' => $comandaResumo,
-            'comandaPagamentos' => $comandaPagamentos,
+            'valorTotal' => number_format($comanda->vl_total, 2, ',', '.'),
+            'valorPago' => number_format($comanda->vl_pago, 2, ',', '.'),
+            'valorTroco' => number_format($comanda->vl_troco, 2, ',', '.'),
+            'valorSubtotal' => number_format($valorSubtotal, 2, ',', '.'),
+            'taxaCartao' => number_format($taxaCartao, 2, ',', '.'),
         ];
     }
 }
