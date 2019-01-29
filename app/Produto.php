@@ -52,7 +52,7 @@ class Produto extends Model
      */
     public function getVlCusto()
     {
-        return number_format($this->vl_custo, 2, ',', '.');
+        return number_format($this->vl_custo, 2, '', '');
     }
 
     /**
@@ -60,7 +60,7 @@ class Produto extends Model
      */
     public function getVlVenda()
     {
-        return number_format($this->vl_venda, 2, ',', '.');
+        return number_format($this->vl_venda, 2, '', '');
     }
 
     /**
@@ -68,6 +68,6 @@ class Produto extends Model
      */
     public function getVlVendaCartao()
     {
-        return number_format($this->vl_venda_cartao, 2, ',', '.');
+        return number_format($this->vl_venda_cartao, 2, '', '');
     }
 }
