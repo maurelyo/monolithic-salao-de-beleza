@@ -82,6 +82,7 @@ class ClienteController extends Controller
         $clientes = Cliente::where('in_ativo', true)->orderBy('no_cliente')->paginate(self::PAGE_SIZE);
         return view('cliente.index', ['clientes' => $clientes]);
     }
+
     /**
      * Show the form for creating a new resource.
      *

@@ -19,6 +19,7 @@ Auth::routes();
 
 Route::get('/home', 'HomeController@index')->name('home');
 Route::get('/relatorio', 'RelatorioController@index')->name('relatorio');
+Route::get('/pesquisa/{query}', 'PesquisaController@index')->where('query', '[0-9A-Za-z]+');
 
 //Cliente Resource
 Route::get('/cliente', 'ClienteController@index')->name('cliente.index');
