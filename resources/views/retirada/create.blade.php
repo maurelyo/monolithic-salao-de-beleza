@@ -111,7 +111,7 @@
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <div class="col s12 m6 left-align m-t-sm">
+                                    <div class="col s6 left-align m-t-sm">
                                         @if (Route::has('caixa.show'))
                                             <a class="waves-effect waves-grey btn-flat"
                                                href="{{ route('caixa.show', App\Traits\Caixa::getIdCaixaAberto()) }}">
@@ -120,7 +120,7 @@
                                             </a>
                                         @endif
                                     </div>
-                                    <div class="col s12 m6 right-align m-t-sm">
+                                    <div class="col s6 right-align m-t-sm">
                                         @if (Route::has('retirada.store'))
                                             <button type="submit" class="waves-effect waves-light btn">
                                                 Cadastrar
