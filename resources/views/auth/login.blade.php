@@ -100,7 +100,7 @@
                                                 @if (Route::has('register'))
                                                     <a class="waves-effect waves-grey btn-flat m-t-xxl"
                                                        href="{{ route('register') }}">
-                                                        Cadastrar
+                                                        Cadastre-se
                                                     </a>
                                                 @endif
                                             </div>
