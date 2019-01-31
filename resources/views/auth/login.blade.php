@@ -87,22 +87,24 @@
                                                     </span>
                                                 @endif
                                                 @if (Route::has('password.request'))
-                                                    <span class="badge m-t-n-xs">
-                                                        <small>
-                                                            <a href="{{ route('password.request') }}">
-                                                                Esqueceu a senha?
-                                                            </a>
-                                                        </small>
-                                                    </span>
+                                                    {{--<span class="badge m-t-n-xs">--}}
+                                                        {{--<small>--}}
+                                                            {{--<a href="{{ route('password.request') }}">--}}
+                                                                {{--Esqueceu a senha?--}}
+                                                            {{--</a>--}}
+                                                        {{--</small>--}}
+                                                    {{--</span>--}}
                                                 @endif
                                             </div>
-                                            <div class="col s12 m-t-sm right-align cd-has-margins">
+                                            <div class="col s6 m-t-sm left-align cd-has-margins">
                                                 @if (Route::has('register'))
                                                     <a class="waves-effect waves-grey btn-flat m-t-xxl"
                                                        href="{{ route('register') }}">
-                                                        Cadastre-se
+                                                        Cadastrar
                                                     </a>
                                                 @endif
+                                            </div>
+                                            <div class="col s6 m-t-sm right-align cd-has-margins">
                                                 <button type="submit" class="waves-effect waves-light btn teal m-t-xxl">
                                                     Entrar
                                                 </button>
