@@ -6,7 +6,6 @@ use App\Traits\Uuids;
 use DateTime;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
-use Spatie\Permission\Traits\HasRoles;
 
 /**
  * Class Profissional
@@ -16,7 +15,6 @@ class Profissional extends Model
 {
     use Uuids;
     use Notifiable;
-    use HasRoles;
 
     /**
      * @var string

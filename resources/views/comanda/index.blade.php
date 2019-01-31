@@ -43,6 +43,7 @@
                                     <td>
                                         <div class="acoes-listagem">
                                             <div class="show-on-hover">
+                                                @role('admin')
                                                 @if (Route::has('comanda.edit') && !$comanda->in_pago)
                                                     <a href="{{ route('comanda.edit', $comanda->id_comanda) }}"
                                                        class="waves-effect waves-teal btn-flat btn-floating tooltipped"
@@ -50,6 +51,7 @@
                                                         <i class="material-icons grey-text text-darken-1">add_shopping_cart</i>
                                                     </a>
                                                 @endif
+                                                @endrole
                                                 @if (Route::has('comanda.show') && $comanda->in_pago)
                                                     <a data-url="{{ route('comanda.show', $comanda->id_comanda) }}"
                                                        class="btn-ver-recibo waves-effect waves-teal btn-flat btn-floating tooltipped"
@@ -75,6 +77,7 @@
                 </div>
             </div>
             <div class="fixed-action-btn" style="bottom: 45px; right: 24px;">
+                @role('admin')
                 @if (Route::has('comanda.create'))
                     <a class="btn-floating btn-large red tooltipped"
                        data-position="left" data-tooltip="Nova comanda"
@@ -82,6 +85,7 @@
                         <i class="large material-icons rotate">add</i>
                     </a>
                 @endif
+                @endrole
             </div>
         </div>
         <script src="{{ asset('js/custom/comanda.index.js') }}" defer></script>

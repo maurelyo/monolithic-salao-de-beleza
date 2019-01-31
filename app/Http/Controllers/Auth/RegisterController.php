@@ -72,6 +72,8 @@ class RegisterController extends Controller
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
         ]);
+        // Adicionando perfil de usuario comum
+        $user->assignRole('usuario');
         Profissional::create([
             'id_usuario' => $user->id,
             'co_cnpj' => $data['co_cnpj'],

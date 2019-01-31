@@ -35,6 +35,7 @@
                                     <td>
                                         <div class="acoes-listagem">
                                             <div class="show-on-hover">
+                                                @role('admin')
                                                 @if (Route::has('cliente.edit'))
                                                     <a href="{{ route("cliente.edit", $cliente) }}"
                                                        class="waves-effect waves-red btn-flat btn-floating tooltipped"
@@ -49,6 +50,7 @@
                                                         <i class="material-icons grey-text text-darken-1">delete_outline</i>
                                                     </a>
                                                 @endif
+                                                @endrole
                                             </div>
                                         </div>
                                     </td>
@@ -67,6 +69,7 @@
                 </div>
             </div>
             <div class="fixed-action-btn" style="bottom: 45px; right: 24px;">
+                @role('admin')
                 @if (Route::has('cliente.create'))
                     <a class="btn-floating btn-large red tooltipped"
                        data-position="left" data-tooltip="Novo cliente"
@@ -74,6 +77,7 @@
                         <i class="large material-icons rotate">add</i>
                     </a>
                 @endif
+                @endrole
             </div>
         </div>
         <script src="{{ asset('js/custom/confirmacao.js') }}" defer></script>

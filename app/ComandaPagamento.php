@@ -5,13 +5,11 @@ namespace App;
 use App\Traits\Uuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
-use Spatie\Permission\Traits\HasRoles;
 
 class ComandaPagamento extends Model
 {
     use Uuids;
     use Notifiable;
-    use HasRoles;
 
     /**
      * @var string

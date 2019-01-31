@@ -5,7 +5,6 @@ namespace App;
 use App\Traits\Uuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
-use Spatie\Permission\Traits\HasRoles;
 
 /**
  * Class Produto
@@ -15,7 +14,6 @@ class Produto extends Model
 {
     use Uuids;
     use Notifiable;
-    use HasRoles;
 
     /**
      * @var string

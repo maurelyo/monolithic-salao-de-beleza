@@ -18,71 +18,82 @@ Route::get('/', function () {
 Auth::routes();
 
 Route::get('/home', 'HomeController@index')->name('home');
-Route::get('/relatorio', 'RelatorioController@index')->name('relatorio');
 Route::get('/pesquisa/{query}', 'PesquisaController@index')->where('query', '[0-9A-Za-z]+');
 
 //Cliente Resource
 Route::get('/cliente', 'ClienteController@index')->name('cliente.index');
-Route::get('/cliente/cadastrar', 'ClienteController@create')->name('cliente.create');
-Route::post('/cliente/cadastrar', 'ClienteController@store')->name('cliente.store');
-Route::get('/cliente/{cliente}', 'ClienteController@destroy')->name('cliente.destroy');
-Route::get('/cliente/{cliente}/editar', 'ClienteController@edit')->name('cliente.edit');
-Route::put('/cliente/{cliente}', 'ClienteController@update')->name('cliente.update');
 
 //Profissional Resource
 Route::get('/profissional', 'ProfissionalController@index')->name('profissional.index');
-Route::get('/profissional/cadastrar', 'ProfissionalController@create')->name('profissional.create');
-Route::post('/profissional/cadastrar', 'ProfissionalController@store')->name('profissional.store');
-Route::get('/profissional/{profissional}', 'ProfissionalController@destroy')->name('profissional.destroy');
-Route::get('/profissional/{profissional}/editar', 'ProfissionalController@edit')->name('profissional.edit');
-Route::put('/profissional/{profissional}', 'ProfissionalController@update')->name('profissional.update');
-
-//Produto Resource
-Route::get('/produto', 'ProdutoController@index')->name('produto.index');
-Route::get('/produto/cadastrar', 'ProdutoController@create')->name('produto.create');
-Route::post('/produto/cadastrar', 'ProdutoController@store')->name('produto.store');
-Route::get('/produto/{produto}/editar', 'ProdutoController@edit')->name('produto.edit');
-Route::put('/produto/{produto}', 'ProdutoController@update')->name('produto.update');
-Route::get('/produto/{produto}', 'ProdutoController@destroy')->name('produto.destroy');
 
 //Servico Resource
 Route::get('/servico', 'ServicoController@index')->name('servico.index');
-Route::get('/servico/cadastrar', 'ServicoController@create')->name('servico.create');
-Route::post('/servico/cadastrar', 'ServicoController@store')->name('servico.store');
-Route::get('/servico/{servico}/editar', 'ServicoController@edit')->name('servico.edit');
-Route::put('/servico/{servico}', 'ServicoController@update')->name('servico.update');
-Route::get('/servico/{servico}', 'ServicoController@destroy')->name('servico.destroy');
 
-//Caixa Resource
-Route::get('/caixa', 'CaixaController@index')->name('caixa.index');
-
-Route::get('/caixa/cadastrar', 'CaixaController@create')->name('caixa.create');
-Route::post('/caixa/cadastrar', 'CaixaController@store')->name('caixa.store');
-
-Route::get('/caixa/{caixa}', 'CaixaController@show')->name('caixa.show');
-Route::put('/caixa/{caixa}', 'CaixaController@update')->name('caixa.update');
+//Produto Resource
+Route::get('/produto', 'ProdutoController@index')->name('produto.index');
 
 //Comanda Resource
 Route::get('/comanda', 'ComandaController@index')->name('comanda.index');
-Route::get('/comanda/cadastrar', 'ComandaController@create')->name('comanda.create');
-Route::post('/comanda/cadastrar', 'ComandaController@store')->name('comanda.store');
-Route::get('/comanda/{comanda}/editar', 'ComandaController@edit')->name('comanda.edit');
-Route::put('/comanda/{comanda}', 'ComandaController@update')->name('comanda.update');
 Route::get('/comanda/{comanda}/detalhar', 'ComandaController@show')->name('comanda.show');
 
-
-Route::post('/comanda/{comanda}/servico', 'ComandaServicoController@store')->name('comanda_servico.store');
-Route::get('/comanda/{comanda}/servico/{comandaServico}', 'ComandaServicoController@destroy')->name('comanda_servico.destroy');
-
-Route::post('/comanda/{comanda}/produto', 'ComandaProdutoController@store')->name('comanda_produto.store');
-Route::get('/comanda/{comanda}/produto/{comandaProduto}', 'ComandaProdutoController@destroy')->name('comanda_produto.destroy');
-
-Route::post('/comanda/{comanda}/pagamento', 'ComandaPagamentoController@store')->name('comanda_pagamento.store');
-Route::get('/comanda/{comanda}/pagamento/{comandaPagamento}', 'ComandaPagamentoController@destroy')->name('comanda_pagamento.destroy');
-
-//Retirada Resource
+//  Retirada Resource
 Route::get('/retirada', 'RetiradaController@index')->name('retirada.index');
-Route::get('/retirada/cadastrar', 'RetiradaController@create')->name('retirada.create');
-Route::post('/retirada/cadastrar', 'RetiradaController@store')->name('retirada.store');
-Route::get('/retirada/{retirada}/editar', 'RetiradaController@edit')->name('retirada.edit');
-Route::get('/retirada/{retirada}', 'RetiradaController@destroy')->name('retirada.destroy');
+
+
+Route::group(['middleware' => ['role:admin']], function() {
+    // Relatorio
+    Route::get('/relatorio', 'RelatorioController@index')->name('relatorio');
+
+    // Cliente
+    Route::get('/cliente/cadastrar', 'ClienteController@create')->name('cliente.create');
+    Route::post('/cliente/cadastrar', 'ClienteController@store')->name('cliente.store');
+    Route::get('/cliente/{cliente}', 'ClienteController@destroy')->name('cliente.destroy');
+    Route::get('/cliente/{cliente}/editar', 'ClienteController@edit')->name('cliente.edit');
+    Route::put('/cliente/{cliente}', 'ClienteController@update')->name('cliente.update');
+
+    // Profissional
+    Route::get('/profissional/cadastrar', 'ProfissionalController@create')->name('profissional.create');
+    Route::post('/profissional/cadastrar', 'ProfissionalController@store')->name('profissional.store');
+    Route::get('/profissional/{profissional}', 'ProfissionalController@destroy')->name('profissional.destroy');
+    Route::get('/profissional/{profissional}/editar', 'ProfissionalController@edit')->name('profissional.edit');
+    Route::put('/profissional/{profissional}', 'ProfissionalController@update')->name('profissional.update');
+
+    // Produto
+    Route::get('/produto/cadastrar', 'ProdutoController@create')->name('produto.create');
+    Route::post('/produto/cadastrar', 'ProdutoController@store')->name('produto.store');
+    Route::get('/produto/{produto}/editar', 'ProdutoController@edit')->name('produto.edit');
+    Route::put('/produto/{produto}', 'ProdutoController@update')->name('produto.update');
+    Route::get('/produto/{produto}', 'ProdutoController@destroy')->name('produto.destroy');
+
+    // Serviço
+    Route::get('/servico/cadastrar', 'ServicoController@create')->name('servico.create');
+    Route::post('/servico/cadastrar', 'ServicoController@store')->name('servico.store');
+    Route::get('/servico/{servico}/editar', 'ServicoController@edit')->name('servico.edit');
+    Route::put('/servico/{servico}', 'ServicoController@update')->name('servico.update');
+    Route::get('/servico/{servico}', 'ServicoController@destroy')->name('servico.destroy');
+
+    // Caixa
+    Route::get('/caixa', 'CaixaController@index')->name('caixa.index');
+    Route::get('/caixa/cadastrar', 'CaixaController@create')->name('caixa.create');
+    Route::post('/caixa/cadastrar', 'CaixaController@store')->name('caixa.store');
+    Route::get('/caixa/{caixa}', 'CaixaController@show')->name('caixa.show');
+    Route::put('/caixa/{caixa}', 'CaixaController@update')->name('caixa.update');
+
+    // Comanda
+    Route::get('/comanda/cadastrar', 'ComandaController@create')->name('comanda.create');
+    Route::post('/comanda/cadastrar', 'ComandaController@store')->name('comanda.store');
+    Route::get('/comanda/{comanda}/editar', 'ComandaController@edit')->name('comanda.edit');
+    Route::put('/comanda/{comanda}', 'ComandaController@update')->name('comanda.update');
+    Route::post('/comanda/{comanda}/servico', 'ComandaServicoController@store')->name('comanda_servico.store');
+    Route::get('/comanda/{comanda}/servico/{comandaServico}', 'ComandaServicoController@destroy')->name('comanda_servico.destroy');
+    Route::post('/comanda/{comanda}/produto', 'ComandaProdutoController@store')->name('comanda_produto.store');
+    Route::get('/comanda/{comanda}/produto/{comandaProduto}', 'ComandaProdutoController@destroy')->name('comanda_produto.destroy');
+    Route::post('/comanda/{comanda}/pagamento', 'ComandaPagamentoController@store')->name('comanda_pagamento.store');
+    Route::get('/comanda/{comanda}/pagamento/{comandaPagamento}', 'ComandaPagamentoController@destroy')->name('comanda_pagamento.destroy');
+
+    // Retirada
+    Route::get('/retirada/cadastrar', 'RetiradaController@create')->name('retirada.create');
+    Route::post('/retirada/cadastrar', 'RetiradaController@store')->name('retirada.store');
+    Route::get('/retirada/{retirada}/editar', 'RetiradaController@edit')->name('retirada.edit');
+    Route::get('/retirada/{retirada}', 'RetiradaController@destroy')->name('retirada.destroy');
+});
