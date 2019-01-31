@@ -113,7 +113,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col s12 m6 left-align m-t-sm">
+                                <div class="col s6 left-align m-t-sm">
                                     @if (Route::has('profissional.index'))
                                         <a class="waves-effect waves-grey btn-flat"
                                            href="{{ route('profissional.index') }}">
@@ -122,7 +122,7 @@
                                         </a>
                                     @endif
                                 </div>
-                                <div class="col s12 m6 right-align m-t-sm">
+                                <div class="col s6 right-align m-t-sm">
                                     @if (Route::has('profissional.store'))
                                     <button type="submit" class="waves-effect waves-light btn">
                                         Cadastrar

@@ -54,7 +54,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col s12 m6 left-align m-t-sm">
+                                <div class="col s6 left-align m-t-sm">
                                     @if (Route::has('caixa.index'))
                                         <a class="waves-effect waves-grey btn-flat"
                                            href="{{ route('caixa.index') }}">
@@ -63,7 +63,7 @@
                                         </a>
                                     @endif
                                 </div>
-                                <div class="col s12 m6 right-align m-t-sm">
+                                <div class="col s6 right-align m-t-sm">
                                     <button type="submit" class="waves-effect waves-light btn">
                                         Cadastrar
                                     </button>

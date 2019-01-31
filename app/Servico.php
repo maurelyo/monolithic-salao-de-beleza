@@ -52,7 +52,7 @@ class Servico extends Model
      */
     public function getVlVenda()
     {
-        return number_format($this->vl_venda, 2, ',', '.');
+        return number_format($this->vl_venda, 2, '', '');
     }
 
     /**
@@ -60,6 +60,6 @@ class Servico extends Model
      */
     public function getVlVendaCartao()
     {
-        return number_format($this->vl_venda_cartao, 2, ',', '.');
+        return number_format($this->vl_venda_cartao, 2, '', '');
     }
 }

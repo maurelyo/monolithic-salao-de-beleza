@@ -82,6 +82,7 @@ class ClienteController extends Controller
         $clientes = Cliente::where('in_ativo', true)->orderBy('no_cliente')->paginate(self::PAGE_SIZE);
         return view('cliente.index', ['clientes' => $clientes]);
     }
+
     /**
      * Show the form for creating a new resource.
      *
@@ -112,7 +113,7 @@ class ClienteController extends Controller
     public function destroy(Cliente $cliente, Request $request)
     {
         Cliente::where('id_cliente', $cliente->id_cliente)->update(['in_ativo' => false]);
-        $request->session()->flash('message', ['text' => 'Cadastro excluído com sucesso!', 'class' => 'green']);
+        $request->session()->flash('message', ['text' => 'Cliente excluído com sucesso!', 'class' => 'green']);
         return redirect()->route('cliente.index');
     }
 

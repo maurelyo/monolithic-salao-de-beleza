@@ -106,7 +106,7 @@ class ProfissionalController extends Controller
     public function destroy(Profissional $profissional, Request $request)
     {
         Profissional::where('id_profissional', $profissional->id_profissional)->update(['in_ativo' => false]);
-        $request->session()->flash('message', ['text' => 'Cadastro excluído com sucesso!', 'class' => 'green']);
+        $request->session()->flash('message', ['text' => 'Profissional excluído com sucesso!', 'class' => 'green']);
         return redirect()->route('profissional.index');
     }
 }

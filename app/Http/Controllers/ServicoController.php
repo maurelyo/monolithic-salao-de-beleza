@@ -101,7 +101,7 @@ class ServicoController extends Controller
     public function destroy(Servico $servico, Request $request)
     {
         Servico::where('id_servico', $servico->id_servico)->update(['in_ativo' => false]);
-        $request->session()->flash('message', ['text' => 'Cadastro excluído com sucesso!', 'class' => 'green']);
+        $request->session()->flash('message', ['text' => 'Serviço excluído com sucesso!', 'class' => 'green']);
         return redirect()->route('servico.index');
     }
 

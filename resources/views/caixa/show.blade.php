@@ -40,7 +40,7 @@
                         <div class="card-content">
                             <span class="card-title">Saldo Total</span>
                             <span class="stats-counter">R$<span class="counter">{{ $saldo }}</span></span>
-                            <div class="percent-info green-text">8% <i class="material-icons">trending_up</i></div>
+                            <div class="percent-info green-text"><i class="material-icons">trending_up</i></div>
                         </div>
                         <div class="progress stats-card-progress">
                             <div class="determinate" style="width: 70%"></div>
