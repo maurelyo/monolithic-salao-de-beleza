@@ -12,7 +12,6 @@
     <!-- Scripts -->
     <script src="{{ asset('plugins/jquery/jquery-2.2.0.min.js') }}" defer></script>
     <script src="{{ asset('plugins/materialize/js/materialize.min.js') }}" defer></script>
-    <script src="{{ asset('plugins/material-preloader/js/materialPreloader.min.js') }}" defer></script>
     <script src="{{ asset('plugins/jquery-blockui/jquery.blockui.js') }}" defer></script>
     <script src="{{ asset('plugins/jquery-inputmask/jquery.inputmask.bundle.js') }}" defer></script>
     <script src="{{ asset('plugins/google-code-prettify/prettify.js') }}" defer></script>
@@ -29,7 +28,6 @@
     <!-- Styles -->
     <link rel="shortcut icon" type="image/png" href="{{ asset('images/icons8-nails-480.png') }}"/>
     <link href="{{ asset('plugins/materialize/css/materialize.min.css') }}" rel="stylesheet">
-    <link href="{{ asset('plugins/material-preloader/css/materialPreloader.min.css') }}" rel="stylesheet">
     <link href="{{ asset('plugins/datatables/css/jquery.dataTables.min.css') }}" rel="stylesheet">
     <link href="{{ asset('plugins/select2/css/select2.css') }}" rel="stylesheet">
     <link href="{{ asset('plugins/google-code-prettify/prettify.css') }}" rel="stylesheet">

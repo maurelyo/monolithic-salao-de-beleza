@@ -21,7 +21,7 @@
                 <div class="card card-transparent ">
                     <div class="row valign-wrapper">
                         <div class="col s3">
-                            <span class="z-depth-1 circle search-circle indigo lighten-1">F</span>
+                            <img src="{{ asset('images/logo_facebook.png') }}" class="circle z-depth-1" alt="">
                         </div>
                         <div class="col s9">
                                         <span class="search-result-text">
@@ -35,7 +35,7 @@
                 <div class="card card-transparent">
                     <div class="row valign-wrapper">
                         <div class="col s3">
-                            <span class="z-depth-1 circle search-circle red darken-1">I</span>
+                            <img src="{{ asset('images/logo_instagram.png') }}" class="circle z-depth-1" alt="">
                         </div>
                         <div class="col s9">
                                         <span class="search-result-text">
@@ -49,7 +49,7 @@
                 <div class="card card-transparent">
                     <div class="row valign-wrapper">
                         <div class="col s3">
-                            <span class="z-depth-1 circle search-circle light-blue lighten-1">T</span>
+                            <img src="{{ asset('images/logo_twitter.png') }}" class="circle z-depth-1" alt="">
                         </div>
                         <div class="col s9">
                             <span class="search-result-text">
