@@ -115,7 +115,7 @@
                     </div>
                 </div>
             </div>
-        <div class="fixed-action-btn" style="bottom: 45px; right: 24px;">
+        <div class="fixed-action-btn" style="bottom: 120px; right: 24px;">
             <a class="btn-floating btn-large red">
                 <i class="large material-icons">menu</i>
             </a>

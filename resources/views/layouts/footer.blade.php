@@ -7,8 +7,7 @@
         <div class="footer-grid-r white">
             <div class="footer-text">
                 <div>
-                    <a href="http://www.liencesoft.com.br" target="_blank" class="tooltipped" data-position="top"
-                       data-tooltip="Desenvolvido por Lience Software">
+                    <a href="http://www.liencesoft.com.br" target="_blank">
                         <img src="{{ asset('images/lience_logo_sem_fundo_pb.png') }}"
                              style="width: 120px; opacity: 0.8; margin: 6px;"
                              alt="Desenvolvido por Lience Software">

@@ -66,7 +66,7 @@
                     </div>
                 </div>
             </div>
-            <div class="fixed-action-btn" style="bottom: 45px; right: 24px;">
+            <div class="fixed-action-btn" style="bottom: 120px; right: 24px;">
                 @role('admin')
                 <a class="btn-floating btn-large red tooltipped"
                    data-position="left" data-tooltip="Novo profissional"
