@@ -68,7 +68,7 @@
     </aside>
     @include('layouts.sidebar')
     @yield('content')
-    {{--@include('layouts.footer')--}}
+    @include('layouts.footer')
     <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
         @csrf
     </form>
