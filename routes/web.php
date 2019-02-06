@@ -40,7 +40,7 @@ Route::get('/comanda/{comanda}/detalhar', 'ComandaController@show')->name('coman
 Route::get('/retirada', 'RetiradaController@index')->name('retirada.index');
 
 
-Route::group(['middleware' => ['role:admin']], function() {
+Route::group(['middleware' => ['role:Administrador']], function() {
     // Relatorio
     Route::get('/relatorio', 'RelatorioController@index')->name('relatorio');
 
