@@ -66,7 +66,7 @@ class CaixaController extends Controller
             )
             ->leftJoin('tb_comanda as co', 'co.id_caixa', '=', 'ca.id_caixa')
             ->leftJoin('users as us', 'us.id', '=', 'ca.id_usuario')
-            ->joinSub($retiradasSubQuery, 're', function ($join) {
+            ->leftJoinSub($retiradasSubQuery, 're', function ($join) {
                 $join->on('re.id_caixa', '=', 'ca.id_caixa');
             })
             ->groupBy('ca.id_caixa', 'ca.created_at', 'ca.dt_fechamento', 'ca.ds_observacao', 'ca.vl_inicial',
