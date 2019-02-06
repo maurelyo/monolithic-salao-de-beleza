@@ -71,15 +71,13 @@
                                             <label for="password-confirm" class="validate">Confirme sua senha</label>
                                             <input id="password-confirm" type="password" class="form-control" name="password_confirmation" required>
                                         </div>
-                                        <div class="col s6 left-align m-t-sm">
+                                        <div class="col s12 right-align m-t-sm">
                                             @if (Route::has('login'))
                                                 <a class="waves-effect waves-grey btn-flat"
                                                    href="{{ route('login') }}">
                                                     Cancelar
                                                 </a>
                                             @endif
-                                        </div>
-                                        <div class="col s6 right-align m-t-sm">
                                             <button type="submit" class="waves-effect waves-light btn teal">
                                                 Entrar
                                             </button>

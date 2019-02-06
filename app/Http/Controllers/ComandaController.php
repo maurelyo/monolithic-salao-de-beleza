@@ -160,7 +160,6 @@ class ComandaController extends Controller
         return ['clientesSelect' => $collection];
     }
 
-
     /**
      * Show the form for editing the specified resource.
      * @param Request $request
@@ -222,11 +221,18 @@ class ComandaController extends Controller
         ], $this->getSelectCliente()));
     }
 
+    /**
+     * @param $subtotal
+     * @param $subtotalCartao
+     * @param $arrPagamentoComDinheiro
+     * @param $arrPagamentoComCartao
+     * @return float|int
+     */
     private function calcularDescontoDinheiro($subtotal, $subtotalCartao, $arrPagamentoComDinheiro, $arrPagamentoComCartao)
     {
+        if ($subtotal === 0) return $subtotal;
         $valorPagoCartao = array_sum($arrPagamentoComCartao);
         $valorPagoDinheiro = array_sum($arrPagamentoComDinheiro);
-        if ($subtotal === 0) return $subtotal;
         if ($valorPagoCartao === 0) return $subtotal - $valorPagoDinheiro;
         $taxa = $subtotalCartao - $subtotal;
         $percentualRestante = 100 - (($valorPagoCartao * 100)/$subtotalCartao);
