@@ -26,6 +26,24 @@
                                 <div class="input-field col s12 m7">
                                     <div class="row">
                                         <div class="input-field col s12">
+                                            <i class="material-icons prefix">supervised_user_circle</i>
+                                            <select id="role" name="role">
+                                                <option value="" disabled selected>Selecione o Perfil no sistema</option>
+                                                @foreach($roles as $role)
+                                                    <option value="{{ $role->name }}">{{ $role->name }}</option>
+                                                @endforeach
+                                            </select>
+                                            @if ($errors->has('role'))
+                                                <span class="invalid-feedback" role="alert">
+                                                <strong>{{ $errors->first('role') }}</strong>
+                                            </span>
+                                            @endif
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="input-field col s12 m7">
+                                    <div class="row">
+                                        <div class="input-field col s12">
                                             <i class="material-icons prefix">assignment_ind</i>
                                             <label for="name">Nome completo</label>
                                             <input id="name" type="text" maxlength="200"

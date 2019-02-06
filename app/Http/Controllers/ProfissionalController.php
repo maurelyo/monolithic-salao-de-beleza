@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Profissional;
+use App\Roles;
 use App\User;
 use App\Validator\BusinessValidator;
 use Illuminate\Http\Request;
@@ -48,6 +49,7 @@ class ProfissionalController extends Controller
             'dt_nascimento' => ['required', 'string', 'min:10', 'max:10'],
             'nu_telefone' => ['required', 'string', 'min:15', 'max:15'],
             'password' => ['required', 'string', 'min:6', 'confirmed'],
+            'role' => ['required', 'string', 'min:6', 'max:20'],
         ]);
     }
 
@@ -69,7 +71,9 @@ class ProfissionalController extends Controller
      */
     public function create()
     {
-        return view('profissional.create');
+        return view('profissional.create', [
+            'roles' => Roles::all(),
+        ]);
     }
 
     /**
@@ -81,12 +85,15 @@ class ProfissionalController extends Controller
      */
     public function store(Request $request)
     {
+        $this->validator($request->all())->validate();
         $this->businessValidator->dtNascimentoIsValid($request->dt_nascimento);
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
-            'password' => Hash::make($request->email),
+            'password' => Hash::make($request->password),
         ]);
+        // Adicionando perfil de sistema
+        $user->assignRole($request->role);
         Profissional::create([
             'id_usuario' => $user->id,
             'co_cnpj' => $request->co_cnpj,

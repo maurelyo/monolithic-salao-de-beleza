@@ -78,7 +78,7 @@
                                     <div class="input-field col s12 m6">
                                         <select class="js-states browser-default" tabindex="-1"
                                                 id="id_profissional" name="id_profissional" style="width: 100% !important;">
-                                            <option value="">Selecionar</option>
+                                            <option value="">Selecione</option>
                                             @foreach($profissionals as $profissional)
                                                 @if($profissional->id_profissional == old('id_profissional') )
                                                     <option value="{{ $profissional->id_profissional }}" selected="selected">{{ $profissional->user->name }}</option>
@@ -94,7 +94,7 @@
                                         @endif
                                         <select class="js-states browser-default" tabindex="-1"
                                                 id="id_produto" name="id_produto" style="width: 100% !important;">
-                                            <option value="">Selecionar</option>
+                                            <option value="">Selecione</option>
                                             @foreach($produtos as $produto)
                                                 @if($produto->id_produto == old('id_produto') )
                                                     <option value="{{ $produto->id_produto }}" selected="selected">{{ $produto->co_produto . ' - ' . $produto->no_produto }}</option>
