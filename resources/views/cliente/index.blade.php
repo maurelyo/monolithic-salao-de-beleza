@@ -35,7 +35,7 @@
                                     <td>
                                         <div class="acoes-listagem">
                                             <div class="show-on-hover">
-                                                @role('admin')
+                                                @role('Administrador')
                                                 @if (Route::has('cliente.edit'))
                                                     <a href="{{ route("cliente.edit", $cliente) }}"
                                                        class="waves-effect waves-red btn-flat btn-floating tooltipped"
@@ -69,7 +69,7 @@
                 </div>
             </div>
             <div class="fixed-action-btn" style="bottom: 120px; right: 24px;">
-                @role('admin')
+                @role('Administrador')
                 @if (Route::has('cliente.create'))
                     <a class="btn-floating btn-large red tooltipped"
                        data-position="left" data-tooltip="Novo cliente"

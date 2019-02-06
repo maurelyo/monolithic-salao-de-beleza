@@ -59,15 +59,11 @@ class PerfilUsuarioSeeder extends Seeder
         Permission::create(['name' => 'excluir retirada']);
 
         // Criação do usuário admin
-        $role = Role::create(['name' => 'admin']);
-        $role->givePermissionTo(Permission::all());
-
-        // Criação do usuário super admin
-        $role = Role::create(['name' => 'super-admin']);
+        $role = Role::create(['name' => 'Administrador']);
         $role->givePermissionTo(Permission::all());
 
         // Criação do usuário comum (funcionárias)
-        $role = Role::create(['name' => 'usuario']);
+        $role = Role::create(['name' => 'Usuário comum']);
         $role->givePermissionTo(['listar cliente', 'listar profissional', 'listar produto', 'listar servico',
             'listar comanda', 'listar retirada']);
     }

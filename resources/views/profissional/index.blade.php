@@ -35,7 +35,7 @@
                                     <td>
                                         <div class="acoes-listagem">
                                             <div class="show-on-hover">
-                                                @role('admin')
+                                                @role('Administrador')
                                                 {{--<a href="{{ route('profissional.edit', $profissional) }}"--}}
                                                 {{--class="waves-effect waves-teal btn-flat btn-floating tooltipped"--}}
                                                 {{--data-position="bottom" data-tooltip="Editar">--}}
@@ -67,7 +67,7 @@
                 </div>
             </div>
             <div class="fixed-action-btn" style="bottom: 120px; right: 24px;">
-                @role('admin')
+                @role('Administrador')
                 <a class="btn-floating btn-large red tooltipped"
                    data-position="left" data-tooltip="Novo profissional"
                    href="{{ route('profissional.create') }}">

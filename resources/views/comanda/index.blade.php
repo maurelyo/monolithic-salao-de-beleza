@@ -43,7 +43,7 @@
                                     <td>
                                         <div class="acoes-listagem">
                                             <div class="show-on-hover">
-                                                @role('admin')
+                                                @role('Administrador')
                                                 @if (Route::has('comanda.edit') && !$comanda->in_pago)
                                                     <a href="{{ route('comanda.edit', $comanda->id_comanda) }}"
                                                        class="waves-effect waves-teal btn-flat btn-floating tooltipped"
@@ -77,7 +77,7 @@
                 </div>
             </div>
             <div class="fixed-action-btn" style="bottom: 120px; right: 24px;">
-                @role('admin')
+                @role('Administrador')
                 @if (Route::has('comanda.create'))
                     <a class="btn-floating btn-large red tooltipped"
                        data-position="left" data-tooltip="Nova comanda"

@@ -20,7 +20,7 @@
             </li>
             @endif
             <li><div class="divider"></div></li>
-            @role('admin')
+            @role('Administrador')
             <li class="no-padding{{ Request::is('caixa*') ? ' active' : ''}}">
                 <a class="collapsible-header waves-effect waves-grey{{ Request::is('caixa*') ? ' active' : ''}}">
                     <i class="material-icons">monetization_on</i>Caixa<i class="nav-drop-icon material-icons">keyboard_arrow_right</i>
@@ -51,7 +51,7 @@
                 </a>
                 <div class="collapsible-body">
                     <ul>
-                        @role('admin')
+                        @role('Administrador')
                         <li><a href="{{ route('comanda.create') }}" class="{{ Request::is('comanda/cadastrar*') ? ' active-page' : ''}}">Nova comanda</a></li>
                         @endrole
                         <li><a href="{{ route('comanda.index') }}" class="{{ Request::is('comanda') ? ' active-page' : ''}}">Histórico de vendas</a></li>
