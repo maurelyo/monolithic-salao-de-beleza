@@ -116,6 +116,7 @@
                 </div>
             </div>
         <div class="fixed-action-btn" style="bottom: 120px; right: 24px;">
+            @if(is_null($caixa->dt_fechamento))
             <a class="btn-floating btn-large red">
                 <i class="large material-icons">menu</i>
             </a>
@@ -147,6 +148,7 @@
                 </li>
                 @endif
             </ul>
+            @endif
         </div>
         <form id="fechar-caixa-form" action="{{ route('caixa.update', $caixa) }}" method="POST" style="display: none;">
             @csrf
