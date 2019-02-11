@@ -47,7 +47,7 @@
             <input id="dt_nascimento" name="dt_nascimento" type="text"
                    class="validate form-control{{ $errors->has('dt_nascimento') ? ' is-invalid' : '' }}"
                    value="{{ isset($cliente->dt_nascimento) ? $cliente->getDtNascimento() : old('dt_nascimento') }}">
-            <label for="dt_nascimento">Data de nascimento (opcional)</label>
+            <label for="dt_nascimento">Aniversário (opcional)</label>
             @if ($errors->has('dt_nascimento'))
                 <span class="invalid-feedback" role="alert">
                     <strong>{{ $errors->first('dt_nascimento') }}</strong>

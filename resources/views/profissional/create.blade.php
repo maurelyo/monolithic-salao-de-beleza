@@ -3,7 +3,7 @@
 @section('content')
     <main class="mn-inner">
         <div class="row">
-            <div class="col s12 m12 l8">
+            <div class="col s12 m12 l10">
                 <div class="card">
                     <div class="card-content">
                         <div class="card-options">
@@ -105,7 +105,7 @@
                                         </div>
                                         <div class="input-field col s12">
                                             <i class="material-icons prefix">cake</i>
-                                            <label for="dt_nascimento">Data de nascimento</label>
+                                            <label for="dt_nascimento">Aniversário</label>
                                             <input id="dt_nascimento" type="text"
                                                    class="validate form-control{{ $errors->has('dt_nascimento') ? ' is-invalid' : '' }}"
                                                    name="dt_nascimento" value="{{ old('dt_nascimento') }}" required>

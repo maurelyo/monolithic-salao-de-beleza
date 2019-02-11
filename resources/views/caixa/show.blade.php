@@ -12,7 +12,7 @@
                                 </ul>
                             </div>
                             <span class="card-title">Serviços realizados</span>
-                            <span class="stats-counter">R$<span class="counter">{{ $saldoServico }}</span><small>Sem taxas do cartão</small></span>
+                            <span class="stats-counter">R$<span class="counter">{{ $saldoServico }}</span><small>Sem as taxas</small></span>
                         </div>
                         <div id="sparkline-bar"></div>
                     </div>
@@ -21,7 +21,7 @@
                     <div class="card stats-card">
                         <div class="card-content">
                             <span class="card-title">Produtos vendidos</span>
-                            <span class="stats-counter">R$<span class="counter">{{ $saldoProduto }}</span><small>Sem taxas do cartão</small></span>
+                            <span class="stats-counter">R$<span class="counter">{{ $saldoProduto }}</span><small>Sem as taxas</small></span>
                         </div>
                         <div id="sparkline-line"></div>
                     </div>
@@ -57,7 +57,7 @@
                                 <thead>
                                 <tr>
                                     <th class="center-align">Comanda</th>
-                                    <th>Forma de pagamento</th>
+                                    <th class="center-align">Forma de pagamento</th>
                                     <th>Cliente</th>
                                     <th class="center-align">Horário</th>
                                     <th class="right-align">Valor (R$)</th>

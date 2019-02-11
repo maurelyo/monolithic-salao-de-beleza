@@ -16,7 +16,7 @@
                                 <th>Nome</th>
                                 <th>E-mail</th>
                                 <th>Número de telefone</th>
-                                <th class="center-align">Data de nascimento</th>
+                                <th class="center-align">Aniversário</th>
                                 <th class="center-align">CNPJ</th>
                                 <th class="center-align">Última atualização</th>
                                 <th></th>
