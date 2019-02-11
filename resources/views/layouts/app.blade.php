@@ -7,7 +7,7 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'Laravel') }}</title>
+    <title>{{ config('app.name', 'Admin') }}</title>
 
     <!-- Scripts -->
     <script src="{{ asset('plugins/jquery/jquery-2.2.0.min.js') }}" defer></script>
@@ -22,11 +22,10 @@
 
     <!-- Fonts -->
     <link href="//fonts.gstatic.com" rel="dns-prefetch">
-    <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet" type="text/css">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" type="text/css">
+    <link href="{{ asset('css/_fonts.css') }}" rel="stylesheet" type="text/css">
 
     <!-- Styles -->
-    <link rel="shortcut icon" type="image/png" href="{{ asset('images/icons8-nails-480.png') }}"/>
+    <link href="{{ asset('images/icons8-nails-480.png') }}" rel="shortcut icon" type="image/png"/>
     <link href="{{ asset('plugins/materialize/css/materialize.min.css') }}" rel="stylesheet">
     <link href="{{ asset('plugins/datatables/css/jquery.dataTables.min.css') }}" rel="stylesheet">
     <link href="{{ asset('plugins/select2/css/select2.css') }}" rel="stylesheet">
@@ -36,13 +35,6 @@
     <!-- Theme Styles-->
     <link href="{{ asset('css/alpha.css') }}" rel="stylesheet">
     <link href="{{ asset('css/custom.css') }}" rel="stylesheet">
-
-    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
-    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-    <!--[if lt IE 9]>
-    <script src="http://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
-    <script src="http://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-    <![endif]-->
 </head>
 <body>
 @auth()
