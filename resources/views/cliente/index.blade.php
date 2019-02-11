@@ -30,7 +30,9 @@
                                         @if($cliente->no_email){{$cliente->no_email}}@else<i>Não informado</i>@endif
                                     </td>
                                     <td class="center-align">{{ $cliente->nu_telefone}}</td>
-                                    <td class="center-align">{{ date('d/m/Y', strtotime($cliente->dt_nascimento))}}</td>
+                                    <td class="center-align">
+                                        @if($cliente->dt_nascimento){{ date('d/m/Y', strtotime($cliente->dt_nascimento)) }}@else<i>Não informado</i>@endif
+                                    </td>
                                     <td class="center-align">{{ date('d/m/Y \à\s H:i', strtotime($cliente->updated_at))}}</td>
                                     <td>
                                         <div class="acoes-listagem">

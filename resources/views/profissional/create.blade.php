@@ -92,18 +92,6 @@
                                 <div class="input-field col s12 m5">
                                     <div class="row">
                                         <div class="input-field col s12">
-                                            <i class="material-icons prefix">cake</i>
-                                            <label for="dt_nascimento">Data de nascimento</label>
-                                            <input id="dt_nascimento" type="text"
-                                                   class="validate form-control{{ $errors->has('dt_nascimento') ? ' is-invalid' : '' }}"
-                                                   name="dt_nascimento" value="{{ old('dt_nascimento') }}" required>
-                                            @if ($errors->has('dt_nascimento'))
-                                                <span class="invalid-feedback" role="alert">
-                                                    <strong>{{ $errors->first('dt_nascimento') }}</strong>
-                                                </span>
-                                            @endif
-                                        </div>
-                                        <div class="input-field col s12">
                                             <i class="material-icons prefix">phone</i>
                                             <label for="nu_telefone">Celular</label>
                                             <input id="nu_telefone" type="text"
@@ -112,6 +100,18 @@
                                             @if ($errors->has('nu_telefone'))
                                                 <span class="invalid-feedback" role="alert">
                                                     <strong>{{ $errors->first('nu_telefone') }}</strong>
+                                                </span>
+                                            @endif
+                                        </div>
+                                        <div class="input-field col s12">
+                                            <i class="material-icons prefix">cake</i>
+                                            <label for="dt_nascimento">Data de nascimento</label>
+                                            <input id="dt_nascimento" type="text"
+                                                   class="validate form-control{{ $errors->has('dt_nascimento') ? ' is-invalid' : '' }}"
+                                                   name="dt_nascimento" value="{{ old('dt_nascimento') }}" required>
+                                            @if ($errors->has('dt_nascimento'))
+                                                <span class="invalid-feedback" role="alert">
+                                                    <strong>{{ $errors->first('dt_nascimento') }}</strong>
                                                 </span>
                                             @endif
                                         </div>

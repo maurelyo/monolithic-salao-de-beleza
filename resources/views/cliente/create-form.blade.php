@@ -31,18 +31,6 @@
 <div class="input-field col s12 m5">
     <div class="row">
         <div class="input-field col s12">
-            <i class="material-icons prefix">cake</i>
-            <input id="dt_nascimento" name="dt_nascimento" type="text"
-                   class="validate form-control{{ $errors->has('dt_nascimento') ? ' is-invalid' : '' }}"
-                   value="{{ isset($cliente->dt_nascimento) ? $cliente->getDtNascimento() : old('dt_nascimento') }}">
-            <label for="dt_nascimento">Data de nascimento</label>
-            @if ($errors->has('dt_nascimento'))
-                <span class="invalid-feedback" role="alert">
-                    <strong>{{ $errors->first('dt_nascimento') }}</strong>
-                </span>
-            @endif
-        </div>
-        <div class="input-field col s12">
             <i class="material-icons prefix">phone</i>
             <input id="nu_telefone" name="nu_telefone" type="tel"
                    class="validate form-control{{ $errors->has('dt_nascimento') ? ' is-invalid' : '' }}"
@@ -51,6 +39,18 @@
             @if ($errors->has('nu_telefone'))
                 <span class="invalid-feedback" role="alert">
                     <strong>{{ $errors->first('nu_telefone') }}</strong>
+                </span>
+            @endif
+        </div>
+        <div class="input-field col s12">
+            <i class="material-icons prefix">cake</i>
+            <input id="dt_nascimento" name="dt_nascimento" type="text"
+                   class="validate form-control{{ $errors->has('dt_nascimento') ? ' is-invalid' : '' }}"
+                   value="{{ isset($cliente->dt_nascimento) ? $cliente->getDtNascimento() : old('dt_nascimento') }}">
+            <label for="dt_nascimento">Data de nascimento (opcional)</label>
+            @if ($errors->has('dt_nascimento'))
+                <span class="invalid-feedback" role="alert">
+                    <strong>{{ $errors->first('dt_nascimento') }}</strong>
                 </span>
             @endif
         </div>
