@@ -3,7 +3,7 @@
 @section('content')
     <main class="mn-inner">
         <div class="row">
-            <div class="col s12 m12 l8">
+            <div class="col s12 m12 l10">
                 <div class="card">
                     <div class="card-content">
                         <div class="card-options">
@@ -108,7 +108,7 @@
                                         </div>
                                         <div class="input-field col s12">
                                             <i class="material-icons prefix">timer</i>
-                                            <label for="nu_duracao_aproximada">Duração aproximada minutos (opcional)</label>
+                                            <label for="nu_duracao_aproximada">Duração aprox. minutos (opcional)</label>
                                             <input id="nu_duracao_aproximada" type="number"
                                                    class="validate form-control{{ $errors->has('nu_duracao_aproximada') ? ' is-invalid' : '' }}"
                                                    name="nu_duracao_aproximada"

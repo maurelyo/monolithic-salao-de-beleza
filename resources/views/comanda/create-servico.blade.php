@@ -33,7 +33,7 @@
             @endif
         </div>
         <div class="input-field col s12 m1">
-            <label for="nu_quantidade">Quantidade</label>
+            <label for="nu_quantidade">Qtde.</label>
             <input id="nu_quantidade" type="number" data-length="20" maxlength="20"
                    class="validate form-control{{ $errors->has('nu_quantidade') ? ' is-invalid' : '' }}"
                    name="nu_quantidade"

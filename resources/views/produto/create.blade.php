@@ -3,7 +3,7 @@
 @section('content')
     <main class="mn-inner">
         <div class="row">
-            <div class="col s12 m12 l8">
+            <div class="col s12 m12 l10">
                 <div class="card">
                     <div class="card-content">
                         <div class="card-options">

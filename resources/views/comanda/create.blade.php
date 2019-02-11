@@ -64,7 +64,7 @@
                             <h5 class="">R$ {{ number_format($subtotalOpcao, 2, ',', '.') }}</h5>
                             <div class="divider"></div>
                             <h6 class="m-t-md text-success blue-grey-text"><b>Pagamento</b></h6>
-                            <h4 class="text-success stats-counter">R$ <span class="counter">{{ $subtotal }}</span></h4>
+                            <h5 class="text-success stats-counter">R$ <span class="counter">{{ $subtotal }}</span></h5>
                         </div>
                     </div>
                 </div>
@@ -85,7 +85,7 @@
                             <h5 class="">R$ {{ number_format($totalOpcao, 2, ',', '.') }}</h5>
                             <div class="divider"></div>
                             <h6 class="m-t-md text-success blue-grey-text"><b>Receber</b></h6>
-                            <h4 class="text-success stats-counter">R$ <span class="counter">{{ $total }}</span></h4>
+                            <h5 class="text-success stats-counter">R$ <span class="counter">{{ $total }}</span></h5>
                         </div>
                     </div>
                 </div>

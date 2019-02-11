@@ -16,7 +16,7 @@
                                 <th>Nome</th>
                                 <th>E-mail</th>
                                 <th class="center-align">Número de telefone</th>
-                                <th class="center-align">Data de nascimento</th>
+                                <th class="center-align">Aniversário</th>
                                 <th class="center-align">Última atualização</th>
                                 <th></th>
                             </tr>
