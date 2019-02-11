@@ -42,7 +42,7 @@ class ClienteController extends Controller
     {
         return Validator::make($data, [
             'no_cliente' => ['required', 'string', 'max:255', 'unique:tb_cliente'],
-            'dt_nascimento' => ['required', 'string', 'min:10', 'max:10'],
+            'dt_nascimento' => ['nullable', 'string', 'min:10', 'max:10'],
             'no_email' => ['email', 'min:5', 'max:150', 'nullable', 'unique:tb_cliente'],
             'nu_telefone' => ['required', 'string', 'min:15', 'max:15']
         ]);
@@ -67,7 +67,7 @@ class ClienteController extends Controller
                 Rule::unique('tb_cliente')->ignore($cliente->id_cliente, 'id_cliente'),
                 'required', 'string', 'max:255'
             ],
-            'dt_nascimento' => ['required', 'string', 'min:10', 'max:10'],
+            'dt_nascimento' => ['nullable', 'string', 'min:10', 'max:10'],
             'nu_telefone' => ['required', 'string', 'min:15', 'max:15']
         ]);
     }
@@ -129,7 +129,7 @@ class ClienteController extends Controller
         $request->session()->flash('message', ['text' => 'Cadastro realizado com sucesso!', 'class' => 'green']);
         return Cliente::create([
             'no_cliente' => $request->no_cliente,
-            'dt_nascimento' => \DateTime::createFromFormat('d/m/Y', $request->dt_nascimento),
+            'dt_nascimento' => $request->dt_nascimento ? \DateTime::createFromFormat('d/m/Y', $request->dt_nascimento) : null,
             'no_email' => $request->no_email,
             'nu_telefone' => $request->nu_telefone,
         ]);
@@ -156,7 +156,7 @@ class ClienteController extends Controller
         Cliente::where('id_cliente', $cliente->id_cliente)
         ->update([
             'no_cliente' => $request->no_cliente,
-            'dt_nascimento' => \DateTime::createFromFormat('d/m/Y', $request->dt_nascimento),
+            'dt_nascimento' => $request->dt_nascimento ?\DateTime::createFromFormat('d/m/Y', $request->dt_nascimento) : null,
             'no_email' => $request->no_email,
             'nu_telefone' => $request->nu_telefone,
         ]);

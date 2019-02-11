@@ -50,7 +50,9 @@ class Cliente extends Model
      */
     public function getDtNascimento()
     {
-        $date = new DateTime($this->dt_nascimento);
-        return $date->format('d-m-Y');
+        if (isset($this->dt_nascimento) && !empty($this->dt_nascimento)) {
+            $date = new DateTime($this->dt_nascimento);
+            return $date->format('d-m-Y');
+        }
     }
 }
