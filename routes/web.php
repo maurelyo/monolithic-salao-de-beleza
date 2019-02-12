@@ -91,6 +91,10 @@ Route::group(['middleware' => ['role:Administrador']], function() {
     Route::post('/comanda/{comanda}/pagamento', 'ComandaPagamentoController@store')->name('comanda_pagamento.store');
     Route::get('/comanda/{comanda}/pagamento/{comandaPagamento}', 'ComandaPagamentoController@destroy')->name('comanda_pagamento.destroy');
 
+    // Folha de pagamento
+    Route::get('/folha-pagamento', 'FolhaPagamentoController@index')->name('folha-pagamento.index');
+    Route::get('/folha-pagamento/{profissional}', 'FolhaPagamentoController@show')->name('folha-pagamento.show');
+
     // Retirada
     Route::get('/retirada/cadastrar', 'RetiradaController@create')->name('retirada.create');
     Route::post('/retirada/cadastrar', 'RetiradaController@store')->name('retirada.store');
