@@ -25,9 +25,9 @@
                             <tbody>
                             @forelse ($profissionals as $profissional)
                                 <tr>
-                                    <td><span class="avatar-center z-depth-1 circle search-circle">{{ substr($profissional->user->name, 0, 1) }}</span></td>
-                                    <td>{{ $profissional->user->name }}</td>
-                                    <td>{{ $profissional->user->email}}</td>
+                                    <td><span class="avatar-center z-depth-1 circle search-circle">{{ substr($profissional->no_profissional, 0, 1) }}</span></td>
+                                    <td>{{ $profissional->no_profissional }}</td>
+                                    <td>{{ $profissional->no_email}}</td>
                                     <td>{{ $profissional->nu_telefone}}</td>
                                     <td class="center-align">{{ date('d/m/Y', strtotime($profissional->dt_nascimento))}}</td>
                                     <td class="center-align">@if($profissional->co_cnpj) {{$profissional->co_cnpj}} @else <i>Não informado</i> @endif</td>
@@ -36,13 +36,8 @@
                                         <div class="acoes-listagem">
                                             <div class="show-on-hover">
                                                 @role('Administrador')
-                                                {{--<a href="{{ route('profissional.edit', $profissional) }}"--}}
-                                                {{--class="waves-effect waves-teal btn-flat btn-floating tooltipped"--}}
-                                                {{--data-position="bottom" data-tooltip="Editar">--}}
-                                                {{--<i class="material-icons grey-text text-darken-1">edit</i>--}}
-                                                {{--</a>--}}
                                                 @if (Route::has('profissional.destroy'))
-                                                    <a data-url="{{ route('profissional.destroy', $profissional) }}"
+                                                    <a data-url="{{ route('profissional.destroy', $profissional->id_profissional) }}"
                                                        class="modal-confirmacao waves-effect waves-red btn-flat btn-floating tooltipped"
                                                        data-position="bottom" data-tooltip="Excluir">
                                                         <i class="material-icons grey-text text-darken-1">delete_outline</i>

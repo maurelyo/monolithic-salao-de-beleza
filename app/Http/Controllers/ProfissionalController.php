@@ -7,6 +7,7 @@ use App\Roles;
 use App\User;
 use App\Validator\BusinessValidator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 
@@ -60,7 +61,13 @@ class ProfissionalController extends Controller
      */
     public function index()
     {
-        $profissionals = Profissional::where('in_ativo', true)->paginate(self::PAGE_SIZE);
+        $profissionals = DB::table('tb_profissional')
+            ->select('id_profissional', 'users.name as no_profissional','users.email as no_email',
+                'nu_telefone', 'dt_nascimento', 'co_cnpj', 'tb_profissional.updated_at')
+            ->join('users', 'users.id', '=', 'tb_profissional.id_usuario')
+            ->where('in_ativo', true)
+            ->orderBy('name')
+            ->paginate(self::PAGE_SIZE);
         return view('profissional.index', ['profissionals' => $profissionals]);
     }
 
