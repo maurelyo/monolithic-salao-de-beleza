@@ -4,7 +4,7 @@ namespace App\Utils;
 
 /**
  * Class Utils
- * @package Utils
+ * @package App\Utils
  */
 class Utils
 {

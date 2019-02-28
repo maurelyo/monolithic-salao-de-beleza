@@ -151,3 +151,24 @@ table > tbody > tr > td >  .acoes-listagem > .show-on-hover {
     border-radius: 2px;
     text-align: center;
 }
+
+.mn-content:not(.fixed-sidebar) .mn-inner.filtro-superior,
+.fixed-sidebar .mn-inner.filtro-superior.hidden-fixed-sidebar {
+    padding-top: 0;
+    padding-right: 0;
+    padding-left: 0!important;
+}
+
+.fixed-sidebar .mn-inner.filtro-superior {
+    padding-top: 0;
+    padding-right: 0;
+    padding-left: 220px!important;
+}
+
+@media only screen and (max-width: 900px) {
+    .fixed-sidebar .mn-inner.filtro-superior {
+        padding-top: 0;
+        padding-right: 0;
+        padding-left: 0px!important;
+    }
+}

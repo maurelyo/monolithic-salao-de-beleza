@@ -3,7 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Profissional;
+use DateTime;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
 
 class FolhaPagamentoController extends Controller
 {
@@ -19,6 +22,19 @@ class FolhaPagamentoController extends Controller
         $this->middleware('auth');
     }
 
+    /**
+     * Get a validator for an incoming registration request.
+     *
+     * @param  array $data
+     * @return \Illuminate\Contracts\Validation\Validator
+     */
+    protected function validator(array $data)
+    {
+        return Validator::make($data, [
+            'dt_inicial' => ['date', 'required'],
+            'dt_final' => ['date', 'required', 'after:dt_inicial'],
+        ]);
+    }
 
     /**
      * Display a listing of the resource.
@@ -26,6 +42,20 @@ class FolhaPagamentoController extends Controller
      */
     public function index()
     {
+        return view('folha-pagamento.index', [
+            'booOcultar' => true,
+        ]);
+    }
+
+    /**
+     * @param Request $request
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function update(Request $request)
+    {
+        $dtInicial = DateTime::createFromFormat('d/m/Y', $request->dt_inicial);
+        $dtFinal = DateTime::createFromFormat('d/m/Y', $request->dt_final);
+        $this->validator(['dt_inicial' => $dtInicial, 'dt_final' => $dtFinal])->validate();
         $retiradasSubQuery = DB::table('tb_retirada')
             ->select('id_profissional', DB::raw('SUM(vl_total) as vl_total_retirada'))
             ->where('in_ativo', true)
@@ -38,7 +68,7 @@ class FolhaPagamentoController extends Controller
             ->join('tb_servico as se', 'se.id_servico', '=', 'tb_comanda_servico.id_servico')
             ->groupBy('se.id_servico', 'id_profissional', 'nu_comissao_percentual');
 
-        $salarioSubQuery = DB::table('tb_caixa as ca')
+        $servicoPeriodoSubQuery = DB::table('tb_caixa as ca')
             ->select(
                 'cs.id_profissional'
                 , DB::raw('cstemp.vl_comanda_servico')
@@ -51,7 +81,7 @@ class FolhaPagamentoController extends Controller
             ->groupBy('cs.id_profissional', 'cstemp.vl_comanda_servico')
             ->where(['ca.in_ativo' => true])
             ->whereNotNull('ca.dt_fechamento')
-            ->whereBetween('ca.updated_at', ['2019-01-01 00:00:00', '2019-02-28 23:59:59']);
+            ->whereBetween('cs.created_at', [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]);
 
         $pagamentos = DB::table("tb_profissional as pr")
             ->select(
@@ -62,7 +92,7 @@ class FolhaPagamentoController extends Controller
                 , DB::raw('re.vl_total_retirada as vl_retirada')
             )
             ->join('users', 'users.id', '=', 'pr.id_usuario')
-            ->joinSub($salarioSubQuery, 'salario', function ($join) {
+            ->joinSub($servicoPeriodoSubQuery, 'salario', function ($join) {
                 $join->on('pr.id_profissional', '=', 'salario.id_profissional');
             })
             ->leftJoinSub($retiradasSubQuery, 're', function ($join) {
@@ -73,7 +103,10 @@ class FolhaPagamentoController extends Controller
             ->paginate(self::PAGE_SIZE);
 
         return view('folha-pagamento.index', [
+            'booOcultar' => false,
             'pagamentos' => $pagamentos,
+            'dt_inicial' => $dtInicial,
+            'dt_final' => $dtFinal,
         ]);
     }
 
@@ -85,8 +118,8 @@ class FolhaPagamentoController extends Controller
      */
     public function show(Profissional $profissional)
     {
-        return view('folha-pagamento.show', [
-            'profissional' => $profissional,
-        ]);
+//        return view('folha-pagamento.show', [
+//            'profissional' => $profissional,
+//        ]);
     }
 }
