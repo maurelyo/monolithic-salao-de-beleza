@@ -32,7 +32,7 @@ class FolhaPagamentoController extends Controller
     {
         return Validator::make($data, [
             'dt_inicial' => ['date', 'required'],
-            'dt_final' => ['date', 'required', 'after:dt_inicial'],
+            'dt_final' => ['date', 'required', 'after_or_equal:dt_inicial'],
         ]);
     }
 
@@ -56,9 +56,10 @@ class FolhaPagamentoController extends Controller
         $dtInicial = DateTime::createFromFormat('d/m/Y', $request->dt_inicial);
         $dtFinal = DateTime::createFromFormat('d/m/Y', $request->dt_final);
         $this->validator(['dt_inicial' => $dtInicial, 'dt_final' => $dtFinal])->validate();
-        $retiradasSubQuery = DB::table('tb_retirada')
-            ->select('id_profissional', DB::raw('SUM(vl_total) as vl_total_retirada'))
-            ->where('in_ativo', true)
+        $retiradasSubQuery = DB::table('tb_retirada as re')
+            ->select('re.id_profissional', DB::raw('SUM(vl_total) as vl_total_retirada'))
+            ->where('re.in_ativo', true)
+            ->whereBetween('re.created_at', [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')])
             ->groupBy('id_profissional');
 
         $servicoSubQuery = DB::table('tb_comanda_servico')
@@ -66,6 +67,7 @@ class FolhaPagamentoController extends Controller
                 DB::raw('SUM(tb_comanda_servico.vl_venda) * (100 - se.nu_comissao_percentual)/100 as vl_comanda_servico')
             )
             ->join('tb_servico as se', 'se.id_servico', '=', 'tb_comanda_servico.id_servico')
+            ->whereBetween('tb_comanda_servico.created_at', [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')])
             ->groupBy('se.id_servico', 'id_profissional', 'nu_comissao_percentual');
 
         $servicoPeriodoSubQuery = DB::table('tb_caixa as ca')

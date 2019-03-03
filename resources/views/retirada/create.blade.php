@@ -24,7 +24,7 @@
                                   action="{{ route('retirada.store') }}">
                                 @csrf
                                 <div class="row">
-                                    <div class="input-field col s12 m7">
+                                    <div class="input-field col s12 m6">
                                         <i class="material-icons prefix">description</i>
                                         {{--<label for="id_tipo_retirada">Valor</label>--}}
                                         <select id="id_tipo_retirada" name="id_tipo_retirada"
@@ -45,7 +45,7 @@
                                         </span>
                                         @endif
                                     </div>
-                                    <div class="input-field col s12 m5">
+                                    <div class="input-field col s12 m6">
                                         <i class="material-icons prefix">attach_money</i>
                                         <label for="vl_total">Valor</label>
                                         <input id="vl_total" type="text"
