@@ -12,8 +12,17 @@
                         <div class="card-options">
                             <ul>
                                 <li>
-                                    @if (Route::has('folha-pagamento.index'))
-                                        <a href="{{ route('folha-pagamento.index') }}" class="tooltipped"
+                                    @if (Route::has('folha-pagamento.update'))
+                                        <form id="buscar-folha-pagamento-form"
+                                              action="{{ route('folha-pagamento.update') }}" method="POST">
+                                            @csrf
+                                            @method('PUT')
+                                            <input type="hidden" id="dt_inicial" name="dt_inicial" value="{{ $dtInicial->format('d/m/Y') }}">
+                                            <input type="hidden" id="dt_final" name="dt_final" value="{{ $dtFinal->format('d/m/Y') }}">
+                                        </form>
+                                        <a href="#"
+                                           onclick="event.preventDefault(); document.getElementById('buscar-folha-pagamento-form').submit();"
+                                           class="tooltipped"
                                            data-position="bottom" data-tooltip="Fechar">
                                             <i class="material-icons">close</i>
                                         </a>

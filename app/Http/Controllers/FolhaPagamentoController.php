@@ -138,7 +138,9 @@ class FolhaPagamentoController extends Controller
 
         return view('folha-pagamento.show', [
             'profissional' => $profissional,
-            'lancamentos' => array_merge($arrRetirada, $arrServico)
+            'lancamentos' => array_merge($arrRetirada, $arrServico),
+            'dtInicial' => $dtInicial,
+            'dtFinal' => $dtFinal,
         ]);
 
 
