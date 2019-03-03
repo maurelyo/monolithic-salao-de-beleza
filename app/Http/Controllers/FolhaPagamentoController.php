@@ -56,6 +56,7 @@ class FolhaPagamentoController extends Controller
         $dtInicial = DateTime::createFromFormat('d/m/Y', $request->dt_inicial);
         $dtFinal = DateTime::createFromFormat('d/m/Y', $request->dt_final);
         $this->validator(['dt_inicial' => $dtInicial, 'dt_final' => $dtFinal])->validate();
+
         $retiradasSubQuery = DB::table('tb_retirada as re')
             ->select('re.id_profissional', DB::raw('SUM(vl_total) as vl_total_retirada'))
             ->where('re.in_ativo', true)
@@ -107,8 +108,8 @@ class FolhaPagamentoController extends Controller
         return view('folha-pagamento.index', [
             'booOcultar' => false,
             'pagamentos' => $pagamentos,
-            'dt_inicial' => $dtInicial,
-            'dt_final' => $dtFinal,
+            'dtInicial' => $dtInicial,
+            'dtFinal' => $dtFinal,
         ]);
     }
 
@@ -116,12 +117,80 @@ class FolhaPagamentoController extends Controller
      * Display the specified resource.
      *
      * @param Profissional $profissional
+     * @param string $dtInicial
+     * @param string $dtFinal
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
-    public function show(Profissional $profissional)
+    public function show(Profissional $profissional, string $dtInicial, string $dtFinal)
     {
-//        return view('folha-pagamento.show', [
-//            'profissional' => $profissional,
-//        ]);
+        $dtInicial = DateTime::createFromFormat('Y-m-d', $dtInicial);
+        $dtFinal = DateTime::createFromFormat('Y-m-d', $dtFinal);
+        $arrPeriodo = ['dt_inicial' => $dtInicial, 'dt_final' => $dtFinal];
+        $this->validator($arrPeriodo)->validate();
+
+        $arrRetirada = $this->listarRetiradaFormat(
+            array_merge($arrPeriodo, ['id_profissional' => $profissional->id_profissional])
+        );
+
+        $arrServico = $this->listarServicoFormat(
+            array_merge($arrPeriodo, ['id_profissional' => $profissional->id_profissional])
+        );
+
+        return view('folha-pagamento.show', [
+            'profissional' => $profissional,
+            'lancamentos' => array_merge($arrRetirada, $arrServico)
+        ]);
+
+
+    }
+
+    /**
+     * @param array $arrParams[dt_inicial, dt_final, id_profissional]
+     * @return array
+     */
+    private function listarRetiradaFormat(array $arrParams): array
+    {
+        $retiradaController = new RetiradaController();
+        $registros = $retiradaController->listarRetirada($arrParams);
+
+        $arrLancamentos = array();
+        foreach ($registros as $registro) {
+            $objLancamento = new \stdClass();
+            $objLancamento->id = $registro->id_retirada;
+            $objLancamento->dsObservacao = $registro->ds_observacao;
+            $objLancamento->noCliente = 'N/A';
+            $objLancamento->noTipo = $registro->no_tipo_retirada;
+            $objLancamento->createdAt = $registro->created_at;
+            $objLancamento->vlTotal = $registro->vl_total;
+            $objLancamento->booRetirada = true;
+
+            $arrLancamentos[] = $objLancamento;
+        }
+        return $arrLancamentos;
+    }
+
+    /**
+     * @param array $arrParams[dt_inicial, dt_final, id_profissional]
+     * @return array
+     */
+    private function listarServicoFormat(array $arrParams): array
+    {
+        $comandaServicoController = new ComandaServicoController();
+        $registros = $comandaServicoController->listar($arrParams);
+
+        $arrLancamentos = array();
+        foreach ($registros as $registro) {
+            $objLancamento = new \stdClass();
+            $objLancamento->id = $registro->id_comanda_servico;
+            $objLancamento->dsObservacao = $registro->no_servico;
+            $objLancamento->noCliente = $registro->no_cliente;
+            $objLancamento->noTipo = 'Serviço';
+            $objLancamento->createdAt = $registro->created_at;
+            $objLancamento->vlTotal = $registro->vl_total;
+            $objLancamento->booRetirada = false;
+
+            $arrLancamentos[] = $objLancamento;
+        }
+        return $arrLancamentos;
     }
 }

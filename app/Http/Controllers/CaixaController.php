@@ -8,7 +8,6 @@ use App\TipoPagamento;
 use App\Traits\Caixa;
 use App\Utils\Utils;
 use Illuminate\Http\Request;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -121,7 +120,8 @@ class CaixaController extends Controller
     public function show(CaixaEntity $caixa)
     {
         $entradas = $this->listarEntrada($caixa);
-        $saidas = $this->listarRetirada($caixa);
+        $retiradaController = new RetiradaController();
+        $saidas = $retiradaController->listarRetirada(['id_caixa' => $caixa->id_caixa]);
         $totalPagamento = $this->getTotalPagamento($caixa);
         $totalServico = $this->getTotalServicoCaixa($caixa);
         $totalProduto = $this->getTotalProdutoCaixa($caixa);
@@ -156,7 +156,8 @@ class CaixaController extends Controller
      */
     private function getSaldoSaida(CaixaEntity $caixa, $saidas = null)
     {
-        $saidas = $saidas ?? $this->listarRetirada($caixa);
+        $retiradaController = new RetiradaController();
+        $saidas = $saidas ?? $retiradaController->listarRetirada(['id_caixa' => $caixa->id_caixa]);
         $saldoSaida = 0;
         foreach ($saidas as $item) {
             $saldoSaida += $item->vl_total;
@@ -184,35 +185,6 @@ class CaixaController extends Controller
                 ['tb_comanda.id_caixa', '=', $caixa->id_caixa],
                 ['tb_comanda.in_pago', '=', true],
             ])->first();
-    }
-
-    /**
-     * @param CaixaEntity $caixa
-     * @return Collection
-     */
-    private function listarRetirada(CaixaEntity $caixa)
-    {
-        return DB::table('tb_retirada')
-            ->select(
-                'tb_retirada.id_retirada'
-                , DB::raw('
-                    CASE WHEN 
-                        tb_retirada.id_profissional IS NULL THEN
-                        tb_tipo_retirada.no_tipo_retirada
-                    ELSE
-                        CONCAT (tb_tipo_retirada.no_tipo_retirada, \' (\', users.name, \') \')
-                    END as no_tipo_retirada
-                ')
-                , 'tb_retirada.ds_observacao'
-                , 'tb_retirada.created_at'
-                , 'tb_retirada.vl_total'
-            )
-            ->leftJoin('tb_profissional', 'tb_profissional.id_profissional', '=', 'tb_retirada.id_profissional')
-            ->leftJoin('tb_tipo_retirada', 'tb_tipo_retirada.id_tipo_retirada', '=', 'tb_retirada.id_tipo_retirada')
-            ->leftJoin('users', 'tb_profissional.id_usuario', '=', 'users.id')
-            ->where([
-                ['tb_retirada.id_caixa', '=', $caixa->id_caixa],
-            ])->orderBy('tb_retirada.created_at', 'DESC')->get();
     }
 
     /**

@@ -31,4 +31,13 @@ class Utils
         if (isset($strValor) && !empty($strValor))
             return str_replace(',', '.', $strValor);
     }
+
+    /**
+     * @param null|string $strValor
+     * @return null|string
+     */
+    public static function money(?string $strValor): ?string
+    {
+        return number_format($strValor, 2, ',', '.');
+    }
 }

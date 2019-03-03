@@ -94,7 +94,7 @@ Route::group(['middleware' => ['role:Administrador']], function() {
     // Folha de pagamento
     Route::get('/folha-pagamento', 'FolhaPagamentoController@index')->name('folha-pagamento.index');
     Route::put('/folha-pagamento', 'FolhaPagamentoController@update')->name('folha-pagamento.update');
-//    Route::get('/folha-pagamento/{dt_inicial}/{dt_final}/{profissional}', 'FolhaPagamentoController@show')->name('folha-pagamento.show');
+    Route::get('/folha-pagamento/{profissional}/{dt_inicial}/{dt_final}', 'FolhaPagamentoController@show')->name('folha-pagamento.show');
 
     // Retirada
     Route::get('/retirada/cadastrar', 'RetiradaController@create')->name('retirada.create');

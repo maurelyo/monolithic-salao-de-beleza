@@ -8,8 +8,10 @@ use App\Retirada;
 use App\TipoRetirada;
 use App\Traits\Caixa;
 use App\Utils\Utils;
+use DateTime;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
 class RetiradaController extends Controller
@@ -131,5 +133,49 @@ class RetiradaController extends Controller
     public function destroy(Retirada $retirada)
     {
         //
+    }
+
+    /**
+     * @param array $arrParams
+     * @return \Illuminate\Support\Collection
+     */
+    public function listarRetirada(array $arrParams = array())
+    {
+        $query = DB::table('tb_retirada')
+            ->select(
+                'tb_retirada.id_retirada'
+                , DB::raw('
+                    CASE WHEN 
+                        tb_retirada.id_profissional IS NULL THEN
+                        tb_tipo_retirada.no_tipo_retirada
+                    ELSE
+                        CONCAT (tb_tipo_retirada.no_tipo_retirada, \' (\', users.name, \')\')
+                    END as no_tipo_retirada
+                ')
+                , 'tb_retirada.ds_observacao'
+                , 'tb_retirada.created_at'
+                , 'tb_retirada.vl_total'
+            )
+            ->leftJoin('tb_profissional', 'tb_profissional.id_profissional', '=', 'tb_retirada.id_profissional')
+            ->leftJoin('tb_tipo_retirada', 'tb_tipo_retirada.id_tipo_retirada', '=', 'tb_retirada.id_tipo_retirada')
+            ->leftJoin('users', 'tb_profissional.id_usuario', '=', 'users.id');
+
+        if (isset($arrParams['id_caixa']) && !empty($arrParams['id_caixa'])) {
+            $query->where('tb_retirada.id_caixa', '=', $arrParams['id_caixa']);
+        }
+
+        if (isset($arrParams['dt_inicial']) && !empty($arrParams['dt_inicial']) && $arrParams['dt_inicial'] instanceof DateTime) {
+            $query->where('tb_retirada.created_at', '>=', $arrParams['dt_inicial']->format('Y-m-d 00:00:00'));
+        }
+
+        if (isset($arrParams['dt_final']) && !empty($arrParams['dt_final']) && $arrParams['dt_final'] instanceof DateTime) {
+            $query->where('tb_retirada.created_at', '<=', $arrParams['dt_final']->format('Y-m-d 23:59:59'));
+        }
+
+        if (isset($arrParams['id_profissional']) && !empty($arrParams['id_profissional'])) {
+            $query->where('tb_retirada.id_profissional', '=', $arrParams['id_profissional']);
+        }
+
+        return $query->orderBy('tb_retirada.created_at', 'DESC')->get();
     }
 }
