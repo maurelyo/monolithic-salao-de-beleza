@@ -1,5 +1,5 @@
 $(document).ready(function () {
-    var datePickerPtBr = {
+    let datePickerPtBr = {
         selectMonths: true,
         selectYears: 1,
         labelMonthNext: 'Próximo mês',
@@ -15,11 +15,12 @@ $(document).ready(function () {
         clear: 'Limpar',
         close: 'Fechar',
         format: 'dd/mm/yyyy',
-        closeOnSelect: true,
         onSet: function () {
-            this.close();
+            if (this.get()) {
+                this.close();
+            }
         }
     };
 
-    $('.datepicker').pickadate(datePickerPtBr);
+    $('.datepicker').pickadate(datePickerPtBr)
 });
