@@ -36,9 +36,8 @@
                                         </div>
                                         <div class="col s12 m8 right">
                                             <button type="submit" class="waves-effect waves-light btn search-tabs-button right">
-                                                <i class="material-icons">refresh</i>Buscar período
+                                                <i class="material-icons">refresh</i>Atualizar
                                             </button>
-                                            {{--<a class="waves-effect waves-grey btn search-tabs-button right"></a>--}}
                                         </div>
                                     </form>
                                 </div>
@@ -62,58 +61,70 @@
                 </div>
             </div>
         </div>
-        @if(!$booOcultar)
-        <div id="folha-pagamento" class="card card-transparent no-m">
-            <div class="card-content invoice-relative-content search-results-container">
-                <div class="col s12">
-                    <div class="card">
-                        <div class="card-content">
-                            <table id="pagamento-index" class="display responsive-table striped highligh">
-                                <thead>
-                                <tr>
-                                    <th></th>
-                                    <th>Nome</th>
-                                    <th class="center-align">CNPJ</th>
-                                    <th class="right-align">Salário bruto (R$)</th>
-                                    <th class="right-align">Vale (R$)</th>
-                                    <th class="right-align">Salário líquido (R$)</th>
-                                    <th></th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                @forelse ($pagamentos as $pagamento)
+        @if($booOcultar)
+            <div class="card card-transparent no-m">
+                <div class="card-content invoice-relative-content search-results-container">
+                    <div class="col s12">
+                        <div class="card">
+                            <div class="card-content">
+                                Selecione o período desejado para iniciar.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @else
+            <div id="folha-pagamento" class="card card-transparent no-m">
+                <div class="card-content invoice-relative-content search-results-container">
+                    <div class="col s12">
+                        <div class="card">
+                            <div class="card-content">
+                                <table id="pagamento-index" class="display responsive-table striped highligh">
+                                    <thead>
                                     <tr>
-                                        <td><span class="avatar-center z-depth-1 circle search-circle">{{ substr($pagamento->no_profissional, 0, 1) }}</span></td>
-                                        <td>{{ $pagamento->no_profissional }}</td>
-                                        <td class="center-align">@if($pagamento->co_cnpj) {{$pagamento->co_cnpj}} @else <i>Não informado</i> @endif</td>
-                                        <td class="right-align">{{ number_format($pagamento->vl_salario, 2, ',', '.') }}</td>
-                                        <td class="right-align">{{ number_format($pagamento->vl_retirada, 2, ',', '.') }}</td>
-                                        <td class="right-align">{{ number_format($pagamento->vl_salario - $pagamento->vl_retirada, 2, ',', '.') }}</td>
-                                        <td class="center-align">
-                                            @if (Route::has('folha-pagamento.show'))
-                                                <a href="{{ route("folha-pagamento.show", $pagamento->id_profissional) }}"
-                                                   class="waves-effect waves-light btn-flat btn-floating tooltipped"
-                                                   data-position="bottom" data-tooltip="Lançamentos mensais">
-                                                    <i class="material-icons grey-text text-darken-1">assignment</i>
-                                                </a>
-                                            @endif
-                                        </td>
+                                        <th></th>
+                                        <th>Nome</th>
+                                        <th class="center-align">CNPJ</th>
+                                        <th class="right-align">Salário bruto (R$)</th>
+                                        <th class="right-align">Vale (R$)</th>
+                                        <th class="right-align">Salário líquido (R$)</th>
+                                        <th></th>
                                     </tr>
-                                @empty
-                                    <tr><td colspan="5" class="center-align red-text text-lighten-3">Nenhum registro encontrado.</td></tr>
-                                @endforelse
-                                </tbody>
-                            </table>
-                            <div class="row">
-                                <div class="col s12 center-align">
-                                    {{ $pagamentos->links() }}
+                                    </thead>
+                                    <tbody>
+                                    @forelse ($pagamentos as $pagamento)
+                                        <tr>
+                                            <td><span class="avatar-center z-depth-1 circle search-circle">{{ substr($pagamento->no_profissional, 0, 1) }}</span></td>
+                                            <td>{{ $pagamento->no_profissional }}</td>
+                                            <td class="center-align">@if($pagamento->co_cnpj) {{$pagamento->co_cnpj}} @else <i>Não informado</i> @endif</td>
+                                            <td class="right-align">{{ number_format($pagamento->vl_salario, 2, ',', '.') }}</td>
+                                            <td class="right-align">{{ number_format($pagamento->vl_retirada, 2, ',', '.') }}</td>
+                                            <td class="right-align">{{ number_format($pagamento->vl_salario - $pagamento->vl_retirada, 2, ',', '.') }}</td>
+                                            <td class="center-align">
+                                                @if (Route::has('folha-pagamento.show'))
+                                                    <a href="{{ route("folha-pagamento.show", $pagamento->id_profissional) }}"
+                                                       class="waves-effect waves-light btn-flat btn-floating tooltipped"
+                                                       data-position="bottom" data-tooltip="Lançamentos mensais">
+                                                        <i class="material-icons grey-text text-darken-1">assignment</i>
+                                                    </a>
+                                                @endif
+                                            </td>
+                                        </tr>
+                                    @empty
+                                        <tr><td colspan="7" class="center-align red-text text-lighten-3">Nenhum registro encontrado.</td></tr>
+                                    @endforelse
+                                    </tbody>
+                                </table>
+                                <div class="row">
+                                    <div class="col s12 center-align">
+                                        {{ $pagamentos->links() }}
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
         @endif
     </main>
     <script src="{{ asset('js/custom/folha-pagamento.index.js') }}" defer></script>

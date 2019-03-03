@@ -15,7 +15,10 @@ $(document).ready(function () {
         clear: 'Limpar',
         close: 'Fechar',
         format: 'dd/mm/yyyy',
-        autoClose: true
+        closeOnSelect: true,
+        onSet: function () {
+            this.close();
+        }
     };
 
     $('.datepicker').pickadate(datePickerPtBr);
