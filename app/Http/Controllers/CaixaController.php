@@ -121,7 +121,7 @@ class CaixaController extends Controller
     {
         $entradas = $this->listarEntrada($caixa);
         $retiradaController = new RetiradaController();
-        $saidas = $retiradaController->listarRetirada(['id_caixa' => $caixa->id_caixa]);
+        $saidas = $retiradaController->listar(['id_caixa' => $caixa->id_caixa]);
         $totalPagamento = $this->getTotalPagamento($caixa);
         $totalServico = $this->getTotalServicoCaixa($caixa);
         $totalProduto = $this->getTotalProdutoCaixa($caixa);
@@ -157,7 +157,7 @@ class CaixaController extends Controller
     private function getSaldoSaida(CaixaEntity $caixa, $saidas = null)
     {
         $retiradaController = new RetiradaController();
-        $saidas = $saidas ?? $retiradaController->listarRetirada(['id_caixa' => $caixa->id_caixa]);
+        $saidas = $saidas ?? $retiradaController->listar(['id_caixa' => $caixa->id_caixa]);
         $saldoSaida = 0;
         foreach ($saidas as $item) {
             $saldoSaida += $item->vl_total;

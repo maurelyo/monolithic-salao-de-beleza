@@ -63,16 +63,16 @@
                             @forelse ($lancamentos as $lancamento)
                                 <tr>
                                     <td class="center-align">#{{ strtoupper(substr($lancamento->id, 1, 5)) }}</td>
-                                    <td class="center-align">{{ $lancamento->noTipo }}</td>
-                                    <td>{{ $lancamento->dsObservacao }}</td>
-                                    <td>{{ $lancamento->noCliente }}</td>
+                                    <td class="center-align">{{ $lancamento->no_tipo }}</td>
+                                    <td>{{ $lancamento->ds_observacao }}</td>
+                                    <td>{{ $lancamento->no_cliente }}</td>
                                     <td class="center-align">
-                                        {{ date('d/m/Y \à\s H:i', strtotime($lancamento->createdAt))}}
+                                        {{ date('d/m/Y \à\s H:i', strtotime($lancamento->created_at))}}
                                     </td>
                                     <td class="right-align text-darken-4
-                                        {{ $lancamento->booRetirada ? ' red-text' : ' blue-text' }}">
-                                        {{ $lancamento->booRetirada ? '-' : '' }}
-                                        {{ \App\Utils\Utils::money($lancamento->vlTotal) }}
+                                        {{ $lancamento->is_retirada ? ' red-text' : ' blue-text' }}">
+                                        {{ $lancamento->is_retirada ? '-' : '' }}
+                                        {{ \App\Utils\Utils::money($lancamento->vl_total) }}
                                     </td>
                                 </tr>
                             @empty

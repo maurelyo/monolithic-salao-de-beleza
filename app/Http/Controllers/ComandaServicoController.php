@@ -6,10 +6,8 @@ use App\Comanda;
 use App\ComandaServico;
 use App\Servico;
 use App\Utils\Utils;
-use DateTime;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
 class ComandaServicoController extends Controller
@@ -76,38 +74,5 @@ class ComandaServicoController extends Controller
         ComandaServico::where('id_comanda_servico', $comandaServico->id_comanda_servico)->delete();
         $request->session()->flash('message', ['text' => 'Serviço removido com sucesso!', 'class' => 'green']);
         return redirect()->route('comanda.edit', [$comanda, 'tab_active' => 'tab-servico']);
-    }
-
-    /**
-     * @param array $arrParams
-     * @return \Illuminate\Support\Collection
-     */
-    public function listar(array $arrParams = array())
-    {
-        $query = DB::table('tb_comanda_servico as cs')
-            ->select(
-                'cs.id_comanda_servico'
-                , 'se.no_servico'
-                , 'cl.no_cliente'
-                , 'cs.created_at'
-                , DB::raw('cs.vl_venda * (100 - se.nu_comissao_percentual)/100 as vl_total')
-            )
-            ->join('tb_comanda as co', 'co.id_comanda', '=', 'cs.id_comanda')
-            ->join('tb_cliente as cl', 'co.id_cliente', '=', 'cl.id_cliente')
-            ->join('tb_servico as se', 'se.id_servico', '=', 'cs.id_servico');
-
-        if (isset($arrParams['dt_inicial']) && !empty($arrParams['dt_inicial']) && $arrParams['dt_inicial'] instanceof DateTime) {
-            $query->where('cs.created_at', '>=', $arrParams['dt_inicial']->format('Y-m-d 00:00:00'));
-        }
-
-        if (isset($arrParams['dt_final']) && !empty($arrParams['dt_final']) && $arrParams['dt_final'] instanceof DateTime) {
-            $query->where('cs.created_at', '<=', $arrParams['dt_final']->format('Y-m-d 23:59:59'));
-        }
-
-        if (isset($arrParams['id_profissional']) && !empty($arrParams['id_profissional'])) {
-            $query->where('cs.id_profissional', '=', $arrParams['id_profissional']);
-        }
-
-        return $query->get();
     }
 }

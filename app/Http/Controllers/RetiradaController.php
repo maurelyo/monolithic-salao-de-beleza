@@ -139,7 +139,7 @@ class RetiradaController extends Controller
      * @param array $arrParams
      * @return \Illuminate\Support\Collection
      */
-    public function listarRetirada(array $arrParams = array())
+    public function listar(array $arrParams = array())
     {
         $query = DB::table('tb_retirada')
             ->select(

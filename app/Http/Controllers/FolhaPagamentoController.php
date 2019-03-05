@@ -128,17 +128,9 @@ class FolhaPagamentoController extends Controller
         $arrPeriodo = ['dt_inicial' => $dtInicial, 'dt_final' => $dtFinal];
         $this->validator($arrPeriodo)->validate();
 
-        $arrRetirada = $this->listarRetiradaFormat(
-            array_merge($arrPeriodo, ['id_profissional' => $profissional->id_profissional])
-        );
-
-        $arrServico = $this->listarServicoFormat(
-            array_merge($arrPeriodo, ['id_profissional' => $profissional->id_profissional])
-        );
-
         return view('folha-pagamento.show', [
             'profissional' => $profissional,
-            'lancamentos' => array_merge($arrRetirada, $arrServico),
+            'lancamentos' => $this->listarLancamentosMensais($profissional, $dtInicial, $dtFinal),
             'dtInicial' => $dtInicial,
             'dtFinal' => $dtFinal,
         ]);
@@ -147,52 +139,45 @@ class FolhaPagamentoController extends Controller
     }
 
     /**
-     * @param array $arrParams[dt_inicial, dt_final, id_profissional]
-     * @return array
+     * @param Profissional $profissional
+     * @param DateTime $dtInicial
+     * @param DateTime $dtFinal
+     * @return \Illuminate\Support\Collection
      */
-    private function listarRetiradaFormat(array $arrParams): array
+    public function listarLancamentosMensais(Profissional $profissional, DateTime $dtInicial, DateTime $dtFinal)
     {
-        $retiradaController = new RetiradaController();
-        $registros = $retiradaController->listarRetirada($arrParams);
+        $queryRetirada = DB::table('tb_retirada')
+            ->select(
+                'tb_retirada.id_retirada as id'
+                , 'tb_retirada.ds_observacao'
+                , DB::raw('\'N/A\' as no_cliente')
+                , 'tb_tipo_retirada.no_tipo_retirada as no_tipo'
+                , 'tb_retirada.created_at'
+                , 'tb_retirada.vl_total'
+                , DB::raw('true as is_retirada')
+            )
+            ->leftJoin('tb_profissional', 'tb_profissional.id_profissional', '=', 'tb_retirada.id_profissional')
+            ->leftJoin('tb_tipo_retirada', 'tb_tipo_retirada.id_tipo_retirada', '=', 'tb_retirada.id_tipo_retirada')
+            ->leftJoin('users', 'tb_profissional.id_usuario', '=', 'users.id')
+            ->where('tb_retirada.id_profissional', '=', $profissional->id_profissional)
+            ->whereBetween('tb_retirada.created_at', [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]);
 
-        $arrLancamentos = array();
-        foreach ($registros as $registro) {
-            $objLancamento = new \stdClass();
-            $objLancamento->id = $registro->id_retirada;
-            $objLancamento->dsObservacao = $registro->ds_observacao;
-            $objLancamento->noCliente = 'N/A';
-            $objLancamento->noTipo = $registro->no_tipo_retirada;
-            $objLancamento->createdAt = $registro->created_at;
-            $objLancamento->vlTotal = $registro->vl_total;
-            $objLancamento->booRetirada = true;
+        $queryServico = DB::table('tb_comanda_servico as cs')
+            ->select(
+                'cs.id_comanda_servico as id'
+                , 'se.no_servico as ds_observacao'
+                , 'cl.no_cliente'
+                , DB::raw('\'Serviço\' as no_tipo')
+                , 'cs.created_at'
+                , DB::raw('cs.vl_venda * (100 - se.nu_comissao_percentual)/100 as vl_total')
+                , DB::raw('false as is_retirada')
+            )
+            ->join('tb_comanda as co', 'co.id_comanda', '=', 'cs.id_comanda')
+            ->join('tb_cliente as cl', 'co.id_cliente', '=', 'cl.id_cliente')
+            ->join('tb_servico as se', 'se.id_servico', '=', 'cs.id_servico')
+            ->where('cs.id_profissional', '=', $profissional->id_profissional)
+            ->whereBetween('cs.created_at', [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]);
 
-            $arrLancamentos[] = $objLancamento;
-        }
-        return $arrLancamentos;
-    }
-
-    /**
-     * @param array $arrParams[dt_inicial, dt_final, id_profissional]
-     * @return array
-     */
-    private function listarServicoFormat(array $arrParams): array
-    {
-        $comandaServicoController = new ComandaServicoController();
-        $registros = $comandaServicoController->listar($arrParams);
-
-        $arrLancamentos = array();
-        foreach ($registros as $registro) {
-            $objLancamento = new \stdClass();
-            $objLancamento->id = $registro->id_comanda_servico;
-            $objLancamento->dsObservacao = $registro->no_servico;
-            $objLancamento->noCliente = $registro->no_cliente;
-            $objLancamento->noTipo = 'Serviço';
-            $objLancamento->createdAt = $registro->created_at;
-            $objLancamento->vlTotal = $registro->vl_total;
-            $objLancamento->booRetirada = false;
-
-            $arrLancamentos[] = $objLancamento;
-        }
-        return $arrLancamentos;
+        return $queryServico->union($queryRetirada)->orderBy('created_at')->get();
     }
 }
