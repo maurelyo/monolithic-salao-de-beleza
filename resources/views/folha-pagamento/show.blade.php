@@ -6,7 +6,7 @@
             <div class="col s12">
                 <div class="page-title">Lançamentos mensais</div>
             </div>
-            <div class="col s12 m6 l8">
+            <div class="col s12 m6">
                 <div class="card">
                     <div class="card-content">
                         {{--<div class="mailbox-view" style="padding: 5px 25px 10px 25px;">--}}
@@ -25,7 +25,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col s12 m6 l4">
+            <div class="col s12 m6">
                 <div class="card server-card">
                     <div class="card-content">
                         <div class="card-options">
