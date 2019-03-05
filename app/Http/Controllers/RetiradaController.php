@@ -44,6 +44,7 @@ class RetiradaController extends Controller
             'ds_observacao' => ['required', 'string', 'min:1', 'max:1000'],
         ]);
     }
+
     /**
      * Display a listing of the resource.
      *
@@ -71,7 +72,7 @@ class RetiradaController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
+     * @param  \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -93,7 +94,7 @@ class RetiradaController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\Retirada  $retirada
+     * @param  \App\Retirada $retirada
      * @return \Illuminate\Http\Response
      */
     public function show(Retirada $retirada)
@@ -104,7 +105,7 @@ class RetiradaController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Retirada  $retirada
+     * @param  \App\Retirada $retirada
      * @return \Illuminate\Http\Response
      */
     public function edit(Retirada $retirada)
@@ -115,8 +116,8 @@ class RetiradaController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Retirada  $retirada
+     * @param  \Illuminate\Http\Request $request
+     * @param  \App\Retirada $retirada
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, Retirada $retirada)
@@ -127,7 +128,7 @@ class RetiradaController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Retirada  $retirada
+     * @param  \App\Retirada $retirada
      * @return \Illuminate\Http\Response
      */
     public function destroy(Retirada $retirada)
@@ -177,5 +178,31 @@ class RetiradaController extends Controller
         }
 
         return $query->orderBy('tb_retirada.created_at', 'DESC')->get();
+    }
+
+    /**
+     * @param Profissional $profissional
+     * @param DateTime|null $dtInicial
+     * @param DateTime|null $dtFinal
+     * @return mixed
+     */
+    public function getTotalProfissional(Profissional $profissional,
+                                         DateTime $dtInicial = null,
+                                         DateTime $dtFinal = null): ?string
+    {
+        $query = DB::table('tb_retirada as re')
+            ->select(DB::raw('SUM(re.vl_total) as vl_total'))
+            ->where('re.id_profissional', '=', $profissional->id_profissional);
+
+
+        if (isset($dtInicial) && !empty($dtInicial) && $dtInicial instanceof DateTime) {
+            $query->where('re.created_at', '>=', $dtInicial->format('Y-m-d 00:00:00'));
+        }
+
+        if (isset($dtFinal) && !empty($dtFinal) && $dtFinal instanceof DateTime) {
+            $query->where('re.created_at', '<=', $dtFinal->format('Y-m-d 23:59:59'));
+        }
+
+        return $query->first()->vl_total;
     }
 }

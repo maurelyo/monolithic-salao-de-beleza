@@ -128,9 +128,13 @@ class FolhaPagamentoController extends Controller
         $arrPeriodo = ['dt_inicial' => $dtInicial, 'dt_final' => $dtFinal];
         $this->validator($arrPeriodo)->validate();
 
+        $retiradaController = new RetiradaController();
+        $comandaServicoController = new ComandaServicoController();
         return view('folha-pagamento.show', [
             'profissional' => $profissional,
             'lancamentos' => $this->listarLancamentosMensais($profissional, $dtInicial, $dtFinal),
+            'totalServico' => $comandaServicoController->getTotalProfissional($profissional, $dtInicial, $dtFinal),
+            'totalRetirada' => $retiradaController->getTotalProfissional($profissional, $dtInicial, $dtFinal),
             'dtInicial' => $dtInicial,
             'dtFinal' => $dtFinal,
         ]);
@@ -142,7 +146,7 @@ class FolhaPagamentoController extends Controller
      * @param Profissional $profissional
      * @param DateTime $dtInicial
      * @param DateTime $dtFinal
-     * @return \Illuminate\Support\Collection
+     * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator
      */
     public function listarLancamentosMensais(Profissional $profissional, DateTime $dtInicial, DateTime $dtFinal)
     {
@@ -178,6 +182,6 @@ class FolhaPagamentoController extends Controller
             ->where('cs.id_profissional', '=', $profissional->id_profissional)
             ->whereBetween('cs.created_at', [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]);
 
-        return $queryServico->union($queryRetirada)->orderBy('created_at')->get();
+        return $queryServico->union($queryRetirada)->orderBy('created_at')->paginate(self::PAGE_SIZE);
     }
 }

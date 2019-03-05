@@ -6,8 +6,27 @@
             <div class="col s12">
                 <div class="page-title">Lançamentos mensais</div>
             </div>
-            <div class="col s12">
+            <div class="col s12 m6 l8">
                 <div class="card">
+                    <div class="card-content">
+                        {{--<div class="mailbox-view" style="padding: 5px 25px 10px 25px;">--}}
+                        <div class="mailbox-view">
+                            <div class="mailbox-view-header">
+                                <div class="left">
+                                    <div class="left">
+                                        <span class="mailbox-title">{{ $profissional->user->name }}</span>
+                                        <span class="mailbox-author">
+                                            CNPJ: {{ $profissional->co_cnpj ?? 'Não informado' }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col s12 m6 l4">
+                <div class="card server-card">
                     <div class="card-content">
                         <div class="card-options">
                             <ul>
@@ -30,16 +49,19 @@
                                 </li>
                             </ul>
                         </div>
-                        <div class="mailbox-view" style="padding: 5px 25px 10px 25px;">
-                            <div class="mailbox-view-header">
-                                <div class="left">
-                                    <div class="left">
-                                        <span class="mailbox-title">{{ $profissional->user->name }}</span>
-                                        <span class="mailbox-author">
-                                            CNPJ: {{ $profissional->co_cnpj ?? 'Não informado' }}
-                                        </span>
-                                    </div>
-                                </div>
+                        <span class="card-title" style="margin-bottom: 15px">Totais</span>
+                        <div class="server-load row no-m-b no-m-t">
+                            <div class="server-stat col s4">
+                                <p>R$ {{ \App\Utils\Utils::money($totalServico) }}</p>
+                                <span>Serviços</span>
+                            </div>
+                            <div class="server-stat col s4">
+                                <p>R$ {{ \App\Utils\Utils::money($totalRetirada) }}</p>
+                                <span>Vales</span>
+                            </div>
+                            <div class="server-stat col s4">
+                                <p>R$ {{ \App\Utils\Utils::money($totalServico - $totalRetirada) }}</p>
+                                <span>Total</span>
                             </div>
                         </div>
                     </div>
@@ -84,6 +106,11 @@
                             @endforelse
                             </tbody>
                         </table>
+                        <div class="row">
+                            <div class="col s12 center-align">
+                                {{ $lancamentos->links() }}
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
