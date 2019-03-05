@@ -1,0 +1,153 @@
+@extends('layouts.app')
+
+@section('content')
+    <main class="mn-inner filtro-superior">
+        <div class="search-header">
+            <div class="card card-transparent no-m">
+                <div class="card-content no-s">
+                    <div class="z-depth-1 search-tabs">
+                        <div class="search-tabs-container">
+                            <div class="col s12 m12 l12">
+                                <div class="row search-tabs-row search-tabs-header">
+                                    <form id="buscar-folha-pagamento-form"
+                                          action="{{ route('folha-pagamento.update') }}" method="POST">
+                                        @csrf
+                                        @method('PUT')
+                                        <div class="col s12 m4">
+                                            <div class="input-field col s12 m6">
+                                                <label for="dt_inicial">Data inicial</label>
+                                                <input id="dt_inicial" name="dt_inicial" type="text" class="datepicker"
+                                                       required
+                                                       value="{{ isset($dtInicial) ? $dtInicial->format('d/m/Y') : old('dt_inicial') }}">
+                                                @if ($errors->has('dt_inicial'))
+                                                    <span class="invalid-feedback" role="alert">
+                                                        <strong>{{ $errors->first('dt_inicial') }}</strong>
+                                                    </span>
+                                                @endif
+                                            </div>
+                                            <div class="input-field col s12 m6">
+                                                <label for="dt_final">Data final</label>
+                                                <input id="dt_final" name="dt_final" type="text" class="datepicker"
+                                                       required
+                                                       value="{{ isset($dtFinal) ? $dtFinal->format('d/m/Y') : old('dt_final') }}">
+                                                @if ($errors->has('dt_final'))
+                                                    <span class="invalid-feedback" role="alert">
+                                                        <strong>{{ $errors->first('dt_final') }}</strong>
+                                                    </span>
+                                                @endif
+                                            </div>
+                                        </div>
+                                        <div class="col s12 m8 right">
+                                            <button type="submit"
+                                                    class="waves-effect waves-light btn search-tabs-button right">
+                                                <i class="material-icons">refresh</i>Atualizar
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                                <div class="row search-tabs-row search-tabs-container grey lighten-4">
+                                    <div class="col s12 m2">
+                                        <ul class="tabs">
+                                            <li class="tab col s3"><a href="#folha-pagamento" class="active">Folha de
+                                                    pagamento</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col s12 m10 right-align search-stats">
+                                        @if($booOcultar)
+                                            <span class="secondary-stats">Nenhum período selecionado</span>
+                                        @else
+                                            <span class="m-r-sm">Encontrei serviços de {{ count($pagamentos) }}
+                                                profissionais</span>
+                                        @endif
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        @if($booOcultar)
+            <div class="card card-transparent no-m">
+                <div class="card-content invoice-relative-content search-results-container">
+                    <div class="col s12">
+                        <div class="card">
+                            <div class="card-content">
+                                Selecione o período desejado para iniciar.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @else
+            <div id="folha-pagamento" class="card card-transparent no-m">
+                <div class="card-content invoice-relative-content search-results-container">
+                    <div class="col s12">
+                        <div class="card">
+                            <div class="card-content">
+                                <table id="pagamento-index" class="display responsive-table striped highligh">
+                                    <thead>
+                                    <tr>
+                                        <th></th>
+                                        <th>Nome</th>
+                                        <th class="center-align">CNPJ</th>
+                                        <th class="right-align">Salário bruto (R$)</th>
+                                        <th class="right-align">Vale (R$)</th>
+                                        <th class="right-align">Salário líquido (R$)</th>
+                                        <th></th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    @forelse ($pagamentos as $pagamento)
+                                        <tr>
+                                            <td>
+                                                <span class="avatar-center z-depth-1 circle search-circle">
+                                                    {{ substr($pagamento->no_profissional, 0, 1) }}
+                                                </span>
+                                            </td>
+                                            <td>{{ $pagamento->no_profissional }}</td>
+                                            <td class="center-align">
+                                                @if($pagamento->co_cnpj)
+                                                    {{$pagamento->co_cnpj}} @else <i>Não informado</i>
+                                                @endif
+                                            </td>
+                                            <td class="right-align">{{ \App\Utils\Utils::money($pagamento->vl_salario) }}</td>
+                                            <td class="right-align">{{ \App\Utils\Utils::money($pagamento->vl_retirada) }}</td>
+                                            <td class="right-align">{{ \App\Utils\Utils::money($pagamento->vl_salario - $pagamento->vl_retirada) }}</td>
+                                            <td class="center-align">
+                                                @if (Route::has('folha-pagamento.show'))
+                                                    <a href="{{ route("folha-pagamento.show",[
+                                                        $pagamento->id_profissional,
+                                                        $dtInicial->format('Y-m-d'),
+                                                        $dtFinal->format('Y-m-d')
+                                                    ]) }}"
+                                                       class="waves-effect waves-light btn-flat btn-floating tooltipped"
+                                                       data-position="bottom" data-tooltip="Lançamentos mensais">
+                                                        <i class="material-icons grey-text text-darken-1">assignment</i>
+                                                    </a>
+                                                @endif
+                                            </td>
+                                        </tr>
+                                    @empty
+                                        <tr>
+                                            <td colspan="7" class="center-align red-text text-lighten-3">Nenhum registro
+                                                encontrado.
+                                            </td>
+                                        </tr>
+                                    @endforelse
+                                    </tbody>
+                                </table>
+                                <div class="row">
+                                    <div class="col s12 center-align">
+                                        {{ $pagamentos->links() }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @endif
+    </main>
+    <script src="{{ asset('js/custom/folha-pagamento.index.js') }}" defer></script>
+@endsection

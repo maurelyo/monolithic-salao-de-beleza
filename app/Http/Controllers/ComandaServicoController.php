@@ -4,10 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Comanda;
 use App\ComandaServico;
+use App\Profissional;
 use App\Servico;
 use App\Utils\Utils;
+use DateTime;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
 class ComandaServicoController extends Controller
@@ -74,5 +77,34 @@ class ComandaServicoController extends Controller
         ComandaServico::where('id_comanda_servico', $comandaServico->id_comanda_servico)->delete();
         $request->session()->flash('message', ['text' => 'Serviço removido com sucesso!', 'class' => 'green']);
         return redirect()->route('comanda.edit', [$comanda, 'tab_active' => 'tab-servico']);
+    }
+
+
+    /**
+     * @param Profissional $profissional
+     * @param DateTime|null $dtInicial
+     * @param DateTime|null $dtFinal
+     * @return mixed
+     */
+    public function getTotalProfissional(Profissional $profissional,
+                                         DateTime $dtInicial = null,
+                                         DateTime $dtFinal = null): ?string
+    {
+        $query = DB::table('tb_comanda_servico as cs')
+            ->select(DB::raw('SUM(cs.vl_venda * (100 - se.nu_comissao_percentual)/100) as vl_total'))
+            ->join('tb_servico as se', 'se.id_servico', '=', 'cs.id_servico')
+            ->where('cs.id_profissional', '=', $profissional->id_profissional);
+
+
+        if (isset($dtInicial) && !empty($dtInicial) && $dtInicial instanceof DateTime) {
+            $query->where('cs.created_at', '>=', $dtInicial->format('Y-m-d 00:00:00'));
+        }
+
+        if (isset($dtFinal) && !empty($dtFinal) && $dtFinal instanceof DateTime) {
+            $query->where('cs.created_at', '<=', $dtFinal->format('Y-m-d 23:59:59'));
+        }
+
+        return $query->first()->vl_total;
+
     }
 }

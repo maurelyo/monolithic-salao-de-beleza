@@ -43,7 +43,6 @@
                     </ul>
                 </div>
             </li>
-            @endrole
             <li class="no-padding{{ Request::is('comanda*') ? ' active' : ''}}">
                 <a class="collapsible-header waves-effect waves-grey tooltipped{{ Request::is('comanda*') ? ' active' : ''}}"
                    data-position="top" data-tooltip="Vendas">
@@ -51,13 +50,19 @@
                 </a>
                 <div class="collapsible-body">
                     <ul>
-                        @role('Administrador')
                         <li><a href="{{ route('comanda.create') }}" class="{{ Request::is('comanda/cadastrar*') ? ' active-page' : ''}}">Nova comanda</a></li>
-                        @endrole
                         <li><a href="{{ route('comanda.index') }}" class="{{ Request::is('comanda') ? ' active-page' : ''}}">Histórico de vendas</a></li>
                     </ul>
                 </div>
             </li>
+            @if (Route::has('folha-pagamento.index'))
+            <li class="no-padding{{ Request::is('folha-pagamento*') ? ' active' : '' }}">
+                <a href="{{ route('folha-pagamento.index') }}">
+                    <i class="material-icons">account_balance_wallet</i>Folha de pagamento
+                </a>
+            </li>
+            @endif
+            @endrole
             <li><div class="divider"></div></li>
             {{--<li class="no-padding">--}}
                 {{--<a class="collapsible-header waves-effect waves-grey"--}}
