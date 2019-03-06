@@ -53,15 +53,15 @@
                         <div class="server-load row no-m-b no-m-t">
                             <div class="server-stat col s4">
                                 <p>R$ {{ \App\Utils\Utils::money($totalServico) }}</p>
-                                <span>Serviços</span>
+                                <span>Total de serviços</span>
                             </div>
                             <div class="server-stat col s4">
                                 <p>R$ {{ \App\Utils\Utils::money($totalRetirada) }}</p>
-                                <span>Vales</span>
+                                <span>Total de descontos</span>
                             </div>
                             <div class="server-stat col s4">
                                 <p>R$ {{ \App\Utils\Utils::money($totalServico - $totalRetirada) }}</p>
-                                <span>Total</span>
+                                <span>Líquido a receber</span>
                             </div>
                         </div>
                     </div>

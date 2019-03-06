@@ -125,7 +125,7 @@ $(document).ready(function () {
             $('.search-text').text(this.value);
             $('#btn-search-on-facebook').prop('href', 'https://www.facebook.com/search/top/?q=' + this.value + '&epa=SEARCH_BOX');
             $('#btn-search-on-twitter').prop('href', 'https://twitter.com/search?l=&q=' + this.value + '&src=typd&lang=pt');
-            $('#btn-search-on-instagram').prop('href', 'https://instagram.com/tags/' + this.value);
+            $('#btn-search-on-instagram').prop('href', 'https://instagram.com/' + this.value);
         });
     }
     // Sidebar Account Settings
