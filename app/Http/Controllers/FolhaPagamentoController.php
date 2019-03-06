@@ -3,14 +3,37 @@
 namespace App\Http\Controllers;
 
 use App\Profissional;
+use App\Utils\Utils;
 use DateTime;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
 class FolhaPagamentoController extends Controller
 {
     const PAGE_SIZE = 10;
+
+    /**
+     * @var RetiradaController
+     */
+    private $retiradaController;
+
+    /**
+     * @var ComandaServicoController
+     */
+    private $comandaServicoController;
+
+    /**
+     * @var ComandaProdutoController
+     */
+    private $comandaProdutoController;
+
+    /**
+     * @var ComandaPagamentoController
+     */
+    private $comandaPagamentoController;
 
     /**
      * Create a new controller instance.
@@ -20,6 +43,10 @@ class FolhaPagamentoController extends Controller
     public function __construct()
     {
         $this->middleware('auth');
+        $this->retiradaController = new RetiradaController();
+        $this->comandaServicoController = new ComandaServicoController();
+        $this->comandaProdutoController = new ComandaProdutoController();
+        $this->comandaPagamentoController = new ComandaPagamentoController();
     }
 
     /**
@@ -57,42 +84,60 @@ class FolhaPagamentoController extends Controller
         $dtFinal = DateTime::createFromFormat('d/m/Y', $request->dt_final);
         $this->validator(['dt_inicial' => $dtInicial, 'dt_final' => $dtFinal])->validate();
 
-        $retiradasSubQuery = DB::table('tb_retirada as re')
-            ->select('re.id_profissional', DB::raw('SUM(vl_total) as vl_total_retirada'))
-            ->where('re.in_ativo', true)
-            ->whereBetween('re.created_at', [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')])
-            ->groupBy('id_profissional');
+        $folhaPagamento = $this->getFolhaPagamento($dtInicial, $dtFinal);
+        $retiradas = $this->retiradaController->getTotalPeriodo($dtInicial, $dtFinal);
+        $servicos = $this->comandaServicoController->getTotalPeriodo($dtInicial, $dtFinal);
+        $produtos = $this->comandaProdutoController->getTotalPeriodo($dtInicial, $dtFinal);
+        $pagamentos = $this->comandaPagamentoController->getTotalPeriodo($dtInicial, $dtFinal);
+        $vlTotalPagamento = $this->getTotalFloat($pagamentos->get(), 'vl_pagamento');
+        $vlTotalServico = $this->getTotalFloat($servicos->get(), 'vl_comanda_servico');
+        $vlTotalProduto = $this->getTotalFloat($produtos->get(), 'vl_comanda_produto');
+        $vlTotalRetirada = $this->getTotalFloat($retiradas, 'vl_total_retirada');
 
-        $servicoSubQuery = DB::table('tb_comanda_servico')
-            ->select('se.id_servico', 'id_profissional', 'nu_comissao_percentual',
-                DB::raw('SUM(tb_comanda_servico.vl_venda) * (100 - se.nu_comissao_percentual)/100 as vl_comanda_servico')
-            )
-            ->join('tb_servico as se', 'se.id_servico', '=', 'tb_comanda_servico.id_servico')
-            ->whereBetween('tb_comanda_servico.created_at', [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')])
-            ->groupBy('se.id_servico', 'id_profissional', 'nu_comissao_percentual');
+        return view('folha-pagamento.index', [
+            'booOcultar' => false,
+            'dtInicial' => $dtInicial,
+            'dtFinal' => $dtFinal,
+            'retiradas' => $retiradas,
+            'pagamentos' => $folhaPagamento->paginate(self::PAGE_SIZE),
+            'vlTotalPagamento' => Utils::money($vlTotalPagamento),
+            'vlTotalServico' => Utils::money($vlTotalServico),
+            'vlTotalProduto' => Utils::money($vlTotalProduto),
+            'vlTotalTaxa' => Utils::money($vlTotalPagamento - $vlTotalServico - $vlTotalProduto),
+            'vlTotalRetirada' => Utils::money($vlTotalRetirada),
+            'vlTotalSalario' => Utils::money($this->getTotalFloat($folhaPagamento->get(), 'vl_salario_liquido')),
+            'vlDisponivel' => Utils::money($vlTotalPagamento - $vlTotalRetirada),
+        ]);
+    }
 
-        $servicoPeriodoSubQuery = DB::table('tb_caixa as ca')
-            ->select(
-                'cs.id_profissional'
-                , DB::raw('cstemp.vl_comanda_servico')
-            )
-            ->join('tb_comanda as co', 'co.id_caixa', '=', 'ca.id_caixa')
-            ->join('tb_comanda_servico as cs', 'cs.id_comanda', '=', 'co.id_comanda')
-            ->joinSub($servicoSubQuery, 'cstemp', function ($join) {
-                $join->on('cs.id_profissional', '=', 'cstemp.id_profissional');
-            })
-            ->groupBy('cs.id_profissional', 'cstemp.vl_comanda_servico')
-            ->where(['ca.in_ativo' => true])
-            ->whereNotNull('ca.dt_fechamento')
-            ->whereBetween('cs.created_at', [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]);
+    /**
+     * Lista o total de pagamentos a serem realizados de acordo com os serviços realizados
+     * nos caixas fechados para o período apresentado
+     *
+     * @param DateTime $dtInicial
+     * @param DateTime $dtFinal
+     * @return Builder
+     */
+    private function getFolhaPagamento(DateTime $dtInicial, DateTime $dtFinal)
+    {
+        $retiradasSubQuery = $this->retiradaController->getTotalProfissionais($dtInicial, $dtFinal);
+        $servicoPeriodoSubQuery = $this->getServicosCaixa($dtInicial, $dtFinal);
 
-        $pagamentos = DB::table("tb_profissional as pr")
+        return DB::table("tb_profissional as pr")
             ->select(
                 'users.name as no_profissional'
                 , 'pr.id_profissional'
                 , 'pr.co_cnpj'
                 , DB::raw('SUM(salario.vl_comanda_servico) as vl_salario')
                 , DB::raw('re.vl_total_retirada as vl_retirada')
+                , DB::raw('
+                    CASE WHEN 
+                        re.vl_total_retirada IS NULL THEN
+                        SUM(salario.vl_comanda_servico)
+                    ELSE
+                        SUM(salario.vl_comanda_servico) - cast(re.vl_total_retirada as float)
+                    END as vl_salario_liquido
+                ')
             )
             ->join('users', 'users.id', '=', 'pr.id_usuario')
             ->joinSub($servicoPeriodoSubQuery, 'salario', function ($join) {
@@ -102,15 +147,49 @@ class FolhaPagamentoController extends Controller
                 $join->on('re.id_profissional', '=', 'pr.id_profissional');
             })
             ->groupBy('users.name', 'pr.id_profissional', 'pr.co_cnpj', 're.vl_total_retirada')
-            ->orderBy('users.name')
-            ->paginate(self::PAGE_SIZE);
+            ->orderBy('users.name');
+    }
 
-        return view('folha-pagamento.index', [
-            'booOcultar' => false,
-            'pagamentos' => $pagamentos,
-            'dtInicial' => $dtInicial,
-            'dtFinal' => $dtFinal,
-        ]);
+    /**
+     * Retorna o total realizado por profissional nos caixas
+     *
+     * @param DateTime $dtInicial
+     * @param DateTime $dtFinal
+     * @return Builder
+     */
+    private function getServicosCaixa(DateTime $dtInicial, DateTime $dtFinal)
+    {
+        $servicoSubQuery = $this->comandaServicoController->getTotalComissaoPeriodo($dtInicial, $dtFinal);
+
+        return DB::table('tb_caixa as ca')
+            ->select(
+                'cs.id_profissional'
+                , 'cstemp.vl_comanda_servico'
+            )
+            ->join('tb_comanda as co', 'co.id_caixa', '=', 'ca.id_caixa')
+            ->join('tb_comanda_servico as cs', 'cs.id_comanda', '=', 'co.id_comanda')
+            ->joinSub($servicoSubQuery, 'cstemp', function ($join) {
+                $join->on('cs.id_profissional', '=', 'cstemp.id_profissional');
+            })
+            ->groupBy('cs.id_profissional', 'cstemp.vl_comanda_servico')
+            ->where(['ca.in_ativo' => true])
+            ->whereBetween('cs.created_at',
+                [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]);
+    }
+
+    /**
+     * Soma todos os registros para exibir um totalizador formatado pt-BR
+     *
+     * @param Collection $registros
+     * @return float
+     */
+    private function getTotalFloat(Collection $registros, string $strNoCampo): float
+    {
+        $vlTotal= 0;
+        foreach ($registros as $registro) {
+            $vlTotal += $registro->$strNoCampo;
+        }
+        return $vlTotal;
     }
 
     /**
@@ -128,13 +207,11 @@ class FolhaPagamentoController extends Controller
         $arrPeriodo = ['dt_inicial' => $dtInicial, 'dt_final' => $dtFinal];
         $this->validator($arrPeriodo)->validate();
 
-        $retiradaController = new RetiradaController();
-        $comandaServicoController = new ComandaServicoController();
         return view('folha-pagamento.show', [
             'profissional' => $profissional,
             'lancamentos' => $this->listarLancamentosMensais($profissional, $dtInicial, $dtFinal),
-            'totalServico' => $comandaServicoController->getTotalProfissional($profissional, $dtInicial, $dtFinal),
-            'totalRetirada' => $retiradaController->getTotalProfissional($profissional, $dtInicial, $dtFinal),
+            'totalServico' => $this->comandaServicoController->getTotalProfissional($profissional, $dtInicial, $dtFinal),
+            'totalRetirada' => $this->retiradaController->getTotalProfissional($profissional, $dtInicial, $dtFinal),
             'dtInicial' => $dtInicial,
             'dtFinal' => $dtFinal,
         ]);
@@ -163,7 +240,7 @@ class FolhaPagamentoController extends Controller
             ->leftJoin('tb_profissional', 'tb_profissional.id_profissional', '=', 'tb_retirada.id_profissional')
             ->leftJoin('tb_tipo_retirada', 'tb_tipo_retirada.id_tipo_retirada', '=', 'tb_retirada.id_tipo_retirada')
             ->leftJoin('users', 'tb_profissional.id_usuario', '=', 'users.id')
-            ->where('tb_retirada.id_profissional', '=', $profissional->id_profissional)
+            ->where([['tb_retirada.id_profissional', $profissional->id_profissional], ['tb_retirada.in_ativo', true]])
             ->whereBetween('tb_retirada.created_at', [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]);
 
         $queryServico = DB::table('tb_comanda_servico as cs')

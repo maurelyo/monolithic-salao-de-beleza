@@ -5,8 +5,11 @@ namespace App\Http\Controllers;
 use App\Comanda;
 use App\ComandaPagamento;
 use App\Utils\Utils;
+use DateTime;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
 class ComandaPagamentoController extends Controller
@@ -69,5 +72,21 @@ class ComandaPagamentoController extends Controller
         ComandaPagamento::where('id_comanda_pagamento', $comandaPagamento->id_comanda_pagamento)->delete();
         $request->session()->flash('message', ['text' => 'Pagamento removido com sucesso!', 'class' => 'green']);
         return redirect()->route('comanda.edit', [$comanda, 'tab_active' => 'tab-pagamento']);
+    }
+
+    /**
+     * Soma o total realizado durante o período
+     *
+     * @param DateTime $dtInicial
+     * @param DateTime $dtFinal
+     * @return \Illuminate\Database\Query\Builder
+     */
+    public function getTotalPeriodo(DateTime $dtInicial, DateTime $dtFinal): Builder
+    {
+        return DB::table('tb_comanda_pagamento as cp')
+            ->select(DB::raw('SUM(cp.vl_pagamento) as vl_pagamento'))
+            ->whereBetween('cp.created_at',
+                [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]
+            );
     }
 }

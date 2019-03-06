@@ -9,7 +9,9 @@ use App\TipoRetirada;
 use App\Traits\Caixa;
 use App\Utils\Utils;
 use DateTime;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -140,7 +142,7 @@ class RetiradaController extends Controller
      * @param array $arrParams
      * @return \Illuminate\Support\Collection
      */
-    public function listar(array $arrParams = array())
+    public function listar(array $arrParams = array()): Collection
     {
         $query = DB::table('tb_retirada')
             ->select(
@@ -204,5 +206,47 @@ class RetiradaController extends Controller
         }
 
         return $query->first()->vl_total;
+    }
+
+    /**
+     * Soma o total por todos os profissionais durante o período retorna querybuilder
+     *
+     * @param DateTime $dtInicial
+     * @param DateTime $dtFinal
+     * @return \Illuminate\Database\Query\Builder
+     */
+    public function getTotalProfissionais(DateTime $dtInicial, DateTime $dtFinal): Builder
+    {
+        return DB::table('tb_retirada as re')
+            ->select('re.id_profissional', DB::raw('SUM(vl_total) as vl_total_retirada'))
+            ->where('re.in_ativo', true)
+            ->whereBetween(
+                're.created_at',
+                [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]
+            )
+            ->groupBy('id_profissional');
+    }
+
+    /**
+     * Soma o total durante o período agrupado por Tipo de Retirada
+     *
+     * @param DateTime $dtInicial
+     * @param DateTime $dtFinal
+     * @return \Illuminate\Support\Collection
+     */
+    public function getTotalPeriodo(DateTime $dtInicial, DateTime $dtFinal): Collection
+    {
+        return DB::table('tb_retirada as re')
+            ->select(
+                'tr.id_tipo_retirada'
+                , 'tr.no_tipo_retirada'
+                , DB::raw('SUM(vl_total) as vl_total_retirada'))
+            ->join('tb_tipo_retirada as tr', 'tr.id_tipo_retirada', '=', 're.id_tipo_retirada')
+            ->where('re.in_ativo', true)
+            ->whereBetween(
+                're.created_at',
+                [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]
+            )
+            ->groupBy('tr.id_tipo_retirada', 'tr.no_tipo_retirada')->get();
     }
 }
