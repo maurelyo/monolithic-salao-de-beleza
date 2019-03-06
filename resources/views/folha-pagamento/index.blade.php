@@ -91,9 +91,9 @@
                                         <th></th>
                                         <th>Nome</th>
                                         <th class="center-align">CNPJ</th>
-                                        <th class="right-align">Salário bruto (R$)</th>
-                                        <th class="right-align">Vale (R$)</th>
-                                        <th class="right-align">Salário líquido (R$)</th>
+                                        <th class="right-align">Total de serviços (R$)</th>
+                                        <th class="right-align">Total de descontos (R$)</th>
+                                        <th class="right-align">Líquido a receber (R$)</th>
                                         <th></th>
                                     </tr>
                                     </thead>

@@ -58,7 +58,7 @@
             @if (Route::has('folha-pagamento.index'))
             <li class="no-padding{{ Request::is('folha-pagamento*') ? ' active' : '' }}">
                 <a href="{{ route('folha-pagamento.index') }}">
-                    <i class="material-icons">account_balance_wallet</i>Folha de pagamento
+                    <i class="material-icons">account_balance_wallet</i>Faturamento
                 </a>
             </li>
             @endif
