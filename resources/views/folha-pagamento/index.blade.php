@@ -46,13 +46,18 @@
                                     </form>
                                 </div>
                                 <div class="row search-tabs-row search-tabs-container grey lighten-4">
-                                    <div class="col s12 m2">
+                                    <div class="col s12 m6">
                                         <ul class="tabs">
-                                            <li class="tab col s3"><a href="#folha-pagamento" class="active">Folha de
-                                                    pagamento</a></li>
+                                            <li class="tab col s6">
+                                                <a href="#faturamento" class="active">Fluxo de caixa</a>
+                                            </li>
+                                            <li class="tab col s6">
+                                                <a id="btn-aba-folha-pagamento" href="#folha-pagamento">Folha de
+                                                    pagamento</a>
+                                            </li>
                                         </ul>
                                     </div>
-                                    <div class="col s12 m10 right-align search-stats">
+                                    <div class="col s12 m6 right-align search-stats">
                                         @if($booOcultar)
                                             <span class="secondary-stats">Nenhum período selecionado</span>
                                         @else
@@ -80,6 +85,103 @@
                 </div>
             </div>
         @else
+            <div id="faturamento" class="card card-transparent no-m">
+                <div class="card-content invoice-relative-content search-results-container">
+
+                    <div class="row no-m-t no-m-b">
+                        <div class="col s12 m12 l4">
+                            <div class="card stats-card">
+                                <div class="card-content">
+                                    <span class="card-title">Entradas</span>
+                                    <span class="stats-counter">R$ {{ $vlTotalPagamento }}</span>
+                                </div>
+                                <div class="card-content">
+                                    <div class="stats-info">
+                                        <ul>
+                                            <li>Total de Serviços
+                                                <div class="blue-text text-darken-4 right">
+                                                    R$ {{ $vlTotalServico }}</div>
+                                            </li>
+                                            <li>Total de Produtos
+                                                <div class="blue-text text-darken-4 right">
+                                                    R$ {{ $vlTotalProduto }}</div>
+                                            </li>
+                                            <li>Total de Taxas
+                                                <div class="blue-text text-darken-4 right">
+                                                    R$ {{ $vlTotalTaxa }}
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col s12 m12 l4">
+                            <div class="card stats-card card-saidas-fluxo-caixa">
+                                <div class="card-content">
+                                    <span class="card-title">Saídas</span>
+                                    <span class="stats-counter">R$ {{ $vlTotalRetirada }}</span>
+                                </div>
+                                <div class="card-content m-b-xxl">
+                                    <div class="stats-info">
+                                        <ul>
+                                            @foreach($retiradas as $retirada)
+                                                <li>
+                                                    Despesas com {{ $retirada->no_tipo_retirada }}
+                                                    <div class="red-text text-darken-4 right">
+                                                        R$ {{ \App\Utils\Utils::money($retirada->vl_total_retirada) }}
+                                                    </div>
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col s12 m12 l4">
+                            <div class="card stats-card cards-fluxo-caixa">
+                                <div class="card-content">
+                                    <div class="card-options">
+                                        <ul>
+                                            <li class="red-text"><span class="badge cyan lighten-1">bruto</span></li>
+                                        </ul>
+                                    </div>
+                                    <span class="card-title">Disponibilidade de Caixa</span>
+                                    @if ($vlDisponivel > 0)
+                                        <span class="stats-counter green-text text-darken-4">R$ {{ $vlDisponivel }}</span>
+                                        <div class="percent-info green-text"><i class="material-icons">trending_up</i>
+                                        </div>
+                                    @elseif($vlDisponivel == 0)
+                                        <span class="stats-counter">R$ {{ $vlDisponivel }}</span>
+                                    @else
+                                        <span class="stats-counter red-text text-darken-4">R$ {{ $vlDisponivel }}</span>
+                                        <div class="percent-info red-text"><i class="material-icons">trending_down</i>
+                                        </div>
+                                    @endif
+                                </div>
+                            </div>
+                            <div class="card stats-card cards-fluxo-caixa">
+                                <div class="card-options">
+                                    <ul>
+                                        <li>
+                                            <a id="btn-more-horiz"
+                                               class="tooltipped"
+                                               data-position="bottom" data-tooltip="Ver mais">
+                                                <i class="material-icons grey-text text-darken-1">more_horiz</i>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="card-content">
+                                    <span class="card-title">Total a pagar</span>
+                                    <span class="stats-counter">R$ {{ $vlTotalSalario }}
+                                        <small>Folha de pagamento</small></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
             <div id="folha-pagamento" class="card card-transparent no-m">
                 <div class="card-content invoice-relative-content search-results-container">
                     <div class="col s12">
@@ -97,6 +199,13 @@
                                         <th></th>
                                     </tr>
                                     </thead>
+                                    <tfoot>
+                                    <tr>
+                                        <th colspan="5" class="right-align">Total (R$)</th>
+                                        <th class="right-align">{{ $vlTotalSalario }}</th>
+                                        <th></th>
+                                    </tr>
+                                    </tfoot>
                                     <tbody>
                                     @forelse ($pagamentos as $pagamento)
                                         <tr>
@@ -113,7 +222,7 @@
                                             </td>
                                             <td class="right-align">{{ \App\Utils\Utils::money($pagamento->vl_salario) }}</td>
                                             <td class="right-align">{{ \App\Utils\Utils::money($pagamento->vl_retirada) }}</td>
-                                            <td class="right-align">{{ \App\Utils\Utils::money($pagamento->vl_salario - $pagamento->vl_retirada) }}</td>
+                                            <td class="right-align">{{ \App\Utils\Utils::money($pagamento->vl_salario_liquido) }}</td>
                                             <td class="center-align">
                                                 @if (Route::has('folha-pagamento.show'))
                                                     <a href="{{ route("folha-pagamento.show",[

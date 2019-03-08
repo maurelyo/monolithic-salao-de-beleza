@@ -223,14 +223,14 @@ $(document).ready(function () {
         $(this).closest('.card').fadeOut(300);
     });
 
-    window.onload = function () {
+    $(document).ready(function() {
         setTimeout(function () {
             $('body').addClass('loaded');
         }, 1000);
         setTimeout(function () {
             $('.loader').fadeOut('400');
         }, 600);
-    }
+    });
 
     $('input.expand-search').click(function () {
         $(this).addClass('open-search');

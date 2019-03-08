@@ -23,4 +23,8 @@ $(document).ready(function () {
     };
 
     $('.datepicker').pickadate(datePickerPtBr)
+
+    $('#btn-more-horiz').on('click', function () {
+        $('#btn-aba-folha-pagamento').trigger('click');
+    });
 });
