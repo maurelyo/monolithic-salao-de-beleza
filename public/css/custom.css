@@ -172,3 +172,11 @@ table > tbody > tr > td >  .acoes-listagem > .show-on-hover {
         padding-left: 0px!important;
     }
 }
+
+.card-saidas-fluxo-caixa {
+    min-height: 313px;
+}
+
+.cards-fluxo-caixa {
+    min-height: 150px;
+}

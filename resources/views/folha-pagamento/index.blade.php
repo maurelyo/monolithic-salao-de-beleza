@@ -46,17 +46,17 @@
                                     </form>
                                 </div>
                                 <div class="row search-tabs-row search-tabs-container grey lighten-4">
-                                    <div class="col s12 m6 l4">
+                                    <div class="col s12 m6">
                                         <ul class="tabs">
                                             <li class="tab col s6">
                                                 <a href="#faturamento" class="active">Fluxo de caixa</a>
                                             </li>
                                             <li class="tab col s6">
-                                                <a href="#folha-pagamento">Folha de pagamento</a>
+                                                <a id="btn-aba-folha-pagamento" href="#folha-pagamento">Folha de pagamento</a>
                                             </li>
                                         </ul>
                                     </div>
-                                    <div class="col s12 m6 l8 right-align search-stats">
+                                    <div class="col s12 m6 right-align search-stats">
                                         @if($booOcultar)
                                             <span class="secondary-stats">Nenhum período selecionado</span>
                                         @else
@@ -110,12 +110,12 @@
                                 </div>
                             </div>
                             <div class="col s12 m12 l4">
-                                <div class="card stats-card">
+                                <div class="card stats-card card-saidas-fluxo-caixa">
                                     <div class="card-content">
                                         <span class="card-title">Saídas</span>
                                         <span class="stats-counter">R$ {{ $vlTotalRetirada }}</span>
                                     </div>
-                                    <div class="card-content">
+                                    <div class="card-content m-b-xxl">
                                         <div class="stats-info">
                                             <ul>
                                                 @foreach($retiradas as $retirada)
@@ -132,7 +132,7 @@
                                 </div>
                             </div>
                             <div class="col s12 m12 l4">
-                                <div class="card stats-card">
+                                <div class="card stats-card cards-fluxo-caixa">
                                     <div class="card-content">
                                         <div class="card-options">
                                             <ul>
@@ -140,15 +140,26 @@
                                             </ul>
                                         </div>
                                         <span class="card-title">Disponibilidade de Caixa</span>
-                                        <span class="stats-counter">R$ {{ $vlDisponivel }}</span>
-                                        <div class="percent-info green-text"><i class="material-icons">trending_up</i></div>
+                                        @if ($vlDisponivel > 0)
+                                            <span class="stats-counter green-text text-darken-4">R$ {{ $vlDisponivel }}</span>
+                                            <div class="percent-info green-text"><i class="material-icons">trending_up</i></div>
+                                        @elseif($vlDisponivel == 0)
+                                            <span class="stats-counter">R$ {{ $vlDisponivel }}</span>
+                                        @else
+                                            <span class="stats-counter red-text text-darken-4">R$ {{ $vlDisponivel }}</span>
+                                            <div class="percent-info red-text"><i class="material-icons">trending_down</i></div>
+                                        @endif
                                     </div>
                                 </div>
-                                <div class="card stats-card">
+                                <div class="card stats-card cards-fluxo-caixa">
                                     <div class="card-content">
                                         <span class="card-title">Total a pagar</span>
-                                        <span class="stats-counter">R$ {{ $vlTotalSalario }}<small>folha de pagamento</small></span>
-                                        <a class="btn-floating btn-flat btn-sm waves-effect waves-light green-text right"><i class="material-icons">more_horiz</i></a>
+                                        <span class="stats-counter">R$ {{ $vlTotalSalario }}<small>Folha de pagamento</small></span>
+                                        <a id="btn-more-horiz"
+                                            class="btn-floating btn-flat btn-sm waves-effect waves-light right tooltipped"
+                                            data-position="bottom" data-tooltip="Detalhar">
+                                            <i class="material-icons grey-text text-darken-1">find_in_page</i>
+                                        </a>
                                         {{--<div class="percent-info green-text"><i class="material-icons">more_horiz</i></div>--}}
                                     </div>
                                 </div>

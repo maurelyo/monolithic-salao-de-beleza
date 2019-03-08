@@ -37,8 +37,8 @@
     <link href="{{ asset('css/custom.css') }}" rel="stylesheet">
 </head>
 <body>
+@include('layouts.loader')
 @auth()
-@extends('layouts.loader')
 <div class="mn-content fixed-sidebar">
     @include('layouts.navbar')
     @include('pesquisa.rapida')
