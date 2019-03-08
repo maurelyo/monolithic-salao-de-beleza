@@ -143,7 +143,7 @@
                                 <div class="card-content">
                                     <div class="card-options">
                                         <ul>
-                                            <li class="red-text"><span class="badge cyan lighten-1">líquido</span></li>
+                                            <li class="red-text"><span class="badge cyan lighten-1">bruto</span></li>
                                         </ul>
                                     </div>
                                     <span class="card-title">Disponibilidade de Caixa</span>
