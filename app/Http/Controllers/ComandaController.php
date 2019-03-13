@@ -11,7 +11,7 @@ use App\Produto;
 use App\Profissional;
 use App\Servico;
 use App\TipoPagamento;
-use App\Traits\Caixa;
+use App\Traits\Caixa as CaixaTrait;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -24,7 +24,7 @@ use Illuminate\Support\Facades\Validator;
  */
 class ComandaController extends Controller
 {
-    use Caixa;
+    use CaixaTrait;
 
     const PAGE_SIZE = 10;
 
@@ -80,40 +80,18 @@ class ComandaController extends Controller
      */
     public function index($arrParams = array())
     {
-//        $servicos = DB::table('tb_servico')
-//            ->select('id_servico', 'no_servico')
-//            ->leftJoin('tb_comanda_servico', 'tb_comanda.id_comanda', '=', 'tb_comanda_servico.id_comanda')
-//            ->where('in_ativo', true);
         $comandas = DB::table('tb_comanda')
             ->select(
                 'tb_comanda.id_comanda'
                 , 'tb_cliente.no_cliente'
-//                , DB::raw('MAX(tb_servico.no_servico) as no_servico')
-//                , DB::raw('MAX(users.name) as no_profissional')
-//                , DB::raw('MAX(tb_produto.no_produto) as no_produto')
                 , 'tb_comanda.updated_at'
                 , 'tb_comanda.in_pago'
                 , 'tb_comanda.vl_total'
             )
             ->leftJoin('tb_cliente', 'tb_comanda.id_cliente', '=', 'tb_cliente.id_cliente')
-//            ->leftJoin('tb_comanda_servico', 'tb_comanda.id_comanda', '=', 'tb_comanda_servico.id_comanda')
-//            ->leftJoin('tb_servico', 'tb_comanda_servico.id_servico', '=', 'tb_servico.id_servico')
-//            ->joinSub($servicos, 'servicos', function ($join) {
-//                $join->on('tb_comanda_servico.id_servico', '=', 'servicos.id_servico');
-//            })
-//            ->leftJoin('tb_profissional', 'tb_comanda_servico.id_profissional', '=', 'tb_profissional.id_profissional')
-//            ->leftJoin('users', 'tb_profissional.id_usuario', '=', 'users.id')
-//            ->leftJoin('tb_comanda_produto', 'tb_comanda.id_comanda', '=', 'tb_comanda_produto.id_comanda')
-//            ->leftJoin('tb_produto', 'tb_comanda_produto.id_produto', '=', 'tb_produto.id_produto')
-//            ->groupBy(['tb_comanda.id_comanda', 'tb_cliente.no_cliente', 'tb_comanda.created_at', 'tb_comanda.in_pago',
-//                'tb_comanda.vl_total', 'no_servico'])
-            ->where([
-                ['tb_comanda.in_ativo', '=', true],
-            ])->orderBy('tb_comanda.updated_at', 'DESC')->paginate(self::PAGE_SIZE);
-
-
-
-
+            ->where('tb_comanda.in_ativo', '=', true)
+            ->orderBy('tb_comanda.updated_at', 'DESC')
+            ->paginate(self::PAGE_SIZE);
         return view('comanda.index', array_merge(['comandas' => $comandas], $arrParams));
     }
 
@@ -124,12 +102,15 @@ class ComandaController extends Controller
      */
     public function create(Request $request)
     {
-        if ($this->isCaixaAberto()) {
+        if (CaixaTrait::isCaixaAberto() && CaixaTrait::isCaixaDeHoje()) {
             return view('comanda.create', $this->getSelectCliente());
-        } else {
-            $request->session()->flash('message', ['text' => 'Favor abrir o caixa.', 'class' => 'red']);
-            return redirect()->route('caixa.create');
         }
+        if (CaixaTrait::isCaixaAberto()) {
+            $request->session()->flash('message', ['text' => 'Favor fechar o caixa do dia anterior', 'class' => 'red']);
+            return redirect()->route('caixa.show', CaixaTrait::getIdCaixaAberto());
+        }
+        $request->session()->flash('message', ['text' => 'Favor abrir o caixa', 'class' => 'red']);
+        return redirect()->route('caixa.create');
     }
 
     /**

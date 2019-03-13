@@ -6,7 +6,7 @@ use App\Produto;
 use App\Profissional;
 use App\Retirada;
 use App\TipoRetirada;
-use App\Traits\Caixa;
+use App\Traits\Caixa as CaixaTrait;
 use App\Utils\Utils;
 use DateTime;
 use Illuminate\Database\Query\Builder;
@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Validator;
 
 class RetiradaController extends Controller
 {
-    use Caixa;
+    use CaixaTrait;
 
     /**
      * Create a new controller instance.

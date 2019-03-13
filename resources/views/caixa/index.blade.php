@@ -32,11 +32,11 @@
                                     <td class="center-align">{{ date('d/m/Y \à\s H:i', strtotime($caixa->dt_fechamento))}}</td>
                                     <td class="center-align">{{ $caixa->no_usuario }}</td>
                                     <td>@if($caixa->ds_observacao){{$caixa->ds_observacao}}@else<i>Sem comentários</i>@endif</td>
-                                    <td class="right-align">{{ number_format($caixa->vl_inicial, 2, ',', '.') }}</td>
-                                    <td class="right-align">{{ number_format($caixa->vl_total, 2, ',', '.') }}</td>
-                                    <td class="right-align">{{ number_format($caixa->vl_total_retirada, 2, ',', '.') }}</td>
+                                    <td class="right-align">{{ \App\Utils\Utils::money($caixa->vl_inicial) }}</td>
+                                    <td class="right-align">{{ \App\Utils\Utils::money($caixa->vl_total) }}</td>
+                                    <td class="right-align">{{ \App\Utils\Utils::money($caixa->vl_total_retirada) }}</td>
                                     <td class="right-align {{ $caixa->vl_final < 0 ? 'red-text text-darken-4' : 'blue-text text-darken-4' }}">
-                                        {{ number_format($caixa->vl_final, 2, ',', '.') }}
+                                        {{ \App\Utils\Utils::money($caixa->vl_final) }}
                                     </td>
                                     <td class="center-align">
                                         @if (Route::has('caixa.show'))

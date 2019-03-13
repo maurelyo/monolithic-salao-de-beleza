@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Caixa as CaixaEntity;
 use App\Comanda;
 use App\TipoPagamento;
-use App\Traits\Caixa;
+use App\Traits\Caixa as CaixaTrait;
 use App\Utils\Utils;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -19,7 +19,7 @@ use stdClass;
  */
 class CaixaController extends Controller
 {
-    use Caixa;
+    use CaixaTrait;
 
     const PAGE_SIZE = 10;
 
@@ -63,14 +63,17 @@ class CaixaController extends Controller
                 , DB::raw('SUM(co.vl_total) as vl_total')
                 , DB::raw('vl_total_retirada')
             )
-            ->leftJoin('tb_comanda as co', 'co.id_caixa', '=', 'ca.id_caixa')
+            ->leftJoin('tb_comanda as co', function ($join) {
+                $join->on('co.id_caixa', '=', 'ca.id_caixa')
+                ->where('co.in_ativo', true);
+            })
             ->leftJoin('users as us', 'us.id', '=', 'ca.id_usuario')
             ->leftJoinSub($retiradasSubQuery, 're', function ($join) {
                 $join->on('re.id_caixa', '=', 'ca.id_caixa');
             })
             ->groupBy('ca.id_caixa', 'ca.created_at', 'ca.dt_fechamento', 'ca.ds_observacao', 'ca.vl_inicial',
                 'ca.vl_final', 're.vl_total_retirada', 'us.name')
-            ->where(['ca.in_ativo' => true, 'co.in_ativo' => true])
+            ->where(['ca.in_ativo' => true])
             ->whereNotNull('ca.dt_fechamento')
             ->orderBy('ca.updated_at', 'DESC')
             ->paginate(self::PAGE_SIZE);
@@ -146,7 +149,7 @@ class CaixaController extends Controller
     {
         $totalPagamento = $totalPagamento ?? $this->getTotalPagamento($caixa);
         $saldoSaida = $saldoSaida ?? $this->getSaldoSaida($caixa);
-        return $totalPagamento ? $totalPagamento->vl_total_pagamento + $caixa->vl_inicial - $saldoSaida : $saldoSaida;
+        return $totalPagamento ? $totalPagamento->vl_total_pagamento + $caixa->vl_inicial - $saldoSaida : -$saldoSaida;
     }
 
     /**

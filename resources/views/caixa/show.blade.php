@@ -14,7 +14,7 @@
                             <span class="card-title">Serviços realizados</span>
                             <span class="stats-counter">R$<span class="counter">{{ $saldoServico }}</span><small>Sem as taxas</small></span>
                         </div>
-                        <div id="sparkline-bar"></div>
+                        {{--<div id="sparkline-bar"></div>--}}
                     </div>
                 </div>
                 <div class="col s12 m12 l3">
@@ -23,7 +23,7 @@
                             <span class="card-title">Produtos vendidos</span>
                             <span class="stats-counter">R$<span class="counter">{{ $saldoProduto }}</span><small>Sem as taxas</small></span>
                         </div>
-                        <div id="sparkline-line"></div>
+                        {{--<div id="sparkline-line"></div>--}}
                     </div>
                 </div>
                 <div class="col s12 m12 l3">
@@ -32,18 +32,25 @@
                             <span class="card-title">Saídas</span>
                             <span class="stats-counter">R$<span class="counter">{{ $saldoSaida }}</span><small>Subtotal</small></span>
                         </div>
-                        <div id="sparkline-line"></div>
                     </div>
                 </div>
                 <div class="col s12 m12 l3">
                     <div class="card stats-card">
                         <div class="card-content">
                             <span class="card-title">Saldo Total</span>
-                            <span class="stats-counter">R$<span class="counter">{{ $saldo }}</span></span>
-                            <div class="percent-info green-text"><i class="material-icons">trending_up</i></div>
-                        </div>
-                        <div class="progress stats-card-progress">
-                            <div class="determinate" style="width: 70%"></div>
+                                @if ($saldo > 0)
+                                    <span class="stats-counter green-text text-darken-4">
+                                        R$<span class="counter">{{ $saldo }}</span>
+                                    </span>
+                                    <div class="percent-info green-text"><i class="material-icons">trending_up</i>
+                                @elseif($saldo == 0)
+                                    <span class="stats-counter">R$<span class="counter">{{ $saldo }}</span></span>
+                                @else
+                                    <span class="stats-counter red-text text-darken-4">
+                                        R$<span class="counter">{{ $saldo }}</span>
+                                    </span>
+                                    <div class="percent-info red-text"><i class="material-icons">trending_down</i>
+                                @endif
                         </div>
                     </div>
                 </div>
