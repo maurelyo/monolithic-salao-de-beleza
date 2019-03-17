@@ -40,4 +40,26 @@ class CaixaServiceTest extends AbstractServiceTest
         $this->assertInstanceOf(CaixaEntity::class, $objCaixa);
         $this->assertEquals(0, $objCaixa->getAttribute('vl_inicial'));
     }
+
+    public function testCadastrarValorInicialFloat()
+    {
+        $objCaixa = $this->actingAs($this->user)->caixaService->cadastrar([
+            'vl_inicial' => '156,87',
+            'ds_observacao' => null,
+        ]);
+        $this->assertInstanceOf(CaixaEntity::class, $objCaixa);
+        $this->assertEquals(156.87, $objCaixa->getAttribute('vl_inicial'));
+    }
+
+    public function testCadastrarObservacao()
+    {
+        $strObservacao = 'Lorem ipsum';
+        $objCaixa = $this->actingAs($this->user)->caixaService->cadastrar([
+            'vl_inicial' => '156,87',
+            'ds_observacao' => $strObservacao,
+        ]);
+        $this->assertInstanceOf(CaixaEntity::class, $objCaixa);
+        $this->assertEquals(156.87, $objCaixa->getAttribute('vl_inicial'));
+        $this->assertEquals($strObservacao, $objCaixa->getAttribute('ds_observacao'));
+    }
 }
