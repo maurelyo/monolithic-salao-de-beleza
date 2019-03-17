@@ -3,7 +3,12 @@
 namespace App\Services;
 
 
+use App\Caixa as CaixaEntity;
+use App\Utils\Utils;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
+use stdClass;
 
 /**
  * Class CaixaService
@@ -12,6 +17,44 @@ use Illuminate\Support\Facades\DB;
 class CaixaService
 {
     const PAGE_SIZE = 10;
+
+    /**
+     * @var RetiradaService
+     */
+    protected $retiradaService;
+
+    public function __construct(RetiradaService $retiradaService)
+    {
+        $this->retiradaService = $retiradaService;
+    }
+
+    /**
+     * Get a validator for an incoming registration request.
+     *
+     * @param array $data
+     * @return array
+     */
+    protected function validator(array $data)
+    {
+        return Validator::make($data, [
+            'vl_inicial' => ['required', 'string'],
+            'ds_observacao' => ['nullable', 'string', 'max:1000'],
+        ])->validate();
+    }
+
+    /**
+     * @param array $arrParams
+     * @return CaixaEntity
+     */
+    public function cadastrar(array $arrParams = array()): CaixaEntity
+    {
+        $this->validator($arrParams);
+        return CaixaEntity::create([
+            'vl_inicial' => Utils::replaceVirgulaPonto($arrParams['vl_inicial']),
+            'ds_observacao' => $arrParams['ds_observacao'],
+            'id_usuario' => Auth::user()->getAuthIdentifier(),
+        ]);
+    }
 
     /**
      * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator
@@ -44,4 +87,80 @@ class CaixaService
             ->paginate(self::PAGE_SIZE);
     }
 
+    /**
+     * @param $totalPagamento
+     * @param $caixa
+     * @return mixed
+     */
+    public function getSaldo(CaixaEntity $caixa, $totalPagamento = null)
+    {
+        $totalPagamento = $totalPagamento ?? $this->getTotalPagamento($caixa);
+        $saldoRetirada = $this->getTotalRetirada($caixa);
+        return $totalPagamento ? $totalPagamento->vl_total_pagamento + $caixa->vl_inicial - $saldoRetirada : $caixa->vl_inicial - $saldoRetirada;
+    }
+
+    /**
+     * @param CaixaEntity $caixa
+     * @return null|stdClass
+     */
+    public function getTotalPagamento(CaixaEntity $caixa): ?stdClass
+    {
+        $comandasPagamentoSubQuery = DB::table('tb_comanda_pagamento')
+            ->select('id_comanda', DB::raw('SUM(vl_pagamento) as vl_pagamento'))
+            ->groupBy('id_comanda');
+        return DB::table('tb_comanda')
+            ->select('id_caixa', DB::raw('SUM(cp.vl_pagamento) - SUM(tb_comanda.vl_troco) as vl_total_pagamento'))
+            ->joinSub($comandasPagamentoSubQuery, 'cp', function ($join) {
+                $join->on('tb_comanda.id_comanda', '=', 'cp.id_comanda');
+            })
+            ->groupBy('id_caixa')
+            ->where([
+                ['tb_comanda.id_caixa', '=', $caixa->id_caixa],
+                ['tb_comanda.in_pago', '=', true],
+            ])->first();
+    }
+
+    /**
+     * @param CaixaEntity $caixa
+     * @return null|stdClass
+     */
+    public function getTotalServicoCaixa(CaixaEntity $caixa): stdClass
+    {
+        return DB::table('tb_comanda_servico')
+            ->select(
+                DB::raw('SUM(tb_comanda_servico.nu_quantidade * tb_comanda_servico.vl_venda) as vl_total')
+            )->join('tb_servico', 'tb_servico.id_servico', '=', 'tb_comanda_servico.id_servico')
+            ->join('tb_comanda', 'tb_comanda.id_comanda', '=', 'tb_comanda_servico.id_comanda')
+            ->join('tb_caixa', 'tb_comanda.id_caixa', '=', 'tb_caixa.id_caixa')
+            ->where([['tb_caixa.id_caixa', $caixa->id_caixa], ['tb_comanda.in_pago', true]])->first();
+    }
+
+    /**
+     * @param CaixaEntity $caixa
+     * @return null|stdClass
+     */
+    public function getTotalProdutoCaixa(CaixaEntity $caixa): stdClass
+    {
+        return DB::table('tb_comanda_produto')
+            ->select(
+                DB::raw('SUM(tb_comanda_produto.nu_quantidade * tb_comanda_produto.vl_venda) as vl_total')
+            )->join('tb_produto', 'tb_produto.id_produto', '=', 'tb_comanda_produto.id_produto')
+            ->join('tb_comanda', 'tb_comanda.id_comanda', '=', 'tb_comanda_produto.id_comanda')
+            ->join('tb_caixa', 'tb_comanda.id_caixa', '=', 'tb_caixa.id_caixa')
+            ->where([['tb_caixa.id_caixa', $caixa->id_caixa], ['tb_comanda.in_pago', true]])->first();
+    }
+
+    /**
+     * @param CaixaEntity $caixa
+     * @return float
+     */
+    public function getTotalRetirada(CaixaEntity $caixa): float
+    {
+        $saidas = $this->retiradaService->listar(['id_caixa' => $caixa->id_caixa]);
+        $saldoRetirada = 0;
+        foreach ($saidas as $item) {
+            $saldoRetirada += $item->vl_total;
+        }
+        return $saldoRetirada;
+    }
 }

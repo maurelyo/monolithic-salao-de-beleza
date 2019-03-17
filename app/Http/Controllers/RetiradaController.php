@@ -5,15 +5,12 @@ namespace App\Http\Controllers;
 use App\Produto;
 use App\Profissional;
 use App\Retirada;
+use App\Services\RetiradaService;
 use App\TipoRetirada;
 use App\Traits\Caixa as CaixaTrait;
 use App\Utils\Utils;
-use DateTime;
-use Illuminate\Database\Query\Builder;
 use Illuminate\Http\Request;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
 class RetiradaController extends Controller
@@ -21,13 +18,20 @@ class RetiradaController extends Controller
     use CaixaTrait;
 
     /**
+     * @var RetiradaService
+     */
+    protected $retiradaService;
+
+    /**
      * Create a new controller instance.
      *
-     * @return void
+     * RetiradaController constructor.
+     * @param RetiradaService $retiradaService
      */
-    public function __construct()
+    public function __construct(RetiradaService $retiradaService)
     {
         $this->middleware('auth');
+        $this->retiradaService = $retiradaService;
     }
 
     /**
@@ -136,117 +140,5 @@ class RetiradaController extends Controller
     public function destroy(Retirada $retirada)
     {
         //
-    }
-
-    /**
-     * @param array $arrParams
-     * @return \Illuminate\Support\Collection
-     */
-    public function listar(array $arrParams = array()): Collection
-    {
-        $query = DB::table('tb_retirada')
-            ->select(
-                'tb_retirada.id_retirada'
-                , DB::raw('
-                    CASE WHEN 
-                        tb_retirada.id_profissional IS NULL THEN
-                        tb_tipo_retirada.no_tipo_retirada
-                    ELSE
-                        CONCAT (tb_tipo_retirada.no_tipo_retirada, \' (\', users.name, \')\')
-                    END as no_tipo_retirada
-                ')
-                , 'tb_retirada.ds_observacao'
-                , 'tb_retirada.created_at'
-                , 'tb_retirada.vl_total'
-            )
-            ->leftJoin('tb_profissional', 'tb_profissional.id_profissional', '=', 'tb_retirada.id_profissional')
-            ->leftJoin('tb_tipo_retirada', 'tb_tipo_retirada.id_tipo_retirada', '=', 'tb_retirada.id_tipo_retirada')
-            ->leftJoin('users', 'tb_profissional.id_usuario', '=', 'users.id');
-
-        if (isset($arrParams['id_caixa']) && !empty($arrParams['id_caixa'])) {
-            $query->where('tb_retirada.id_caixa', '=', $arrParams['id_caixa']);
-        }
-
-        if (isset($arrParams['dt_inicial']) && !empty($arrParams['dt_inicial']) && $arrParams['dt_inicial'] instanceof DateTime) {
-            $query->where('tb_retirada.created_at', '>=', $arrParams['dt_inicial']->format('Y-m-d 00:00:00'));
-        }
-
-        if (isset($arrParams['dt_final']) && !empty($arrParams['dt_final']) && $arrParams['dt_final'] instanceof DateTime) {
-            $query->where('tb_retirada.created_at', '<=', $arrParams['dt_final']->format('Y-m-d 23:59:59'));
-        }
-
-        if (isset($arrParams['id_profissional']) && !empty($arrParams['id_profissional'])) {
-            $query->where('tb_retirada.id_profissional', '=', $arrParams['id_profissional']);
-        }
-
-        return $query->orderBy('tb_retirada.created_at', 'DESC')->get();
-    }
-
-    /**
-     * @param Profissional $profissional
-     * @param DateTime|null $dtInicial
-     * @param DateTime|null $dtFinal
-     * @return mixed
-     */
-    public function getTotalProfissional(Profissional $profissional,
-                                         DateTime $dtInicial = null,
-                                         DateTime $dtFinal = null): ?string
-    {
-        $query = DB::table('tb_retirada as re')
-            ->select(DB::raw('SUM(re.vl_total) as vl_total'))
-            ->where('re.id_profissional', '=', $profissional->id_profissional);
-
-
-        if (isset($dtInicial) && !empty($dtInicial) && $dtInicial instanceof DateTime) {
-            $query->where('re.created_at', '>=', $dtInicial->format('Y-m-d 00:00:00'));
-        }
-
-        if (isset($dtFinal) && !empty($dtFinal) && $dtFinal instanceof DateTime) {
-            $query->where('re.created_at', '<=', $dtFinal->format('Y-m-d 23:59:59'));
-        }
-
-        return $query->first()->vl_total;
-    }
-
-    /**
-     * Soma o total por todos os profissionais durante o período retorna querybuilder
-     *
-     * @param DateTime $dtInicial
-     * @param DateTime $dtFinal
-     * @return \Illuminate\Database\Query\Builder
-     */
-    public function getTotalProfissionais(DateTime $dtInicial, DateTime $dtFinal): Builder
-    {
-        return DB::table('tb_retirada as re')
-            ->select('re.id_profissional', DB::raw('SUM(vl_total) as vl_total_retirada'))
-            ->where('re.in_ativo', true)
-            ->whereBetween(
-                're.created_at',
-                [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]
-            )
-            ->groupBy('id_profissional');
-    }
-
-    /**
-     * Soma o total durante o período agrupado por Tipo de Retirada
-     *
-     * @param DateTime $dtInicial
-     * @param DateTime $dtFinal
-     * @return \Illuminate\Support\Collection
-     */
-    public function getTotalPeriodo(DateTime $dtInicial, DateTime $dtFinal): Collection
-    {
-        return DB::table('tb_retirada as re')
-            ->select(
-                'tr.id_tipo_retirada'
-                , 'tr.no_tipo_retirada'
-                , DB::raw('SUM(vl_total) as vl_total_retirada'))
-            ->join('tb_tipo_retirada as tr', 'tr.id_tipo_retirada', '=', 're.id_tipo_retirada')
-            ->where('re.in_ativo', true)
-            ->whereBetween(
-                're.created_at',
-                [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]
-            )
-            ->groupBy('tr.id_tipo_retirada', 'tr.no_tipo_retirada')->get();
     }
 }

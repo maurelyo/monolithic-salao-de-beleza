@@ -66,8 +66,15 @@
     </form>
     <script type="text/javascript" defer>
         var message = null;
-        @if(session()->has('message'))
-            message = @json(session()->get('message'));
+        <?php
+            $arrErrorMessage = [];
+            foreach ($errors->all() as $message) {
+                $arrErrorMessage[] = ['text' => $message, 'class' => 'red'];
+            }
+            echo 'message = ' . json_encode($arrErrorMessage) . ';';
+        ?>
+        @if(session()->has('message') && empty($arrErrorMessage))
+            message = @json([session()->get('message')]);
         @endif
     </script>
     <script src="{{ asset('js/custom.js') }}" defer></script>

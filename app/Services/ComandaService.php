@@ -23,7 +23,7 @@ class ComandaService
      * @param Caixa $caixa
      * @return LengthAwarePaginator
      */
-    public function listar(Caixa $caixa): LengthAwarePaginator
+    public function listarPagamento(Caixa $caixa): LengthAwarePaginator
     {
         return DB::table('tb_comanda_pagamento as cp')
             ->select(
