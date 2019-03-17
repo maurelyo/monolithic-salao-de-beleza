@@ -27,11 +27,11 @@
                                     <div class="row">
                                         <div class="input-field col s12 m4">
                                             <i class="material-icons prefix">monetization_on</i>
-                                            <label for="vl_inicial">Dinheiro na gaveta</label>
+                                            <label for="vl_inicial">Dinheiro na gaveta (opcional)</label>
                                             <input id="vl_inicial" type="text" maxlength="200"
-                                                   class="money-mask required validate form-control{{ $errors->has('vl_inicial') ? ' is-invalid' : '' }}"
+                                                   class="money-mask validate form-control{{ $errors->has('vl_inicial') ? ' is-invalid' : '' }}"
                                                    data-length="200"
-                                                   name="vl_inicial" value="{{ old('vl_inicial') }}" required autofocus>
+                                                   name="vl_inicial" value="{{ old('vl_inicial') }}" autofocus>
                                             @if ($errors->has('vl_inicial'))
                                                 <span class="invalid-feedback" role="alert">
                                                     <strong>{{ $errors->first('vl_inicial') }}</strong>

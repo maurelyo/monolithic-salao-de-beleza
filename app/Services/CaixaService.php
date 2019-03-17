@@ -37,7 +37,7 @@ class CaixaService
     protected function validator(array $data)
     {
         return Validator::make($data, [
-            'vl_inicial' => ['required', 'string'],
+            'vl_inicial' => ['nullable', 'string'],
             'ds_observacao' => ['nullable', 'string', 'max:1000'],
         ])->validate();
     }
@@ -88,11 +88,11 @@ class CaixaService
     }
 
     /**
-     * @param $totalPagamento
-     * @param $caixa
-     * @return mixed
+     * @param CaixaEntity $caixa
+     * @param null $totalPagamento
+     * @return float
      */
-    public function getSaldo(CaixaEntity $caixa, $totalPagamento = null)
+    public function getSaldo(CaixaEntity $caixa, $totalPagamento = null): float
     {
         $totalPagamento = $totalPagamento ?? $this->getTotalPagamento($caixa);
         $saldoRetirada = $this->getTotalRetirada($caixa);
@@ -109,7 +109,8 @@ class CaixaService
             ->select('id_comanda', DB::raw('SUM(vl_pagamento) as vl_pagamento'))
             ->groupBy('id_comanda');
         return DB::table('tb_comanda')
-            ->select('id_caixa', DB::raw('SUM(cp.vl_pagamento) - SUM(tb_comanda.vl_troco) as vl_total_pagamento'))
+            ->select('id_caixa',
+                DB::raw('SUM(cp.vl_pagamento) - SUM(tb_comanda.vl_troco) as vl_total_pagamento'))
             ->joinSub($comandasPagamentoSubQuery, 'cp', function ($join) {
                 $join->on('tb_comanda.id_comanda', '=', 'cp.id_comanda');
             })
@@ -117,7 +118,8 @@ class CaixaService
             ->where([
                 ['tb_comanda.id_caixa', '=', $caixa->id_caixa],
                 ['tb_comanda.in_pago', '=', true],
-            ])->first();
+            ])
+            ->first();
     }
 
     /**
