@@ -4,7 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Caixa as CaixaEntity;
 use App\Comanda;
-use App\TipoPagamento;
+use App\Services\CaixaService;
+use App\Services\ComandaService;
 use App\Traits\Caixa as CaixaTrait;
 use App\Utils\Utils;
 use Illuminate\Http\Request;
@@ -21,16 +22,28 @@ class CaixaController extends Controller
 {
     use CaixaTrait;
 
-    const PAGE_SIZE = 10;
+    /**
+     * @var CaixaService
+     */
+    protected $caixaService;
+
+    /**
+     * @var ComandaService
+     */
+    protected $comandaService;
 
     /**
      * Create a new controller instance.
      *
-     * @return void
+     * CaixaController constructor.
+     * @param CaixaService $service
+     * @param ComandaService $comandaService
      */
-    public function __construct()
+    public function __construct(CaixaService $service, ComandaService $comandaService)
     {
         $this->middleware('auth');
+        $this->caixaService = $service;
+        $this->comandaService = $comandaService;
     }
 
     /**
@@ -53,32 +66,8 @@ class CaixaController extends Controller
      */
     public function index()
     {
-        $retiradasSubQuery = DB::table('tb_retirada')
-            ->select('id_caixa', DB::raw('SUM(vl_total) as vl_total_retirada'))
-            ->where('in_ativo', true)
-            ->groupBy('id_caixa');
-        $caixas = DB::table('tb_caixa as ca')
-            ->select('ca.id_caixa', 'ca.created_at', 'ca.dt_fechamento', 'ca.ds_observacao', 'ca.vl_inicial',
-                'ca.vl_final', 'us.name as no_usuario'
-                , DB::raw('SUM(co.vl_total) as vl_total')
-                , DB::raw('vl_total_retirada')
-            )
-            ->leftJoin('tb_comanda as co', function ($join) {
-                $join->on('co.id_caixa', '=', 'ca.id_caixa')
-                ->where('co.in_ativo', true);
-            })
-            ->leftJoin('users as us', 'us.id', '=', 'ca.id_usuario')
-            ->leftJoinSub($retiradasSubQuery, 're', function ($join) {
-                $join->on('re.id_caixa', '=', 'ca.id_caixa');
-            })
-            ->groupBy('ca.id_caixa', 'ca.created_at', 'ca.dt_fechamento', 'ca.ds_observacao', 'ca.vl_inicial',
-                'ca.vl_final', 're.vl_total_retirada', 'us.name')
-            ->where(['ca.in_ativo' => true])
-            ->whereNotNull('ca.dt_fechamento')
-            ->orderBy('ca.updated_at', 'DESC')
-            ->paginate(self::PAGE_SIZE);
         return view('caixa.index', [
-            'caixas' => $caixas,
+            'caixas' => $this->caixaService->listarCaixaAntigo(),
         ]);
     }
 
@@ -196,29 +185,7 @@ class CaixaController extends Controller
      */
     private function listarEntrada(CaixaEntity $caixa)
     {
-        return DB::table('tb_comanda_pagamento')
-            ->select(
-                'tb_comanda.id_comanda'
-                , 'tb_tipo_pagamento.no_tipo_pagamento'
-                , 'tb_cliente.no_cliente'
-                , DB::raw('MAX(tb_comanda_pagamento.created_at) as created_at')
-                , DB::raw('CASE WHEN
-                        tb_tipo_pagamento.id_tipo_pagamento = \'' . TipoPagamento::ID_DINHEIRO . '\' THEN
-                        SUM(tb_comanda_pagamento.vl_pagamento) - tb_comanda.vl_troco
-                    ELSE
-                        SUM(tb_comanda_pagamento.vl_pagamento)
-                    END as vl_pagamento
-                ')
-            )
-            ->leftJoin('tb_comanda', 'tb_comanda.id_comanda', '=', 'tb_comanda_pagamento.id_comanda')
-            ->leftJoin('tb_cliente', 'tb_cliente.id_cliente', '=', 'tb_comanda.id_cliente')
-            ->leftJoin('tb_tipo_pagamento', 'tb_tipo_pagamento.id_tipo_pagamento', '=', 'tb_comanda_pagamento.id_tipo_pagamento')
-            ->groupBy('tb_comanda.id_comanda', 'tb_tipo_pagamento.no_tipo_pagamento', 'tb_cliente.no_cliente',
-                'vl_troco', 'tb_tipo_pagamento.id_tipo_pagamento')
-            ->where([
-                ['tb_comanda.id_caixa', '=', $caixa->id_caixa],
-                ['tb_comanda.in_pago', '=', true],
-            ])->orderBy('created_at', 'DESC')->paginate(self::PAGE_SIZE);
+        return $this->comandaService->listar($caixa);
     }
 
     /**

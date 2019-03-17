@@ -4,8 +4,8 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#composer-lock-the-lock-file",
         "This file is @generated automatically"
     ],
-    "hash": "0a83e710ff6d1bcead8f2f4f99ab4efd",
-    "content-hash": "652905cadd9bc51e177bf1ec1518cb71",
+    "hash": "b83af835fb2160e941ab6e2ab61752cb",
+    "content-hash": "5d921c83fac2b40d26531ff60f08d58a",
     "packages": [
         {
             "name": "dnoegel/php-xdg-base-dir",
