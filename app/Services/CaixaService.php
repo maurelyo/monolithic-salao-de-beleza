@@ -23,7 +23,7 @@ class CaixaService
      */
     protected $retiradaService;
 
-    public function __construct(RetiradaService $retiradaService)
+    public function __construct(RetiradaService $retiradaService = null)
     {
         $this->retiradaService = $retiradaService;
     }

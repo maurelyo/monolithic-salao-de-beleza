@@ -4,7 +4,6 @@ namespace Tests\Unit\Service;
 
 
 use App\User as UserEntity;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
@@ -14,8 +13,6 @@ use Tests\TestCase;
  */
 abstract class AbstractServiceTest extends TestCase
 {
-    use RefreshDatabase;
-
     /**
      * @var UserEntity
      */
@@ -24,6 +21,7 @@ abstract class AbstractServiceTest extends TestCase
     public function setUp()
     {
         parent::setUp();
+        DB::beginTransaction();
         $this->mockUser();
     }
 
