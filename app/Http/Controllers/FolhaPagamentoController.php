@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Profissional;
+use App\Services\ComandaService;
+use App\Services\RetiradaService;
 use App\Utils\Utils;
 use DateTime;
 use Illuminate\Database\Query\Builder;
@@ -16,37 +18,25 @@ class FolhaPagamentoController extends Controller
     const PAGE_SIZE = 10;
 
     /**
-     * @var RetiradaController
+     * @var RetiradaService
      */
-    private $retiradaController;
+    private $retiradaService;
 
     /**
-     * @var ComandaServicoController
+     * @var ComandaService
      */
-    private $comandaServicoController;
-
-    /**
-     * @var ComandaProdutoController
-     */
-    private $comandaProdutoController;
-
-    /**
-     * @var ComandaPagamentoController
-     */
-    private $comandaPagamentoController;
+    private $comandaService;
 
     /**
      * Create a new controller instance.
      *
      * @return void
      */
-    public function __construct()
+    public function __construct(RetiradaService $retiradaService, ComandaService $comandaService)
     {
         $this->middleware('auth');
-        $this->retiradaController = new RetiradaController();
-        $this->comandaServicoController = new ComandaServicoController();
-        $this->comandaProdutoController = new ComandaProdutoController();
-        $this->comandaPagamentoController = new ComandaPagamentoController();
+        $this->retiradaService = $retiradaService;
+        $this->comandaService = $comandaService;
     }
 
     /**
@@ -85,10 +75,10 @@ class FolhaPagamentoController extends Controller
         $this->validator(['dt_inicial' => $dtInicial, 'dt_final' => $dtFinal])->validate();
 
         $folhaPagamento = $this->getFolhaPagamento($dtInicial, $dtFinal);
-        $retiradas = $this->retiradaController->getTotalPeriodo($dtInicial, $dtFinal);
-        $servicos = $this->comandaServicoController->getTotalPeriodo($dtInicial, $dtFinal);
-        $produtos = $this->comandaProdutoController->getTotalPeriodo($dtInicial, $dtFinal);
-        $pagamentos = $this->comandaPagamentoController->getTotalPeriodo($dtInicial, $dtFinal);
+        $retiradas = $this->retiradaService->getTotalPeriodo($dtInicial, $dtFinal);
+        $servicos = $this->comandaService->getTotalServicoPeriodo($dtInicial, $dtFinal);
+        $produtos = $this->comandaService->getTotalProdutoPeriodo($dtInicial, $dtFinal);
+        $pagamentos = $this->comandaService->getTotalPagamentoPeriodo($dtInicial, $dtFinal);
         $vlTotalPagamento = $this->getTotalFloat($pagamentos->get(), 'vl_pagamento');
         $vlTotalServico = $this->getTotalFloat($servicos->get(), 'vl_comanda_servico');
         $vlTotalProduto = $this->getTotalFloat($produtos->get(), 'vl_comanda_produto');
@@ -120,7 +110,7 @@ class FolhaPagamentoController extends Controller
      */
     private function getFolhaPagamento(DateTime $dtInicial, DateTime $dtFinal)
     {
-        $retiradasSubQuery = $this->retiradaController->getTotalProfissionais($dtInicial, $dtFinal);
+        $retiradasSubQuery = $this->retiradaService->getTotalProfissionais($dtInicial, $dtFinal);
         $servicoPeriodoSubQuery = $this->getServicosCaixa($dtInicial, $dtFinal);
 
         return DB::table("tb_profissional as pr")
@@ -159,7 +149,7 @@ class FolhaPagamentoController extends Controller
      */
     private function getServicosCaixa(DateTime $dtInicial, DateTime $dtFinal)
     {
-        $servicoSubQuery = $this->comandaServicoController->getTotalComissaoPeriodo($dtInicial, $dtFinal);
+        $servicoSubQuery = $this->comandaService->getTotalComissaoPeriodo($dtInicial, $dtFinal);
 
         return DB::table('tb_caixa as ca')
             ->select(
@@ -210,8 +200,8 @@ class FolhaPagamentoController extends Controller
         return view('folha-pagamento.show', [
             'profissional' => $profissional,
             'lancamentos' => $this->listarLancamentosMensais($profissional, $dtInicial, $dtFinal),
-            'totalServico' => $this->comandaServicoController->getTotalProfissional($profissional, $dtInicial, $dtFinal),
-            'totalRetirada' => $this->retiradaController->getTotalProfissional($profissional, $dtInicial, $dtFinal),
+            'totalServico' => $this->comandaService->getTotalProfissional($profissional, $dtInicial, $dtFinal),
+            'totalRetirada' => $this->retiradaService->getTotalProfissional($profissional, $dtInicial, $dtFinal),
             'dtInicial' => $dtInicial,
             'dtFinal' => $dtFinal,
         ]);

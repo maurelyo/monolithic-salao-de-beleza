@@ -23,13 +23,15 @@ class Utils
     }
 
     /**
-     * @param $strValor
-     * @return mixed
+     * @param null|string $strValor
+     * @return float
      */
-    public static function replaceVirgulaPonto(?string $strValor): ?string
+    public static function replaceVirgulaPonto(?string $strValor): float
     {
-        if (isset($strValor) && !empty($strValor))
-            return str_replace(',', '.', $strValor);
+        if (isset($strValor) && !empty($strValor)) {
+            return (float) str_replace(',', '.', $strValor);
+        }
+        return 0;
     }
 
     /**
