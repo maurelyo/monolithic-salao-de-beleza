@@ -64,9 +64,8 @@
             @endif
             @endrole
             <li><div class="divider"></div></li>
-            {{--<li class="no-padding">--}}
-                {{--<a class="collapsible-header waves-effect waves-grey"--}}
-                   {{--href="{{ route('home') }}">--}}
+            {{--<li class="no-padding{{ Request::is('agenda*') ? ' active' : '' }}">--}}
+                {{--<a href="{{ route('agenda.index') }}">--}}
                     {{--<i class="material-icons">today</i>Agenda--}}
                 {{--</a>--}}
             {{--</li>--}}
