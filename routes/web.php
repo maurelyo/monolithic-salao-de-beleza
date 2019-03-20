@@ -40,7 +40,7 @@ Route::get('/comanda/{comanda}/detalhar', 'ComandaController@show')->name('coman
 Route::get('/retirada', 'RetiradaController@index')->name('retirada.index');
 
 //  Agenda Resource
-Route::get('/agenda', 'AgendaController@index')->name('agenda.index');
+Route::get('/agenda', 'EventoController@index')->name('agenda.index');
 
 
 Route::group(['middleware' => ['role:Administrador']], function() {

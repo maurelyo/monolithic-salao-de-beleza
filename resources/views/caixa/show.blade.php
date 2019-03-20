@@ -2,159 +2,160 @@
 
 @section('content')
     <main class="mn-inner">
-            <div class="row no-m-t no-m-b">
-                <div class="col s12 m12 l3">
-                    <div class="card stats-card">
-                        <div class="card-content">
-                            <div class="card-options">
-                                <ul>
-                                    <li class="red-text"><span class="badge cyan lighten-1">bruto</span></li>
-                                </ul>
+        <div class="row no-m-t no-m-b">
+            <div class="col s12 m12 l3">
+                <div class="card stats-card">
+                    <div class="card-content">
+                        <div class="card-options">
+                            <ul>
+                                <li class="red-text"><span class="badge cyan lighten-1">bruto</span></li>
+                            </ul>
+                        </div>
+                        <span class="card-title">Serviços realizados</span>
+                        <span class="stats-counter">R$<span class="counter">{{ $saldoServico }}</span><small>Sem as taxas</small></span>
+                    </div>
+                    {{--<div id="sparkline-bar"></div>--}}
+                </div>
+            </div>
+            <div class="col s12 m12 l3">
+                <div class="card stats-card">
+                    <div class="card-content">
+                        <span class="card-title">Produtos vendidos</span>
+                        <span class="stats-counter">R$<span class="counter">{{ $saldoProduto }}</span><small>Sem as taxas</small></span>
+                    </div>
+                    {{--<div id="sparkline-line"></div>--}}
+                </div>
+            </div>
+            <div class="col s12 m12 l3">
+                <div class="card stats-card">
+                    <div class="card-content">
+                        <span class="card-title">Saídas</span>
+                        <span class="stats-counter">R$<span class="counter">{{ $saldoSaida }}</span><small>Subtotal</small></span>
+                    </div>
+                </div>
+            </div>
+            <div class="col s12 m12 l3">
+                <div class="card stats-card">
+                    <div class="card-content">
+
+                        <span class="card-title">Saldo Total</span>
+                            @if ($saldo > 0)
+                                <span class="stats-counter green-text text-darken-4">
+                                    R$<span class="counter">{{ $saldo }}</span>
+                                </span>
+                                <div class="percent-info green-text"><i class="material-icons">trending_up</i></div>
+                            @elseif($saldo == 0)
+                                <span class="stats-counter">R$<span class="counter">{{ $saldo }}</span></span>
+                            @else
+                                <span class="stats-counter red-text text-darken-4">
+                                    R$<span class="counter">{{ $saldo }}</span>
+                                </span>
+                                <div class="percent-info red-text"><i class="material-icons">trending_down</i></div>
+                            @endif
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row no-m-t no-m-b">
+            <div class="col s12 m12 l6">
+                <div class="card invoices-card">
+                    <div class="card-content">
+                        <span class="card-title">Entradas</span>
+                        <table class="responsive-table bordered highlight">
+                            <thead>
+                            <tr>
+                                <th class="center-align">Comanda</th>
+                                <th class="center-align">Forma de pagamento</th>
+                                <th>Cliente</th>
+                                <th class="center-align">Horário</th>
+                                <th class="right-align">Valor (R$)</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @forelse ($entradas as $entrada)
+                                <tr>
+                                    <td class="center-align">#{{ strtoupper(substr($entrada->id_comanda, 1, 5)) }}</td>
+                                    <td>{{ $entrada->no_tipo_pagamento }}</td>
+                                    <td>{{ $entrada->no_cliente }}</td>
+                                    <td class="center-align">{{ date('d M, H:i', strtotime($entrada->created_at)) }}</td>
+                                    <td class="right-align blue-text text-darken-4">{{ number_format($entrada->vl_pagamento, 2, ',', '.') }}</td>
+                                </tr>
+                            @empty
+                                <tr><td colspan="8" class="center-align red-text text-lighten-3">Nenhum registro encontrado.</td></tr>
+                            @endforelse
+                            </tbody>
+                        </table>
+                        <div class="row">
+                            <div class="col s12 center-align">
+                                {{ $entradas->links() }}
                             </div>
-                            <span class="card-title">Serviços realizados</span>
-                            <span class="stats-counter">R$<span class="counter">{{ $saldoServico }}</span><small>Sem as taxas</small></span>
-                        </div>
-                        {{--<div id="sparkline-bar"></div>--}}
-                    </div>
-                </div>
-                <div class="col s12 m12 l3">
-                    <div class="card stats-card">
-                        <div class="card-content">
-                            <span class="card-title">Produtos vendidos</span>
-                            <span class="stats-counter">R$<span class="counter">{{ $saldoProduto }}</span><small>Sem as taxas</small></span>
-                        </div>
-                        {{--<div id="sparkline-line"></div>--}}
-                    </div>
-                </div>
-                <div class="col s12 m12 l3">
-                    <div class="card stats-card">
-                        <div class="card-content">
-                            <span class="card-title">Saídas</span>
-                            <span class="stats-counter">R$<span class="counter">{{ $saldoSaida }}</span><small>Subtotal</small></span>
-                        </div>
-                    </div>
-                </div>
-                <div class="col s12 m12 l3">
-                    <div class="card stats-card">
-                        <div class="card-content">
-                            <span class="card-title">Saldo Total</span>
-                                @if ($saldo > 0)
-                                    <span class="stats-counter green-text text-darken-4">
-                                        R$<span class="counter">{{ $saldo }}</span>
-                                    </span>
-                                    <div class="percent-info green-text"><i class="material-icons">trending_up</i>
-                                @elseif($saldo == 0)
-                                    <span class="stats-counter">R$<span class="counter">{{ $saldo }}</span></span>
-                                @else
-                                    <span class="stats-counter red-text text-darken-4">
-                                        R$<span class="counter">{{ $saldo }}</span>
-                                    </span>
-                                    <div class="percent-info red-text"><i class="material-icons">trending_down</i>
-                                @endif
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="row no-m-t no-m-b">
-                <div class="col s12 m12 l6">
-                    <div class="card invoices-card">
-                        <div class="card-content">
-                            <span class="card-title">Entradas</span>
-                            <table class="responsive-table bordered highlight">
-                                <thead>
+            <div class="col s12 m12 l6">
+                <div class="card invoices-card">
+                    <div class="card-content">
+                        <span class="card-title">Saídas</span>
+                        <table class="responsive-table bordered highlight">
+                            <thead>
+                            <tr>
+                                <th>Motivo</th>
+                                <th>Justificativa</th>
+                                <th class="center-align">Horário</th>
+                                <th class="right-align">Valor (R$)</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @forelse ($saidas as $saida)
                                 <tr>
-                                    <th class="center-align">Comanda</th>
-                                    <th class="center-align">Forma de pagamento</th>
-                                    <th>Cliente</th>
-                                    <th class="center-align">Horário</th>
-                                    <th class="right-align">Valor (R$)</th>
+                                    <td>{{ $saida->no_tipo_retirada }}</td>
+                                    <td>{{ $saida->ds_observacao }}</td>
+                                    <td class="center-align">{{ date('d M, H:i', strtotime($saida->created_at)) }}</td>
+                                    <td class="right-align red-text text-darken-4">{{ number_format($saida->vl_total, 2, ',', '.') }}</td>
                                 </tr>
-                                </thead>
-                                <tbody>
-                                @forelse ($entradas as $entrada)
-                                    <tr>
-                                        <td class="center-align">#{{ strtoupper(substr($entrada->id_comanda, 1, 5)) }}</td>
-                                        <td>{{ $entrada->no_tipo_pagamento }}</td>
-                                        <td>{{ $entrada->no_cliente }}</td>
-                                        <td class="center-align">{{ date('d M, H:i', strtotime($entrada->created_at)) }}</td>
-                                        <td class="right-align blue-text text-darken-4">{{ number_format($entrada->vl_pagamento, 2, ',', '.') }}</td>
-                                    </tr>
-                                @empty
-                                    <tr><td colspan="8" class="center-align red-text text-lighten-3">Nenhum registro encontrado.</td></tr>
-                                @endforelse
-                                </tbody>
-                            </table>
-                            <div class="row">
-                                <div class="col s12 center-align">
-                                    {{ $entradas->links() }}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col s12 m12 l6">
-                    <div class="card invoices-card">
-                        <div class="card-content">
-                            <span class="card-title">Saídas</span>
-                            <table class="responsive-table bordered highlight">
-                                <thead>
-                                <tr>
-                                    <th>Motivo</th>
-                                    <th>Justificativa</th>
-                                    <th class="center-align">Horário</th>
-                                    <th class="right-align">Valor (R$)</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                @forelse ($saidas as $saida)
-                                    <tr>
-                                        <td>{{ $saida->no_tipo_retirada }}</td>
-                                        <td>{{ $saida->ds_observacao }}</td>
-                                        <td class="center-align">{{ date('d M, H:i', strtotime($saida->created_at)) }}</td>
-                                        <td class="right-align red-text text-darken-4">{{ number_format($saida->vl_total, 2, ',', '.') }}</td>
-                                    </tr>
-                                @empty
-                                    <tr><td colspan="8" class="center-align red-text text-lighten-3">Nenhum registro encontrado.</td></tr>
-                                @endforelse
-                                </tbody>
-                            </table>
-                        </div>
+                            @empty
+                                <tr><td colspan="8" class="center-align red-text text-lighten-3">Nenhum registro encontrado.</td></tr>
+                            @endforelse
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>
+        </div>
         <div class="fixed-action-btn" style="bottom: 120px; right: 24px;">
             @if(is_null($caixa->dt_fechamento))
-            <a class="btn-floating btn-large red">
-                <i class="large material-icons">menu</i>
-            </a>
-            <ul>
-                @if (Route::has('caixa.update'))
-                <li>
-                    <a class="btn-floating yellow darken-1 tooltipped" data-position="left" data-tooltip="Fechar o caixa"
-                       id="btn-fechar-caixa">
-                        <i class="large material-icons blue-grey-text text-darken-4">archive</i>
-                    </a>
-                </li>
-                @endif
-                @if (Route::has('retirada.create'))
-                <li>
-                    <a class="btn-floating red tooltipped"
-                       data-position="left" data-tooltip="Nova retirada"
-                       href="{{ route('retirada.create') }}">
-                        <i class="large material-icons">input</i>
-                    </a>
-                </li>
-                @endif
-                @if (Route::has('comanda.create'))
-                <li>
-                    <a class="btn-floating green tooltipped"
-                       data-position="left" data-tooltip="Nova comanda"
-                       href="{{ route('comanda.create') }}">
-                        <i class="large material-icons">add_shopping_cart</i>
-                    </a>
-                </li>
-                @endif
-            </ul>
+                <a class="btn-floating btn-large red">
+                    <i class="large material-icons">menu</i>
+                </a>
+                <ul>
+                    @if (Route::has('caixa.update'))
+                        <li>
+                            <a class="btn-floating yellow darken-1 tooltipped" data-position="left" data-tooltip="Fechar o caixa"
+                               id="btn-fechar-caixa">
+                                <i class="large material-icons blue-grey-text text-darken-4">archive</i>
+                            </a>
+                        </li>
+                    @endif
+                    @if (Route::has('retirada.create'))
+                        <li>
+                            <a class="btn-floating red tooltipped"
+                               data-position="left" data-tooltip="Nova retirada"
+                               href="{{ route('retirada.create') }}">
+                                <i class="large material-icons">input</i>
+                            </a>
+                        </li>
+                    @endif
+                    @if (Route::has('comanda.create'))
+                        <li>
+                            <a class="btn-floating green tooltipped"
+                               data-position="left" data-tooltip="Nova comanda"
+                               href="{{ route('comanda.create') }}">
+                                <i class="large material-icons">add_shopping_cart</i>
+                            </a>
+                        </li>
+                    @endif
+                </ul>
             @endif
         </div>
         <form id="fechar-caixa-form" action="{{ route('caixa.update', $caixa) }}" method="POST" style="display: none;">

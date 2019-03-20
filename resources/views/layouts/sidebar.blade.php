@@ -19,8 +19,13 @@
                     <a href="{{ route('caixa.create') }}"><i class="material-icons">home</i>Página inicial</a>
             </li>
             @endif
-            <li><div class="divider"></div></li>
+            <li class="no-padding{{ Request::is('agenda*') ? ' active' : '' }}">
+                <a href="{{ route('agenda.index') }}">
+                    <i class="material-icons">today</i>Agenda
+                </a>
+            </li>
             @role('Administrador')
+            <li><div class="divider"></div></li>
             <li class="no-padding{{ Request::is('caixa*') ? ' active' : ''}}">
                 <a class="collapsible-header waves-effect waves-grey{{ Request::is('caixa*') ? ' active' : ''}}">
                     <i class="material-icons">monetization_on</i>Caixa<i class="nav-drop-icon material-icons">keyboard_arrow_right</i>
@@ -64,11 +69,6 @@
             @endif
             @endrole
             <li><div class="divider"></div></li>
-            {{--<li class="no-padding{{ Request::is('agenda*') ? ' active' : '' }}">--}}
-                {{--<a href="{{ route('agenda.index') }}">--}}
-                    {{--<i class="material-icons">today</i>Agenda--}}
-                {{--</a>--}}
-            {{--</li>--}}
             <li class="no-padding{{ Request::is('cliente*') ? ' active' : '' }}">
                 <a href="{{ route('cliente.index') }}">
                     <i class="material-icons">contacts</i>Clientes
