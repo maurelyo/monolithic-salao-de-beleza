@@ -127,7 +127,7 @@ class CaixaController extends Controller
             $request->session()->flash('message', ['text' => 'Finalize todas as comandas do caixa e tente novamente!', 'class' => 'red']);
             return redirect()->route('comanda.index');
         }
-        $caixa->ds_observacao = $caixa->ds_observacao . ' ' . $request->ds_observacao;
+        $caixa->ds_observacao = trim($caixa->ds_observacao . ' ' . $request->ds_observacao);
         $caixa->vl_final = $this->caixaService->getSaldo($caixa);
         $caixa->dt_fechamento = new \DateTime();
         $caixa->save();
