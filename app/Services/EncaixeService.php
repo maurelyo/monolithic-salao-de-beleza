@@ -2,12 +2,11 @@
 
 namespace App\Services;
 
-
 /**
- * Class AgendaService
+ * Class EncaixeService
  * @package App\Services
  */
-class AgendaService
+class EncaixeService
 {
 
 }

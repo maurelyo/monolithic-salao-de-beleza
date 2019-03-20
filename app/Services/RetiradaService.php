@@ -19,7 +19,7 @@ class RetiradaService
     use CaixaTrait;
 
     /**
-     * @param array $arrParams
+     * @param array $arrParams[id_caixa, dt_inicial, dt_final, id_profissional]
      * @return \Illuminate\Support\Collection
      */
     public function listar(array $arrParams = array()): Collection

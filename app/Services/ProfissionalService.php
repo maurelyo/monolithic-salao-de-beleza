@@ -1,0 +1,74 @@
+<?php
+
+namespace App\Services;
+
+use App\Profissional as ProfissionalEntity;
+use App\User as UserEntity;
+use App\Validator\BusinessValidator;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Validator;
+
+/**
+ * Class ProfissionalService
+ * @package App\Services
+ */
+class ProfissionalService
+{
+    /**
+     * @var BusinessValidator
+     */
+    protected $businessValidator;
+
+    /**
+     * ClienteService constructor.
+     * @param BusinessValidator|null $businessValidator
+     */
+    public function __construct(BusinessValidator $businessValidator = null)
+    {
+        $this->businessValidator = $businessValidator;
+    }
+
+    /**
+     * Get a validator for an incoming registration request.
+     *
+     * @param array $data
+     * @return array
+     * @throws \Illuminate\Validation\ValidationException
+     */
+    protected function validator(array $data)
+    {
+        $this->businessValidator->dtNascimentoIsValid($data['dt_nascimento']);
+        return Validator::make($data, [
+            'co_cnpj' => ['string', 'min:18', 'max:18', 'nullable'],
+            'name' => ['required', 'string', 'max:255', 'unique:users'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+            'dt_nascimento' => ['required', 'string', 'min:10', 'max:10'],
+            'nu_telefone' => ['required', 'string', 'min:15', 'max:15'],
+            'password' => ['required', 'string', 'min:6', 'confirmed'],
+            'role' => ['required', 'string', 'min:6', 'max:20'],
+        ])->validate();
+    }
+
+    /**
+     * @param array $arrParams
+     * @return ProfissionalEntity
+     * @throws \Illuminate\Validation\ValidationException
+     */
+    public function cadastrar(array $arrParams = array()): ProfissionalEntity
+    {
+        $this->validator($arrParams);
+        $user = UserEntity::create([
+            'name' => $arrParams['name'],
+            'email' => $arrParams['email'],
+            'password' => Hash::make($arrParams['password']),
+        ]);
+        // Adicionando perfil de sistema
+        $user->assignRole($arrParams['role']);
+        return ProfissionalEntity::create([
+            'id_usuario' => $user->id,
+            'co_cnpj' => $arrParams['co_cnpj'],
+            'dt_nascimento' =>  \DateTime::createFromFormat('d/m/Y', $arrParams['dt_nascimento']),
+            'nu_telefone' => $arrParams['nu_telefone'],
+        ]);
+    }
+}

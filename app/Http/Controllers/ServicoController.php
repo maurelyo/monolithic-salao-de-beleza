@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\ServicoService;
 use App\Servico;
 use App\Utils\Utils;
-use App\Validator\BusinessValidator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -18,38 +18,20 @@ class ServicoController extends Controller
     const PAGE_SIZE = 10;
 
     /**
-     * @var BusinessValidator
+     * @var ServicoService
      */
-    private $businessValidator;
+    protected $servicoService;
 
     /**
      * Create a new controller instance.
      *
-     * @return void
+     * ServicoController constructor.
+     * @param ServicoService $servicoService
      */
-    public function __construct()
+    public function __construct(ServicoService $servicoService)
     {
         $this->middleware('auth');
-        $this->businessValidator = new BusinessValidator();
-    }
-
-    /**
-     * Get a validator for an incoming registration request.
-     *
-     * @param  array  $data
-     * @return \Illuminate\Contracts\Validation\Validator
-     */
-    protected function validator(array $data)
-    {
-        return Validator::make($data, [
-            'no_servico' => ['required', 'string', 'max:200', 'unique:tb_servico'],
-            'vl_venda' => ['required', 'string'],
-            'vl_venda_cartao' => ['required', 'string'],
-            'nu_desconto_promocional' => ['integer', 'nullable'],
-            'nu_duracao_aproximada' => ['integer', 'nullable'],
-            'nu_comissao_percentual' => ['required', 'integer'],
-            'ds_observacao' => ['string', 'max:500', 'nullable'],
-        ]);
+        $this->servicoService = $servicoService;
     }
 
     /**
@@ -75,19 +57,11 @@ class ServicoController extends Controller
     /**
      * @param Request $request
      * @return \Illuminate\Http\RedirectResponse
+     * @throws \Illuminate\Validation\ValidationException
      */
     public function store(Request $request)
     {
-        $this->validator($request->all())->validate();
-        Servico::create([
-            'no_servico' => $request->no_servico,
-            'vl_venda' => Utils::replaceVirgulaPonto($request->vl_venda),
-            'vl_venda_cartao' => Utils::replaceVirgulaPonto($request->vl_venda_cartao),
-            'nu_desconto_promocional' => $request->nu_desconto_promocional,
-            'nu_duracao_aproximada' => $request->nu_duracao_aproximada,
-            'nu_comissao_percentual' => $request->nu_comissao_percentual,
-            'ds_observacao' => $request->ds_observacao,
-        ]);
+        $this->servicoService->cadastrar($request->all());
         $request->session()->flash('message', ['text' => 'Cadastro realizado com sucesso!', 'class' => 'green']);
         return redirect()->route('servico.index');
     }

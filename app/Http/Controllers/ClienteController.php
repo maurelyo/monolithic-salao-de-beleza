@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Cliente;
+use App\Services\ClienteService;
 use App\Validator\BusinessValidator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -22,30 +23,21 @@ class ClienteController extends Controller
     private $businessValidator;
 
     /**
+     * @var ClienteService
+     */
+    protected $clienteService;
+
+    /**
      * Create a new controller instance.
      *
-     * @return void
+     * ClienteController constructor.
+     * @param ClienteService $clienteService
      */
-    public function __construct()
+    public function __construct(ClienteService $clienteService)
     {
         $this->middleware('auth');
         $this->businessValidator = new BusinessValidator();
-    }
-
-    /**
-     * Get a validator for an incoming registration request.
-     *
-     * @param  array  $data
-     * @return \Illuminate\Contracts\Validation\Validator
-     */
-    protected function validator(array $data)
-    {
-        return Validator::make($data, [
-            'no_cliente' => ['required', 'string', 'max:255', 'unique:tb_cliente'],
-            'dt_nascimento' => ['nullable', 'string', 'min:10', 'max:10'],
-            'no_email' => ['email', 'min:5', 'max:150', 'nullable', 'unique:tb_cliente'],
-            'nu_telefone' => ['required', 'string', 'min:15', 'max:15']
-        ]);
+        $this->clienteService = $clienteService;
     }
 
     /**
@@ -96,11 +88,11 @@ class ClienteController extends Controller
     /**
      * @param Request $request
      * @return \Illuminate\Http\RedirectResponse
-     * @throws \Illuminate\Validation\ValidationException
      */
     public function store(Request $request)
     {
-        $this->cadastrarCliente($request);
+        $this->clienteService->cadastrar($request->all());
+        $request->session()->flash('message', ['text' => 'Cadastro realizado com sucesso!', 'class' => 'green']);
         return redirect()->route('cliente.index');
     }
 
@@ -115,24 +107,6 @@ class ClienteController extends Controller
         Cliente::where('id_cliente', $cliente->id_cliente)->update(['in_ativo' => false]);
         $request->session()->flash('message', ['text' => 'Cliente excluído com sucesso!', 'class' => 'green']);
         return redirect()->route('cliente.index');
-    }
-
-    /**
-     * @param Request $request
-     * @return mixed
-     * @throws \Illuminate\Validation\ValidationException
-     */
-    public function cadastrarCliente(Request $request)
-    {
-        $this->validator($request->all())->validate();
-        $this->businessValidator->dtNascimentoIsValid($request->dt_nascimento);
-        $request->session()->flash('message', ['text' => 'Cadastro realizado com sucesso!', 'class' => 'green']);
-        return Cliente::create([
-            'no_cliente' => $request->no_cliente,
-            'dt_nascimento' => $request->dt_nascimento ? \DateTime::createFromFormat('d/m/Y', $request->dt_nascimento) : null,
-            'no_email' => $request->no_email,
-            'nu_telefone' => $request->nu_telefone,
-        ]);
     }
 
     /**

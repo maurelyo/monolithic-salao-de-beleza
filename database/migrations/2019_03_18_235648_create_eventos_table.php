@@ -22,8 +22,8 @@ class CreateEventosTable extends Migration
             $table->foreign('id_profissional')->references('id_profissional')->on('tb_profissional');
             $table->uuid('id_servico');
             $table->foreign('id_servico')->references('id_servico')->on('tb_servico');
-            $table->timestamp('dt_inicial')->nullable();
-            $table->timestamp('dt_final')->nullable();
+            $table->timestamp('dt_inicial');
+            $table->timestamp('dt_final');
             $table->boolean('in_ativo')->default(true);
             $table->integer('id_usuario');
             $table->foreign('id_usuario')->references('id')->on('users');
