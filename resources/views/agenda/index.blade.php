@@ -15,30 +15,7 @@
                 <div class="card invoices-card">
                     <div class="card-content">
                         <span class="card-title">Entradas</span>
-                        <table class="responsive-table bordered highlight">
-                            <thead>
-                            <tr>
-                                <th class="center-align">Comanda</th>
-                                <th class="center-align">Forma de pagamento</th>
-                                <th>Cliente</th>
-                                <th class="center-align">Horário</th>
-                                <th class="right-align">Valor (R$)</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            @forelse ($eventos as $evento)
-                                <tr>
-                                    <td>{{ $evento->id_cliente }}</td>
-                                    <td>{{ $evento->id_cliente }}</td>
-                                    <td>{{ $evento->id_cliente }}</td>
-                                    <td>{{ $evento->id_cliente }}</td>
-                                    <td>{{ $evento->id_cliente }}</td>
-                                </tr>
-                            @empty
-                                <tr><td colspan="8" class="center-align red-text text-lighten-3">Nenhum registro encontrado.</td></tr>
-                            @endforelse
-                            </tbody>
-                        </table>
+                        <div id='calendar'></div>
                     </div>
                 </div>
             </div>
@@ -46,7 +23,18 @@
                 <div class="card invoices-card">
                     <div class="card-content">
                         <span class="card-title">Encaixes</span>
-                        Mes
+
+                        @forelse ($eventos as $evento)
+                            <tr>
+                                <td>{{ $evento->id_cliente }}</td>
+                                <td>{{ $evento->id_cliente }}</td>
+                                <td>{{ $evento->id_cliente }}</td>
+                                <td>{{ $evento->id_cliente }}</td>
+                                <td>{{ $evento->id_cliente }}</td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="8" class="center-align red-text text-lighten-3">Nenhum registro encontrado.</td></tr>
+                        @endforelse
                     </div>
                 </div>
             </div>
@@ -86,5 +74,11 @@
                 {{--</ul>--}}
             {{--@endif--}}
         </div>
+        <link href="{{ asset('plugins/fullcalendar/fullcalendar.min.css') }}" rel="stylesheet">
+        <link href="{{ asset('plugins/fullcalendar/daygrid/main.min.css') }}" rel="stylesheet">
+        <script src="{{ asset('plugins/fullcalendar/fullcalendar.min.js') }}" defer></script>
+        <script src="{{ asset('plugins/fullcalendar/daygrid/main.min.js') }}" defer></script>
+{{--        <script src="{{ asset('plugins/fullcalendar/moment.min.js') }}" defer></script>--}}
+        <script src="{{ asset('js/custom/agenda.index.js') }}" defer></script>
     </main>
 @endsection

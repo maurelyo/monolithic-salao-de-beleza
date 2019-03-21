@@ -10,7 +10,7 @@
     <title>{{ config('app.name', 'Admin') }}</title>
 
     <!-- Scripts -->
-    <script src="{{ asset('plugins/jquery/jquery-2.2.0.min.js') }}" defer></script>
+    <script src="{{ asset('plugins/jquery/jquery-3.3.1.min.js') }}" defer></script>
     <script src="{{ asset('plugins/materialize/js/materialize.min.js') }}" defer></script>
     <script src="{{ asset('plugins/jquery-blockui/jquery.blockui.js') }}" defer></script>
     <script src="{{ asset('plugins/jquery-inputmask/jquery.inputmask.bundle.js') }}" defer></script>
