@@ -76,9 +76,18 @@
         </div>
         <link href="{{ asset('plugins/fullcalendar/fullcalendar.min.css') }}" rel="stylesheet">
         <link href="{{ asset('plugins/fullcalendar/daygrid/main.min.css') }}" rel="stylesheet">
+        <link href="{{ asset('plugins/fullcalendar/timegrid/main.min.css') }}" rel="stylesheet">
+
         <script src="{{ asset('plugins/fullcalendar/fullcalendar.min.js') }}" defer></script>
         <script src="{{ asset('plugins/fullcalendar/daygrid/main.min.js') }}" defer></script>
-{{--        <script src="{{ asset('plugins/fullcalendar/moment.min.js') }}" defer></script>--}}
+        <script src="{{ asset('plugins/fullcalendar/interaction/main.min.js') }}" defer></script>
+        <script src="{{ asset('plugins/fullcalendar/timegrid/main.min.js') }}" defer></script>
+        <script src="{{ asset('plugins/fullcalendar/moment.min.js') }}" defer></script>
+
+        <script src="{{ asset('plugins/fullcalendar/resource-common/main.min.js') }}" defer></script>
+        <script src="{{ asset('plugins/fullcalendar/resource-daygrid/main.min.js') }}" defer></script>
+        <script src="{{ asset('plugins/fullcalendar/resource-timegrid/main.min.js') }}" defer></script>
+
         <script src="{{ asset('js/custom/agenda.index.js') }}" defer></script>
     </main>
 @endsection
