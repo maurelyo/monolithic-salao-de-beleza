@@ -65,7 +65,7 @@
                             <thead>
                             <tr>
                                 <th class="center-align">Comanda</th>
-                                <th class="center-align">Forma de pagamento</th>
+                                <th>Forma de pagamento</th>
                                 <th>Cliente</th>
                                 <th class="center-align">Horário</th>
                                 <th class="right-align">Valor (R$)</th>

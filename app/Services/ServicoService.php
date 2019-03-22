@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Servico as ServicoEntity;
 use App\Utils\Utils;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\ValidationException;
 
 /**
  * Class ServicoService
@@ -49,5 +50,19 @@ class ServicoService
             'nu_comissao_percentual' => $arrParams['nu_comissao_percentual'],
             'ds_observacao' => $arrParams['ds_observacao'],
         ]);
+    }
+
+    /**
+     * @param string $id
+     * @return ServicoEntity
+     */
+    public function recuperar(string $id): ServicoEntity
+    {
+        $objServico = ServicoEntity::find($id);
+        if (!$objServico instanceof ServicoEntity) {
+            throw ValidationException::withMessages(
+                ['id_servico' => 'Serviço não encontrado para o parâmetro informado']);
+        }
+        return $objServico;
     }
 }

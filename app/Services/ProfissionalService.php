@@ -7,6 +7,7 @@ use App\User as UserEntity;
 use App\Validator\BusinessValidator;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\ValidationException;
 
 /**
  * Class ProfissionalService
@@ -70,5 +71,19 @@ class ProfissionalService
             'dt_nascimento' =>  \DateTime::createFromFormat('d/m/Y', $arrParams['dt_nascimento']),
             'nu_telefone' => $arrParams['nu_telefone'],
         ]);
+    }
+
+    /**
+     * @param string $id
+     * @return mixed
+     */
+    public function recuperar(string $id): ProfissionalEntity
+    {
+        $objProfissional = ProfissionalEntity::find($id);
+        if (!$objProfissional instanceof ProfissionalEntity) {
+            throw ValidationException::withMessages(
+                ['id_profissional' => 'Profissional não encontrado para o parâmetro informado']);
+        }
+        return $objProfissional;
     }
 }

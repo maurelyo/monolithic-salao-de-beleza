@@ -166,8 +166,8 @@
                                         <li>
                                             <a id="btn-more-horiz"
                                                class="tooltipped"
-                                               data-position="bottom" data-tooltip="Ver mais">
-                                                <i class="material-icons grey-text text-darken-1">more_horiz</i>
+                                               data-position="bottom" data-tooltip="Detalhar">
+                                                <i class="material-icons grey-text text-darken-1">find_in_page</i>
                                             </a>
                                         </li>
                                     </ul>

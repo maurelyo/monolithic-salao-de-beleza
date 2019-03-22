@@ -2,11 +2,112 @@
 
 namespace App\Services;
 
+use App\Encaixe as EncaixeEntity;
+use DateTime;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
+
 /**
  * Class EncaixeService
  * @package App\Services
  */
 class EncaixeService
 {
+    protected $clienteService;
+    protected $profissionalService;
+    protected $servicoService;
 
+    public function __construct(
+        ClienteService $clienteService,
+        ProfissionalService $profissionalService,
+        ServicoService $servicoService
+    )
+    {
+        $this->clienteService = $clienteService;
+        $this->profissionalService = $profissionalService;
+        $this->servicoService = $servicoService;
+    }
+
+    /**
+     * Get a validator for an incoming registration request.
+     *
+     * @param array $data
+     * @return array
+     */
+    protected function validator(array $data)
+    {
+        return Validator::make($data, [
+            'id_cliente'                =>  ['required', 'string', 'min:36', 'max:36'],
+            'id_profissional'           =>  ['nullable', 'string', 'min:36', 'max:36'],
+            'in_profissional_flexivel'  =>  ['nullable', 'boolean'],
+            'id_servico'                =>  ['required', 'string', 'min:36', 'max:36'],
+            'dt_encaixe'                =>  ['nullable', 'string', 'min:16', 'max:16'],
+        ])->validate();
+    }
+
+    /**
+     * @param array $arrParams
+     * @return EncaixeEntity
+     */
+    public function cadastrar(array $arrParams = array()): EncaixeEntity
+    {
+        $this->validator($arrParams);
+        $objCliente = $this->clienteService->recuperar($arrParams['id_cliente']);
+        $objProfissional = $this->profissionalService->recuperar($arrParams['id_profissional']);
+        $objServico = $this->servicoService->recuperar($arrParams['id_servico']);
+        $dtEncaixe = $arrParams['dt_encaixe'] ? DateTime::createFromFormat('d/m/Y', $arrParams['dt_encaixe']) : null;
+        return EncaixeEntity::create([
+            'id_cliente' => $objCliente->id_cliente,
+            'id_profissional' => $objProfissional->id_profissional,
+            'id_profissional_flexivel' => (bool) $arrParams['id_profissional_flexivel'],
+            'id_servico' => $objServico->id_servico,
+            'dt_encaixe' => $dtEncaixe,
+            'in_ativo' => true,
+            'id_usuario' => Auth::user()->getAuthIdentifier(),
+        ]);
+    }
+
+    /**
+     * @param array $arrParams[id_cliente, id_profissional, id_servico, dt_encaixe]
+     * @return \Illuminate\Support\Collection
+     */
+    public function listar(array $arrParams = array())
+    {
+        $query = DB::table('tb_encaixe as e')
+            ->select(
+                'c.no_cliente'
+                , 'u.name as no_profissional'
+                , 'e.in_profissional_flexivel'
+                , 's.no_servico'
+                , 'e.dt_encaixe'
+            )
+            ->join('tb_cliente as c', 'c.id_cliente', '=', 'e.id_cliente')
+            ->join('tb_servico as s', 's.id_servico', '=', 'e.id_servico')
+            ->leftJoin('tb_profissional as p', 'p.id_profissional', '=', 'e.id_profissional')
+            ->leftJoin('users as u', 'u.id', '=', 'p.id_usuario')
+            ->where('e.in_ativo', '=', true);
+
+        if (isset($arrParams['id_cliente']) && !empty($arrParams['id_cliente'])) {
+            $query->where('e.id_cliente', '=', $arrParams['id_cliente']);
+        }
+
+        if (isset($arrParams['id_profissional']) && !empty($arrParams['id_profissional'])) {
+            $query->where('e.id_profissional', '=', $arrParams['id_profissional']);
+        }
+
+        if (isset($arrParams['id_servico']) && !empty($arrParams['id_servico'])) {
+            $query->where('e.id_servico', '=', $arrParams['id_servico']);
+        }
+
+        if (isset($arrParams['dt_encaixe']) && !empty($arrParams['dt_encaixe'])
+            && $arrParams['dt_encaixe'] instanceof DateTime) {
+            $query->whereBetween(
+                'e.dt_encaixe', [
+                $arrParams['dt_encaixe']->format('Y-m-d 00:00:00'),
+                $arrParams['dt_encaixe']->format('Y-m-d 23:59:59')
+            ]);
+        }
+        return $query->get();
+    }
 }

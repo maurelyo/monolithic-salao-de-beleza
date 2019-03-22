@@ -19,7 +19,7 @@ class CreateEncaixesTable extends Migration
             $table->uuid('id_cliente');
             $table->foreign('id_cliente')->references('id_cliente')->on('tb_cliente');
             $table->uuid('id_profissional')->nullable();
-            $table->boolean('in_profissional_flexivel')->default(true);
+            $table->boolean('in_profissional_flexivel')->nullable()->default(true);
             $table->foreign('id_profissional')->references('id_profissional')->on('tb_profissional');
             $table->uuid('id_servico');
             $table->foreign('id_servico')->references('id_servico')->on('tb_servico');

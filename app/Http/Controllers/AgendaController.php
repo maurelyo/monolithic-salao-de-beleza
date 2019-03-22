@@ -1,0 +1,46 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Services\EncaixeService;
+use App\Services\EventoService;
+
+class AgendaController extends Controller
+{
+    /**
+     * @var EventoService
+     */
+    protected $eventoService;
+
+    /**
+     * @var EncaixeService
+     */
+    protected $encaixeService;
+
+    /**
+     * Create a new controller instance.
+     *
+     * EventoController constructor.
+     * @param EventoService $eventoService
+     * @param EncaixeService $encaixeService
+     */
+    public function __construct(EventoService $eventoService, EncaixeService $encaixeService)
+    {
+        $this->middleware('auth');
+        $this->eventoService = $eventoService;
+        $this->encaixeService = $encaixeService;
+    }
+
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        return view('agenda.index', [
+            'eventos' => $this->eventoService->listar(),
+            'encaixes' => $this->encaixeService->listar(),
+        ]);
+    }
+}

@@ -24,13 +24,10 @@ class EventoController extends Controller
      *
      * EventoController constructor.
      * @param EventoService $eventoService
-     * @param EncaixeService $encaixeService
      */
-    public function __construct(EventoService $eventoService, EncaixeService $encaixeService)
+    public function __construct(EventoService $eventoService)
     {
         $this->middleware('auth');
-        $this->eventoService = $eventoService;
-        $this->encaixeService = $encaixeService;
     }
 
     /**
@@ -40,10 +37,7 @@ class EventoController extends Controller
      */
     public function index()
     {
-        return view('agenda.index', [
-            'eventos' => $this->eventoService->listar(),
-//            'encaixes' => $this->encaixeService->listar(),
-        ]);
+        //
     }
 
     /**

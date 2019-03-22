@@ -7,6 +7,7 @@ use App\Cliente as ClienteEntity;
 use App\Validator\BusinessValidator;
 use DateTime;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\ValidationException;
 
 /**
  * Class ClienteService
@@ -61,5 +62,19 @@ class ClienteService
             'no_email' => $arrParams['no_email'],
             'nu_telefone' => $arrParams['nu_telefone'],
         ]);
+    }
+
+    /**
+     * @param string $id
+     * @return ClienteEntity
+     */
+    public function recuperar(string $id): ClienteEntity
+    {
+        $objCliente = ClienteEntity::find($id);
+        if (!$objCliente instanceof ClienteEntity) {
+            throw ValidationException::withMessages(
+                ['id_servico' => 'Cliente não encontrado para o parâmetro informado']);
+        }
+        return $objCliente;
     }
 }

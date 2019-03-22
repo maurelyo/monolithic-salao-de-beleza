@@ -3,38 +3,54 @@
 @section('content')
     <main class="mn-inner">
         <div class="row no-m-t no-m-b">
-            <div class="col s12 m12 l2">
+            <div class="col s12 m12 l3">
                 <div class="card invoices-card">
                     <div class="card-content">
                         <span class="card-title">Calendário</span>
                         Mes
                     </div>
                 </div>
-            </div>
-            <div class="col s12 m12 l7">
-                <div class="card invoices-card">
-                    <div class="card-content">
-                        <span class="card-title">Entradas</span>
-                        <div id='calendar'></div>
-                    </div>
-                </div>
-            </div>
-            <div class="col s12 m12 l3">
                 <div class="card invoices-card">
                     <div class="card-content">
                         <span class="card-title">Encaixes</span>
-
-                        @forelse ($eventos as $evento)
-                            <tr>
-                                <td>{{ $evento->id_cliente }}</td>
-                                <td>{{ $evento->id_cliente }}</td>
-                                <td>{{ $evento->id_cliente }}</td>
-                                <td>{{ $evento->id_cliente }}</td>
-                                <td>{{ $evento->id_cliente }}</td>
-                            </tr>
-                        @empty
-                            <tr><td colspan="8" class="center-align red-text text-lighten-3">Nenhum registro encontrado.</td></tr>
-                        @endforelse
+                        <div class="stats-info">
+                            <ul id="external-encaixes">
+                                @forelse ($encaixes as $encaixe)
+                                    <li class="item-encaixe">
+                                        <div class="info-item message-item">
+                                            <div class="message-info">
+                                                <div class="message-author">
+                                                    {{ $encaixe->no_cliente }}
+                                                    @if ($encaixe->in_profissional_flexivel)
+                                                        <div class="percent-info green-text right tooltipped"
+                                                             data-position="bottom"
+                                                             data-tooltip="Aceito ser atendida por outra profissional">
+                                                            <i class="material-icons">group</i>
+                                                        </div>
+                                                    @endif
+                                                </div>
+                                                <small>
+                                                    {{ $encaixe->no_servico }}
+                                                    @if ($encaixe->no_profissional)
+                                                        ({{ $encaixe->no_profissional }})
+                                                    @endif
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </li>
+                                @empty
+                                    <li><div class="center-align red-text text-lighten-3">Nenhum registro encontrado.</div></li>
+                                @endforelse
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col s12 m12 l9">
+                <div class="card invoices-card">
+                    <div class="card-content">
+                        <span class="card-title">Agenda</span>
+                        <div id='calendar'></div>
                     </div>
                 </div>
             </div>
@@ -77,11 +93,13 @@
         <link href="{{ asset('plugins/fullcalendar/fullcalendar.min.css') }}" rel="stylesheet">
         <link href="{{ asset('plugins/fullcalendar/daygrid/main.min.css') }}" rel="stylesheet">
         <link href="{{ asset('plugins/fullcalendar/timegrid/main.min.css') }}" rel="stylesheet">
+        <link href="{{ asset('plugins/fullcalendar/list/main.min.css') }}" rel="stylesheet">
 
         <script src="{{ asset('plugins/fullcalendar/fullcalendar.min.js') }}" defer></script>
         <script src="{{ asset('plugins/fullcalendar/daygrid/main.min.js') }}" defer></script>
         <script src="{{ asset('plugins/fullcalendar/interaction/main.min.js') }}" defer></script>
         <script src="{{ asset('plugins/fullcalendar/timegrid/main.min.js') }}" defer></script>
+        <script src="{{ asset('plugins/fullcalendar/list/main.min.js') }}" defer></script>
         <script src="{{ asset('plugins/fullcalendar/moment.min.js') }}" defer></script>
 
         <script src="{{ asset('plugins/fullcalendar/resource-common/main.min.js') }}" defer></script>
