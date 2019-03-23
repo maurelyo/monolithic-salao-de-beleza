@@ -144,7 +144,8 @@ class ComandaService
     public function getTotalPagamentoPeriodo(DateTime $dtInicial, DateTime $dtFinal): Builder
     {
         return DB::table('tb_comanda_pagamento as cp')
-            ->select(DB::raw('SUM(cp.vl_pagamento) as vl_pagamento'))
+            ->select(DB::raw('SUM(cp.vl_pagamento) - SUM(co.vl_troco) as vl_pagamento'))
+            ->join('tb_comanda as co', 'co.id_comanda', '=', 'cp.id_comanda')
             ->whereBetween('cp.created_at',
                 [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]
             );
