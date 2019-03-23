@@ -44,7 +44,11 @@
     <div class="row">
         <div class="col s12 right-align">
             <button type="submit" class="waves-effect waves-light btn" style="margin-bottom: -160px;">
-                Salvar
+                @if(isset($comanda))
+                    Atualizar
+                @else
+                    Abrir comanda
+                @endif
             </button>
         </div>
     </div>

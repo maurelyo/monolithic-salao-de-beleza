@@ -2,21 +2,31 @@
 
 namespace App\Http\Controllers;
 
-use App\Encaixe;
+use App\Cliente as ClienteEntity;
+use App\Encaixe as EncaixeEntity;
+use App\Profissional as ProfissionalEntity;
+use App\Services\EncaixeService;
+use App\Servico as ServicoEntity;
 use Illuminate\Http\Request;
 
 class EncaixeController extends Controller
 {
     /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
+     * @var EncaixeService
      */
-    public function index()
-    {
-        //
-    }
+    protected $encaixeService;
 
+    /**
+     * Create a new controller instance.
+     *
+     * CaixaController constructor.
+     * @param EncaixeService $service
+     */
+    public function __construct(EncaixeService $service)
+    {
+        $this->middleware('auth');
+        $this->encaixeService = $service;
+    }
     /**
      * Show the form for creating a new resource.
      *
@@ -24,7 +34,11 @@ class EncaixeController extends Controller
      */
     public function create()
     {
-        //
+        return view('agenda.create-encaixe', [
+            'clientes' => ClienteEntity::where('in_ativo', true)->orderBy('no_cliente')->get(),
+            'profissionals' => ProfissionalEntity::where('in_ativo', true)->get(),
+            'servicos' => ServicoEntity::where('in_ativo', true)->orderBy('no_servico')->get(),
+        ]);
     }
 
     /**
@@ -35,16 +49,18 @@ class EncaixeController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $objCaixa = $this->encaixeService->cadastrar($request->all());
+        $request->session()->flash('message', ['text' => 'Cadastro realizado com sucesso!', 'class' => 'green']);
+        return redirect()->route('caixa.show', $objCaixa);
     }
 
     /**
      * Display the specified resource.
      *
-     * @param  \App\Encaixe  $encaixe
+     * @param  \App\EncaixeEntity  $encaixe
      * @return \Illuminate\Http\Response
      */
-    public function show(Encaixe $encaixe)
+    public function show(EncaixeEntity $encaixe)
     {
         //
     }
@@ -52,10 +68,10 @@ class EncaixeController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Encaixe  $encaixe
+     * @param  \App\EncaixeEntity  $encaixe
      * @return \Illuminate\Http\Response
      */
-    public function edit(Encaixe $encaixe)
+    public function edit(EncaixeEntity $encaixe)
     {
         //
     }
@@ -67,7 +83,7 @@ class EncaixeController extends Controller
      * @param  \App\Encaixe  $encaixe
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, Encaixe $encaixe)
+    public function update(Request $request, EncaixeEntity $encaixe)
     {
         //
     }
@@ -75,10 +91,10 @@ class EncaixeController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Encaixe  $encaixe
+     * @param  \App\EncaixeEntity  $encaixe
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Encaixe $encaixe)
+    public function destroy(EncaixeEntity $encaixe)
     {
         //
     }
