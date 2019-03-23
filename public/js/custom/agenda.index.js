@@ -19,9 +19,8 @@ document.addEventListener('DOMContentLoaded', function() {
     var calendar = new Calendar(calendarEl, {
         plugins: [ 'interaction', 'dayGrid', 'timeGrid', 'list', 'resourceDayGrid', 'resourceTimeGrid' ],
         header: {
-            left: 'prev,next today',
-            center: 'title',
-            right: 'resourceTimeGrid,listWeek'
+            left: 'title',
+            right: 'resourceTimeGridDay,resourceTimeGridTwoDay,timeGridWeek,dayGridMonth,listWeek'
         },
         editable: true,
         droppable: true,
@@ -40,7 +39,7 @@ document.addEventListener('DOMContentLoaded', function() {
             { id: 'i', title: 'Beatriz', eventColor: 'red' }
         ],
         events: 'https://fullcalendar.io/demo-events.json?with-resources=4&single-day',
-        locale: 'pt-br',
+        locale: 'pt-BR',
         defaultView: 'resourceTimeGridDay',
         selectable: true,
         eventLimit: true, // allow "more" link when too many events
