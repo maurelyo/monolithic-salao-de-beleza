@@ -56,3 +56,5 @@
         </div>
     </div>
 </div>
+<script src="{{ asset('plugins/jquery-validation/jquery.validate.min.js') }}" defer></script>
+<script src="{{ asset('js/custom/cliente.create.js') }}" defer></script>

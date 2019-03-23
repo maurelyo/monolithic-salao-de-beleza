@@ -21,20 +21,13 @@ document.addEventListener('DOMContentLoaded', function() {
         header: {
             left: 'prev,next today',
             center: 'title',
-            right: 'resourceTimeGrid,dayGridMonth,timeGridWeek,timeGridDay,listWeek'
+            right: 'resourceTimeGrid,listWeek'
         },
         editable: true,
         droppable: true,
         drop: function(arg) {
             arg.draggedEl.parentNode.removeChild(arg.draggedEl);
         },
-        // views: {
-        //     resourceTimeGridTwoDay: {
-        //         type: 'resourceTimeGrid',
-        //         duration: { days: 2 },
-        //         buttonText: '2 days',
-        //     }
-        // },
         resources: [
             { id: 'a', title: 'Marly' },
             { id: 'b', title: 'Rose', eventColor: 'green' },

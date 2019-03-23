@@ -9,6 +9,7 @@ use App\ComandaProduto;
 use App\ComandaServico;
 use App\Produto;
 use App\Profissional;
+use App\Services\ClienteService;
 use App\Servico;
 use App\TipoPagamento;
 use App\Traits\Caixa as CaixaTrait;
@@ -29,30 +30,20 @@ class ComandaController extends Controller
     const PAGE_SIZE = 10;
 
     /**
-     * Create a new controller instance.
-     *
-     * @return void
+     * @var ClienteService
      */
-    public function __construct()
-    {
-        $this->middleware('auth');
-    }
+    protected $clienteService;
 
     /**
-     * Get a validator for an incoming registration request.
+     * Create a new controller instance.
      *
-     * @param  array $data
-     * @return \Illuminate\Contracts\Validation\Validator
+     * ComandaController constructor.
+     * @param ClienteService $clienteService
      */
-    protected function validator(array $data)
+    public function __construct(ClienteService $clienteService)
     {
-        return Validator::make($data, [
-            'id_cliente_cadastrado' => ['required_if:no_cliente,' . null, 'uuid', 'nullable'],
-            'no_cliente' => ['required_if:id_cliente_cadastrado,' . null, 'nullable', 'string', 'max:200', 'unique:tb_cliente'],
-            'dt_nascimento' => ['string', 'min:10', 'max:10', 'nullable'],
-            'no_email' => ['email', 'min:5', 'max:150', 'nullable'],
-            'nu_telefone' => ['required_if:id_cliente_cadastrado,' . null, 'string', 'min:15', 'max:15', 'nullable']
-        ]);
+        $this->middleware('auth');
+        $this->clienteService = $clienteService;
     }
 
     /**
@@ -120,13 +111,7 @@ class ComandaController extends Controller
      */
     public function store(Request $request)
     {
-        $this->validator($request->all())->validate();
-        if (isset($request->id_cliente_cadastrado) && !empty($request->id_cliente_cadastrado)) {
-            $cliente = Cliente::find($request->id_cliente_cadastrado);
-        } else {
-            $clienteController = new ClienteController();
-            $cliente = $clienteController->cadastrarCliente($request);
-        }
+        $cliente = $this->clienteService->cadastrarOuRecuperar($request->all());
         $comanda = $this->cadastrarComanda($cliente);
         $request->session()->flash('message', ['text' => 'Cadastro realizado com sucesso!', 'class' => 'green']);
         return $this->redirect($comanda);
@@ -256,16 +241,7 @@ class ComandaController extends Controller
             $request->session()->flash('message', ['text' => 'Comanda finalizada com sucesso!', 'class' => 'green']);
             return redirect('comanda');
         }
-        $this->validator($request->all())->validate();
-        if ($request->id_cliente_cadastrado === $comanda->id_cliente) {
-            return $this->redirect($comanda);
-        }
-        if (isset($request->id_cliente_cadastrado) && !empty($request->id_cliente_cadastrado)) {
-            $cliente = Cliente::find($request->id_cliente_cadastrado);
-        } else {
-            $clienteController = new ClienteController();
-            $cliente = $clienteController->cadastrarCliente($request);
-        }
+        $cliente = $this->clienteService->cadastrarOuRecuperar($request->all());
         $this->alterarComandaCliente($comanda, $cliente);
         $request->session()->flash('message', ['text' => 'Comanda atualizada com sucesso!', 'class' => 'green']);
         return $this->redirect($comanda);

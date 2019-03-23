@@ -12,7 +12,7 @@
                 </div>
                 <div class="card invoices-card">
                     <div class="card-content">
-                        <span class="card-title">Encaixes</span>
+                        <span class="card-title">Fila de Encaixe</span>
                         <div class="stats-info">
                             <ul id="external-encaixes">
                                 @forelse ($encaixes as $encaixe)
@@ -65,14 +65,14 @@
                             <a class="btn-floating amber lighten-1 tooltipped"
                                data-position="left" data-tooltip="Criar encaixe"
                                href="{{ route('encaixe.create') }}">
-                                <i class="large material-icons blue-grey-text text-darken-4">person_add</i>
+                                <i class="large material-icons blue-grey-text text-darken-4">merge_type</i>
                             </a>
                         </li>
                     @endif
                     @if (Route::has('evento.create'))
                         <li>
                             <a class="btn-floating cyan darken-1 tooltipped"
-                               data-position="left" data-tooltip="Criar agendamento"
+                               data-position="left" data-tooltip="Marcar horário"
                                href="{{ route('encaixe.create') }}">
                                 <i class="large material-icons">event_available</i>
                             </a>

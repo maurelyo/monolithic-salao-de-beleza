@@ -44,14 +44,15 @@ class EncaixeController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
+     * @param Request $request
+     * @return \Illuminate\Http\RedirectResponse
+     * @throws \Illuminate\Validation\ValidationException
      */
     public function store(Request $request)
     {
-        $objCaixa = $this->encaixeService->cadastrar($request->all());
+        $this->encaixeService->cadastrar($request->all());
         $request->session()->flash('message', ['text' => 'Cadastro realizado com sucesso!', 'class' => 'green']);
-        return redirect()->route('caixa.show', $objCaixa);
+        return redirect()->route('agenda.index');
     }
 
     /**

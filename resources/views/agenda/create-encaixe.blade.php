@@ -32,7 +32,7 @@
                                                 id="id_cliente_cadastrado" name="id_cliente_cadastrado" style="width: 100% !important">
                                             <option value="">Selecione</option>
                                             @foreach($clientes as $clienteSelect)
-                                                @if(isset($encaixe) && isset($encaixe->id_cliente) && $encaixe->id_cliente == $clienteSelect->id_cliente)
+                                                @if(isset($comanda) && isset($comanda->id_cliente) && $comanda->id_cliente == $clienteSelect->id_cliente)
                                                     <option selected="selected" value="{{ $clienteSelect->id_cliente }}">{{ $clienteSelect->no_cliente }}
                                                         - {{ $clienteSelect->nu_telefone }}</option>
                                                 @else
@@ -47,51 +47,21 @@
                                             </span>
                                         @endif
                                     </div>
-                                    <div class="input-field col s12 m5 m-t-md">
+                                    <div class="input-field col s6 m4 m-t-md">
                                         <a id="btn-limpar-cliente-select"
-                                           class="waves-effect waves-grey btn-flat grey-text text-darken-1 m-l-n-md">Limpar</a>
+                                           class="waves-effect waves-grey btn-flat grey-text text-darken-1 m-l-n-md">
+                                            Limpar
+                                        </a>
+                                    </div>
+                                    <div class="input-field col s6 m1 right-align">
+                                        <a type="submit" class="waves-effect waves-light btn-floating green lighten-1 tooltipped"
+                                           onclick="$('#form-cadastrar-cliente').show();"
+                                           data-position="bottom" data-tooltip="Criar cliente">
+                                            <i class="material-icons">person_add</i>
+                                        </a>
                                     </div>
                                 </div>
-                                <div class="row">
-                                    <div class="input-field col s12 m7">
-                                        <select class="js-states browser-default" tabindex="-1"
-                                                id="id_servico" name="id_servico" style="width: 100% !important">
-                                            <option value="">Selecione</option>
-                                            @foreach($servicos as $servico)
-                                                <option value="{{ $servico->id_servico }}">{{ $servico->no_servico }}</option>
-                                            @endforeach
-                                        </select>
-                                        @if ($errors->has('id_servico'))
-                                            <span class="invalid-feedback" role="alert">
-                                                        <strong>{{ $errors->first('id_servico') }}</strong>
-                                                    </span>
-                                        @endif
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="input-field col s12 m7">
-                                        <select class="js-states browser-default" tabindex="-1"
-                                                id="id_profissional" name="id_profissional" style="width: 100% !important">
-                                            <option value="">Selecione</option>
-                                            @forelse($profissionals as $profissional)
-                                                <option value="{{ $profissional->id_profissional }}">{{ $profissional->user->name }}</option>
-                                            @empty
-                                                <option value="">Nenhum profissional cadastrado</option>
-                                            @endforelse
-                                        </select>
-                                        @if ($errors->has('id_profissional'))
-                                            <span class="invalid-feedback" role="alert">
-                                                        <strong>{{ $errors->first('id_profissional') }}</strong>
-                                                    </span>
-                                        @endif
-                                    </div>
-                                </div>
-                                <div style="display: none">
-                                    <div class="row">
-                                        <div class="col s12">
-                                            <div class="divider"></div>
-                                        </div>
-                                    </div>
+                                <div id="form-cadastrar-cliente" style="display: none">
                                     <div class="row">
                                         <div class="col s12">
                                             <span class="secondary-title">Caso não encontre a cliente desejada, você pode cadastrá-la agora!</span>
@@ -100,7 +70,74 @@
                                     @include('cliente.create-form')
                                 </div>
                                 <div class="row">
-                                    <div class="col s12 right-align">
+                                    <div class="col s12">
+                                        <div class="divider"></div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="input-field col s12 m7">
+                                        <select class="js-states browser-default" tabindex="-1"
+                                                id="id_servico" name="id_servico" style="width: 100% !important" required>
+                                            <option value="">Selecione</option>
+                                            @foreach($servicos as $servicoSelect)
+                                                <option value="{{ $servicoSelect->id_servico }}">{{ $servicoSelect->no_servico }}</option>
+                                            @endforeach
+                                        </select>
+                                        @if ($errors->has('id_servico'))
+                                            <span class="invalid-feedback" role="alert">
+                                                        <strong>{{ $errors->first('id_servico') }}</strong>
+                                                    </span>
+                                        @endif
+                                    </div>
+                                    <div class="input-field col s12 m5">
+                                        <label for="dt_encaixe">Data (opcional)</label>
+                                        <input id="dt_encaixe" name="dt_encaixe" type="text" class="datepicker"
+                                               value="{{ isset($encaixe->dt_encaixe) ? $encaixe->dt_encaixe->format('d/m/Y') : old('dt_encaixe') }}">
+                                        @if ($errors->has('dt_encaixe'))
+                                            <span class="invalid-feedback" role="alert">
+                                                <strong>{{ $errors->first('dt_encaixe') }}</strong>
+                                            </span>
+                                        @endif
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="input-field col s12 m7">
+                                        <select class="js-states browser-default" tabindex="-1"
+                                                id="id_profissional" name="id_profissional" style="width: 100% !important">
+                                            <option value="">Selecione</option>
+                                            @foreach($profissionals as $profissionalSelect)
+                                                <option value="{{ $profissionalSelect->id_profissional }}">{{ $profissionalSelect->user->name }}</option>
+                                            @endforeach
+                                        </select>
+                                        @if ($errors->has('id_profissional'))
+                                            <span class="invalid-feedback" role="alert">
+                                                <strong>{{ $errors->first('id_profissional') }}</strong>
+                                            </span>
+                                        @endif
+                                    </div>
+                                    <div class="input-field col s12 m5">
+                                        <div class="switch m-b-md">
+                                            <label>
+                                                <input id="in_profissional_flexivel" name="in_profissional_flexivel"
+                                                       type="checkbox"
+                                                        {{ isset($encaixe->in_profissional_flexivel) ? $encaixe->in_profissional_flexivel ? 'checked' : '' : 'checked' }}>
+                                                <span class="lever"></span>
+                                                Aceito outra profissional
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col s6 left-align m-t-sm">
+                                        @if (Route::has('agenda.index'))
+                                            <a class="waves-effect waves-grey btn-flat"
+                                               href="{{ route('agenda.index') }}">
+                                                <i class="material-icons left">arrow_back</i>
+                                                Voltar
+                                            </a>
+                                        @endif
+                                    </div>
+                                    <div class="col s6 right-align m-t-sm">
                                         <button type="submit" class="waves-effect waves-light btn">
                                             Cadastrar
                                         </button>

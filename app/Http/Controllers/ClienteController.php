@@ -71,7 +71,7 @@ class ClienteController extends Controller
      */
     public function index()
     {
-        $clientes = Cliente::where('in_ativo', true)->orderBy('no_cliente')->paginate(self::PAGE_SIZE);
+        $clientes = Cliente::where('in_ativo', true)->orderBy('created_at', 'DESC')->paginate(self::PAGE_SIZE);
         return view('cliente.index', ['clientes' => $clientes]);
     }
 
@@ -88,6 +88,7 @@ class ClienteController extends Controller
     /**
      * @param Request $request
      * @return \Illuminate\Http\RedirectResponse
+     * @throws \Illuminate\Validation\ValidationException
      */
     public function store(Request $request)
     {

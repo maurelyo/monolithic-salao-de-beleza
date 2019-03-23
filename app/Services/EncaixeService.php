@@ -38,29 +38,31 @@ class EncaixeService
     protected function validator(array $data)
     {
         return Validator::make($data, [
-            'id_cliente'                =>  ['required', 'string', 'min:36', 'max:36'],
-            'id_profissional'           =>  ['nullable', 'string', 'min:36', 'max:36'],
-            'in_profissional_flexivel'  =>  ['nullable', 'boolean'],
-            'id_servico'                =>  ['required', 'string', 'min:36', 'max:36'],
-            'dt_encaixe'                =>  ['nullable', 'string', 'min:16', 'max:16'],
+            'id_profissional'           =>  ['nullable', 'uuid'],
+            'in_profissional_flexivel'  =>  ['nullable', 'string', 'max:2'],
+            'id_servico'                =>  ['required', 'uuid'],
+            'dt_encaixe'                =>  ['nullable', 'string', 'min:10', 'max:10'],
         ])->validate();
     }
 
     /**
      * @param array $arrParams
      * @return EncaixeEntity
+     * @throws \Illuminate\Validation\ValidationException
      */
     public function cadastrar(array $arrParams = array()): EncaixeEntity
     {
         $this->validator($arrParams);
-        $objCliente = $this->clienteService->recuperar($arrParams['id_cliente']);
-        $objProfissional = $this->profissionalService->recuperar($arrParams['id_profissional']);
+        $objCliente = $this->clienteService->cadastrarOuRecuperar($arrParams);
+        if (isset($arrParams['id_profissional']) && !empty($arrParams['id_profissional'])) {
+            $objProfissional = $this->profissionalService->recuperar($arrParams['id_profissional']);
+        }
         $objServico = $this->servicoService->recuperar($arrParams['id_servico']);
         $dtEncaixe = $arrParams['dt_encaixe'] ? DateTime::createFromFormat('d/m/Y', $arrParams['dt_encaixe']) : null;
         return EncaixeEntity::create([
             'id_cliente' => $objCliente->id_cliente,
-            'id_profissional' => $objProfissional->id_profissional,
-            'id_profissional_flexivel' => (bool) $arrParams['id_profissional_flexivel'],
+            'id_profissional' => $objProfissional->id_profissional ?? null,
+            'in_profissional_flexivel' => isset($arrParams['id_profissional_flexivel']),
             'id_servico' => $objServico->id_servico,
             'dt_encaixe' => $dtEncaixe,
             'in_ativo' => true,
@@ -108,6 +110,6 @@ class EncaixeService
                 $arrParams['dt_encaixe']->format('Y-m-d 23:59:59')
             ]);
         }
-        return $query->get();
+        return $query->orderBy('e.created_at')->get();
     }
 }

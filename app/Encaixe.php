@@ -37,6 +37,6 @@ class Encaixe extends Model
      * @var array
      */
     protected $fillable = [
-        'id_profissional', 'in_profissional_flexivel', 'id_servico', 'dt_encaixe', 'in_ativo', 'id_usuario',
+        'id_cliente', 'id_profissional', 'in_profissional_flexivel', 'id_servico', 'dt_encaixe', 'in_ativo', 'id_usuario',
     ];
 }

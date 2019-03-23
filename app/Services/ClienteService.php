@@ -38,12 +38,15 @@ class ClienteService
      */
     protected function validator(array $data)
     {
-        $this->businessValidator->dtNascimentoIsValid($data['dt_nascimento']);
+        if (isset($data['dt_nascimento'])) {
+            $this->businessValidator->dtNascimentoIsValid($data['dt_nascimento']);
+        }
         return Validator::make($data, [
-            'no_cliente' => ['required', 'string', 'max:255', 'unique:tb_cliente'],
-            'dt_nascimento' => ['nullable', 'string', 'min:10', 'max:10'],
-            'no_email' => ['email', 'min:5', 'max:150', 'nullable', 'unique:tb_cliente'],
-            'nu_telefone' => ['required', 'string', 'min:15', 'max:15']
+            'id_cliente_cadastrado' => ['required_if:no_cliente,' . null, 'uuid', 'nullable'],
+            'no_cliente' => ['required_if:id_cliente_cadastrado,' . null, 'nullable', 'string', 'max:200', 'unique:tb_cliente'],
+            'dt_nascimento' => ['string', 'min:10', 'max:10', 'nullable'],
+            'no_email' => ['email', 'min:5', 'max:150', 'nullable'],
+            'nu_telefone' => ['required_if:id_cliente_cadastrado,' . null, 'string', 'min:15', 'max:15', 'nullable']
         ])->validate();
     }
 
@@ -76,5 +79,22 @@ class ClienteService
                 ['id_servico' => 'Cliente não encontrado para o parâmetro informado']);
         }
         return $objCliente;
+    }
+
+    /**
+     * Caso seja selecionado um Cliente o recupera
+     * Se não realiza um novo cadastro
+     *
+     * @param array $arrParams
+     * @return ClienteEntity
+     * @throws ValidationException
+     */
+    public function cadastrarOuRecuperar(array $arrParams): ClienteEntity
+    {
+        $this->validator($arrParams);
+        if (isset($arrParams['id_cliente_cadastrado']) && !empty($arrParams['id_cliente_cadastrado'])) {
+            return $this->recuperar($arrParams['id_cliente_cadastrado']);
+        }
+        return $this->cadastrar($arrParams);
     }
 }
