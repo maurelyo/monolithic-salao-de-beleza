@@ -45,7 +45,8 @@ $(document).ready(function () {
         }
     };
     $('.datepicker').pickadate(datePickerPtBr);
-    $('.datepicker-fixed').datepicker(
+
+    $('#dt_agenda').datepicker(
         {
             closeText: datePickerPtBr.close, // Display text for close link
             prevText: datePickerPtBr.labelMonthPrev, // Display text for previous month link
@@ -57,7 +58,10 @@ $(document).ready(function () {
             dayNamesShort: datePickerPtBr.weekdaysShort, // For formatting
             dayNamesMin: datePickerPtBr.weekdaysLetter, // Column headings for days starting at Sunday
             weekHeader: "Wk", // Column header for week of the year
-            dateFormat: datePickerPtBr.format, // See format options on parseDate
+            dateFormat: 'yy-mm-dd', // See format options on parseDate
+            onSelect: function (date) {
+                window.location.href = "/agenda/" + date;
+            }
         }
     );
 });

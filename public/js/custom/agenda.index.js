@@ -16,6 +16,8 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     var calendarEl = document.getElementById('calendar');
+    var url = new URL(window.location.href);
+    var date = url.pathname.split('/');
     var calendar = new Calendar(calendarEl, {
         plugins: [ 'interaction', 'dayGrid', 'timeGrid', 'list', 'resourceDayGrid', 'resourceTimeGrid' ],
         header: {
@@ -46,6 +48,7 @@ document.addEventListener('DOMContentLoaded', function() {
         timeZone: 'UTC',
         minTime: '08:00:00',
         maxTime: '20:00:00',
+        defaultDate: date[2] ? date[2] : new Date()
     });
     calendar.render();
 });

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Services\EncaixeService;
 use App\Services\EventoService;
+use DateTime;
 
 class AgendaController extends Controller
 {
@@ -36,11 +37,13 @@ class AgendaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index($dtAgenda = null)
     {
+        $dtAgenda = $dtAgenda ?? now()->format('Y-m-d');
         return view('agenda.index', [
+            'dt_agenda' => $dtAgenda,
             'eventos' => $this->eventoService->listar(),
-            'encaixes' => $this->encaixeService->listar(),
+            'encaixes' => $this->encaixeService->listar(['dt_encaixe' => DateTime::createFromFormat('Y-m-d', $dtAgenda)]),
         ]);
     }
 }

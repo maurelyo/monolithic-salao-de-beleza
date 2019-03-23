@@ -14,6 +14,8 @@ use Illuminate\Support\Facades\Validator;
  */
 class EncaixeService
 {
+    private $dtEncaixeParam;
+
     protected $clienteService;
     protected $profissionalService;
     protected $servicoService;
@@ -104,11 +106,15 @@ class EncaixeService
 
         if (isset($arrParams['dt_encaixe']) && !empty($arrParams['dt_encaixe'])
             && $arrParams['dt_encaixe'] instanceof DateTime) {
-            $query->whereBetween(
-                'e.dt_encaixe', [
-                $arrParams['dt_encaixe']->format('Y-m-d 00:00:00'),
-                $arrParams['dt_encaixe']->format('Y-m-d 23:59:59')
-            ]);
+            $this->dtEncaixeParam = $arrParams['dt_encaixe'];
+            $query->where(function ($query) {
+                $query->whereBetween(
+                    'e.dt_encaixe', [
+                    $this->dtEncaixeParam->format('Y-m-d 00:00:00'),
+                    $this->dtEncaixeParam->format('Y-m-d 23:59:59')
+                ])
+                    ->orWhere('e.dt_encaixe', null);
+            });
         }
         return $query->orderBy('e.created_at')->get();
     }

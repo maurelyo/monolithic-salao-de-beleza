@@ -40,7 +40,8 @@ Route::get('/comanda/{comanda}/detalhar', 'ComandaController@show')->name('coman
 Route::get('/retirada', 'RetiradaController@index')->name('retirada.index');
 
 // Agenda Resource
-Route::get('/agenda', 'AgendaController@index')->name('agenda.index');
+Route::get('agenda/{dtAgenda?}', 'AgendaController@index')->name('agenda.index')
+    ->where('dtAgenda', '\d{4}(\-)(((0)[0-9])|((1)[0-2]))(\-)([0-2][0-9]|(3)[0-1])$');
 
 // Evento Resource
 Route::get('/evento/cadastrar', 'EventoController@create')->name('evento.create');
