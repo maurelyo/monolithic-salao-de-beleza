@@ -11,14 +11,14 @@
                                 <li>
                                     @if (Route::has('produto.index'))
                                         <a href="{{ route('produto.index') }}" class="tooltipped"
-                                           data-position="bottom" data-tooltip="Fechar">
+                                           data-position="bottom" data-tooltip="Cancelar">
                                             <i class="material-icons">close</i>
                                         </a>
                                     @endif
                                 </li>
                             </ul>
                         </div>
-                        <span class="card-title">{{ isset($produto) ? 'Editar' : 'Novo' }} produto</span>
+                        <span class="card-title">{{ isset($produto) ? 'Editar' : 'Criar' }} produto</span>
                         <div class="row">
                             <form id="produto-create" class="col s12" method="POST"
                                   action="{{ isset($produto) ? route('produto.update', $produto) : route('produto.store') }}">

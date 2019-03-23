@@ -39,7 +39,7 @@
                                                 @if (Route::has('profissional.destroy'))
                                                     <a data-url="{{ route('profissional.destroy', $profissional->id_profissional) }}"
                                                        class="modal-confirmacao waves-effect waves-red btn-flat btn-floating tooltipped"
-                                                       data-position="bottom" data-tooltip="Excluir">
+                                                       data-position="bottom" data-tooltip="Excluir profissional">
                                                         <i class="material-icons grey-text text-darken-1">delete_outline</i>
                                                     </a>
                                                 @endif
@@ -61,10 +61,10 @@
                     </div>
                 </div>
             </div>
-            <div class="fixed-action-btn" style="bottom: 120px; right: 24px;">
+            <div class="fixed-action-btn" style="bottom: 70px; right: 24px;">
                 @role('Administrador')
-                <a class="btn-floating btn-large red tooltipped"
-                   data-position="left" data-tooltip="Novo profissional"
+                <a class="btn-floating btn-large pink darken-3 tooltipped"
+                   data-position="left" data-tooltip="Criar profissional"
                    href="{{ route('profissional.create') }}">
                     <i class="large material-icons rotate">add</i>
                 </a>

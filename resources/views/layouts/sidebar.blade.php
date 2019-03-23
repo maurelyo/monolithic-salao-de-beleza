@@ -55,7 +55,7 @@
                 </a>
                 <div class="collapsible-body">
                     <ul>
-                        <li><a href="{{ route('comanda.create') }}" class="{{ Request::is('comanda/cadastrar*') ? ' active-page' : ''}}">Nova comanda</a></li>
+                        <li><a href="{{ route('comanda.create') }}" class="{{ Request::is('comanda/cadastrar*') ? ' active-page' : ''}}">Criar comanda</a></li>
                         <li><a href="{{ route('comanda.index') }}" class="{{ Request::is('comanda') ? ' active-page' : ''}}">Histórico de vendas</a></li>
                     </ul>
                 </div>

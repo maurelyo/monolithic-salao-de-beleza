@@ -11,14 +11,14 @@
                                 <li>
                                     @if (Route::has('cliente.index'))
                                         <a href="{{ route('cliente.index') }}" class="tooltipped"
-                                           data-position="bottom" data-tooltip="Fechar">
+                                           data-position="bottom" data-tooltip="Cancelar">
                                             <i class="material-icons">close</i>
                                         </a>
                                     @endif
                                 </li>
                             </ul>
                         </div>
-                        <span class="card-title">{{ isset($cliente) ? 'Editar' : 'Novo' }} cliente</span>
+                        <span class="card-title">{{ isset($cliente) ? 'Editar' : 'Criar' }} cliente</span>
                         <div class="row">
                             <form id="cliente-create" class="col s12" method="POST"
                                   action="{{ isset($cliente) ? route('cliente.update', $cliente) : route('cliente.store') }}">

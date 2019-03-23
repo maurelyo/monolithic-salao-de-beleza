@@ -76,11 +76,11 @@
                     </div>
                 </div>
             </div>
-            <div class="fixed-action-btn" style="bottom: 120px; right: 24px;">
+            <div class="fixed-action-btn" style="bottom: 70px; right: 24px;">
                 @role('Administrador')
                 @if (Route::has('comanda.create'))
-                    <a class="btn-floating btn-large red tooltipped"
-                       data-position="left" data-tooltip="Nova comanda"
+                    <a class="btn-floating btn-large pink darken-3 tooltipped"
+                       data-position="left" data-tooltip="Criar comanda"
                        href="{{ route('comanda.create') }}">
                         <i class="large material-icons rotate">add</i>
                     </a>

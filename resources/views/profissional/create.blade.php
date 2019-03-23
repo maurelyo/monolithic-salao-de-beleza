@@ -11,14 +11,14 @@
                                 <li>
                                     @if (Route::has('profissional.index'))
                                         <a href="{{ route('profissional.index') }}" class="tooltipped"
-                                           data-position="bottom" data-tooltip="Fechar">
+                                           data-position="bottom" data-tooltip="Cancelar">
                                             <i class="material-icons">close</i>
                                         </a>
                                     @endif
                                 </li>
                             </ul>
                         </div>
-                        <span class="card-title">Novo profissional</span>
+                        <span class="card-title">Criar profissional</span>
                         <div class="row">
                             <form id="profissional-create" class="col s12" method="POST"
                                   action="{{ route('profissional.store') }}">

@@ -11,14 +11,14 @@
                                 <li>
                                     @if (Route::has('caixa.show'))
                                         <a href="{{ route('caixa.show', App\Traits\Caixa::getIdCaixaAberto()) }}" class="tooltipped"
-                                           data-position="bottom" data-tooltip="Fechar">
+                                           data-position="bottom" data-tooltip="Cancelar">
                                             <i class="material-icons">close</i>
                                         </a>
                                     @endif
                                 </li>
                             </ul>
                         </div>
-                        <span class="card-title">Nova retirada</span>
+                        <span class="card-title">Criar retirada</span>
                         <div class="row">
                             <form id="retirada-create" method="POST"
                                   action="{{ route('retirada.store') }}">

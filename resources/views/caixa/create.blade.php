@@ -11,7 +11,7 @@
                                 <li>
                                     @if (Route::has('caixa.index'))
                                         <a href="{{ route('caixa.index') }}" class="tooltipped"
-                                           data-position="bottom" data-tooltip="Fechar">
+                                           data-position="bottom" data-tooltip="Cancelar">
                                             <i class="material-icons">close</i>
                                         </a>
                                     @endif

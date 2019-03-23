@@ -20,27 +20,41 @@ Auth::routes();
 Route::get('/home', 'HomeController@index')->name('home');
 Route::get('/pesquisa/{query}', 'PesquisaController@index')->where('query', '[0-9A-Za-z]+');
 
-//Cliente Resource
+// Cliente Resource
 Route::get('/cliente', 'ClienteController@index')->name('cliente.index');
 
-//Profissional Resource
+// Profissional Resource
 Route::get('/profissional', 'ProfissionalController@index')->name('profissional.index');
 
-//Servico Resource
+// Servico Resource
 Route::get('/servico', 'ServicoController@index')->name('servico.index');
 
-//Produto Resource
+// Produto Resource
 Route::get('/produto', 'ProdutoController@index')->name('produto.index');
 
-//Comanda Resource
+// Comanda Resource
 Route::get('/comanda', 'ComandaController@index')->name('comanda.index');
 Route::get('/comanda/{comanda}/detalhar', 'ComandaController@show')->name('comanda.show');
 
-//  Retirada Resource
+// Retirada Resource
 Route::get('/retirada', 'RetiradaController@index')->name('retirada.index');
 
-//  Agenda Resource
+// Agenda Resource
 Route::get('/agenda', 'AgendaController@index')->name('agenda.index');
+
+// Evento Resource
+Route::get('/evento/cadastrar', 'EventoController@create')->name('evento.create');
+Route::post('/evento/cadastrar', 'EventoController@store')->name('evento.store');
+Route::get('/evento/{evento}', 'EventoController@destroy')->name('evento.destroy');
+Route::get('/evento/{evento}/editar', 'EventoController@edit')->name('evento.edit');
+Route::put('/evento/{evento}', 'EventoController@update')->name('evento.update');
+
+// Encaixe Resource
+Route::get('/encaixe/cadastrar', 'EncaixeController@create')->name('encaixe.create');
+Route::post('/encaixe/cadastrar', 'EncaixeController@store')->name('encaixe.store');
+Route::get('/encaixe/{encaixe}', 'EncaixeController@destroy')->name('encaixe.destroy');
+Route::get('/encaixe/{encaixe}/editar', 'EncaixeController@edit')->name('encaixe.edit');
+Route::put('/encaixe/{encaixe}', 'EncaixeController@update')->name('encaixe.update');
 
 
 Route::group(['middleware' => ['role:Administrador']], function() {

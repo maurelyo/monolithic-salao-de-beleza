@@ -42,7 +42,7 @@
                                         <a href="#"
                                            onclick="event.preventDefault(); document.getElementById('buscar-folha-pagamento-form').submit();"
                                            class="tooltipped"
-                                           data-position="bottom" data-tooltip="Fechar">
+                                           data-position="bottom" data-tooltip="Cancelar">
                                             <i class="material-icons">close</i>
                                         </a>
                                     @endif

@@ -4,7 +4,7 @@
     <main class="mn-inner">
         <div class="row">
             <div class="col s12">
-                <div class="page-title"> {{ isset($comanda) ? 'Editar' : 'Nova' }} comanda</div>
+                <div class="page-title"> {{ isset($comanda) ? 'Editar' : 'Criar' }} comanda</div>
             </div>
             <div class="col s12 m12 l8">
                 <div class="card">

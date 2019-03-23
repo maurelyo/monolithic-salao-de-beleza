@@ -49,7 +49,7 @@
                                                 @if (Route::has('produto.destroy'))
                                                     <a href="{{ route('produto.destroy', $produto) }}"
                                                        class="waves-effect waves-red btn-flat btn-floating tooltipped"
-                                                       data-position="bottom" data-tooltip="Excluir">
+                                                       data-position="bottom" data-tooltip="Excluir retirada">
                                                         <i class="material-icons grey-text text-darken-1">delete_outline</i>
                                                     </a>
                                                 @endif
@@ -69,10 +69,10 @@
                     </div>
                 </div>
             </div>
-            <div class="fixed-action-btn" style="bottom: 120px; right: 24px;">
+            <div class="fixed-action-btn" style="bottom: 70px; right: 24px;">
                 @if (Route::has('produto.create'))
-                    <a class="btn-floating btn-large red tooltipped"
-                       data-position="left" data-tooltip="Novo produto"
+                    <a class="btn-floating btn-large pink darken-3 tooltipped"
+                       data-position="left" data-tooltip="Criar produto"
                        href="{{ route('produto.create') }}">
                         <i class="large material-icons rotate">add</i>
                     </a>

@@ -123,15 +123,15 @@
                 </div>
             </div>
         </div>
-        <div class="fixed-action-btn" style="bottom: 120px; right: 24px;">
+        <div class="fixed-action-btn" style="bottom: 70px; right: 24px;">
             @if(is_null($caixa->dt_fechamento))
-                <a class="btn-floating btn-large red">
+                <a class="btn-floating btn-large pink darken-3">
                     <i class="large material-icons">menu</i>
                 </a>
                 <ul>
                     @if (Route::has('caixa.update'))
                         <li>
-                            <a class="btn-floating yellow darken-1 tooltipped" data-position="left" data-tooltip="Fechar o caixa"
+                            <a class="btn-floating amber lighten-1 tooltipped" data-position="left" data-tooltip="Fechar o caixa"
                                id="btn-fechar-caixa">
                                 <i class="large material-icons blue-grey-text text-darken-4">archive</i>
                             </a>
@@ -139,8 +139,8 @@
                     @endif
                     @if (Route::has('retirada.create'))
                         <li>
-                            <a class="btn-floating red tooltipped"
-                               data-position="left" data-tooltip="Nova retirada"
+                            <a class="btn-floating cyan darken-1 tooltipped"
+                               data-position="left" data-tooltip="Criar retirada"
                                href="{{ route('retirada.create') }}">
                                 <i class="large material-icons">input</i>
                             </a>
@@ -148,8 +148,8 @@
                     @endif
                     @if (Route::has('comanda.create'))
                         <li>
-                            <a class="btn-floating green tooltipped"
-                               data-position="left" data-tooltip="Nova comanda"
+                            <a class="btn-floating green darken-4 tooltipped"
+                               data-position="left" data-tooltip="Criar comanda"
                                href="{{ route('comanda.create') }}">
                                 <i class="large material-icons">add_shopping_cart</i>
                             </a>
