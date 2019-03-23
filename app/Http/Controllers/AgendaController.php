@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Profissional as ProfissionalEntity;
 use App\Services\EncaixeService;
 use App\Services\EventoService;
 use DateTime;
@@ -44,6 +45,7 @@ class AgendaController extends Controller
             'dt_agenda' => $dtAgenda,
             'eventos' => $this->eventoService->listar(),
             'encaixes' => $this->encaixeService->listar(['dt_encaixe' => DateTime::createFromFormat('Y-m-d', $dtAgenda)]),
+            'profissionals' => ProfissionalEntity::where('in_ativo', true)->get(),
         ]);
     }
 }

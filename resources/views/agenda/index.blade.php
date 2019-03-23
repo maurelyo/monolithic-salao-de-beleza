@@ -1,6 +1,15 @@
 @extends('layouts.app')
 
 @section('content')
+    <script>
+        <?php
+        $arrProfissionaisFormat = [];
+        foreach ($profissionals as $profissinal) {
+            $arrProfissionaisFormat[] = ['id' => $profissinal->id_profissional, 'title' => $profissinal->user->name];
+        }
+        echo 'profissionais = ' . json_encode($arrProfissionaisFormat) . ';';
+        ?>
+    </script>
     <main class="mn-inner">
         <div class="row no-m-t no-m-b">
             <div class="col s12 m12 l3">

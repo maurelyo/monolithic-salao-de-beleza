@@ -29,17 +29,7 @@ document.addEventListener('DOMContentLoaded', function() {
         drop: function(arg) {
             arg.draggedEl.parentNode.removeChild(arg.draggedEl);
         },
-        resources: [
-            { id: 'a', title: 'Marly' },
-            { id: 'b', title: 'Rose', eventColor: 'green' },
-            { id: 'c', title: 'Josemara', eventColor: 'orange' },
-            { id: 'd', title: 'Beatriz', eventColor: 'red' },
-            { id: 'e', title: 'Beatriz', eventColor: 'red' },
-            { id: 'f', title: 'Beatriz', eventColor: 'red' },
-            { id: 'g', title: 'Beatriz', eventColor: 'red' },
-            { id: 'h', title: 'Beatriz', eventColor: 'red' },
-            { id: 'i', title: 'Beatriz', eventColor: 'red' }
-        ],
+        resources: profissionais,
         events: 'https://fullcalendar.io/demo-events.json?with-resources=4&single-day',
         locale: 'pt-BR',
         defaultView: 'resourceTimeGridDay',
