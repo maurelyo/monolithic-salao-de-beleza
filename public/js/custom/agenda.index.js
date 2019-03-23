@@ -30,14 +30,15 @@ document.addEventListener('DOMContentLoaded', function() {
             arg.draggedEl.parentNode.removeChild(arg.draggedEl);
         },
         resources: profissionais,
-        events: 'https://fullcalendar.io/demo-events.json?with-resources=4&single-day',
+        // events: 'https://fullcalendar.io/demo-events.json?with-resources=4&single-day',
+        events: [{"resourceId":"6a8f2748-86de-4ed4-a2cd-a0976e493680","title":"Sueli (Alongamento - manutenção)","start":"2019-03-23T12:00:00+00:00","end":"2019-03-23T13:30:00+00:00"},{"resourceId":"b","title":"event 3","start":"2019-03-23T12:00:00+00:00","end":"2019-03-24T06:00:00+00:00"},{"resourceId":"c","title":"event 4","start":"2019-03-23T07:30:00+00:00","end":"2019-03-23T09:30:00+00:00"},{"resourceId":"d","title":"event 5","start":"2019-03-23T10:00:00+00:00","end":"2019-03-23T15:00:00+00:00"},{"resourceId":"a","title":"event 2","start":"2019-03-23T09:00:00+00:00","end":"2019-03-23T14:00:00+00:00"}],
         locale: 'pt-BR',
         defaultView: 'resourceTimeGridDay',
         selectable: true,
         eventLimit: true, // allow "more" link when too many events
         timeZone: 'UTC',
         minTime: '08:00:00',
-        maxTime: '20:00:00',
+        maxTime: '21:00:00',
         defaultDate: date[2] ? date[2] : new Date()
     });
     calendar.render();

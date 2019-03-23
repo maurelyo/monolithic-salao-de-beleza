@@ -45,23 +45,24 @@ $(document).ready(function () {
         }
     };
     $('.datepicker').pickadate(datePickerPtBr);
-
-    $('#dt_agenda').datepicker(
-        {
-            closeText: datePickerPtBr.close, // Display text for close link
-            prevText: datePickerPtBr.labelMonthPrev, // Display text for previous month link
-            nextText: datePickerPtBr.labelMonthNext, // Display text for next month link
-            currentText: datePickerPtBr.today, // Display text for current month link
-            monthNames: datePickerPtBr.monthsFull, // Names of months for drop-down and formatting
-            monthNamesShort: datePickerPtBr.monthsShort, // For formatting
-            dayNames: datePickerPtBr.weekdaysFull, // For formatting
-            dayNamesShort: datePickerPtBr.weekdaysShort, // For formatting
-            dayNamesMin: datePickerPtBr.weekdaysLetter, // Column headings for days starting at Sunday
-            weekHeader: "Wk", // Column header for week of the year
-            dateFormat: 'yy-mm-dd', // See format options on parseDate
-            onSelect: function (date) {
-                window.location.href = "/agenda/" + date;
+    if ($.datepicker) {
+        $('#dt_agenda').datepicker(
+            {
+                closeText: datePickerPtBr.close, // Display text for close link
+                prevText: datePickerPtBr.labelMonthPrev, // Display text for previous month link
+                nextText: datePickerPtBr.labelMonthNext, // Display text for next month link
+                currentText: datePickerPtBr.today, // Display text for current month link
+                monthNames: datePickerPtBr.monthsFull, // Names of months for drop-down and formatting
+                monthNamesShort: datePickerPtBr.monthsShort, // For formatting
+                dayNames: datePickerPtBr.weekdaysFull, // For formatting
+                dayNamesShort: datePickerPtBr.weekdaysShort, // For formatting
+                dayNamesMin: datePickerPtBr.weekdaysLetter, // Column headings for days starting at Sunday
+                weekHeader: "Wk", // Column header for week of the year
+                dateFormat: 'yy-mm-dd', // See format options on parseDate
+                onSelect: function (date) {
+                    window.location.href = "/agenda/" + date;
+                }
             }
-        }
-    );
+        );
+    }
 });
