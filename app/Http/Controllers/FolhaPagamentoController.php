@@ -75,11 +75,13 @@ class FolhaPagamentoController extends Controller
         $this->validator(['dt_inicial' => $dtInicial, 'dt_final' => $dtFinal])->validate();
 
         $folhaPagamento = $this->getFolhaPagamento($dtInicial, $dtFinal);
+        $comandas = $this->comandaService->getTotalPeriodo($dtInicial, $dtFinal);
         $retiradas = $this->retiradaService->getTotalPeriodo($dtInicial, $dtFinal);
         $servicos = $this->comandaService->getTotalServicoPeriodo($dtInicial, $dtFinal);
         $produtos = $this->comandaService->getTotalProdutoPeriodo($dtInicial, $dtFinal);
-        $pagamentos = $this->comandaService->getTotalPagamentoPeriodo($dtInicial, $dtFinal);
-        $vlTotalPagamento = $this->getTotalFloat($pagamentos->get(), 'vl_pagamento');
+//        $pagamentos = $this->comandaService->getTotalPagamentoPeriodo($dtInicial, $dtFinal);
+        $vlTotalComanda = $this->getTotalFloat($comandas->get(), 'vl_total');
+//        $vlTotalPagamento = $this->getTotalFloat($pagamentos->get(), 'vl_pagamento');
         $vlTotalServico = $this->getTotalFloat($servicos->get(), 'vl_comanda_servico');
         $vlTotalProduto = $this->getTotalFloat($produtos->get(), 'vl_comanda_produto');
         $vlTotalRetirada = $this->getTotalFloat($retiradas, 'vl_total_retirada');
@@ -90,13 +92,13 @@ class FolhaPagamentoController extends Controller
             'dtFinal' => $dtFinal,
             'retiradas' => $retiradas,
             'pagamentos' => $folhaPagamento->paginate(self::PAGE_SIZE),
-            'vlTotalPagamento' => Utils::money($vlTotalPagamento),
+            'vlTotalPagamento' => Utils::money($vlTotalComanda),
             'vlTotalServico' => Utils::money($vlTotalServico),
             'vlTotalProduto' => Utils::money($vlTotalProduto),
-            'vlTotalTaxa' => Utils::money($vlTotalPagamento - $vlTotalServico - $vlTotalProduto),
+            'vlTotalTaxa' => Utils::money($vlTotalComanda - $vlTotalServico - $vlTotalProduto),
             'vlTotalRetirada' => Utils::money($vlTotalRetirada),
             'vlTotalSalario' => Utils::money($this->getTotalFloat($folhaPagamento->get(), 'vl_salario_liquido')),
-            'vlDisponivel' => Utils::money($vlTotalPagamento - $vlTotalRetirada),
+            'vlDisponivel' => Utils::money($vlTotalComanda - $vlTotalRetirada),
         ]);
     }
 
