@@ -65,29 +65,45 @@
             </div>
         </div>
         <div class="fixed-action-btn" style="bottom: 70px; right: 24px;">
-                <a class="btn-floating btn-large pink darken-3">
-                    <i class="large material-icons rotate">add</i>
+            <a class="btn-floating btn-large pink darken-3">
+                <i class="large material-icons rotate">add</i>
+            </a>
+            <ul>
+                @if (Route::has('encaixe.create'))
+                    <li>
+                        <a class="btn-floating amber lighten-1 tooltipped"
+                           data-position="left" data-tooltip="Criar encaixe"
+                           href="{{ route('encaixe.create') }}">
+                            <i class="large material-icons blue-grey-text text-darken-4">merge_type</i>
+                        </a>
+                    </li>
+                @endif
+                @if (Route::has('evento.create'))
+                    <li>
+                        <a class="btn-floating cyan darken-1 tooltipped"
+                           data-position="left" data-tooltip="Marcar horário"
+                           href="{{ route('encaixe.create') }}">
+                            <i class="large material-icons">event_available</i>
+                        </a>
+                    </li>
+                @endif
+            </ul>
+        </div>
+        <div id="modal-agendamento" class="modal">
+            <div class="modal-content">
+                <h4>Marcar horário</h4>
+                @include('agenda.create-form-evento')
+            </div>
+            <div class="modal-footer">
+                <a class="waves-effect waves-light btn"
+                   href="{{ route('agenda.index') }}">
+                    Salvar
                 </a>
-                <ul>
-                    @if (Route::has('encaixe.create'))
-                        <li>
-                            <a class="btn-floating amber lighten-1 tooltipped"
-                               data-position="left" data-tooltip="Criar encaixe"
-                               href="{{ route('encaixe.create') }}">
-                                <i class="large material-icons blue-grey-text text-darken-4">merge_type</i>
-                            </a>
-                        </li>
-                    @endif
-                    @if (Route::has('evento.create'))
-                        <li>
-                            <a class="btn-floating cyan darken-1 tooltipped"
-                               data-position="left" data-tooltip="Marcar horário"
-                               href="{{ route('encaixe.create') }}">
-                                <i class="large material-icons">event_available</i>
-                            </a>
-                        </li>
-                    @endif
-                </ul>
+                <a class="modal-close waves-effect waves-grey btn-flat">
+                    Cancelar
+                </a>
+                {{--<a href="#!" class="modal-close waves-effect waves-green btn-flat">Agree</a>--}}
+            </div>
         </div>
         <link href="{{ asset('css/datepicker.css') }}" rel="stylesheet">
         <link href="{{ asset('plugins/jquery-ui/jquery-ui.min.css') }}" rel="stylesheet">
@@ -104,6 +120,7 @@
         <script src="{{ asset('plugins/fullcalendar/timegrid/main.min.js') }}" defer></script>
         <script src="{{ asset('plugins/fullcalendar/list/main.min.js') }}" defer></script>
         <script src="{{ asset('plugins/fullcalendar/moment.min.js') }}" defer></script>
+        <script src="{{ asset('plugins/select2/js/select2.min.js') }}" defer></script>
 
         <script src="{{ asset('plugins/fullcalendar/resource-common/main.min.js') }}" defer></script>
         <script src="{{ asset('plugins/fullcalendar/resource-daygrid/main.min.js') }}" defer></script>

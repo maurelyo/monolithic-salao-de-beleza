@@ -1,4 +1,8 @@
 document.addEventListener('DOMContentLoaded', function() {
+
+    $('select#id_cliente_cadastrado').select2({placeholder: 'Pesquisar cliente'});
+    $('select#id_servico').select2({placeholder: 'Selecione o serviço'});
+
     var Calendar = FullCalendar.Calendar;
     var Draggable = FullCalendarInteraction.Draggable;
 
@@ -18,6 +22,9 @@ document.addEventListener('DOMContentLoaded', function() {
     var calendarEl = document.getElementById('calendar');
     var url = new URL(window.location.href);
     var date = url.pathname.split('/');
+    let datenow = new Date();
+    let mesnow =  parseInt(datenow.getMonth()) + 1;
+
     var calendar = new Calendar(calendarEl, {
         plugins: [ 'interaction', 'dayGrid', 'timeGrid', 'list', 'resourceDayGrid', 'resourceTimeGrid' ],
         header: {
@@ -39,7 +46,12 @@ document.addEventListener('DOMContentLoaded', function() {
         timeZone: 'UTC',
         minTime: '08:00:00',
         maxTime: '21:00:00',
-        defaultDate: date[2] ? date[2] : new Date()
+        defaultDate: date[2] ? date[2] : datenow.getFullYear() + '-' + mesnow + '-' + datenow.getDate(),
+        select: function(info) {
+            $('#modal-agendamento').openModal();
+            // title: "Agendar com " + info.resource.title + "?",
+            //     text: "De " + info.startStr + " até as " + info.endStr,
+        }
     });
     calendar.render();
 });
