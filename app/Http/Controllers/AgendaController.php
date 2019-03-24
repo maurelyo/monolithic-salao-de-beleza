@@ -51,6 +51,7 @@ class AgendaController extends Controller
             'profissionals' => ProfissionalEntity::where('in_ativo', true)->get(),
             'clientes' => ClienteEntity::where('in_ativo', true)->orderBy('no_cliente')->get(),
             'servicos' => ServicoEntity::where('in_ativo', true)->orderBy('no_servico')->get(),
+            'intervaloagenda' => $this->eventoService->getIntervaloAgendaAberta(),
         ]);
     }
 }

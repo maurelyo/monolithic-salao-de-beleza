@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Evento;
-use App\Services\EncaixeService;
 use App\Services\EventoService;
+use DateTime;
 use Illuminate\Http\Request;
 
 class EventoController extends Controller
@@ -15,11 +15,6 @@ class EventoController extends Controller
     protected $eventoService;
 
     /**
-     * @var EncaixeService
-     */
-    protected $encaixeService;
-
-    /**
      * Create a new controller instance.
      *
      * EventoController constructor.
@@ -28,16 +23,23 @@ class EventoController extends Controller
     public function __construct(EventoService $eventoService)
     {
         $this->middleware('auth');
+        $this->eventoService = $eventoService;
     }
 
     /**
      * Display a listing of the resource.
      *
-     * @return \Illuminate\Http\Response
+     * @param Request $request
+     * @return \Illuminate\Support\Collection
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        $dtInicial = DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $request->start);
+        $dtFinal = DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $request->end);
+        return $this->eventoService->listarFullCalendar([
+            'dt_inicial' => $dtInicial,
+            'dt_final' => $dtFinal,
+        ]);
     }
 
     /**
@@ -53,12 +55,15 @@ class EventoController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
+     * @param Request $request
+     * @return \Illuminate\Http\RedirectResponse
+     * @throws \Illuminate\Validation\ValidationException
      */
     public function store(Request $request)
     {
-        //
+        $this->eventoService->cadastrar($request->all());
+        $request->session()->flash('message', ['text' => 'Cadastro realizado com sucesso!', 'class' => 'green']);
+        return redirect()->route('agenda.index');
     }
 
     /**

@@ -96,7 +96,7 @@
             </div>
             <div class="modal-footer">
                 <a class="waves-effect waves-light btn"
-                   href="{{ route('agenda.index') }}">
+                   onclick="event.preventDefault(); document.getElementById('evento-create').submit();">
                     Salvar
                 </a>
                 <a class="modal-close waves-effect waves-grey btn-flat">

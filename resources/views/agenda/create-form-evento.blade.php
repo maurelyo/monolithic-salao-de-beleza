@@ -4,14 +4,59 @@
     @if(isset($evento))
         @method('PUT')
     @endif
-    @include('agenda.create-form-cliente')
+    <input type="hidden" id="id_profissional" name="id_profissional" value="">
+    <input type="hidden" id="dt_agenda" name="dt_agenda" value="{{ $dt_agenda }}">
     <div class="row">
-        <div class="col s12">
-            <div class="divider"></div>
+        <div class="col s12 m6">
+            <span class="light-blue-text">Hora</span><br>
+            <div class="m-t-n-md">
+                <div class="input-field col s1 center-align">
+                    <i class="material-icons prefix m-t-xs m-l-n-md">access_time</i>
+                </div>
+                <div class="input-field col s5">
+                    <select id="hr_inicial" name="hr_inicial">
+                        @foreach($intervaloagenda as $hora)
+                            <option value="{{ $hora }}">{{ $hora }}</option>
+                        @endforeach
+                    </select>
+                    @if ($errors->has('hr_inicial'))
+                        <span class="invalid-feedback" role="alert">
+                            <strong>{{ $errors->first('hr_inicial') }}</strong>
+                        </span>
+                    @endif
+                </div>
+                <div class="input-field col s1">
+                    <p class="m-t-lg" style="margin-left: -10px;">até</p>
+                </div>
+                <div class="input-field col s5">
+                    <select id="hr_final" name="hr_final">
+                        @foreach($intervaloagenda as $hora)
+                            <option value="{{ $hora }}">{{ $hora }}</option>
+                        @endforeach
+                    </select>
+                    @if ($errors->has('hr_final'))
+                        <span class="invalid-feedback" role="alert">
+                    <strong>{{ $errors->first('hr_final') }}</strong>
+                </span>
+                    @endif
+                </div>
+            </div>
+        </div>
+        <div class="col s6 m2">
+            <p>
+                <span class="light-blue-text">Dia</span><br>
+                <b>{{ DateTime::createFromFormat('Y-m-d', $dt_agenda)->format('d/m/Y') }}</b><br>
+            </p>
+        </div>
+        <div class="col s16 m4">
+            <p>
+                <span class="light-blue-text">Profissional</span><br>
+                <b id="no_profissional_agendamento"></b><br>
+            </p>
         </div>
     </div>
     <div class="row">
-        <div class="input-field col s12 m7">
+        <div class="col s12">
             <select class="js-states browser-default" tabindex="-1"
                     id="id_servico" name="id_servico" style="width: 100% !important" required>
                 <option value="">Selecione</option>
@@ -21,19 +66,15 @@
             </select>
             @if ($errors->has('id_servico'))
                 <span class="invalid-feedback" role="alert">
-                                                        <strong>{{ $errors->first('id_servico') }}</strong>
-                                                    </span>
-            @endif
-        </div>
-        <div class="input-field col s12 m5">
-            <label for="dt_encaixe">Data (opcional)</label>
-            <input id="dt_encaixe" name="dt_encaixe" type="text" class="datepicker"
-                   value="{{ isset($encaixe->dt_encaixe) ? $encaixe->dt_encaixe->format('d/m/Y') : old('dt_encaixe') }}">
-            @if ($errors->has('dt_encaixe'))
-                <span class="invalid-feedback" role="alert">
-                                                <strong>{{ $errors->first('dt_encaixe') }}</strong>
-                                            </span>
+                    <strong>{{ $errors->first('id_servico') }}</strong>
+                </span>
             @endif
         </div>
     </div>
+    <div class="row">
+        <div class="col s12">
+            <div class="divider"></div>
+        </div>
+    </div>
+    @include('agenda.create-form-cliente')
 </form>

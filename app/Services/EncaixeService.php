@@ -14,12 +14,35 @@ use Illuminate\Support\Facades\Validator;
  */
 class EncaixeService
 {
+    /**
+     * Data de encaixe global no escopo da service
+     *
+     * @var DateTime
+     */
     private $dtEncaixeParam;
 
+    /**
+     * @var ClienteService
+     */
     protected $clienteService;
+
+    /**
+     * @var ProfissionalService
+     */
     protected $profissionalService;
+
+    /**
+     * @var ServicoService
+     */
     protected $servicoService;
 
+    /**
+     * EncaixeService constructor.
+     *
+     * @param ClienteService $clienteService
+     * @param ProfissionalService $profissionalService
+     * @param ServicoService $servicoService
+     */
     public function __construct(
         ClienteService $clienteService,
         ProfissionalService $profissionalService,

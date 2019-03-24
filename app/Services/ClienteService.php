@@ -43,10 +43,10 @@ class ClienteService
         }
         return Validator::make($data, [
             'id_cliente_cadastrado' => ['required_if:no_cliente,' . null, 'uuid', 'nullable'],
-            'no_cliente' => ['required_if:id_cliente_cadastrado,' . null, 'nullable', 'string', 'max:200', 'unique:tb_cliente'],
-            'dt_nascimento' => ['string', 'min:10', 'max:10', 'nullable'],
-            'no_email' => ['email', 'min:5', 'max:150', 'nullable'],
-            'nu_telefone' => ['required_if:id_cliente_cadastrado,' . null, 'string', 'min:15', 'max:15', 'nullable']
+            'no_cliente'            => ['required_if:id_cliente_cadastrado,' . null, 'nullable', 'string', 'max:200', 'unique:tb_cliente'],
+            'dt_nascimento'         => ['string', 'min:10', 'max:10', 'nullable'],
+            'no_email'              => ['email', 'min:5', 'max:150', 'nullable'],
+            'nu_telefone'           => ['required_if:id_cliente_cadastrado,' . null, 'string', 'min:15', 'max:15', 'nullable']
         ])->validate();
     }
 

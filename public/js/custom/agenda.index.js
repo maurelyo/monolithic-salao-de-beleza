@@ -24,6 +24,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var date = url.pathname.split('/');
     let datenow = new Date();
     let mesnow =  parseInt(datenow.getMonth()) + 1;
+    let defaultDate = date[2] ? date[2] : datenow.getFullYear() + '-' + mesnow + '-' + datenow.getDate();
 
     var calendar = new Calendar(calendarEl, {
         plugins: [ 'interaction', 'dayGrid', 'timeGrid', 'list', 'resourceDayGrid', 'resourceTimeGrid' ],
@@ -38,7 +39,7 @@ document.addEventListener('DOMContentLoaded', function() {
         },
         resources: profissionais,
         // events: 'https://fullcalendar.io/demo-events.json?with-resources=4&single-day',
-        events: [{"resourceId":"6a8f2748-86de-4ed4-a2cd-a0976e493680","title":"Sueli (Alongamento - manutenção)","start":"2019-03-23T12:00:00+00:00","end":"2019-03-23T13:30:00+00:00"},{"resourceId":"b","title":"event 3","start":"2019-03-23T12:00:00+00:00","end":"2019-03-24T06:00:00+00:00"},{"resourceId":"c","title":"event 4","start":"2019-03-23T07:30:00+00:00","end":"2019-03-23T09:30:00+00:00"},{"resourceId":"d","title":"event 5","start":"2019-03-23T10:00:00+00:00","end":"2019-03-23T15:00:00+00:00"},{"resourceId":"a","title":"event 2","start":"2019-03-23T09:00:00+00:00","end":"2019-03-23T14:00:00+00:00"}],
+        events: '/eventos',
         locale: 'pt-BR',
         defaultView: 'resourceTimeGridDay',
         selectable: true,
@@ -46,11 +47,13 @@ document.addEventListener('DOMContentLoaded', function() {
         timeZone: 'UTC',
         minTime: '08:00:00',
         maxTime: '21:00:00',
-        defaultDate: date[2] ? date[2] : datenow.getFullYear() + '-' + mesnow + '-' + datenow.getDate(),
+        defaultDate: defaultDate,
         select: function(info) {
+            $('#no_profissional_agendamento').html('').html(info.resource.title);
+            $('#id_profissional').val(info.resource.id);
+            $('#hr_inicial').val(info.startStr.split('T')[1].substring(0, 5)).material_select();
+            $('#hr_final').val(info.endStr.split('T')[1].substring(0, 5)).material_select();
             $('#modal-agendamento').openModal();
-            // title: "Agendar com " + info.resource.title + "?",
-            //     text: "De " + info.startStr + " até as " + info.endStr,
         }
     });
     calendar.render();

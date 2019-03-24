@@ -65,4 +65,7 @@ $(document).ready(function () {
             }
         );
     }
+    $('#btn-limpar-cliente-select').on("click", function () {
+        $('#id_cliente_cadastrado').val(null).trigger('change');
+    });
 });

@@ -40,7 +40,7 @@ Route::get('/comanda/{comanda}/detalhar', 'ComandaController@show')->name('coman
 Route::get('/retirada', 'RetiradaController@index')->name('retirada.index');
 
 // Agenda Resource
-Route::get('agenda/{dtAgenda?}', 'AgendaController@index')->name('agenda.index')
+Route::get('/agenda/{dtAgenda?}', 'AgendaController@index')->name('agenda.index')
     ->where('dtAgenda', '\d{4}(\-)(((0)[0-9])|((1)[0-2]))(\-)([0-2][0-9]|(3)[0-1])$');
 
 // Evento Resource
@@ -49,6 +49,8 @@ Route::post('/evento/cadastrar', 'EventoController@store')->name('evento.store')
 Route::get('/evento/{evento}', 'EventoController@destroy')->name('evento.destroy');
 Route::get('/evento/{evento}/editar', 'EventoController@edit')->name('evento.edit');
 Route::put('/evento/{evento}', 'EventoController@update')->name('evento.update');
+Route::get('/eventos', 'EventoController@index')->name('evento.index')
+    ->where('dtAgenda', '\d{4}(\-)(((0)[0-9])|((1)[0-2]))(\-)([0-2][0-9]|(3)[0-1])$');
 
 // Encaixe Resource
 Route::get('/encaixe/cadastrar', 'EncaixeController@create')->name('encaixe.create');

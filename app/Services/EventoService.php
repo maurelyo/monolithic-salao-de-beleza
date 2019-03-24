@@ -19,6 +19,38 @@ use Illuminate\Validation\ValidationException;
 class EventoService
 {
     /**
+     * @var ClienteService
+     */
+    protected $clienteService;
+
+    /**
+     * @var ProfissionalService
+     */
+    protected $profissionalService;
+
+    /**
+     * @var ServicoService
+     */
+    protected $servicoService;
+
+    /**
+     * EventoService constructor.
+     * @param ClienteService $clienteService
+     * @param ProfissionalService $profissionalService
+     * @param ServicoService $servicoService
+     */
+    public function __construct(
+        ClienteService $clienteService,
+        ProfissionalService $profissionalService,
+        ServicoService $servicoService
+    )
+    {
+        $this->clienteService = $clienteService;
+        $this->profissionalService = $profissionalService;
+        $this->servicoService = $servicoService;
+    }
+
+    /**
      * Get a validator for an incoming registration request.
      *
      * @param array $data
@@ -27,11 +59,11 @@ class EventoService
     protected function validator(array $data)
     {
         return Validator::make($data, [
-            'id_cliente'        =>  ['required', 'string', 'min:36', 'max:36'],
             'id_profissional'   =>  ['required', 'string', 'min:36', 'max:36'],
             'id_servico'        =>  ['required', 'string', 'min:36', 'max:36'],
-            'dt_inicial'        =>  ['required', 'string', 'min:16', 'max:16'],
-            'dt_final'          =>  ['required', 'string', 'min:16', 'max:16'],
+            'dt_agenda'         =>  ['required', 'string', 'min:10', 'max:10'],
+            'hr_inicial'        =>  ['required', 'string', 'min:5', 'max:5'],
+            'hr_final'          =>  ['required', 'string', 'min:5', 'max:5'],
         ])->validate();
     }
 
@@ -82,33 +114,65 @@ class EventoService
     /**
      * @param array $arrParams
      * @return EventoEntity
+     * @throws ValidationException
      */
     public function cadastrar(array $arrParams = array()): EventoEntity
     {
         $this->validator($arrParams);
-        $objCliente = ClienteEntity::find($arrParams['id_cliente']);
-        if (!$objCliente instanceof ClienteEntity) {
-            throw ValidationException::withMessages(
-                ['id_cliente' => 'Cliente não encontrado para o parâmetro informado']);
-        }
-        $objProfissional = ProfissionalEntity::find($arrParams['id_profissional']);
-        if (!$objProfissional instanceof ProfissionalEntity) {
-            throw ValidationException::withMessages(
-                ['id_profissional' => 'Profissional não encontrado para o parâmetro informado']);
-        }
-        $objServico = ServicoEntity::find($arrParams['id_servico']);
-        if (!$objServico instanceof ServicoEntity) {
-            throw ValidationException::withMessages(
-                ['id_servico' => 'Serviço não encontrado para o parâmetro informado']);
-        }
+        $objCliente = $this->clienteService->cadastrarOuRecuperar($arrParams);
+        $objProfissional = $this->profissionalService->recuperar($arrParams['id_profissional']);
+        $objServico = $this->servicoService->recuperar($arrParams['id_servico']);
         return EventoEntity::create([
             'id_cliente' => $objCliente->id_cliente,
             'id_profissional' => $objProfissional->id_profissional,
             'id_servico' => $objServico->id_servico,
-            'dt_inicial' => DateTime::createFromFormat('d/m/Y H:i', $arrParams['dt_inicial']),
-            'dt_final' => DateTime::createFromFormat('d/m/Y H:i', $arrParams['dt_final']),
+            'dt_inicial' => DateTime::createFromFormat('Y-m-dH:i', $arrParams['dt_agenda'] . $arrParams['hr_inicial']),
+            'dt_final' => DateTime::createFromFormat('Y-m-dH:i', $arrParams['dt_agenda']. $arrParams['hr_final']),
             'in_ativo' => true,
             'id_usuario' => Auth::user()->getAuthIdentifier(),
         ]);
+    }
+
+    /**
+     * @return array
+     */
+    public function getIntervaloAgendaAberta(): array
+    {
+        return [
+            "08:00", "08:30", "09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "12:00", "12:30", "13:00", "13:30",
+            "14:00", "14:30", "15:00", "15:30", "16:00", "16:30", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30",
+            "20:00",
+        ];
+    }
+
+    /**
+     * @param array $arrParams[dt_inicial, dt_final]
+     * @return \Illuminate\Support\Collection
+     */
+    public function listarFullCalendar(array $arrParams = array())
+    {
+        $query = DB::table('tb_evento as e')
+            ->select(
+                'p.id_profissional as resourceId'
+                , DB::raw('c.no_cliente || \' (\' || s.no_servico || \')\' as title')
+                , 'e.dt_inicial as start'
+                , 'e.dt_final as end'
+            )
+            ->join('tb_cliente as c', 'c.id_cliente', '=', 'e.id_cliente')
+            ->join('tb_profissional as p', 'p.id_profissional', '=', 'e.id_profissional')
+            ->join('users as u', 'u.id', '=', 'p.id_usuario')
+            ->join('tb_servico as s', 's.id_servico', '=', 'e.id_servico')
+            ->where('e.in_ativo', '=', true);
+
+        if (isset($arrParams['dt_inicial']) && !empty($arrParams['dt_inicial'])
+            && $arrParams['dt_inicial'] instanceof DateTime) {
+            $query->where('e.dt_inicial', '>=', $arrParams['dt_inicial']);
+        }
+
+        if (isset($arrParams['dt_final']) && !empty($arrParams['dt_final'])
+            && $arrParams['dt_final'] instanceof DateTime) {
+            $query->where('e.dt_inicial', '<=', $arrParams['dt_final']);
+        }
+        return $query->get();
     }
 }
