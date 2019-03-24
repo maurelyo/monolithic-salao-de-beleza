@@ -45,6 +45,12 @@ $(document).ready(function () {
         }
     };
     $('.datepicker').pickadate(datePickerPtBr);
+
+    var url = new URL(window.location.href);
+    var date = url.pathname.split('/');
+    let datenow = new Date();
+    let mesnow =  parseInt(datenow.getMonth()) + 1;
+    let defaultDate = date[2] ? date[2] : datenow.getFullYear() + '-' + mesnow + '-' + datenow.getDate();
     if ($.datepicker) {
         $('#dt_agenda').datepicker(
             {
@@ -63,7 +69,7 @@ $(document).ready(function () {
                     window.location.href = "/agenda/" + date;
                 }
             }
-        );
+        ).datepicker('setDate', defaultDate);
     }
     $('#btn-limpar-cliente-select').on("click", function () {
         $('#id_cliente_cadastrado').val(null).trigger('change');

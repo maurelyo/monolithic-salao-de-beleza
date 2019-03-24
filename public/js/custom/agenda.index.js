@@ -49,11 +49,13 @@ document.addEventListener('DOMContentLoaded', function() {
         maxTime: '21:00:00',
         defaultDate: defaultDate,
         select: function(info) {
-            $('#no_profissional_agendamento').html('').html(info.resource.title);
-            $('#id_profissional').val(info.resource.id);
-            $('#hr_inicial').val(info.startStr.split('T')[1].substring(0, 5)).material_select();
-            $('#hr_final').val(info.endStr.split('T')[1].substring(0, 5)).material_select();
-            $('#modal-agendamento').openModal();
+            if (info.resource && info.resource.id) {
+                $('#no_profissional_agendamento').html('').html(info.resource.title);
+                $('#id_profissional').val(info.resource.id);
+                $('#hr_inicial').val(info.startStr.split('T')[1].substring(0, 5)).material_select();
+                $('#hr_final').val(info.endStr.split('T')[1].substring(0, 5)).material_select();
+                $('#modal-agendamento').openModal();
+            }
         }
     });
     calendar.render();

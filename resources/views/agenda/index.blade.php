@@ -78,15 +78,15 @@
                         </a>
                     </li>
                 @endif
-                @if (Route::has('evento.create'))
-                    <li>
-                        <a class="btn-floating cyan darken-1 tooltipped"
-                           data-position="left" data-tooltip="Marcar horário"
-                           href="{{ route('encaixe.create') }}">
-                            <i class="large material-icons">event_available</i>
-                        </a>
-                    </li>
-                @endif
+                {{--@if (Route::has('evento.create'))--}}
+                    {{--<li>--}}
+                        {{--<a class="btn-floating cyan darken-1 tooltipped"--}}
+                           {{--data-position="left" data-tooltip="Marcar horário"--}}
+                           {{--href="{{ route('encaixe.create') }}">--}}
+                            {{--<i class="large material-icons">event_available</i>--}}
+                        {{--</a>--}}
+                    {{--</li>--}}
+                {{--@endif--}}
             </ul>
         </div>
         <div id="modal-agendamento" class="modal">
