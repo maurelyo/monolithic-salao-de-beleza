@@ -153,7 +153,8 @@ class EventoService
     {
         $query = DB::table('tb_evento as e')
             ->select(
-                'p.id_profissional as resourceId'
+                DB::raw( '\'evento/\' || e.id_evento || \'/editar\' as url')
+                , 'p.id_profissional as resourceId'
                 , DB::raw('c.no_cliente || \' (\' || s.no_servico || \')\' as title')
                 , 'e.dt_inicial as start'
                 , 'e.dt_final as end'

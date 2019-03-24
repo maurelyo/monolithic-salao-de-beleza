@@ -56,6 +56,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 $('#hr_final').val(info.endStr.split('T')[1].substring(0, 5)).material_select();
                 $('#modal-agendamento').openModal();
             }
+        },
+        eventDrop: function(info) {
+            console.log(info);
+        },
+        eventResize: function(info) {
+            console.log(info);
         }
     });
     calendar.render();

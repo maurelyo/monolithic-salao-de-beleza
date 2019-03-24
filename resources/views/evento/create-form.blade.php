@@ -4,7 +4,7 @@
     @if(isset($evento))
         @method('PUT')
     @endif
-    <input type="hidden" id="id_profissional" name="id_profissional" value="">
+    <input type="hidden" id="id_profissional" name="id_profissional" value="{{ isset($evento) ? $evento->id_profissional : '' }}">
     <input type="hidden" id="dt_agenda" name="dt_agenda" value="{{ $dt_agenda }}">
     <div class="row">
         <div class="col s12 m6">
@@ -16,7 +16,11 @@
                 <div class="input-field col s5">
                     <select id="hr_inicial" name="hr_inicial">
                         @foreach($intervaloagenda as $hora)
-                            <option value="{{ $hora }}">{{ $hora }}</option>
+                            @if(isset($hr_inicial) && $hr_inicial == $hora)
+                                <option selected="selected" value="{{ $hora }}">{{ $hora }}</option>
+                            @else
+                                <option value="{{ $hora }}">{{ $hora }}</option>
+                            @endif
                         @endforeach
                     </select>
                     @if ($errors->has('hr_inicial'))
@@ -31,7 +35,11 @@
                 <div class="input-field col s5">
                     <select id="hr_final" name="hr_final">
                         @foreach($intervaloagenda as $hora)
-                            <option value="{{ $hora }}">{{ $hora }}</option>
+                            @if(isset($hr_final) && $hr_final == $hora)
+                                <option selected="selected" value="{{ $hora }}">{{ $hora }}</option>
+                            @else
+                                <option value="{{ $hora }}">{{ $hora }}</option>
+                            @endif
                         @endforeach
                     </select>
                     @if ($errors->has('hr_final'))
@@ -51,7 +59,7 @@
         <div class="col s16 m4">
             <p>
                 <span class="light-blue-text">Profissional</span><br>
-                <b id="no_profissional_agendamento"></b><br>
+                <b id="no_profissional_agendamento">{{ isset($evento) ? $evento->profissional->user->name : '' }}</b><br>
             </p>
         </div>
     </div>
@@ -61,7 +69,11 @@
                     id="id_servico" name="id_servico" style="width: 100% !important" required>
                 <option value="">Selecione</option>
                 @foreach($servicos as $servicoSelect)
-                    <option value="{{ $servicoSelect->id_servico }}">{{ $servicoSelect->no_servico }}</option>
+                    @if(isset($servico) && isset($servico->id_servico) && $servico->id_servico == $servicoSelect->id_servico)
+                        <option selected="selected" value="{{ $servicoSelect->id_servico }}">{{ $servicoSelect->no_servico }}</option>
+                    @else
+                        <option value="{{ $servicoSelect->id_servico }}">{{ $servicoSelect->no_servico }}</option>
+                    @endif
                 @endforeach
             </select>
             @if ($errors->has('id_servico'))
@@ -78,3 +90,5 @@
     </div>
     @include('agenda.create-form-cliente')
 </form>
+<script src="{{ asset('plugins/select2/js/select2.min.js') }}" defer></script>
+<script src="{{ asset('js/custom/evento.create.js') }}" defer></script>

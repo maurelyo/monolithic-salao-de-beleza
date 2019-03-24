@@ -92,7 +92,7 @@
         <div id="modal-agendamento" class="modal">
             <div class="modal-content">
                 <h4>Marcar horário</h4>
-                @include('agenda.create-form-evento')
+                @include('evento.create-form')
             </div>
             <div class="modal-footer">
                 <a class="waves-effect waves-light btn"
@@ -120,7 +120,6 @@
         <script src="{{ asset('plugins/fullcalendar/timegrid/main.min.js') }}" defer></script>
         <script src="{{ asset('plugins/fullcalendar/list/main.min.js') }}" defer></script>
         <script src="{{ asset('plugins/fullcalendar/moment.min.js') }}" defer></script>
-        <script src="{{ asset('plugins/select2/js/select2.min.js') }}" defer></script>
 
         <script src="{{ asset('plugins/fullcalendar/resource-common/main.min.js') }}" defer></script>
         <script src="{{ asset('plugins/fullcalendar/resource-daygrid/main.min.js') }}" defer></script>

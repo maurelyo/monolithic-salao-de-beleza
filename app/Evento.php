@@ -39,4 +39,12 @@ class Evento extends Model
     protected $fillable = [
         'id_cliente', 'id_profissional', 'id_servico', 'dt_inicial', 'dt_final', 'in_ativo', 'id_usuario',
     ];
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     */
+    public function profissional()
+    {
+        return $this->hasOne('App\Profissional', 'id_profissional', 'id_profissional');
+    }
 }

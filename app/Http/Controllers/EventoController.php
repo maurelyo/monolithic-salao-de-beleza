@@ -2,8 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Evento;
+use App\Cliente as ClienteEntity;
+use App\Evento as EventoEntity;
+use App\Services\ClienteService;
 use App\Services\EventoService;
+use App\Services\ServicoService;
+use App\Servico as ServicoEntity;
 use DateTime;
 use Illuminate\Http\Request;
 
@@ -13,17 +17,31 @@ class EventoController extends Controller
      * @var EventoService
      */
     protected $eventoService;
+    /**
+     * @var ClienteService
+     */
+    protected $clienteService;
+
+    /**
+     * @var ServicoService
+     */
+    protected $servicoService;
 
     /**
      * Create a new controller instance.
      *
      * EventoController constructor.
      * @param EventoService $eventoService
+     * @param ClienteService $clienteService
      */
-    public function __construct(EventoService $eventoService)
+    public function __construct(EventoService $eventoService,
+                                ClienteService $clienteService,
+                                ServicoService $servicoService)
     {
         $this->middleware('auth');
         $this->eventoService = $eventoService;
+        $this->clienteService = $clienteService;
+        $this->servicoService = $servicoService;
     }
 
     /**
@@ -69,10 +87,10 @@ class EventoController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\Evento  $evento
+     * @param  EventoEntity  $evento
      * @return \Illuminate\Http\Response
      */
-    public function show(Evento $evento)
+    public function show(EventoEntity $evento)
     {
         //
     }
@@ -80,22 +98,32 @@ class EventoController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Evento  $evento
+     * @param  EventoEntity  $evento
      * @return \Illuminate\Http\Response
      */
-    public function edit(Evento $evento)
+    public function edit(EventoEntity $evento)
     {
-        //
+        return view('evento.create', [
+            'evento' => $evento,
+            'dt_agenda' => substr($evento->dt_inicial, 0, 10),
+            'hr_inicial' => substr($evento->dt_inicial, 11, 5),
+            'hr_final' => substr($evento->dt_final, 11, 5),
+            'intervaloagenda' => $this->eventoService->getIntervaloAgendaAberta(),
+            'clientes' => ClienteEntity::where('in_ativo', true)->orderBy('no_cliente')->get(),
+            'servicos' => ServicoEntity::where('in_ativo', true)->orderBy('no_servico')->get(),
+            'cliente' => $this->clienteService->recuperar($evento->id_cliente),
+            'servico' => $this->servicoService->recuperar($evento->id_servico)
+        ]);
     }
 
     /**
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Evento  $evento
+     * @param  EventoEntity  $evento
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, Evento $evento)
+    public function update(Request $request, EventoEntity $evento)
     {
         //
     }
@@ -103,10 +131,10 @@ class EventoController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Evento  $evento
+     * @param  EventoEntity  $evento
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Evento $evento)
+    public function destroy(EventoEntity $evento)
     {
         //
     }
