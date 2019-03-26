@@ -9,10 +9,11 @@
                         <div class="card-options">
                             <ul>
                                 <li>
-                                    @if (Route::has('agenda.index') && isset($evento))
-                                        <a href="{{ route('agenda.index') }}" class="tooltipped"
+                                    @if (Route::has('evento.destroy') && isset($evento))
+                                        <a data-url="{{ route('evento.destroy', $evento) }}"
+                                           class="modal-confirmacao waves-effect waves-red btn-flat btn-floating tooltipped"
                                            data-position="bottom" data-tooltip="Excluir">
-                                            <i class="material-icons">delete</i>
+                                            <i class="material-icons grey-text">delete</i>
                                         </a>
                                     @endif
                                 </li>

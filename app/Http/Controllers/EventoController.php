@@ -17,6 +17,7 @@ class EventoController extends Controller
      * @var EventoService
      */
     protected $eventoService;
+
     /**
      * @var ClienteService
      */
@@ -33,6 +34,7 @@ class EventoController extends Controller
      * EventoController constructor.
      * @param EventoService $eventoService
      * @param ClienteService $clienteService
+     * @param ServicoService $servicoService
      */
     public function __construct(EventoService $eventoService,
                                 ClienteService $clienteService,
@@ -61,16 +63,6 @@ class EventoController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
      * Store a newly created resource in storage.
      *
      * @param Request $request
@@ -82,17 +74,6 @@ class EventoController extends Controller
         $this->eventoService->cadastrar($request->all());
         $request->session()->flash('message', ['text' => 'Cadastro realizado com sucesso!', 'class' => 'green']);
         return redirect()->route('agenda.index');
-    }
-
-    /**
-     * Display the specified resource.
-     *
-     * @param  EventoEntity  $evento
-     * @return \Illuminate\Http\Response
-     */
-    public function show(EventoEntity $evento)
-    {
-        //
     }
 
     /**
@@ -134,8 +115,10 @@ class EventoController extends Controller
      * @param  EventoEntity  $evento
      * @return \Illuminate\Http\Response
      */
-    public function destroy(EventoEntity $evento)
+    public function destroy(EventoEntity $evento, Request $request)
     {
-        //
+        $this->eventoService->deletar($evento);
+        $request->session()->flash('message', ['text' => 'Evento excluído com sucesso!', 'class' => 'green']);
+        return redirect()->route('agenda.index', ['dt_agenda' => substr($evento->dt_inicial, 0, 10)]);
     }
 }

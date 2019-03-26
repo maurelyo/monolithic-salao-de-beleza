@@ -16,6 +16,7 @@
     <script src="{{ asset('plugins/jquery-inputmask/jquery.inputmask.bundle.js') }}" defer></script>
     <script src="{{ asset('plugins/google-code-prettify/prettify.js') }}" defer></script>
     <script src="{{ asset('plugins/sweetalert/sweetalert.min.js') }}" defer></script>
+    <script src="{{ asset('js/custom/confirmacao.js') }}" defer></script>
 
     <!-- Theme Scripts-->
     <script src="{{ asset('js/alpha.js') }}" defer></script>

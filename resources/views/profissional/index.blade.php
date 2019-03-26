@@ -71,6 +71,5 @@
                 @endrole
             </div>
         </div>
-        <script src="{{ asset('js/custom/confirmacao.js') }}" defer></script>
     </main>
 @endsection

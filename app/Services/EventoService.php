@@ -153,7 +153,7 @@ class EventoService
     {
         $query = DB::table('tb_evento as e')
             ->select(
-                DB::raw( '\'evento/\' || e.id_evento || \'/editar\' as url')
+                DB::raw( '\'/evento/\' || e.id_evento || \'/editar\' as url')
                 , 'p.id_profissional as resourceId'
                 , DB::raw('c.no_cliente || \' (\' || s.no_servico || \')\' as title')
                 , 'e.dt_inicial as start'
@@ -175,5 +175,15 @@ class EventoService
             $query->where('e.dt_inicial', '<=', $arrParams['dt_final']);
         }
         return $query->get();
+    }
+
+    /**
+     * Altera o status para inativo
+     * @param EventoEntity $objEvento
+     * @return mixed
+     */
+    public function deletar(EventoEntity $objEvento)
+    {
+        return EventoEntity::where('id_evento', $objEvento->id_evento)->update(['in_ativo' => false]);
     }
 }
