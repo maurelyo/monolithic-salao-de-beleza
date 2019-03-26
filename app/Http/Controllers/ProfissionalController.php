@@ -72,7 +72,7 @@ class ProfissionalController extends Controller
     public function store(Request $request)
     {
         $this->profissionalService->cadastrar($request->all());
-        $request->session()->flash('message', ['text' => 'Cadastro realizado com sucesso!', 'class' => 'green']);
+        $request->session()->flash('message', ['text' => 'Profissional cadastrado com sucesso!', 'class' => 'green']);
         return redirect()->route('profissional.index');
     }
 

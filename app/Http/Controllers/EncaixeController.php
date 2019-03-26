@@ -27,6 +27,7 @@ class EncaixeController extends Controller
         $this->middleware('auth');
         $this->encaixeService = $service;
     }
+
     /**
      * Show the form for creating a new resource.
      *
@@ -51,7 +52,7 @@ class EncaixeController extends Controller
     public function store(Request $request)
     {
         $this->encaixeService->cadastrar($request->all());
-        $request->session()->flash('message', ['text' => 'Cadastro realizado com sucesso!', 'class' => 'green']);
+        $request->session()->flash('message', ['text' => 'Encaixe cadastrado com sucesso!', 'class' => 'green']);
         return redirect()->route('agenda.index');
     }
 

@@ -113,7 +113,7 @@ class ComandaController extends Controller
     {
         $cliente = $this->clienteService->cadastrarOuRecuperar($request->all());
         $comanda = $this->cadastrarComanda($cliente);
-        $request->session()->flash('message', ['text' => 'Cadastro realizado com sucesso!', 'class' => 'green']);
+        $request->session()->flash('message', ['text' => 'Comanda cadastrada com sucesso!', 'class' => 'green']);
         return $this->redirect($comanda);
     }
 

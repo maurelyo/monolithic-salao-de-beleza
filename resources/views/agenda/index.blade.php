@@ -31,10 +31,10 @@
                                                 <div class="message-author">
                                                     {{ $encaixe->no_cliente }}
                                                     @if ($encaixe->in_profissional_flexivel)
-                                                        <div class="percent-info green-text right tooltipped"
+                                                        <div class="percent-info grey-text right tooltipped"
                                                              data-position="bottom"
                                                              data-tooltip="Aceito ser atendida por outra profissional">
-                                                            <i class="material-icons">group</i>
+                                                            <i class="material-icons">how_to_reg</i>
                                                         </div>
                                                     @endif
                                                 </div>
@@ -74,7 +74,7 @@
                         <a class="btn-floating amber lighten-1 tooltipped"
                            data-position="left" data-tooltip="Criar encaixe"
                            href="{{ route('encaixe.create') }}">
-                            <i class="large material-icons blue-grey-text text-darken-4">merge_type</i>
+                            <i class="large material-icons blue-grey-text text-darken-4">low_priority</i>
                         </a>
                     </li>
                 @endif
@@ -82,7 +82,7 @@
                     {{--<li>--}}
                         {{--<a class="btn-floating cyan darken-1 tooltipped"--}}
                            {{--data-position="left" data-tooltip="Marcar horário"--}}
-                           {{--href="{{ route('encaixe.create') }}">--}}
+                           {{--href="{{ route('evento.create', [$dt_agenda]) }}">--}}
                             {{--<i class="large material-icons">event_available</i>--}}
                         {{--</a>--}}
                     {{--</li>--}}

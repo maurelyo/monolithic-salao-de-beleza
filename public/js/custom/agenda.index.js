@@ -38,7 +38,6 @@ document.addEventListener('DOMContentLoaded', function() {
             arg.draggedEl.parentNode.removeChild(arg.draggedEl);
         },
         resources: profissionais,
-        // events: 'https://fullcalendar.io/demo-events.json?with-resources=4&single-day',
         events: '/eventos',
         locale: 'pt-BR',
         defaultView: 'resourceTimeGridDay',
@@ -62,6 +61,9 @@ document.addEventListener('DOMContentLoaded', function() {
         },
         eventResize: function(info) {
             console.log(info);
+        },
+        eventReceive: function(info) {
+            console.log(info.event.title);
         }
     });
     calendar.render();

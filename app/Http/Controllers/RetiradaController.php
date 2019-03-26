@@ -93,7 +93,7 @@ class RetiradaController extends Controller
             'ds_observacao' => $request->ds_observacao,
             'id_usuario' => Auth::user()->getAuthIdentifier(),
         ]);
-        $request->session()->flash('message', ['text' => 'Cadastro realizado com sucesso!', 'class' => 'green']);
+        $request->session()->flash('message', ['text' => 'Retirada realizada com sucesso!', 'class' => 'green']);
         return redirect()->route('caixa.show', $caixa);
     }
 

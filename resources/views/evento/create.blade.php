@@ -34,9 +34,10 @@
                                 @endif
                             </div>
                             <div class="col s6 right-align m-t-sm">
-                                <button type="submit" class="waves-effect waves-light btn">
+                                <a class="waves-effect waves-light btn"
+                                   onclick="event.preventDefault(); document.getElementById('evento-create').submit();">
                                     {{ isset($evento) ? 'Atualizar' : 'Cadastrar' }}
-                                </button>
+                                </a>
                             </div>
                         </div>
                     </div>

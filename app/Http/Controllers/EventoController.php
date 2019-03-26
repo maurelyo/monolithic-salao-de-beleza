@@ -63,6 +63,22 @@ class EventoController extends Controller
     }
 
     /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create($dtAgenda = null)
+    {
+        $dtAgenda = $dtAgenda ?? now()->format('Y-m-d');
+        return view('evento.create', [
+            'dt_agenda' => $dtAgenda,
+            'intervaloagenda' => $this->eventoService->getIntervaloAgendaAberta(),
+            'clientes' => ClienteEntity::where('in_ativo', true)->orderBy('no_cliente')->get(),
+            'servicos' => ServicoEntity::where('in_ativo', true)->orderBy('no_servico')->get(),
+        ]);
+    }
+
+    /**
      * Store a newly created resource in storage.
      *
      * @param Request $request
@@ -72,7 +88,7 @@ class EventoController extends Controller
     public function store(Request $request)
     {
         $this->eventoService->cadastrar($request->all());
-        $request->session()->flash('message', ['text' => 'Cadastro realizado com sucesso!', 'class' => 'green']);
+        $request->session()->flash('message', ['text' => 'Agendamento realizado com sucesso!', 'class' => 'green']);
         return redirect()->route('agenda.index');
     }
 
@@ -100,13 +116,16 @@ class EventoController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  EventoEntity  $evento
-     * @return \Illuminate\Http\Response
+     * @param Request $request
+     * @param EventoEntity $evento
+     * @return \Illuminate\Http\RedirectResponse
+     * @throws \Illuminate\Validation\ValidationException
      */
     public function update(Request $request, EventoEntity $evento)
     {
-        //
+        $this->eventoService->atualizar($evento->id_evento, $request->all());
+        $request->session()->flash('message', ['text' => 'Agendamento atualizado com sucesso!', 'class' => 'green']);
+        return redirect()->route('agenda.index', ['dt_agenda' => substr($evento->dt_inicial, 0, 10)]);
     }
 
     /**
@@ -118,7 +137,7 @@ class EventoController extends Controller
     public function destroy(EventoEntity $evento, Request $request)
     {
         $this->eventoService->deletar($evento);
-        $request->session()->flash('message', ['text' => 'Evento excluído com sucesso!', 'class' => 'green']);
+        $request->session()->flash('message', ['text' => 'Agendamento excluído com sucesso!', 'class' => 'green']);
         return redirect()->route('agenda.index', ['dt_agenda' => substr($evento->dt_inicial, 0, 10)]);
     }
 }

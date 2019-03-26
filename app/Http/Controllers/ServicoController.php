@@ -62,7 +62,7 @@ class ServicoController extends Controller
     public function store(Request $request)
     {
         $this->servicoService->cadastrar($request->all());
-        $request->session()->flash('message', ['text' => 'Cadastro realizado com sucesso!', 'class' => 'green']);
+        $request->session()->flash('message', ['text' => 'Serviço cadastrado com sucesso!', 'class' => 'green']);
         return redirect()->route('servico.index');
     }
 
@@ -106,7 +106,7 @@ class ServicoController extends Controller
                 'nu_comissao_percentual' => $request->nu_comissao_percentual,
                 'ds_observacao' => $request->ds_observacao,
             ]);
-        $request->session()->flash('message', ['text' => 'Cadastro atualizado com sucesso!', 'class' => 'green']);
+        $request->session()->flash('message', ['text' => 'Serviço atualizado com sucesso!', 'class' => 'green']);
         return redirect()->route('servico.index');
     }
 

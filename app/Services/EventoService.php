@@ -186,4 +186,27 @@ class EventoService
     {
         return EventoEntity::where('id_evento', $objEvento->id_evento)->update(['in_ativo' => false]);
     }
+
+    /**
+     * @param string $id
+     * @param array $arrParams
+     * @return EventoEntity
+     * @throws ValidationException
+     */
+    public function atualizar(string $id, array $arrParams = array())
+    {
+        $this->validator($arrParams);
+        $objCliente = $this->clienteService->cadastrarOuRecuperar($arrParams);
+        $objProfissional = $this->profissionalService->recuperar($arrParams['id_profissional']);
+        $objServico = $this->servicoService->recuperar($arrParams['id_servico']);
+        $objEvento = EventoEntity::where(['id_evento' => $id])->update([
+            'id_cliente' => $objCliente->id_cliente,
+            'id_profissional' => $objProfissional->id_profissional,
+            'id_servico' => $objServico->id_servico,
+            'dt_inicial' => DateTime::createFromFormat('Y-m-dH:i', $arrParams['dt_agenda'] . $arrParams['hr_inicial']),
+            'dt_final' => DateTime::createFromFormat('Y-m-dH:i', $arrParams['dt_agenda']. $arrParams['hr_final']),
+            'id_usuario' => Auth::user()->getAuthIdentifier(),
+        ]);
+        return $objEvento;
+    }
 }

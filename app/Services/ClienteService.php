@@ -91,10 +91,11 @@ class ClienteService
      */
     public function cadastrarOuRecuperar(array $arrParams): ClienteEntity
     {
-        $this->validator($arrParams);
         if (isset($arrParams['id_cliente_cadastrado']) && !empty($arrParams['id_cliente_cadastrado'])) {
+            $this->validator(['id_cliente_cadastrado' => $arrParams['id_cliente_cadastrado']]);
             return $this->recuperar($arrParams['id_cliente_cadastrado']);
         }
+        $this->validator($arrParams);
         return $this->cadastrar($arrParams);
     }
 }

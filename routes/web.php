@@ -44,7 +44,8 @@ Route::get('/agenda/{dtAgenda?}', 'AgendaController@index')->name('agenda.index'
     ->where('dtAgenda', '\d{4}(\-)(((0)[0-9])|((1)[0-2]))(\-)([0-2][0-9]|(3)[0-1])$');
 
 // Evento Resource
-Route::get('/evento/cadastrar', 'EventoController@create')->name('evento.create');
+Route::get('/evento/cadastrar/{dtAgenda}', 'EventoController@create')->name('evento.create')
+    ->where('dtAgenda', '\d{4}(\-)(((0)[0-9])|((1)[0-2]))(\-)([0-2][0-9]|(3)[0-1])$');
 Route::post('/evento/cadastrar', 'EventoController@store')->name('evento.store');
 Route::get('/evento/{evento}', 'EventoController@destroy')->name('evento.destroy');
 Route::get('/evento/{evento}/editar', 'EventoController@edit')->name('evento.edit');

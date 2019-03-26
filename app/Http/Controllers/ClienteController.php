@@ -93,7 +93,7 @@ class ClienteController extends Controller
     public function store(Request $request)
     {
         $this->clienteService->cadastrar($request->all());
-        $request->session()->flash('message', ['text' => 'Cadastro realizado com sucesso!', 'class' => 'green']);
+        $request->session()->flash('message', ['text' => 'Cliente cadastrado com sucesso!', 'class' => 'green']);
         return redirect()->route('cliente.index');
     }
 
@@ -135,7 +135,7 @@ class ClienteController extends Controller
             'no_email' => $request->no_email,
             'nu_telefone' => $request->nu_telefone,
         ]);
-        $request->session()->flash('message', ['text' => 'Cadastro atualizado com sucesso!', 'class' => 'green']);
+        $request->session()->flash('message', ['text' => 'Cliente atualizado com sucesso!', 'class' => 'green']);
         return redirect()->route('cliente.index');
     }
 }

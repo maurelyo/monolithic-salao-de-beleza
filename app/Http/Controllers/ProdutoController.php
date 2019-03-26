@@ -88,7 +88,7 @@ class ProdutoController extends Controller
             'nu_desconto_promocional' => $request->nu_desconto_promocional,
             'ds_observacao' => $request->ds_observacao,
         ]);
-        $request->session()->flash('message', ['text' => 'Cadastro realizado com sucesso!', 'class' => 'green']);
+        $request->session()->flash('message', ['text' => 'Produto cadastrado com sucesso!', 'class' => 'green']);
         return redirect()->route('produto.index');
     }
 
@@ -132,7 +132,7 @@ class ProdutoController extends Controller
                 'nu_desconto_promocional' => $request->nu_desconto_promocional,
                 'ds_observacao' => $request->ds_observacao,
             ]);
-        $request->session()->flash('message', ['text' => 'Cadastro atualizado com sucesso!', 'class' => 'green']);
+        $request->session()->flash('message', ['text' => 'Produto atualizado com sucesso!', 'class' => 'green']);
         return redirect()->route('produto.index');
     }
 
