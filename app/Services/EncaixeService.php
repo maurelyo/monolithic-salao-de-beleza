@@ -108,6 +108,7 @@ class EncaixeService
                 , 'e.in_profissional_flexivel'
                 , 's.no_servico'
                 , 'e.dt_encaixe'
+                , 'e.id_encaixe'
             )
             ->join('tb_cliente as c', 'c.id_cliente', '=', 'e.id_cliente')
             ->join('tb_servico as s', 's.id_servico', '=', 'e.id_servico')

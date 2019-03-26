@@ -13,8 +13,10 @@ document.addEventListener('DOMContentLoaded', function() {
     new Draggable(containerEl, {
         itemSelector: '.item-encaixe',
         eventData: function(eventEl) {
+            let objEvent = $(eventEl).data('event');
             return {
-                title: eventEl.innerText.trim()
+                title: objEvent.no_cliente + ' (' + objEvent.no_servico + ')',
+                id: objEvent.id_encaixe,
             }
         }
     });
@@ -43,7 +45,6 @@ document.addEventListener('DOMContentLoaded', function() {
         defaultView: 'resourceTimeGridDay',
         selectable: true,
         eventLimit: true, // allow "more" link when too many events
-        timeZone: 'UTC',
         minTime: '08:00:00',
         maxTime: '21:00:00',
         defaultDate: defaultDate,
@@ -51,8 +52,8 @@ document.addEventListener('DOMContentLoaded', function() {
             if (info.resource && info.resource.id) {
                 $('#no_profissional_agendamento').html('').html(info.resource.title);
                 $('#id_profissional').val(info.resource.id);
-                $('#hr_inicial').val(info.startStr.split('T')[1].substring(0, 5)).material_select();
-                $('#hr_final').val(info.endStr.split('T')[1].substring(0, 5)).material_select();
+                $('#hr_inicial').val(info.start.getHours() + ':' + info.start.getMinutes()).material_select();
+                $('#hr_final').val(info.end.getHours() + ':' + info.end.getMinutes()).material_select();
                 $('#modal-agendamento').openModal();
             }
         },
@@ -63,7 +64,12 @@ document.addEventListener('DOMContentLoaded', function() {
             console.log(info);
         },
         eventReceive: function(info) {
-            console.log(info.event.title);
+            $('#no_profissional_agendamento').html('').html(info.event.getResources()[0].title);
+            $('#id_profissional').val(info.event.getResources()[0].id);
+            $('#hr_inicial').val(info.event.start.getHours() + ':' + info.event.start.getMinutes()).material_select();
+            $('#hr_final').val(info.event.start.getHours() + ':' + info.event.start.getMinutes()).material_select();
+            // $('#id_cliente_cadastrado').val(info.event.id).material_select();
+            $('#modal-agendamento').openModal();
         }
     });
     calendar.render();

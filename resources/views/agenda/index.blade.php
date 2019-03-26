@@ -25,7 +25,7 @@
                         <div class="stats-info">
                             <ul id="external-encaixes">
                                 @forelse ($encaixes as $encaixe)
-                                    <li class="item-encaixe">
+                                    <li class="item-encaixe" data-event="{{ json_encode($encaixe) }}">
                                         <div class="info-item message-item">
                                             <div class="message-info">
                                                 <div class="message-author">
