@@ -89,7 +89,7 @@ class EventoController extends Controller
     {
         $this->eventoService->cadastrar($request->all());
         $request->session()->flash('message', ['text' => 'Agendamento realizado com sucesso!', 'class' => 'green']);
-        return redirect()->route('agenda.index');
+        return redirect()->route('agenda.index', ['dt_agenda' => $request->dt_agenda]);
     }
 
     /**
