@@ -70,7 +70,7 @@
             <div class="col s12">
                 <div class="card">
                     <div class="card-content">
-                        <table class="display responsive-table striped highligh">
+                        <table class="display responsive-table highlight">
                             <thead>
                             <tr>
                                 <th class="center-align">ID</th>

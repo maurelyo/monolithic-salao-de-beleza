@@ -207,3 +207,7 @@ table > tbody > tr > td >  .acoes-listagem > .show-on-hover {
 .fc-event {
     white-space: nowrap
 }
+
+.pointer {
+    cursor: pointer;
+}

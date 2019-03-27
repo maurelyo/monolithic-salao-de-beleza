@@ -9,7 +9,7 @@
             <div class="col s12 m12 l12">
                 <div class="card">
                     <div class="card-content">
-                        <table id="caixa-index" class="display responsive-table striped highligh">
+                        <table id="caixa-index" class="display responsive-table highlight">
                             <thead>
                             <tr>
                                 <th class="center-align">ID</th>

@@ -9,7 +9,7 @@
             <div class="col s12 m12 l12">
                 <div class="card">
                     <div class="card-content">
-                        <table id="comanda-index" class="display responsive-table striped highlight">
+                        <table id="comanda-index" class="display responsive-table highlight">
                             <thead>
                             <tr>
                                 <th class="center-align">ID</th>

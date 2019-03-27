@@ -187,7 +187,7 @@
                     <div class="col s12">
                         <div class="card">
                             <div class="card-content">
-                                <table id="pagamento-index" class="display responsive-table striped highligh">
+                                <table id="pagamento-index" class="display responsive-table highlight">
                                     <thead>
                                     <tr>
                                         <th></th>

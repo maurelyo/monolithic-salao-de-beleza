@@ -9,7 +9,7 @@
             <div class="col s12 m12 l12">
                 <div class="card">
                     <div class="card-content">
-                        <table id="cliente-index" class="display responsive-table striped highlight">
+                        <table id="cliente-index" class="display responsive-table highlight">
                             <thead>
                             <tr>
                                 <th></th>
@@ -23,7 +23,7 @@
                             </thead>
                             <tbody>
                             @forelse ($clientes as $cliente)
-                                <tr>
+                                <tr class="pointer">
                                     <td><span class="avatar-center z-depth-1 circle search-circle">{{ substr($cliente->no_cliente, 0, 1) }}</span></td>
                                     <td>{{ $cliente->no_cliente }}</td>
                                     <td>
