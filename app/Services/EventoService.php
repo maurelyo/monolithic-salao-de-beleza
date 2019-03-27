@@ -2,10 +2,8 @@
 
 namespace App\Services;
 
-use App\Cliente as ClienteEntity;
+use App\Encaixe as EncaixeEntity;
 use App\Evento as EventoEntity;
-use App\Profissional as ProfissionalEntity;
-use App\Servico as ServicoEntity;
 use DateTime;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -34,20 +32,28 @@ class EventoService
     protected $servicoService;
 
     /**
+     * @var EncaixeService
+     */
+    protected $encaixeService;
+
+    /**
      * EventoService constructor.
      * @param ClienteService $clienteService
      * @param ProfissionalService $profissionalService
      * @param ServicoService $servicoService
+     * @param EncaixeService $encaixeService
      */
     public function __construct(
         ClienteService $clienteService,
         ProfissionalService $profissionalService,
-        ServicoService $servicoService
+        ServicoService $servicoService,
+        EncaixeService $encaixeService
     )
     {
         $this->clienteService = $clienteService;
         $this->profissionalService = $profissionalService;
         $this->servicoService = $servicoService;
+        $this->encaixeService = $encaixeService;
     }
 
     /**
@@ -64,6 +70,7 @@ class EventoService
             'dt_agenda'         =>  ['required', 'string', 'min:10', 'max:10'],
             'hr_inicial'        =>  ['required', 'string', 'min:5', 'max:5'],
             'hr_final'          =>  ['required', 'string', 'min:5', 'max:5'],
+            'id_encaixe'        =>  ['nullable', 'string', 'min:36', 'max:36'],
         ])->validate();
     }
 
@@ -119,10 +126,17 @@ class EventoService
     public function cadastrar(array $arrParams = array()): EventoEntity
     {
         $this->validator($arrParams);
+
+        if (isset($arrParams['id_encaixe']) && !empty($arrParams['id_encaixe'])) {
+            $objEncaixe = $this->encaixeService->recuperar($arrParams['id_encaixe']);
+            $arrParams['id_cliente_cadastrado'] = $objEncaixe->id_cliente;
+            $arrParams['id_servico'] = $objEncaixe->id_servico;
+        }
+
         $objCliente = $this->clienteService->cadastrarOuRecuperar($arrParams);
         $objProfissional = $this->profissionalService->recuperar($arrParams['id_profissional']);
         $objServico = $this->servicoService->recuperar($arrParams['id_servico']);
-        return EventoEntity::create([
+        $objEvento = EventoEntity::create([
             'id_cliente' => $objCliente->id_cliente,
             'id_profissional' => $objProfissional->id_profissional,
             'id_servico' => $objServico->id_servico,
@@ -131,6 +145,11 @@ class EventoService
             'in_ativo' => true,
             'id_usuario' => Auth::user()->getAuthIdentifier(),
         ]);
+
+        if ($objEncaixe instanceof EncaixeEntity) {
+            $this->encaixeService->deletar($objEncaixe);
+        }
+        return $objEvento;
     }
 
     /**

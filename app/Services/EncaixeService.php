@@ -3,10 +3,12 @@
 namespace App\Services;
 
 use App\Encaixe as EncaixeEntity;
+use App\Encaixe;
 use DateTime;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\ValidationException;
 
 /**
  * Class EncaixeService
@@ -109,6 +111,7 @@ class EncaixeService
                 , 's.no_servico'
                 , 'e.dt_encaixe'
                 , 'e.id_encaixe'
+                , 'e.id_servico'
             )
             ->join('tb_cliente as c', 'c.id_cliente', '=', 'e.id_cliente')
             ->join('tb_servico as s', 's.id_servico', '=', 'e.id_servico')
@@ -141,5 +144,29 @@ class EncaixeService
             });
         }
         return $query->orderBy('e.created_at')->get();
+    }
+
+    /**
+     * @param string $id
+     * @return mixed
+     */
+    public function recuperar(string $id): EncaixeEntity
+    {
+        $objRecuperado = EncaixeEntity::find($id);
+        if (!$objRecuperado instanceof EncaixeEntity) {
+            throw ValidationException::withMessages(
+                ['id_encaixe' => 'Encaixe não encontrado para o parâmetro informado']);
+        }
+        return $objRecuperado;
+    }
+
+    /**
+     * Altera o status para inativo
+     * @param EncaixeEntity $objEncaixe
+     * @return mixed
+     */
+    public function deletar(EncaixeEntity $objEncaixe)
+    {
+        return EncaixeEntity::where('id_encaixe', $objEncaixe->id_encaixe)->update(['in_ativo' => false]);
     }
 }

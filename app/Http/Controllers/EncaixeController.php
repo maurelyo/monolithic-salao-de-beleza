@@ -35,7 +35,7 @@ class EncaixeController extends Controller
      */
     public function create()
     {
-        return view('agenda.create-encaixe', [
+        return view('encaixe.create', [
             'clientes' => ClienteEntity::where('in_ativo', true)->orderBy('no_cliente')->get(),
             'profissionals' => ProfissionalEntity::where('in_ativo', true)->get(),
             'servicos' => ServicoEntity::where('in_ativo', true)->orderBy('no_servico')->get(),

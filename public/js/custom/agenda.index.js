@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', function() {
             return {
                 title: objEvent.no_cliente + ' (' + objEvent.no_servico + ')',
                 id: objEvent.id_encaixe,
+                source: objEvent
             }
         }
     });
@@ -37,6 +38,9 @@ document.addEventListener('DOMContentLoaded', function() {
         editable: true,
         droppable: true,
         drop: function(arg) {
+            let objEvent = $(arg.draggedEl).data('event');
+            $('#id_encaixe').val(objEvent.id_encaixe);
+            $('#id_servico').val(objEvent.id_servico);
             arg.draggedEl.parentNode.removeChild(arg.draggedEl);
         },
         resources: profissionais,
@@ -64,11 +68,17 @@ document.addEventListener('DOMContentLoaded', function() {
             console.log(info);
         },
         eventReceive: function(info) {
+            let horaInicial = (info.event.start.getHours() < 10 ? '0' : '') + info.event.start.getHours();
+            let minutoInicial = (info.event.start.getMinutes() < 10 ? '0' : '') + info.event.start.getMinutes();
+            let hrFinal = new Date();
+            hrFinal.setHours(horaInicial + 1);
+            let horaFinal = (hrFinal.getHours() < 10 ? '0' : '') + hrFinal.getHours();
+
             $('#no_profissional_agendamento').html('').html(info.event.getResources()[0].title);
             $('#id_profissional').val(info.event.getResources()[0].id);
-            $('#hr_inicial').val(info.event.start.getHours() + ':' + info.event.start.getMinutes()).material_select();
-            $('#hr_final').val(info.event.start.getHours() + ':' + info.event.start.getMinutes()).material_select();
-            // $('#id_cliente_cadastrado').val(info.event.id).material_select();
+            $('#hr_inicial').val(horaInicial + ':' + minutoInicial).material_select();
+            $('#hr_final').val(horaFinal + ':' + minutoInicial).material_select();
+            $('.hide-on-encaixe').hide();
             $('#modal-agendamento').openModal();
         }
     });

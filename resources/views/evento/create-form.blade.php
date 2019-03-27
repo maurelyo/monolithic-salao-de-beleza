@@ -6,6 +6,7 @@
     @endif
     <input type="hidden" id="id_profissional" name="id_profissional" value="{{ isset($evento) ? $evento->id_profissional : '' }}">
     <input type="hidden" id="dt_agenda" name="dt_agenda" value="{{ $dt_agenda }}">
+    <input type="hidden" id="id_encaixe" name="id_encaixe" value="">
     <div class="row">
         <div class="col s12 m6">
             <span class="light-blue-text">Hora</span><br>
@@ -63,7 +64,7 @@
             </p>
         </div>
     </div>
-    <div class="row">
+    <div class="row hide-on-encaixe">
         <div class="col s12">
             <select class="js-states browser-default" tabindex="-1"
                     id="id_servico" name="id_servico" style="width: 100% !important" required>
@@ -83,12 +84,14 @@
             @endif
         </div>
     </div>
-    <div class="row">
+    <div class="row hide-on-encaixe">
         <div class="col s12">
             <div class="divider"></div>
         </div>
     </div>
-    @include('agenda.create-form-cliente')
+    <div class="hide-on-encaixe">
+        @include('agenda.create-form-cliente')
+    </div>
 </form>
 <script src="{{ asset('plugins/select2/js/select2.min.js') }}" defer></script>
 <script src="{{ asset('js/custom/evento.create.js') }}" defer></script>
