@@ -203,3 +203,7 @@ table > tbody > tr > td >  .acoes-listagem > .show-on-hover {
 .fc-content {
     background-color: transparent !important;
 }
+
+.fc-event {
+    white-space: nowrap
+}
