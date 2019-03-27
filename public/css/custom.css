@@ -199,3 +199,7 @@ table > tbody > tr > td >  .acoes-listagem > .show-on-hover {
     border-color: #005c67 !important;
     color: #fff !important;
 }
+
+.fc-content {
+    background-color: transparent !important;
+}

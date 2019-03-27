@@ -29,6 +29,11 @@ document.addEventListener('DOMContentLoaded', function() {
     let mesnow =  parseInt(datenow.getMonth()) + 1;
     let defaultDate = date[2] ? date[2] : datenow.getFullYear() + '-' + mesnow + '-' + datenow.getDate();
 
+    let arrCores = ['#b71c1c','#4a148c','#1a237e','#01579b','#004d40','#33691e','#f57f17','#e65100','#3e2723'];
+    profissionais.map((profissional, id) =>{
+        profissional.eventBackgroundColor = arrCores[id];
+        return profissional;
+    });
     var calendar = new Calendar(calendarEl, {
         plugins: [ 'interaction', 'dayGrid', 'timeGrid', 'list', 'resourceDayGrid', 'resourceTimeGrid' ],
         header: {
@@ -54,10 +59,16 @@ document.addEventListener('DOMContentLoaded', function() {
         defaultDate: defaultDate,
         select: function(info) {
             if (info.resource && info.resource.id) {
+                let horaInicial = (info.start.getHours() < 10 ? '0' : '') + info.start.getHours();
+                let minutoInicial = (info.start.getMinutes() < 10 ? '0' : '') + info.start.getMinutes();
+                let horaFinal = (info.end.getHours() < 10 ? '0' : '') + info.end.getHours();
+                let minutoFinal = (info.end.getMinutes() < 10 ? '0' : '') + info.end.getMinutes();
+
+                $('#hr_inicial').val(horaInicial + ':' + minutoInicial).material_select();
+                $('#hr_final').val(horaFinal + ':' + minutoFinal).material_select();
+
                 $('#no_profissional_agendamento').html('').html(info.resource.title);
                 $('#id_profissional').val(info.resource.id);
-                $('#hr_inicial').val(info.start.getHours() + ':' + info.start.getMinutes()).material_select();
-                $('#hr_final').val(info.end.getHours() + ':' + info.end.getMinutes()).material_select();
                 $('#modal-agendamento').openModal();
             }
         },
@@ -73,11 +84,11 @@ document.addEventListener('DOMContentLoaded', function() {
             let hrFinal = new Date();
             hrFinal.setHours(horaInicial + 1);
             let horaFinal = (hrFinal.getHours() < 10 ? '0' : '') + hrFinal.getHours();
+            $('#hr_inicial').val(horaInicial + ':' + minutoInicial).material_select();
+            $('#hr_final').val(horaFinal + ':' + minutoInicial).material_select();
 
             $('#no_profissional_agendamento').html('').html(info.event.getResources()[0].title);
             $('#id_profissional').val(info.event.getResources()[0].id);
-            $('#hr_inicial').val(horaInicial + ':' + minutoInicial).material_select();
-            $('#hr_final').val(horaFinal + ':' + minutoInicial).material_select();
             $('.hide-on-encaixe').hide();
             $('#modal-agendamento').openModal();
         }
