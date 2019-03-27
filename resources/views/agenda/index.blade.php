@@ -30,11 +30,17 @@
                                             <div class="message-info">
                                                 <div class="message-author">
                                                     {{ $encaixe->no_cliente }}
-                                                    @if ($encaixe->in_profissional_flexivel)
+                                                    @if ($encaixe->in_profissional_flexivel || empty($encaixe->no_profissional))
                                                         <div class="percent-info grey-text right tooltipped"
                                                              data-position="bottom"
                                                              data-tooltip="Aceito ser atendida por outra profissional">
-                                                            <i class="material-icons">how_to_reg</i>
+                                                            <i class="material-icons">favorite_border</i>
+                                                        </div>
+                                                    @else
+                                                        <div class="percent-info grey-text right tooltipped"
+                                                             data-position="bottom"
+                                                             data-tooltip="Quero ser atendida pela {{ $encaixe->no_profissional }}">
+                                                            <i class="material-icons">favorite</i>
                                                         </div>
                                                     @endif
                                                 </div>
@@ -72,7 +78,7 @@
                 @if (Route::has('encaixe.create'))
                     <li>
                         <a class="btn-floating amber lighten-1 tooltipped"
-                           data-position="left" data-tooltip="Criar encaixe"
+                           data-position="left" data-tooltip="Adicionar fila de encaixe"
                            href="{{ route('encaixe.create') }}">
                             <i class="large material-icons blue-grey-text text-darken-4">low_priority</i>
                         </a>

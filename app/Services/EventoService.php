@@ -126,7 +126,7 @@ class EventoService
     public function cadastrar(array $arrParams = array()): EventoEntity
     {
         $this->validator($arrParams);
-
+        $objEncaixe = null;
         if (isset($arrParams['id_encaixe']) && !empty($arrParams['id_encaixe'])) {
             $objEncaixe = $this->encaixeService->recuperar($arrParams['id_encaixe']);
             $arrParams['id_cliente_cadastrado'] = $objEncaixe->id_cliente;
