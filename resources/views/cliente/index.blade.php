@@ -23,7 +23,7 @@
                             </thead>
                             <tbody>
                             @forelse ($clientes as $cliente)
-                                <tr class="pointer">
+                                <tr class="pointer" data-id="{{ $cliente->id_cliente }}">
                                     <td><span class="avatar-center z-depth-1 circle search-circle">{{ substr($cliente->no_cliente, 0, 1) }}</span></td>
                                     <td>{{ $cliente->no_cliente }}</td>
                                     <td>
@@ -78,5 +78,6 @@
                 @endif
             </div>
         </div>
+        <script src="{{ asset('js/custom/cliente.index.js') }}" defer></script>
     </main>
 @endsection

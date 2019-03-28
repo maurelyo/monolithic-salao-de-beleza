@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Cliente;
+use App\Cliente as ClienteEntity;
 use App\Services\ClienteService;
 use App\Validator\BusinessValidator;
 use Illuminate\Http\Request;
@@ -42,11 +42,11 @@ class ClienteController extends Controller
 
     /**
      * @param Request $request
-     * @param Cliente $cliente
+     * @param ClienteEntity $cliente
      * @return \Illuminate\Contracts\Validation\Validator
      * @throws \Illuminate\Validation\ValidationException
      */
-    protected function validatorUpdate(Request $request, Cliente $cliente)
+    protected function validatorUpdate(Request $request, ClienteEntity $cliente)
     {
         $this->businessValidator->dtNascimentoIsValid($request->dt_nascimento);
         return Validator::make($request->all(), [
@@ -71,7 +71,7 @@ class ClienteController extends Controller
      */
     public function index()
     {
-        $clientes = Cliente::where('in_ativo', true)->orderBy('created_at', 'DESC')->paginate(self::PAGE_SIZE);
+        $clientes = ClienteEntity::where('in_ativo', true)->orderBy('created_at', 'DESC')->paginate(self::PAGE_SIZE);
         return view('cliente.index', ['clientes' => $clientes]);
     }
 
@@ -99,36 +99,36 @@ class ClienteController extends Controller
 
     /**
      * Remove the specified resource from storage.
-     * @param Cliente $cliente
+     * @param ClienteEntity $cliente
      * @param Request $request
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function destroy(Cliente $cliente, Request $request)
+    public function destroy(ClienteEntity $cliente, Request $request)
     {
-        Cliente::where('id_cliente', $cliente->id_cliente)->update(['in_ativo' => false]);
+        ClienteEntity::where('id_cliente', $cliente->id_cliente)->update(['in_ativo' => false]);
         $request->session()->flash('message', ['text' => 'Cliente excluído com sucesso!', 'class' => 'green']);
         return redirect()->route('cliente.index');
     }
 
     /**
-     * @param Cliente $cliente
+     * @param ClienteEntity $cliente
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
-    public function edit(Cliente $cliente)
+    public function edit(ClienteEntity $cliente)
     {
         return view('cliente.create', ['cliente' => $cliente]);
     }
 
     /**
      * @param Request $request
-     * @param Cliente $cliente
+     * @param ClienteEntity $cliente
      * @return \Illuminate\Http\RedirectResponse
      * @throws \Illuminate\Validation\ValidationException
      */
-    public function update(Request $request, Cliente $cliente)
+    public function update(Request $request, ClienteEntity $cliente)
     {
         $this->validatorUpdate($request, $cliente)->validate();
-        Cliente::where('id_cliente', $cliente->id_cliente)
+        ClienteEntity::where('id_cliente', $cliente->id_cliente)
         ->update([
             'no_cliente' => $request->no_cliente,
             'dt_nascimento' => $request->dt_nascimento ?\DateTime::createFromFormat('d/m/Y', $request->dt_nascimento) : null,
@@ -137,5 +137,16 @@ class ClienteController extends Controller
         ]);
         $request->session()->flash('message', ['text' => 'Cliente atualizado com sucesso!', 'class' => 'green']);
         return redirect()->route('cliente.index');
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  ClienteEntity $cliente
+     * @return \Illuminate\Http\Response
+     */
+    public function show(ClienteEntity $cliente)
+    {
+        return view('cliente.show', ['cliente' => $cliente]);
     }
 }

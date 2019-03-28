@@ -56,7 +56,7 @@ Route::get('/eventos', 'EventoController@index')->name('evento.index')
 // Encaixe Resource
 Route::get('/encaixe/cadastrar', 'EncaixeController@create')->name('encaixe.create');
 Route::post('/encaixe/cadastrar', 'EncaixeController@store')->name('encaixe.store');
-Route::get('/encaixe/{encaixe}', 'EncaixeController@destroy')->name('encaixe.destroy');
+Route::get('/encaixe/{encaixe}/deletar', 'EncaixeController@destroy')->name('encaixe.destroy');
 Route::get('/encaixe/{encaixe}/editar', 'EncaixeController@edit')->name('encaixe.edit');
 Route::put('/encaixe/{encaixe}', 'EncaixeController@update')->name('encaixe.update');
 
@@ -68,14 +68,15 @@ Route::group(['middleware' => ['role:Administrador']], function() {
     // Cliente
     Route::get('/cliente/cadastrar', 'ClienteController@create')->name('cliente.create');
     Route::post('/cliente/cadastrar', 'ClienteController@store')->name('cliente.store');
-    Route::get('/cliente/{cliente}', 'ClienteController@destroy')->name('cliente.destroy');
+    Route::get('/cliente/{cliente}/deletar', 'ClienteController@destroy')->name('cliente.destroy');
     Route::get('/cliente/{cliente}/editar', 'ClienteController@edit')->name('cliente.edit');
     Route::put('/cliente/{cliente}', 'ClienteController@update')->name('cliente.update');
+    Route::get('/cliente/{cliente}', 'ClienteController@show')->name('cliente.show');
 
     // Profissional
     Route::get('/profissional/cadastrar', 'ProfissionalController@create')->name('profissional.create');
     Route::post('/profissional/cadastrar', 'ProfissionalController@store')->name('profissional.store');
-    Route::get('/profissional/{profissional}', 'ProfissionalController@destroy')->name('profissional.destroy');
+    Route::get('/profissional/{profissional}/deletar', 'ProfissionalController@destroy')->name('profissional.destroy');
     Route::get('/profissional/{profissional}/editar', 'ProfissionalController@edit')->name('profissional.edit');
     Route::put('/profissional/{profissional}', 'ProfissionalController@update')->name('profissional.update');
 
@@ -84,14 +85,14 @@ Route::group(['middleware' => ['role:Administrador']], function() {
     Route::post('/produto/cadastrar', 'ProdutoController@store')->name('produto.store');
     Route::get('/produto/{produto}/editar', 'ProdutoController@edit')->name('produto.edit');
     Route::put('/produto/{produto}', 'ProdutoController@update')->name('produto.update');
-    Route::get('/produto/{produto}', 'ProdutoController@destroy')->name('produto.destroy');
+    Route::get('/produto/{produto}/deletar', 'ProdutoController@destroy')->name('produto.destroy');
 
     // Serviço
     Route::get('/servico/cadastrar', 'ServicoController@create')->name('servico.create');
     Route::post('/servico/cadastrar', 'ServicoController@store')->name('servico.store');
     Route::get('/servico/{servico}/editar', 'ServicoController@edit')->name('servico.edit');
     Route::put('/servico/{servico}', 'ServicoController@update')->name('servico.update');
-    Route::get('/servico/{servico}', 'ServicoController@destroy')->name('servico.destroy');
+    Route::get('/servico/{servico}/deletar', 'ServicoController@destroy')->name('servico.destroy');
 
     // Caixa
     Route::get('/caixa', 'CaixaController@index')->name('caixa.index');
@@ -106,11 +107,11 @@ Route::group(['middleware' => ['role:Administrador']], function() {
     Route::get('/comanda/{comanda}/editar', 'ComandaController@edit')->name('comanda.edit');
     Route::put('/comanda/{comanda}', 'ComandaController@update')->name('comanda.update');
     Route::post('/comanda/{comanda}/servico', 'ComandaServicoController@store')->name('comanda_servico.store');
-    Route::get('/comanda/{comanda}/servico/{comandaServico}', 'ComandaServicoController@destroy')->name('comanda_servico.destroy');
+    Route::get('/comanda/{comanda}/servico/{comandaServico}/deletar', 'ComandaServicoController@destroy')->name('comanda_servico.destroy');
     Route::post('/comanda/{comanda}/produto', 'ComandaProdutoController@store')->name('comanda_produto.store');
-    Route::get('/comanda/{comanda}/produto/{comandaProduto}', 'ComandaProdutoController@destroy')->name('comanda_produto.destroy');
+    Route::get('/comanda/{comanda}/produto/{comandaProduto}/deletar', 'ComandaProdutoController@destroy')->name('comanda_produto.destroy');
     Route::post('/comanda/{comanda}/pagamento', 'ComandaPagamentoController@store')->name('comanda_pagamento.store');
-    Route::get('/comanda/{comanda}/pagamento/{comandaPagamento}', 'ComandaPagamentoController@destroy')->name('comanda_pagamento.destroy');
+    Route::get('/comanda/{comanda}/pagamento/{comandaPagamento}/deletar', 'ComandaPagamentoController@destroy')->name('comanda_pagamento.destroy');
 
     // Folha de pagamento
     Route::get('/folha-pagamento', 'FolhaPagamentoController@index')->name('folha-pagamento.index');
@@ -121,5 +122,5 @@ Route::group(['middleware' => ['role:Administrador']], function() {
     Route::get('/retirada/cadastrar', 'RetiradaController@create')->name('retirada.create');
     Route::post('/retirada/cadastrar', 'RetiradaController@store')->name('retirada.store');
     Route::get('/retirada/{retirada}/editar', 'RetiradaController@edit')->name('retirada.edit');
-    Route::get('/retirada/{retirada}', 'RetiradaController@destroy')->name('retirada.destroy');
+    Route::get('/retirada/{retirada}/deletar', 'RetiradaController@destroy')->name('retirada.destroy');
 });
