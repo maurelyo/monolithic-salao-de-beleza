@@ -86,7 +86,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="4" class="center-align red-text text-lighten-3">Nenhum serviço adicionado.</td>
+                        <td colspan="4" class="center-align red-text text-lighten-3">Nenhum serviço adicionado</td>
                     </tr>
                 @endforelse
             </tbody>

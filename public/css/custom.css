@@ -211,3 +211,15 @@ table > tbody > tr > td >  .acoes-listagem > .show-on-hover {
 .pointer {
     cursor: pointer;
 }
+
+.card-options > ul > li {
+    margin-left: 15px;
+}
+
+.dropdown-content {
+    min-width: 115px;
+}
+
+.page-footer .footer-grid .footer-grid-r {
+    margin-right: -90px !important;
+}

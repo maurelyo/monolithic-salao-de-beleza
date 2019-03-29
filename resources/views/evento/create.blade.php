@@ -10,10 +10,26 @@
                             <ul>
                                 <li>
                                     @if (Route::has('evento.destroy') && isset($evento))
-                                        <a data-url="{{ route('evento.destroy', $evento) }}"
-                                           class="modal-confirmacao waves-effect waves-red btn-flat btn-floating tooltipped"
-                                           data-position="bottom" data-tooltip="Excluir">
-                                            <i class="material-icons grey-text">delete</i>
+                                        <a class="dropdown-button tooltipped" href="#"
+                                           data-position="bottom" data-tooltip="Opções" data-activates="dropdown">
+                                            <i class="material-icons grey-text">more_vert</i>
+                                        </a>
+                                        <ul id="dropdown" class="dropdown-content">
+                                            <li>
+                                                <a data-url="{{ route('evento.destroy', $evento) }}"
+                                                   class="modal-confirmacao red-text text-lighten-1" href="#">
+                                                    <i class="material-icons">delete_outline</i>
+                                                    Excluir
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    @endif
+                                </li>
+                                <li>
+                                    @if (Route::has('agenda.index'))
+                                        <a href="{{ route('agenda.index') }}" class="tooltipped"
+                                           data-position="bottom" data-tooltip="Cancelar">
+                                            <i class="material-icons">close</i>
                                         </a>
                                     @endif
                                 </li>

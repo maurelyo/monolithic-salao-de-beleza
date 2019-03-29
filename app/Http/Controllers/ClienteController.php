@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Cliente as ClienteEntity;
 use App\Services\ClienteService;
+use App\Services\EncaixeService;
+use App\Services\EventoService;
 use App\Validator\BusinessValidator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -28,16 +30,32 @@ class ClienteController extends Controller
     protected $clienteService;
 
     /**
+     * @var EncaixeService
+     */
+    protected $encaixeService;
+
+    /**
+     * @var EventoService
+     */
+    protected $eventoService;
+
+    /**
      * Create a new controller instance.
      *
      * ClienteController constructor.
      * @param ClienteService $clienteService
+     * @param EncaixeService $encaixeService
+     * @param EventoService $eventoService
      */
-    public function __construct(ClienteService $clienteService)
+    public function __construct(ClienteService $clienteService,
+                                EncaixeService $encaixeService,
+                                EventoService $eventoService)
     {
         $this->middleware('auth');
         $this->businessValidator = new BusinessValidator();
         $this->clienteService = $clienteService;
+        $this->encaixeService = $encaixeService;
+        $this->eventoService = $eventoService;
     }
 
     /**
@@ -147,6 +165,10 @@ class ClienteController extends Controller
      */
     public function show(ClienteEntity $cliente)
     {
-        return view('cliente.show', ['cliente' => $cliente]);
+        return view('cliente.show', [
+            'cliente' => $cliente,
+            'encaixes' => $this->encaixeService->listar(['id_cliente' => $cliente->id_cliente]),
+            'eventos' => $this->eventoService->listar(['id_cliente' => $cliente->id_cliente, 'dt_inicial' => now()]),
+        ]);
     }
 }

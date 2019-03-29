@@ -49,7 +49,7 @@
                                     </td>
                                 </tr>
                             @empty
-                                <tr><td colspan="9" class="center-align red-text text-lighten-3">Nenhum registro encontrado.</td></tr>
+                                <tr><td colspan="9" class="center-align red-text text-lighten-3">Nenhum caixa cadastrado</td></tr>
                             @endforelse
                             </tbody>
                         </table>

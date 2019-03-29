@@ -1,4 +1,5 @@
-<aside id="slide-out" class="side-nav white fixed">
+{{--<aside id="slide-out" class="side-nav white fixed">--}}
+<aside id="slide-out" class="side-nav white">
     <div class="side-nav-wrapper">
         <div class="sidebar-profile">
             <div class="sidebar-profile-image">

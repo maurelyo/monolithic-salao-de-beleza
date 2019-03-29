@@ -131,7 +131,7 @@
                                         </tr>
                                     @empty
                                         <tr>
-                                            <td colspan="4" class="center-align">Nenhum item na comanda.</td>
+                                            <td colspan="4" class="center-align">Nenhum item na comanda</td>
                                         </tr>
                                     @endforelse
                                     </tbody>

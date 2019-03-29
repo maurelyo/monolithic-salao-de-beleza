@@ -83,10 +83,11 @@ class EventoService
         $query = DB::table('tb_evento as e')
         ->select(
             'c.no_cliente'
-            , 'u.name'
+            , 'u.name as no_profissional'
             , 's.no_servico'
             , 'e.dt_inicial'
             , 'e.dt_final'
+            , 'e.id_evento'
         )
         ->join('tb_cliente as c', 'c.id_cliente', '=', 'e.id_cliente')
         ->join('tb_profissional as p', 'p.id_profissional', '=', 'e.id_profissional')
@@ -172,7 +173,7 @@ class EventoService
     {
         $query = DB::table('tb_evento as e')
             ->select(
-                DB::raw( '\'/evento/\' || e.id_evento || \'/editar\' as url')
+                DB::raw( '\'/cliente/\' || e.id_cliente as url')
                 , 'p.id_profissional as resourceId'
                 , DB::raw('c.no_cliente || \' (\' || s.no_servico || \')\' as title')
                 , 'e.dt_inicial as start'

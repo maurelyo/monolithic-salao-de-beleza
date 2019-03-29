@@ -64,7 +64,7 @@
                             @empty
                                 <tr>
                                     <td colspan="8" class="center-align red-text text-lighten-3">
-                                        Nenhum registro encontrado.
+                                        Nenhum produto cadastrado
                                     </td>
                                 </tr>
                             @endforelse
@@ -78,7 +78,7 @@
                     </div>
                 </div>
             </div>
-            <div class="fixed-action-btn" style="bottom: 70px; right: 24px;">
+            <div class="fixed-action-btn" style="bottom: 68px; right: 24px;">
                 @role('Administrador')
                 @if (Route::has('produto.create'))
                     <a class="btn-floating btn-large pink darken-3 tooltipped"

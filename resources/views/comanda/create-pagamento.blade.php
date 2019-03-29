@@ -67,7 +67,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="4" class="center-align red-text text-lighten-3">Nenhum pagamento adicionado.</td>
+                    <td colspan="4" class="center-align red-text text-lighten-3">Nenhum pagamento realizado</td>
                 </tr>
             @endforelse
             </tbody>

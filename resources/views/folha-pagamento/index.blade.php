@@ -61,7 +61,7 @@
                                         @if($booOcultar)
                                             <span class="secondary-stats">Nenhum período selecionado</span>
                                         @else
-                                            <span class="m-r-sm">Encontrei serviços de {{ count($pagamentos) }}
+                                            <span class="m-r-sm">Existem serviços de {{ count($pagamentos) }}
                                                 profissionais</span>
                                         @endif
                                     </div>
@@ -239,8 +239,8 @@
                                         </tr>
                                     @empty
                                         <tr>
-                                            <td colspan="7" class="center-align red-text text-lighten-3">Nenhum registro
-                                                encontrado.
+                                            <td colspan="7" class="center-align red-text text-lighten-3">
+                                                Nenhum serviço realizado
                                             </td>
                                         </tr>
                                     @endforelse

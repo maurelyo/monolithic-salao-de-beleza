@@ -100,7 +100,7 @@
                             @empty
                                 <tr>
                                     <td colspan="6" class="center-align red-text text-lighten-3">
-                                        Nenhum registro encontrado.
+                                        Nenhum lançamento realizado
                                     </td>
                                 </tr>
                             @endforelse

@@ -81,7 +81,7 @@
                                     <td class="right-align blue-text text-darken-4">{{ number_format($entrada->vl_pagamento, 2, ',', '.') }}</td>
                                 </tr>
                             @empty
-                                <tr><td colspan="8" class="center-align red-text text-lighten-3">Nenhum registro encontrado.</td></tr>
+                                <tr><td colspan="8" class="center-align red-text text-lighten-3">Nenhum pagamento realizado</td></tr>
                             @endforelse
                             </tbody>
                         </table>
@@ -115,7 +115,7 @@
                                     <td class="right-align red-text text-darken-4">{{ number_format($saida->vl_total, 2, ',', '.') }}</td>
                                 </tr>
                             @empty
-                                <tr><td colspan="8" class="center-align red-text text-lighten-3">Nenhum registro encontrado.</td></tr>
+                                <tr><td colspan="8" class="center-align red-text text-lighten-3">Nenhuma retirada realizada</td></tr>
                             @endforelse
                             </tbody>
                         </table>
@@ -123,7 +123,7 @@
                 </div>
             </div>
         </div>
-        <div class="fixed-action-btn" style="bottom: 70px; right: 24px;">
+        <div class="fixed-action-btn" style="bottom: 68px; right: 24px;">
             @if(is_null($caixa->dt_fechamento))
                 <a class="btn-floating btn-large pink darken-3">
                     <i class="large material-icons">menu</i>

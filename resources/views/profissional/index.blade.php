@@ -49,7 +49,7 @@
                                     </td>
                                 </tr>
                             @empty
-                                <tr><td colspan="8" class="center-align red-text text-lighten-3">Nenhum registro encontrado.</td></tr>
+                                <tr><td colspan="8" class="center-align red-text text-lighten-3">Nenhum profissional cadastrado</td></tr>
                             @endforelse
                             </tbody>
                         </table>
@@ -61,7 +61,7 @@
                     </div>
                 </div>
             </div>
-            <div class="fixed-action-btn" style="bottom: 70px; right: 24px;">
+            <div class="fixed-action-btn" style="bottom: 68px; right: 24px;">
                 @role('Administrador')
                 <a class="btn-floating btn-large pink darken-3 tooltipped"
                    data-position="left" data-tooltip="Criar profissional"

@@ -7,7 +7,7 @@
         <div class="footer-grid-r white">
             <div class="footer-text">
                 <div>
-                    <a title="liencesoft.com.br" target="_blank">
+                    <a title="Lience Software" target="_blank" href="http://lience.com.br">
                         <img src="{{ asset('images/lience_logo_sem_fundo_pb.png') }}"
                              style="width: 120px; opacity: 0.8; margin: 6px;"
                              alt="Desenvolvido por Lience Software">

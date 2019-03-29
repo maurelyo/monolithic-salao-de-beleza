@@ -54,7 +54,7 @@
                                         </div>
                                     </li>
                                 @empty
-                                    <li><div class="center-align red-text text-lighten-3">Nenhum registro encontrado.</div></li>
+                                    <li><div class="center-align red-text text-lighten-3">Ninguém aguardando encaixe</div></li>
                                 @endforelse
                             </ul>
                         </div>
@@ -70,7 +70,7 @@
                 </div>
             </div>
         </div>
-        <div class="fixed-action-btn" style="bottom: 70px; right: 24px;">
+        <div class="fixed-action-btn" style="bottom: 68px; right: 24px;">
             <a class="btn-floating btn-large pink darken-3">
                 <i class="large material-icons rotate">add</i>
             </a>

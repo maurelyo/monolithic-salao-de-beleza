@@ -40,7 +40,8 @@
 <body>
 @include('layouts.loader')
 @auth()
-<div class="mn-content fixed-sidebar">
+{{--<div class="mn-content fixed-sidebar">--}}
+<div class="mn-content">
     @include('layouts.navbar')
     @include('pesquisa.rapida')
     <aside id="chat-sidebar" class="side-nav white">
