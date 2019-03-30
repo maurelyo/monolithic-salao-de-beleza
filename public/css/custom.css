@@ -223,3 +223,23 @@ table > tbody > tr > td >  .acoes-listagem > .show-on-hover {
 .page-footer .footer-grid .footer-grid-r {
     margin-right: -90px !important;
 }
+
+.secondary-title {
+    margin-top: -20px;
+}
+.no-content {
+    margin: 10% 0;
+    text-align: center;
+
+}
+.no-content > i {
+    margin: 0 auto;
+    font-size: 142px;
+    color: #eee !important;
+}
+.no-content > p {
+    margin: 0 auto;
+    color: #bbb !important;
+    font-size: 22px;
+    font-weight: 300;
+}

@@ -18,7 +18,9 @@
                                 </li>
                             </ul>
                         </div>
-                        <span class="card-title">Criar retirada</span>
+                        <div class="row">
+                            <span class="card-title">Criar retirada</span>
+                        </div>
                         <div class="row">
                             <form id="retirada-create" method="POST"
                                   action="{{ route('retirada.store') }}">

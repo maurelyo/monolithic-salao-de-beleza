@@ -28,7 +28,7 @@
                                 <li><div class="percent-info left m-r-md"><i class="material-icons grey-text">phone</i></div>{{ $cliente->nu_telefone }}</li>
                                 <li>
                                     <div class="percent-info left m-r-md"><i class="material-icons grey-text">email</i></div>
-                                    @if($cliente->dt_nascimento){{ $cliente->no_email }}@else<i>Não informado</i>@endif
+                                    @if($cliente->no_email){{ $cliente->no_email }}@else<i>Não informado</i>@endif
                                 </li>
                                 <li>
                                     <div class="percent-info left m-r-md"><i class="material-icons grey-text">cake</i></div>
@@ -73,7 +73,7 @@
                                 <li>
                                     @if (Route::has('agenda.index'))
                                         <a href="{{ route('agenda.index') }}" class="tooltipped"
-                                           data-position="bottom" data-tooltip="Criar evento">
+                                           data-position="bottom" data-tooltip="Agendar">
                                             <i class="material-icons">add</i>
                                         </a>
                                     @endif
@@ -81,10 +81,11 @@
                             </ul>
                         </div>
                         <div class="card-content">
-                            <div class="row">
-                                <div class="col s12 center-align">
-                                    <span class="card-title red-text text-lighten-3">Nenhum agendamento futuro</span>
-                                </div>
+                            <div class="no-content">
+                                <i class="material-icons">event</i>
+                                <p>
+                                    Nenhum agendamento futuro
+                                </p>
                             </div>
                         </div>
                     </div>
@@ -120,8 +121,8 @@
                         <div class="card-options">
                             <ul>
                                 <li>
-                                    @if (Route::has('encaixe.index'))
-                                        <a href="{{ route('encaixe.index') }}" class="tooltipped"
+                                    @if (Route::has('encaixe.create'))
+                                        <a href="{{ route('encaixe.create') }}" class="tooltipped"
                                            data-position="bottom" data-tooltip="Adicionar cliente na fila de encaixe">
                                             <i class="material-icons">add</i>
                                         </a>
@@ -130,25 +131,50 @@
                             </ul>
                         </div>
                         <div class="card-content">
-                            <div class="row">
-                                <div class="col s12 center-align">
-                                    <span class="card-title red-text text-lighten-3">Nenhuma solicitação de encaixe</span>
-                                </div>
+                            <div class="no-content">
+                                <i class="material-icons">low_priority</i>
+                                <p>
+                                    Nenhuma solicitação de encaixe
+                                </p>
                             </div>
                         </div>
                     </div>
                 @endforelse
             </div>
-            <div class="col s12 m4 l4">
+            <div class="col s12 m4 l6">
                 <div class="card">
-                    <div class="card-content ">
-                        <span class="card-title">Histórico de Atendimentos</span>
-                        <div class="stats-info">
-                            <ul>
-                                <li>ALongamento <small>pagou em dinheiro</small><div class="percent-info green-text right">32% <i class="material-icons">trending_up</i></div></li>
-                                <li>Cuticula <small>pagou em dinheiro</small><div class="percent-info red-text right">20% <i class="material-icons">trending_down</i></div></li>
-                            </ul>
+                    <div class="card-content">
+                        @if($comandas)
+                        <div class="row">
+                            <div class="col s12">
+                                <span class="card-title">Histórico de Atendimentos</span>
+                                <div class="stats-info">
+                                    <ul>
+                                        @foreach($comandas as $comanda)
+                                            <li>
+                                                <div class="right">
+                                                    <span class="badge-off">
+                                                        {{$comanda->in_pago_cartao ? 'cartão' : 'dinheiro'}}
+                                                    </span>
+                                                </div>
+                                                <p>
+                                                    {{$comanda->no_servico}} com <b>{{ $comanda->no_profissional }}</b>
+                                                </p>
+                                                <small>{{ date('d/m/y \à\s H:i', strtotime($comanda->updated_at))}} ({{ $comanda->dt_atendimento }})</small>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            </div>
                         </div>
+                        @else
+                        <div class="no-content">
+                            <i class="material-icons">history</i>
+                            <p>
+                                Nenhum atendimento realizado
+                            </p>
+                        </div>
+                        @endif
                     </div>
                 </div>
             </div>

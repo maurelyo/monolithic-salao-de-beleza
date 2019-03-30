@@ -18,7 +18,9 @@
                                 </li>
                             </ul>
                         </div>
-                        <span class="card-title">Abrir novo caixa <span class="secondary-title">Informe o valor disponível na gaveta agora</span></span>
+                        <div class="row">
+                            <span class="card-title">Abrir novo caixa <span class="secondary-title">Informe o valor disponível na gaveta agora</span></span>
+                        </div>
                         <div class="row">
                             <form id="caixa-create" class="col s12" method="POST"
                                   action="{{ route('caixa.store') }}">

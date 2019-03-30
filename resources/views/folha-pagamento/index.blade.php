@@ -73,16 +73,11 @@
             </div>
         </div>
         @if($booOcultar)
-            <div class="card card-transparent no-m">
-                <div class="card-content invoice-relative-content search-results-container">
-                    <div class="col s12">
-                        <div class="card">
-                            <div class="card-content">
-                                Selecione o período desejado para iniciar.
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="no-content">
+                <i class="material-icons">date_range</i>
+                <p>
+                    Selecione o período desejado para iniciar
+                </p>
             </div>
         @else
             <div id="faturamento" class="card card-transparent no-m">

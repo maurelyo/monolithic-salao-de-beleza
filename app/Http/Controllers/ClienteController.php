@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Cliente as ClienteEntity;
 use App\Services\ClienteService;
+use App\Services\ComandaService;
 use App\Services\EncaixeService;
 use App\Services\EventoService;
+use App\Utils\Utils;
 use App\Validator\BusinessValidator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -40,22 +42,30 @@ class ClienteController extends Controller
     protected $eventoService;
 
     /**
+     * @var ComandaService
+     */
+    protected $comandaService;
+
+    /**
      * Create a new controller instance.
      *
      * ClienteController constructor.
      * @param ClienteService $clienteService
      * @param EncaixeService $encaixeService
      * @param EventoService $eventoService
+     * @param ComandaService $comandaService
      */
     public function __construct(ClienteService $clienteService,
                                 EncaixeService $encaixeService,
-                                EventoService $eventoService)
-    {
+                                EventoService $eventoService,
+                                ComandaService $comandaService
+    ) {
         $this->middleware('auth');
         $this->businessValidator = new BusinessValidator();
         $this->clienteService = $clienteService;
         $this->encaixeService = $encaixeService;
         $this->eventoService = $eventoService;
+        $this->comandaService = $comandaService;
     }
 
     /**
@@ -165,10 +175,15 @@ class ClienteController extends Controller
      */
     public function show(ClienteEntity $cliente)
     {
+        $comandaCollection = $this->comandaService->listar(['id_cliente' => $cliente->id_cliente]);
+        foreach ($comandaCollection->all() as $comanda) {
+            $comanda->dt_atendimento = Utils::timeElapsedString($comanda->updated_at);
+        }
         return view('cliente.show', [
             'cliente' => $cliente,
             'encaixes' => $this->encaixeService->listar(['id_cliente' => $cliente->id_cliente]),
             'eventos' => $this->eventoService->listar(['id_cliente' => $cliente->id_cliente, 'dt_inicial' => now()]),
+            'comandas' => $comandaCollection,
         ]);
     }
 }

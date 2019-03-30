@@ -18,7 +18,9 @@
                                 </li>
                             </ul>
                         </div>
-                        <span class="card-title">Criar profissional</span>
+                        <div class="row">
+                            <span class="card-title">Criar profissional</span>
+                        </div>
                         <div class="row">
                             <form id="profissional-create" class="col s12" method="POST"
                                   action="{{ route('profissional.store') }}">

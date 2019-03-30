@@ -166,4 +166,40 @@ class ComandaService
                 [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]
             );
     }
+
+    /**
+     * @param array $arrParams
+     * @return \Illuminate\Support\Collection
+     */
+    public function listar(array $arrParams = array())
+    {
+        $query = DB::table('tb_comanda as c')
+            ->select(
+                'c.in_pago_cartao'
+                , 'c.vl_total'
+                , 's.no_servico'
+                , 'p.no_produto'
+                , 'tp.no_tipo_pagamento'
+                , 'tp.no_tipo_pagamento'
+                , 'u.name as no_profissional'
+                , 'c.updated_at'
+            )
+            ->leftJoin('tb_comanda_servico as cs', 'cs.id_comanda', '=', 'c.id_comanda')
+            ->leftJoin('tb_servico as s', 'cs.id_servico', '=', 's.id_servico')
+            ->join('tb_profissional as pro', 'pro.id_profissional', '=', 'cs.id_profissional')
+            ->join('users as u', 'u.id', '=', 'pro.id_usuario')
+            ->leftJoin('tb_comanda_pagamento as cp', 'cp.id_comanda', '=', 'c.id_comanda')
+            ->leftJoin('tb_tipo_pagamento as tp', 'tp.id_tipo_pagamento', '=', 'cp.id_tipo_pagamento')
+            ->leftJoin('tb_comanda_produto as cpr', 'cpr.id_comanda', '=', 'c.id_comanda')
+            ->leftJoin('tb_produto as p', 'cpr.id_produto', '=', 'p.id_produto')
+            ->where('c.in_pago', '=', true)
+            ->where('c.in_ativo', '=', true);
+
+
+        if (isset($arrParams['id_cliente']) && !empty($arrParams['id_cliente'])) {
+            $query->where('c.id_cliente', '=', $arrParams['id_cliente']);
+        }
+
+        return $query->get();
+    }
 }

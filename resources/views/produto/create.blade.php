@@ -18,7 +18,9 @@
                                 </li>
                             </ul>
                         </div>
-                        <span class="card-title">{{ isset($produto) ? 'Editar' : 'Criar' }} produto</span>
+                        <div class="row">
+                            <span class="card-title">{{ isset($produto) ? 'Editar' : 'Criar' }} produto</span>
+                        </div>
                         <div class="row">
                             <form id="produto-create" class="col s12" method="POST"
                                   action="{{ isset($produto) ? route('produto.update', $produto) : route('produto.store') }}">
