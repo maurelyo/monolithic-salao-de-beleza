@@ -21,10 +21,11 @@
                 </div>
                 <div class="card invoices-card">
                     <div class="card-content">
+                        @if(!empty($encaixes->all()))
                         <span class="card-title">Fila de Encaixe</span>
                         <div class="stats-info">
                             <ul id="external-encaixes">
-                                @forelse ($encaixes as $encaixe)
+                                @foreach ($encaixes as $encaixe)
                                     <li class="item-encaixe" data-event="{{ json_encode($encaixe) }}">
                                         <div class="info-item message-item">
                                             <div class="message-info">
@@ -53,10 +54,27 @@
                                             </div>
                                         </div>
                                     </li>
-                                @empty
-                                    <li><div class="center-align red-text text-lighten-3">Ninguém aguardando encaixe</div></li>
-                                @endforelse
+                                @endforeach
                             </ul>
+                        </div>
+                        @else
+                        <div class="no-content">
+                            <i class="material-icons">low_priority</i>
+                            <p>
+                                Ninguém aguardando encaixe
+                            </p>
+                        </div>
+                        @endif
+                        <div class="row no-m-b m-t-n-xxl">
+                            <div class="col s12">
+                                @if (Route::has('encaixe.create'))
+                                    <a class="btn-floating btn-flat pink darken-3 tooltipped right"
+                                       data-position="left" data-tooltip="Adicionar"
+                                       href="{{ route('encaixe.create') }}">
+                                        <i class="material-icons rotate">add</i>
+                                    </a>
+                                @endif
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -69,31 +87,6 @@
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="fixed-action-btn" style="bottom: 68px; right: 24px;">
-            <a class="btn-floating btn-large pink darken-3">
-                <i class="large material-icons rotate">add</i>
-            </a>
-            <ul>
-                @if (Route::has('encaixe.create'))
-                    <li>
-                        <a class="btn-floating amber lighten-1 tooltipped"
-                           data-position="left" data-tooltip="Adicionar fila de encaixe"
-                           href="{{ route('encaixe.create') }}">
-                            <i class="large material-icons blue-grey-text text-darken-4">low_priority</i>
-                        </a>
-                    </li>
-                @endif
-                {{--@if (Route::has('evento.create'))--}}
-                    {{--<li>--}}
-                        {{--<a class="btn-floating cyan darken-1 tooltipped"--}}
-                           {{--data-position="left" data-tooltip="Marcar horário"--}}
-                           {{--href="{{ route('evento.create', [$dt_agenda]) }}">--}}
-                            {{--<i class="large material-icons">event_available</i>--}}
-                        {{--</a>--}}
-                    {{--</li>--}}
-                {{--@endif--}}
-            </ul>
         </div>
         @include('evento.create-modal')
         @include('evento.drop-form')

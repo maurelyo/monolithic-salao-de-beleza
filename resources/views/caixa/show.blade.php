@@ -60,42 +60,50 @@
             <div class="col s12 m12 l6">
                 <div class="card invoices-card">
                     <div class="card-content">
-                        <span class="card-title">Entradas</span>
-                        <table class="responsive-table bordered highlight">
-                            <thead>
-                            <tr>
-                                <th class="center-align">Comanda</th>
-                                <th>Forma de pagamento</th>
-                                <th>Cliente</th>
-                                <th class="center-align">Horário</th>
-                                <th class="right-align">Valor (R$)</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            @forelse ($entradas as $entrada)
+                        @if(!empty($entradas->all()))
+                            <span class="card-title">Entradas</span>
+                            <table class="responsive-table bordered highlight">
+                                <thead>
                                 <tr>
-                                    <td class="center-align">#{{ strtoupper(substr($entrada->id_comanda, 1, 5)) }}</td>
-                                    <td>{{ $entrada->no_tipo_pagamento }}</td>
-                                    <td>{{ $entrada->no_cliente }}</td>
-                                    <td class="center-align">{{ date('d M, H:i', strtotime($entrada->created_at)) }}</td>
-                                    <td class="right-align blue-text text-darken-4">{{ number_format($entrada->vl_pagamento, 2, ',', '.') }}</td>
+                                    <th class="center-align">Comanda</th>
+                                    <th>Forma de pagamento</th>
+                                    <th>Cliente</th>
+                                    <th class="center-align">Horário</th>
+                                    <th class="right-align">Valor (R$)</th>
                                 </tr>
-                            @empty
-                                <tr><td colspan="8" class="center-align red-text text-lighten-3">Nenhum pagamento realizado</td></tr>
-                            @endforelse
-                            </tbody>
-                        </table>
-                        <div class="row">
-                            <div class="col s12 center-align">
-                                {{ $entradas->links() }}
+                                </thead>
+                                <tbody>
+                                @foreach ($entradas as $entrada)
+                                    <tr>
+                                        <td class="center-align">#{{ strtoupper(substr($entrada->id_comanda, 1, 5)) }}</td>
+                                        <td>{{ $entrada->no_tipo_pagamento }}</td>
+                                        <td>{{ $entrada->no_cliente }}</td>
+                                        <td class="center-align">{{ date('d M, H:i', strtotime($entrada->created_at)) }}</td>
+                                        <td class="right-align blue-text text-darken-4">{{ number_format($entrada->vl_pagamento, 2, ',', '.') }}</td>
+                                    </tr>
+                                @endforeach
+                                </tbody>
+                            </table>
+                            <div class="row">
+                                <div class="col s12 center-align">
+                                    {{ $entradas->links() }}
+                                </div>
                             </div>
-                        </div>
+                        @else
+                            <div class="no-content">
+                                <i class="material-icons">shopping_cart</i>
+                                <p>
+                                    Nenhuma comanda finalizada
+                                </p>
+                            </div>
+                        @endif
                     </div>
                 </div>
             </div>
             <div class="col s12 m12 l6">
                 <div class="card invoices-card">
                     <div class="card-content">
+                        @if(!empty($saidas->all()))
                         <span class="card-title">Saídas</span>
                         <table class="responsive-table bordered highlight">
                             <thead>
@@ -107,18 +115,24 @@
                             </tr>
                             </thead>
                             <tbody>
-                            @forelse ($saidas as $saida)
+                            @foreach ($saidas as $saida)
                                 <tr>
                                     <td>{{ $saida->no_tipo_retirada }}</td>
                                     <td>{{ $saida->ds_observacao }}</td>
                                     <td class="center-align">{{ date('d M, H:i', strtotime($saida->created_at)) }}</td>
                                     <td class="right-align red-text text-darken-4">{{ number_format($saida->vl_total, 2, ',', '.') }}</td>
                                 </tr>
-                            @empty
-                                <tr><td colspan="8" class="center-align red-text text-lighten-3">Nenhuma retirada realizada</td></tr>
-                            @endforelse
+                            @endforeach
                             </tbody>
                         </table>
+                        @else
+                        <div class="no-content">
+                            <i class="material-icons">input</i>
+                            <p>
+                                Nenhuma retirada cadastrada
+                            </p>
+                        </div>
+                        @endif
                     </div>
                 </div>
             </div>

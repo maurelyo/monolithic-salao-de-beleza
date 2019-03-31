@@ -68,18 +68,6 @@
                     </div>
                 @empty
                     <div class="card">
-                        <div class="card-options">
-                            <ul>
-                                <li>
-                                    @if (Route::has('agenda.index'))
-                                        <a href="{{ route('agenda.index') }}" class="tooltipped"
-                                           data-position="bottom" data-tooltip="Agendar">
-                                            <i class="material-icons">add</i>
-                                        </a>
-                                    @endif
-                                </li>
-                            </ul>
-                        </div>
                         <div class="card-content">
                             <div class="no-content">
                                 <i class="material-icons">event</i>
@@ -87,24 +75,23 @@
                                     Nenhum agendamento futuro
                                 </p>
                             </div>
+                            <div class="row no-m-b m-t-n-xxl">
+                                <div class="col s12">
+                                    @if (Route::has('agenda.index'))
+                                        <a class="btn-floating btn-flat pink darken-3 tooltipped right"
+                                           data-position="left" data-tooltip="Agendar"
+                                           href="{{ route('agenda.index') }}">
+                                            <i class="material-icons rotate">add</i>
+                                        </a>
+                                    @endif
+                                </div>
+                            </div>
                         </div>
                     </div>
                 @endforelse
 
                 @forelse($encaixes as $encaixe)
                     <div class="card">
-                        {{--<div class="card-options">--}}
-                            {{--<ul>--}}
-                                {{--<li>--}}
-                                    {{--@if (Route::has('encaixe.edit'))--}}
-                                        {{--<a href="{{ route('encaixe.edit', $encaixe->id_encaixe) }}" class="tooltipped"--}}
-                                           {{--data-position="bottom" data-tooltip="Editar">--}}
-                                            {{--<i class="material-icons">edit</i>--}}
-                                        {{--</a>--}}
-                                    {{--@endif--}}
-                                {{--</li>--}}
-                            {{--</ul>--}}
-                        {{--</div>--}}
                         <div class="card-content">
                             <div class="row">
                                 <div class="col s12">
@@ -118,24 +105,23 @@
                     </div>
                 @empty
                     <div class="card">
-                        <div class="card-options">
-                            <ul>
-                                <li>
-                                    @if (Route::has('encaixe.create'))
-                                        <a href="{{ route('encaixe.create') }}" class="tooltipped"
-                                           data-position="bottom" data-tooltip="Adicionar cliente na fila de encaixe">
-                                            <i class="material-icons">add</i>
-                                        </a>
-                                    @endif
-                                </li>
-                            </ul>
-                        </div>
                         <div class="card-content">
                             <div class="no-content">
                                 <i class="material-icons">low_priority</i>
                                 <p>
                                     Nenhuma solicitação de encaixe
                                 </p>
+                            </div>
+                            <div class="row no-m-b m-t-n-xxl">
+                                <div class="col s12">
+                                    @if (Route::has('encaixe.create'))
+                                        <a class="btn-floating btn-flat pink darken-3 tooltipped right"
+                                           data-position="left" data-tooltip="Adicionar cliente na fila de encaixe"
+                                           href="{{ route('encaixe.create') }}">
+                                            <i class="material-icons rotate">add</i>
+                                        </a>
+                                    @endif
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -144,7 +130,7 @@
             <div class="col s12 m4 l6">
                 <div class="card">
                     <div class="card-content">
-                        @if($comandas)
+                        @if(!empty($comandas->all()))
                         <div class="row">
                             <div class="col s12">
                                 <span class="card-title">Histórico de atendimentos</span>

@@ -10,17 +10,19 @@ document.addEventListener('DOMContentLoaded', function() {
     -----------------------------------------------------------------*/
 
     var containerEl = document.getElementById('external-encaixes');
-    new Draggable(containerEl, {
-        itemSelector: '.item-encaixe',
-        eventData: function(eventEl) {
-            let objEvent = $(eventEl).data('event');
-            return {
-                title: objEvent.no_cliente + ' (' + objEvent.no_servico + ')',
-                id: objEvent.id_encaixe,
-                source: objEvent
+    if (containerEl) {
+        new Draggable(containerEl, {
+            itemSelector: '.item-encaixe',
+            eventData: function(eventEl) {
+                let objEvent = $(eventEl).data('event');
+                return {
+                    title: objEvent.no_cliente + ' (' + objEvent.no_servico + ')',
+                    id: objEvent.id_encaixe,
+                    source: objEvent
+                }
             }
-        }
-    });
+        });
+    }
 
     var calendarEl = document.getElementById('calendar');
     var url = new URL(window.location.href);

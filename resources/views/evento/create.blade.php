@@ -35,7 +35,11 @@
                                 </li>
                             </ul>
                         </div>
-                        <span class="card-title">{{ isset($evento) ? 'Editar' : 'Criar' }} evento</span>
+                        <div class="row">
+                            <div class="col s12">
+                                <span class="card-title">{{ isset($evento) ? 'Editar' : 'Criar' }} evento</span>
+                            </div>
+                        </div>
                         <div class="row">
                             @include('evento.create-form')
                         </div>

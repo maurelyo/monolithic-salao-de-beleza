@@ -4,7 +4,8 @@
                 id="id_cliente_cadastrado" name="id_cliente_cadastrado" style="width: 100% !important">
             <option value="">Selecione</option>
             @foreach($clientes as $clienteSelect)
-                @if(isset($cliente) && isset($cliente->id_cliente) && $cliente->id_cliente == $clienteSelect->id_cliente)
+                @if((isset($cliente) && isset($cliente->id_cliente) && $cliente->id_cliente == $clienteSelect->id_cliente) ||
+                        old('id_cliente_cadastrado') == $clienteSelect->id_cliente)
                     <option selected="selected" value="{{ $clienteSelect->id_cliente }}">{{ $clienteSelect->no_cliente }}
                         - {{ $clienteSelect->nu_telefone }}</option>
                 @else
@@ -13,9 +14,9 @@
                 @endif
             @endforeach
         </select>
-        @if ($errors->has('no_cliente_cadastrado'))
+        @if ($errors->has('id_cliente_cadastrado'))
             <span class="invalid-feedback" role="alert">
-                <strong>{{ $errors->first('no_cliente_cadastrado') }}</strong>
+                <strong>{{ $errors->first('id_cliente_cadastrado') }}</strong>
             </span>
         @endif
     </div>

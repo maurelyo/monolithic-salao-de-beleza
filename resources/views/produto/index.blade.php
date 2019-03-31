@@ -7,6 +7,7 @@
                 <div class="page-title">Produtos</div>
             </div>
             <div class="col s12 m12 l12">
+                @if(!empty($produtos->all()))
                 <div class="card">
                     <div class="card-content">
                         <table id="produto-index" class="display responsive-table highlight">
@@ -23,7 +24,7 @@
                             </tr>
                             </thead>
                             <tbody>
-                            @forelse ($produtos as $produto)
+                            @foreach($produtos as $produto)
                                 <tr>
                                     <td class="center-align">
                                         @if($produto->co_produto){{$produto->co_produto}}@else - @endif
@@ -61,13 +62,7 @@
                                         </div>
                                     </td>
                                 </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="8" class="center-align red-text text-lighten-3">
-                                        Nenhum produto cadastrado
-                                    </td>
-                                </tr>
-                            @endforelse
+                            @endforeach
                             </tbody>
                         </table>
                         <div class="row">
@@ -77,6 +72,14 @@
                         </div>
                     </div>
                 </div>
+                @else
+                <div class="no-content">
+                    <i class="material-icons">local_mall</i>
+                    <p>
+                        Nenhum produto cadastrado
+                    </p>
+                </div>
+                @endif
             </div>
             <div class="fixed-action-btn" style="bottom: 68px; right: 24px;">
                 @role('Administrador')
