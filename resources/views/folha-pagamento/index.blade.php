@@ -13,35 +13,39 @@
                                           action="{{ route('folha-pagamento.update') }}" method="POST">
                                         @csrf
                                         @method('PUT')
-                                        <div class="col s12 m4">
-                                            <div class="input-field col s12 m6">
-                                                <label for="dt_inicial">Data inicial</label>
-                                                <input id="dt_inicial" name="dt_inicial" type="text" class="datepicker"
-                                                       required
-                                                       value="{{ isset($dtInicial) ? $dtInicial->format('d/m/Y') : old('dt_inicial') }}">
-                                                @if ($errors->has('dt_inicial'))
-                                                    <span class="invalid-feedback" role="alert">
+                                        <div class="row">
+                                            <div class="col s12 m-t-lg">
+                                                <div class="col s12 m3 input-field">
+                                                </div>
+                                                <div class="col s12 m3 input-field">
+                                                    <label for="dt_inicial">Data inicial</label>
+                                                    <input id="dt_inicial" name="dt_inicial" type="text" class="datepicker"
+                                                           required
+                                                           value="{{ isset($dtInicial) ? $dtInicial->format('d/m/Y') : old('dt_inicial') }}">
+                                                    @if ($errors->has('dt_inicial'))
+                                                        <span class="invalid-feedback" role="alert">
                                                         <strong>{{ $errors->first('dt_inicial') }}</strong>
                                                     </span>
-                                                @endif
-                                            </div>
-                                            <div class="input-field col s12 m6">
-                                                <label for="dt_final">Data final</label>
-                                                <input id="dt_final" name="dt_final" type="text" class="datepicker"
-                                                       required
-                                                       value="{{ isset($dtFinal) ? $dtFinal->format('d/m/Y') : old('dt_final') }}">
-                                                @if ($errors->has('dt_final'))
-                                                    <span class="invalid-feedback" role="alert">
+                                                    @endif
+                                                </div>
+                                                <div class="col s12 m3 input-field">
+                                                    <label for="dt_final">Data final</label>
+                                                    <input id="dt_final" name="dt_final" type="text" class="datepicker"
+                                                           required
+                                                           value="{{ isset($dtFinal) ? $dtFinal->format('d/m/Y') : old('dt_final') }}">
+                                                    @if ($errors->has('dt_final'))
+                                                        <span class="invalid-feedback" role="alert">
                                                         <strong>{{ $errors->first('dt_final') }}</strong>
                                                     </span>
-                                                @endif
+                                                    @endif
+                                                </div>
+                                                <div class="col s12 m3 right">
+                                                    <button type="submit"
+                                                            class="waves-effect waves-light btn search-tabs-button right">
+                                                        <i class="material-icons">refresh</i>Atualizar
+                                                    </button>
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div class="col s12 m8 right">
-                                            <button type="submit"
-                                                    class="waves-effect waves-light btn search-tabs-button right">
-                                                <i class="material-icons">refresh</i>Atualizar
-                                            </button>
                                         </div>
                                     </form>
                                 </div>
@@ -159,7 +163,7 @@
                                 <div class="card-options">
                                     <ul>
                                         <li>
-                                            <a id="btn-more-horiz"
+                                            <a id="btn-more-horiz" href="#"
                                                class="tooltipped"
                                                data-position="bottom" data-tooltip="Detalhar">
                                                 <i class="material-icons grey-text text-darken-1">find_in_page</i>
