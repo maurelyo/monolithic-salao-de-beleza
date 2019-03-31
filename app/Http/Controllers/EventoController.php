@@ -1,0 +1,143 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Cliente as ClienteEntity;
+use App\Evento as EventoEntity;
+use App\Services\ClienteService;
+use App\Services\EventoService;
+use App\Services\ServicoService;
+use App\Servico as ServicoEntity;
+use DateTime;
+use Illuminate\Http\Request;
+
+class EventoController extends Controller
+{
+    /**
+     * @var EventoService
+     */
+    protected $eventoService;
+
+    /**
+     * @var ClienteService
+     */
+    protected $clienteService;
+
+    /**
+     * @var ServicoService
+     */
+    protected $servicoService;
+
+    /**
+     * Create a new controller instance.
+     *
+     * EventoController constructor.
+     * @param EventoService $eventoService
+     * @param ClienteService $clienteService
+     * @param ServicoService $servicoService
+     */
+    public function __construct(EventoService $eventoService,
+                                ClienteService $clienteService,
+                                ServicoService $servicoService)
+    {
+        $this->middleware('auth');
+        $this->eventoService = $eventoService;
+        $this->clienteService = $clienteService;
+        $this->servicoService = $servicoService;
+    }
+
+    /**
+     * Display a listing of the resource.
+     *
+     * @param Request $request
+     * @return \Illuminate\Support\Collection
+     */
+    public function index(Request $request)
+    {
+        $dtInicial = DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $request->start);
+        $dtFinal = DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $request->end);
+        return $this->eventoService->listarFullCalendar([
+            'dt_inicial' => $dtInicial,
+            'dt_final' => $dtFinal,
+        ]);
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create($dtAgenda = null)
+    {
+        $dtAgenda = $dtAgenda ?? now()->format('Y-m-d');
+        return view('evento.create', [
+            'dt_agenda' => $dtAgenda,
+            'intervaloagenda' => $this->eventoService->getIntervaloAgendaAberta(),
+            'clientes' => ClienteEntity::where('in_ativo', true)->orderBy('no_cliente')->get(),
+            'servicos' => ServicoEntity::where('in_ativo', true)->orderBy('no_servico')->get(),
+        ]);
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param Request $request
+     * @return \Illuminate\Http\RedirectResponse
+     * @throws \Illuminate\Validation\ValidationException
+     */
+    public function store(Request $request)
+    {
+        $this->eventoService->cadastrar($request->all());
+        $request->session()->flash('message', ['text' => 'Agendamento realizado com sucesso!', 'class' => 'green']);
+        return redirect()->route('agenda.index', ['dt_agenda' => $request->dt_agenda]);
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  EventoEntity  $evento
+     * @return \Illuminate\Http\Response
+     */
+    public function edit(EventoEntity $evento)
+    {
+        return view('evento.create', [
+            'evento' => $evento,
+            'dt_agenda' => substr($evento->dt_inicial, 0, 10),
+            'hr_inicial' => substr($evento->dt_inicial, 11, 5),
+            'hr_final' => substr($evento->dt_final, 11, 5),
+            'intervaloagenda' => $this->eventoService->getIntervaloAgendaAberta(),
+            'clientes' => ClienteEntity::where('in_ativo', true)->orderBy('no_cliente')->get(),
+            'servicos' => ServicoEntity::where('in_ativo', true)->orderBy('no_servico')->get(),
+            'cliente' => $this->clienteService->recuperar($evento->id_cliente),
+            'servico' => $this->servicoService->recuperar($evento->id_servico)
+        ]);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param Request $request
+     * @param EventoEntity $evento
+     * @return \Illuminate\Http\RedirectResponse
+     * @throws \Illuminate\Validation\ValidationException
+     */
+    public function update(Request $request, EventoEntity $evento)
+    {
+        $this->eventoService->atualizar($evento->id_evento, $request->all());
+        $request->session()->flash('message', ['text' => 'Agendamento atualizado com sucesso!', 'class' => 'green']);
+        return redirect()->route('agenda.index', ['dt_agenda' => substr($evento->dt_inicial, 0, 10)]);
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     * @param EventoEntity $evento
+     * @param Request $request
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function destroy(EventoEntity $evento, Request $request)
+    {
+        $this->eventoService->deletar($evento);
+        $request->session()->flash('message', ['text' => 'Agendamento excluído com sucesso!', 'class' => 'green']);
+        return redirect()->route('agenda.index', ['dt_agenda' => substr($evento->dt_inicial, 0, 10)]);
+    }
+}

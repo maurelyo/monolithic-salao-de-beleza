@@ -4,12 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Profissional;
 use App\Roles;
-use App\User;
-use App\Validator\BusinessValidator;
+use App\Services\ProfissionalService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Validator;
 
 /**
  * Class ProfissionalController
@@ -20,38 +17,20 @@ class ProfissionalController extends Controller
     const PAGE_SIZE = 10;
 
     /**
-     * @var BusinessValidator
+     * @var ProfissionalService
      */
-    private $businessValidator;
+    private $profissionalService;
 
     /**
      * Create a new controller instance.
      *
-     * @return void
+     * ProfissionalController constructor.
+     * @param ProfissionalService $profissionalService
      */
-    public function __construct()
+    public function __construct(ProfissionalService $profissionalService)
     {
         $this->middleware('auth');
-        $this->businessValidator = new BusinessValidator();
-    }
-
-    /**
-     * Get a validator for an incoming registration request.
-     *
-     * @param  array  $data
-     * @return \Illuminate\Contracts\Validation\Validator
-     */
-    protected function validator(array $data)
-    {
-        return Validator::make($data, [
-            'co_cnpj' => ['string', 'min:18', 'max:18', 'nullable'],
-            'name' => ['required', 'string', 'max:255', 'unique:users'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-            'dt_nascimento' => ['required', 'string', 'min:10', 'max:10'],
-            'nu_telefone' => ['required', 'string', 'min:15', 'max:15'],
-            'password' => ['required', 'string', 'min:6', 'confirmed'],
-            'role' => ['required', 'string', 'min:6', 'max:20'],
-        ]);
+        $this->profissionalService = $profissionalService;
     }
 
     /**
@@ -92,22 +71,8 @@ class ProfissionalController extends Controller
      */
     public function store(Request $request)
     {
-        $this->validator($request->all())->validate();
-        $this->businessValidator->dtNascimentoIsValid($request->dt_nascimento);
-        $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-        ]);
-        // Adicionando perfil de sistema
-        $user->assignRole($request->role);
-        Profissional::create([
-            'id_usuario' => $user->id,
-            'co_cnpj' => $request->co_cnpj,
-            'dt_nascimento' =>  \DateTime::createFromFormat('d/m/Y', $request->dt_nascimento),
-            'nu_telefone' => $request->nu_telefone,
-        ]);
-        $request->session()->flash('message', ['text' => 'Cadastro realizado com sucesso!', 'class' => 'green']);
+        $this->profissionalService->cadastrar($request->all());
+        $request->session()->flash('message', ['text' => 'Profissional cadastrado com sucesso!', 'class' => 'green']);
         return redirect()->route('profissional.index');
     }
 

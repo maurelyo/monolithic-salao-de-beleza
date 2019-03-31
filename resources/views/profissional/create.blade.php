@@ -11,14 +11,16 @@
                                 <li>
                                     @if (Route::has('profissional.index'))
                                         <a href="{{ route('profissional.index') }}" class="tooltipped"
-                                           data-position="bottom" data-tooltip="Fechar">
+                                           data-position="bottom" data-tooltip="Cancelar">
                                             <i class="material-icons">close</i>
                                         </a>
                                     @endif
                                 </li>
                             </ul>
                         </div>
-                        <span class="card-title">Novo profissional</span>
+                        <div class="row">
+                            <span class="card-title">Criar profissional</span>
+                        </div>
                         <div class="row">
                             <form id="profissional-create" class="col s12" method="POST"
                                   action="{{ route('profissional.store') }}">
@@ -132,13 +134,13 @@
                                     </div>
                                 </div>
                                 <div class="col s6 left-align m-t-sm">
-                                    @if (Route::has('profissional.index'))
-                                        <a class="waves-effect waves-grey btn-flat"
-                                           href="{{ route('profissional.index') }}">
-                                            <i class="material-icons left">arrow_back</i>
-                                            Voltar
-                                        </a>
-                                    @endif
+                                    {{--@if (Route::has('profissional.index'))--}}
+                                        {{--<a class="waves-effect waves-grey btn-flat"--}}
+                                           {{--href="{{ route('profissional.index') }}">--}}
+                                            {{--<i class="material-icons left">arrow_back</i>--}}
+                                            {{--Voltar--}}
+                                        {{--</a>--}}
+                                    {{--@endif--}}
                                 </div>
                                 <div class="col s6 right-align m-t-sm">
                                     @if (Route::has('profissional.store'))

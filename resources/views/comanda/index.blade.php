@@ -9,7 +9,7 @@
             <div class="col s12 m12 l12">
                 <div class="card">
                     <div class="card-content">
-                        <table id="comanda-index" class="display responsive-table striped highlight">
+                        <table id="comanda-index" class="display responsive-table highlight">
                             <thead>
                             <tr>
                                 <th class="center-align">ID</th>
@@ -64,7 +64,7 @@
                                     </td>
                                 </tr>
                             @empty
-                                <tr><td colspan="6" class="center-align red-text text-lighten-3">Nenhum registro encontrado.</td></tr>
+                                <tr><td colspan="6" class="center-align red-text text-lighten-3">Nenhuma comanda cadastrada</td></tr>
                             @endforelse
                             </tbody>
                         </table>
@@ -76,11 +76,11 @@
                     </div>
                 </div>
             </div>
-            <div class="fixed-action-btn" style="bottom: 120px; right: 24px;">
+            <div class="fixed-action-btn" style="bottom: 68px; right: 24px;">
                 @role('Administrador')
                 @if (Route::has('comanda.create'))
-                    <a class="btn-floating btn-large red tooltipped"
-                       data-position="left" data-tooltip="Nova comanda"
+                    <a class="btn-floating btn-large pink darken-3 tooltipped"
+                       data-position="left" data-tooltip="Criar comanda"
                        href="{{ route('comanda.create') }}">
                         <i class="large material-icons rotate">add</i>
                     </a>

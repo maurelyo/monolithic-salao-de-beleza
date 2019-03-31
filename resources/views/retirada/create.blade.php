@@ -11,14 +11,16 @@
                                 <li>
                                     @if (Route::has('caixa.show'))
                                         <a href="{{ route('caixa.show', App\Traits\Caixa::getIdCaixaAberto()) }}" class="tooltipped"
-                                           data-position="bottom" data-tooltip="Fechar">
+                                           data-position="bottom" data-tooltip="Cancelar">
                                             <i class="material-icons">close</i>
                                         </a>
                                     @endif
                                 </li>
                             </ul>
                         </div>
-                        <span class="card-title">Nova retirada</span>
+                        <div class="row">
+                            <span class="card-title">Criar retirada</span>
+                        </div>
                         <div class="row">
                             <form id="retirada-create" method="POST"
                                   action="{{ route('retirada.store') }}">
@@ -112,13 +114,13 @@
                                 </div>
                                 <div class="row">
                                     <div class="col s6 left-align m-t-sm">
-                                        @if (Route::has('caixa.show'))
-                                            <a class="waves-effect waves-grey btn-flat"
-                                               href="{{ route('caixa.show', App\Traits\Caixa::getIdCaixaAberto()) }}">
-                                                <i class="material-icons left">arrow_back</i>
-                                                Voltar
-                                            </a>
-                                        @endif
+                                        {{--@if (Route::has('caixa.show'))--}}
+                                            {{--<a class="waves-effect waves-grey btn-flat"--}}
+                                               {{--href="{{ route('caixa.show', App\Traits\Caixa::getIdCaixaAberto()) }}">--}}
+                                                {{--<i class="material-icons left">arrow_back</i>--}}
+                                                {{--Voltar--}}
+                                            {{--</a>--}}
+                                        {{--@endif--}}
                                     </div>
                                     <div class="col s6 right-align m-t-sm">
                                         @if (Route::has('retirada.store'))

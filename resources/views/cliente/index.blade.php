@@ -9,7 +9,7 @@
             <div class="col s12 m12 l12">
                 <div class="card">
                     <div class="card-content">
-                        <table id="cliente-index" class="display responsive-table striped highlight">
+                        <table id="cliente-index" class="display responsive-table highlight">
                             <thead>
                             <tr>
                                 <th></th>
@@ -23,7 +23,7 @@
                             </thead>
                             <tbody>
                             @forelse ($clientes as $cliente)
-                                <tr>
+                                <tr class="pointer" data-id="{{ $cliente->id_cliente }}">
                                     <td><span class="avatar-center z-depth-1 circle search-circle">{{ substr($cliente->no_cliente, 0, 1) }}</span></td>
                                     <td>{{ $cliente->no_cliente }}</td>
                                     <td>
@@ -40,14 +40,14 @@
                                                 @if (Route::has('cliente.edit'))
                                                     <a href="{{ route("cliente.edit", $cliente) }}"
                                                        class="waves-effect waves-red btn-flat btn-floating tooltipped"
-                                                       data-position="bottom" data-tooltip="Editar">
+                                                       data-position="bottom" data-tooltip="Editar cliente">
                                                         <i class="material-icons grey-text text-darken-1">edit</i>
                                                     </a>
                                                 @endif
                                                 @if (Route::has('cliente.destroy'))
                                                     <a data-url="{{ route("cliente.destroy", $cliente) }}"
                                                        class="modal-confirmacao waves-effect waves-red btn-flat btn-floating tooltipped"
-                                                       data-position="bottom" data-tooltip="Excluir">
+                                                       data-position="bottom" data-tooltip="Excluir cliente">
                                                         <i class="material-icons grey-text text-darken-1">delete_outline</i>
                                                     </a>
                                                 @endif
@@ -56,7 +56,7 @@
                                     </td>
                                 </tr>
                             @empty
-                                <tr><td colspan="7" class="center-align red-text text-lighten-3">Nenhum registro encontrado.</td></tr>
+                                <tr><td colspan="7" class="center-align red-text text-lighten-3">Nenhum cliente cadastrado</td></tr>
                             @endforelse
                             </tbody>
                         </table>
@@ -68,16 +68,16 @@
                     </div>
                 </div>
             </div>
-            <div class="fixed-action-btn" style="bottom: 120px; right: 24px;">
+            <div class="fixed-action-btn" style="bottom: 68px; right: 24px;">
                 @if (Route::has('cliente.create'))
-                    <a class="btn-floating btn-large red tooltipped"
-                       data-position="left" data-tooltip="Novo cliente"
+                    <a class="btn-floating btn-large pink darken-3 tooltipped"
+                       data-position="left" data-tooltip="Criar cliente"
                        href="{{ route('cliente.create') }}">
                         <i class="large material-icons rotate">add</i>
                     </a>
                 @endif
             </div>
         </div>
-        <script src="{{ asset('js/custom/confirmacao.js') }}" defer></script>
+        <script src="{{ asset('js/custom/cliente.index.js') }}" defer></script>
     </main>
 @endsection

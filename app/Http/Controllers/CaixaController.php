@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Caixa as CaixaEntity;
-use App\Comanda;
+use App\Comanda as ComandaEntity;
 use App\Services\CaixaService;
 use App\Services\ComandaService;
 use App\Services\RetiradaService;
@@ -122,7 +122,7 @@ class CaixaController extends Controller
         $request->validate([
             'ds_observacao' => ['nullable', 'string', 'max:1000'],
         ]);
-        $comanda = Comanda::where(['id_caixa' => $caixa->id_caixa, 'in_pago' => false])->count();
+        $comanda = ComandaEntity::where(['id_caixa' => $caixa->id_caixa, 'in_pago' => false])->count();
         if ($comanda) {
             $request->session()->flash('message', ['text' => 'Finalize todas as comandas do caixa e tente novamente!', 'class' => 'red']);
             return redirect()->route('comanda.index');

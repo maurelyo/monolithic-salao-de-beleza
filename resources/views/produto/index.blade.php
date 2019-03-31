@@ -7,9 +7,10 @@
                 <div class="page-title">Produtos</div>
             </div>
             <div class="col s12 m12 l12">
+                @if(!empty($produtos->all()))
                 <div class="card">
                     <div class="card-content">
-                        <table id="produto-index" class="display responsive-table striped highlight">
+                        <table id="produto-index" class="display responsive-table highlight">
                             <thead>
                             <tr>
                                 <th class="center-align">Código de barras</th>
@@ -23,7 +24,7 @@
                             </tr>
                             </thead>
                             <tbody>
-                            @forelse ($produtos as $produto)
+                            @foreach($produtos as $produto)
                                 <tr>
                                     <td class="center-align">
                                         @if($produto->co_produto){{$produto->co_produto}}@else - @endif
@@ -45,14 +46,14 @@
                                                 @if (Route::has('produto.edit'))
                                                     <a href="{{ route("produto.edit", $produto) }}"
                                                        class="waves-effect waves-red btn-flat btn-floating tooltipped"
-                                                       data-position="bottom" data-tooltip="Editar">
+                                                       data-position="bottom" data-tooltip="Editar produto">
                                                         <i class="material-icons grey-text text-darken-1">edit</i>
                                                     </a>
                                                 @endif
                                                 @if (Route::has('produto.destroy'))
                                                     <a data-url="{{ route('produto.destroy', $produto) }}"
                                                        class="modal-confirmacao waves-effect waves-red btn-flat btn-floating tooltipped"
-                                                       data-position="bottom" data-tooltip="Excluir">
+                                                       data-position="bottom" data-tooltip="Excluir produto">
                                                         <i class="material-icons grey-text text-darken-1">delete_outline</i>
                                                     </a>
                                                 @endif
@@ -61,13 +62,7 @@
                                         </div>
                                     </td>
                                 </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="8" class="center-align red-text text-lighten-3">
-                                        Nenhum registro encontrado.
-                                    </td>
-                                </tr>
-                            @endforelse
+                            @endforeach
                             </tbody>
                         </table>
                         <div class="row">
@@ -77,12 +72,20 @@
                         </div>
                     </div>
                 </div>
+                @else
+                <div class="no-content">
+                    <i class="material-icons">local_mall</i>
+                    <p>
+                        Nenhum produto cadastrado
+                    </p>
+                </div>
+                @endif
             </div>
-            <div class="fixed-action-btn" style="bottom: 120px; right: 24px;">
+            <div class="fixed-action-btn" style="bottom: 68px; right: 24px;">
                 @role('Administrador')
                 @if (Route::has('produto.create'))
-                    <a class="btn-floating btn-large red tooltipped"
-                       data-position="left" data-tooltip="Novo produto"
+                    <a class="btn-floating btn-large pink darken-3 tooltipped"
+                       data-position="left" data-tooltip="Criar produto"
                        href="{{ route('produto.create') }}">
                         <i class="large material-icons rotate">add</i>
                     </a>
@@ -90,6 +93,5 @@
                 @endrole
             </div>
         </div>
-        <script src="{{ asset('js/custom/confirmacao.js') }}" defer></script>
     </main>
 @endsection

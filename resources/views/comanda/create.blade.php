@@ -4,7 +4,7 @@
     <main class="mn-inner">
         <div class="row">
             <div class="col s12">
-                <div class="page-title"> {{ isset($comanda) ? 'Editar' : 'Nova' }} comanda</div>
+                <div class="page-title"> {{ isset($comanda) ? 'Editar' : 'Criar' }} comanda</div>
             </div>
             <div class="col s12 m12 l8">
                 <div class="card">
@@ -43,13 +43,13 @@
                         </div>
                         <div class="row">
                             <div class="col s6 left-align m-t-sm">
-                                @if (Route::has('comanda.index'))
-                                    <a class="waves-effect waves-grey btn-flat"
-                                       href="{{ route('comanda.index') }}">
-                                        <i class="material-icons left">arrow_back</i>
-                                        Voltar
-                                    </a>
-                                @endif
+                                {{--@if (Route::has('comanda.index'))--}}
+                                    {{--<a class="waves-effect waves-grey btn-flat"--}}
+                                       {{--href="{{ route('comanda.index') }}">--}}
+                                        {{--<i class="material-icons left">arrow_back</i>--}}
+                                        {{--Voltar--}}
+                                    {{--</a>--}}
+                                {{--@endif--}}
                             </div>
                         </div>
                     </div>
@@ -131,7 +131,7 @@
                                         </tr>
                                     @empty
                                         <tr>
-                                            <td colspan="4" class="center-align">Nenhum item na comanda.</td>
+                                            <td colspan="4" class="center-align">Nenhum item na comanda</td>
                                         </tr>
                                     @endforelse
                                     </tbody>

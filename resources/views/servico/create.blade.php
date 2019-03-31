@@ -11,14 +11,16 @@
                                 <li>
                                     @if (Route::has('servico.index'))
                                         <a href="{{ route('servico.index') }}" class="tooltipped"
-                                           data-position="bottom" data-tooltip="Fechar">
+                                           data-position="bottom" data-tooltip="Cancelar">
                                             <i class="material-icons">close</i>
                                         </a>
                                     @endif
                                 </li>
                             </ul>
                         </div>
-                        <span class="card-title">{{ isset($servico) ? 'Editar' : 'Novo' }} serviço</span>
+                        <div class="row">
+                            <span class="card-title">{{ isset($servico) ? 'Editar' : 'Criar' }} serviço</span>
+                        </div>
                         <div class="row">
                             <form id="servico-create" class="col s12" method="POST"
                                   action="{{ isset($servico) ? route('servico.update', $servico) : route('servico.store') }}">
@@ -122,13 +124,13 @@
                                     </div>
                                 </div>
                                 <div class="col s6 left-align m-t-sm">
-                                    @if (Route::has('servico.index'))
-                                        <a class="waves-effect waves-grey btn-flat"
-                                           href="{{ route('servico.index') }}">
-                                            <i class="material-icons left">arrow_back</i>
-                                            Voltar
-                                        </a>
-                                    @endif
+                                    {{--@if (Route::has('servico.index'))--}}
+                                        {{--<a class="waves-effect waves-grey btn-flat"--}}
+                                           {{--href="{{ route('servico.index') }}">--}}
+                                            {{--<i class="material-icons left">arrow_back</i>--}}
+                                            {{--Voltar--}}
+                                        {{--</a>--}}
+                                    {{--@endif--}}
                                 </div>
                                 <div class="col s6 right-align m-t-sm">
                                     @if (Route::has('servico.store'))

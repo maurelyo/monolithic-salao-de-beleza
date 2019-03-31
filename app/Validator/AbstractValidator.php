@@ -22,12 +22,12 @@ abstract class AbstractValidator extends  Validator
     protected function isValidDate(string $attribute, string $date): void
     {
         $boolean = \DateTime::createFromFormat('d/m/Y', $date);
-        if (!$boolean) {
+        if (!$boolean ||
+            !checkdate($boolean->format('m'), $boolean->format('d'), $boolean->format('Y'))) {
             $exception = ValidationException::withMessages([
                 $attribute => 'Favor informar uma data válida'
             ]);
             throw $exception;
         }
     }
-
 }

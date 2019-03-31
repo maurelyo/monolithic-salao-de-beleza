@@ -9,7 +9,7 @@
             <div class="col s12 m12 l12">
                 <div class="card">
                     <div class="card-content">
-                        <table id="profissional-index" class="display responsive-table striped highlight">
+                        <table id="profissional-index" class="display responsive-table highlight">
                             <thead>
                             <tr>
                                 <th></th>
@@ -39,7 +39,7 @@
                                                 @if (Route::has('profissional.destroy'))
                                                     <a data-url="{{ route('profissional.destroy', $profissional->id_profissional) }}"
                                                        class="modal-confirmacao waves-effect waves-red btn-flat btn-floating tooltipped"
-                                                       data-position="bottom" data-tooltip="Excluir">
+                                                       data-position="bottom" data-tooltip="Excluir profissional">
                                                         <i class="material-icons grey-text text-darken-1">delete_outline</i>
                                                     </a>
                                                 @endif
@@ -49,7 +49,7 @@
                                     </td>
                                 </tr>
                             @empty
-                                <tr><td colspan="8" class="center-align red-text text-lighten-3">Nenhum registro encontrado.</td></tr>
+                                <tr><td colspan="8" class="center-align red-text text-lighten-3">Nenhum profissional cadastrado</td></tr>
                             @endforelse
                             </tbody>
                         </table>
@@ -61,16 +61,15 @@
                     </div>
                 </div>
             </div>
-            <div class="fixed-action-btn" style="bottom: 120px; right: 24px;">
+            <div class="fixed-action-btn" style="bottom: 68px; right: 24px;">
                 @role('Administrador')
-                <a class="btn-floating btn-large red tooltipped"
-                   data-position="left" data-tooltip="Novo profissional"
+                <a class="btn-floating btn-large pink darken-3 tooltipped"
+                   data-position="left" data-tooltip="Criar profissional"
                    href="{{ route('profissional.create') }}">
                     <i class="large material-icons rotate">add</i>
                 </a>
                 @endrole
             </div>
         </div>
-        <script src="{{ asset('js/custom/confirmacao.js') }}" defer></script>
     </main>
 @endsection

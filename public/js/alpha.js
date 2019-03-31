@@ -105,10 +105,10 @@ $(document).ready(function () {
                     $('.pesquisa-cliente-wrapper').html('');
                     $('.search-result-container').fadeIn();
                     if (retorno.clientes.length > 0) {
-                        let imagemCliente = '<div class="col s3"><img src="images/profile-image-1.png" class="circle responsive-img z-depth-1"></div>';
+                        let imagemCliente = '<div class="col s3"><img src="/images/profile-image-1.png" class="circle responsive-img z-depth-1"></div>';
                         $(retorno.clientes).each(function (index, value) {
                             $('.pesquisa-cliente-wrapper').append('<div class="card card-transparent">' +
-                                '<a href="http://' + window.location.host + '/cliente/' + value.id_cliente + '/editar"><div class="row valign-wrapper">' + imagemCliente + '<div class="col s9">' +
+                                '<a href="http://' + window.location.host + '/cliente/' + value.id_cliente + '"><div class="row valign-wrapper">' + imagemCliente + '<div class="col s9">' +
                                 '<span class="search-result-text">' + value.no_cliente +'<br>' +
                                 '<span class="secondary-search-text">Última atualização ' + value.ultima_edicao +
                                 '</span></span></div></a></div></div>');

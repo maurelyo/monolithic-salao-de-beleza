@@ -10,12 +10,13 @@
     <title>{{ config('app.name', 'Admin') }}</title>
 
     <!-- Scripts -->
-    <script src="{{ asset('plugins/jquery/jquery-2.2.0.min.js') }}" defer></script>
+    <script src="{{ asset('plugins/jquery/jquery-3.3.1.min.js') }}" defer></script>
     <script src="{{ asset('plugins/materialize/js/materialize.min.js') }}" defer></script>
     <script src="{{ asset('plugins/jquery-blockui/jquery.blockui.js') }}" defer></script>
     <script src="{{ asset('plugins/jquery-inputmask/jquery.inputmask.bundle.js') }}" defer></script>
     <script src="{{ asset('plugins/google-code-prettify/prettify.js') }}" defer></script>
     <script src="{{ asset('plugins/sweetalert/sweetalert.min.js') }}" defer></script>
+    <script src="{{ asset('js/custom/confirmacao.js') }}" defer></script>
 
     <!-- Theme Scripts-->
     <script src="{{ asset('js/alpha.js') }}" defer></script>
@@ -39,7 +40,8 @@
 <body>
 @include('layouts.loader')
 @auth()
-<div class="mn-content fixed-sidebar">
+{{--<div class="mn-content fixed-sidebar">--}}
+<div class="mn-content">
     @include('layouts.navbar')
     @include('pesquisa.rapida')
     <aside id="chat-sidebar" class="side-nav white">

@@ -61,7 +61,7 @@
                                         @if($booOcultar)
                                             <span class="secondary-stats">Nenhum período selecionado</span>
                                         @else
-                                            <span class="m-r-sm">Encontrei serviços de {{ count($pagamentos) }}
+                                            <span class="m-r-sm">Existem serviços de {{ count($pagamentos) }}
                                                 profissionais</span>
                                         @endif
                                     </div>
@@ -73,16 +73,11 @@
             </div>
         </div>
         @if($booOcultar)
-            <div class="card card-transparent no-m">
-                <div class="card-content invoice-relative-content search-results-container">
-                    <div class="col s12">
-                        <div class="card">
-                            <div class="card-content">
-                                Selecione o período desejado para iniciar.
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="no-content">
+                <i class="material-icons">date_range</i>
+                <p>
+                    Selecione o período desejado para iniciar
+                </p>
             </div>
         @else
             <div id="faturamento" class="card card-transparent no-m">
@@ -166,8 +161,8 @@
                                         <li>
                                             <a id="btn-more-horiz"
                                                class="tooltipped"
-                                               data-position="bottom" data-tooltip="Ver mais">
-                                                <i class="material-icons grey-text text-darken-1">more_horiz</i>
+                                               data-position="bottom" data-tooltip="Detalhar">
+                                                <i class="material-icons grey-text text-darken-1">find_in_page</i>
                                             </a>
                                         </li>
                                     </ul>
@@ -187,7 +182,7 @@
                     <div class="col s12">
                         <div class="card">
                             <div class="card-content">
-                                <table id="pagamento-index" class="display responsive-table striped highligh">
+                                <table id="pagamento-index" class="display responsive-table highlight">
                                     <thead>
                                     <tr>
                                         <th></th>
@@ -239,8 +234,8 @@
                                         </tr>
                                     @empty
                                         <tr>
-                                            <td colspan="7" class="center-align red-text text-lighten-3">Nenhum registro
-                                                encontrado.
+                                            <td colspan="7" class="center-align red-text text-lighten-3">
+                                                Nenhum serviço realizado
                                             </td>
                                         </tr>
                                     @endforelse

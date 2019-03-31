@@ -42,7 +42,7 @@
                                         <a href="#"
                                            onclick="event.preventDefault(); document.getElementById('buscar-folha-pagamento-form').submit();"
                                            class="tooltipped"
-                                           data-position="bottom" data-tooltip="Fechar">
+                                           data-position="bottom" data-tooltip="Cancelar">
                                             <i class="material-icons">close</i>
                                         </a>
                                     @endif
@@ -70,7 +70,7 @@
             <div class="col s12">
                 <div class="card">
                     <div class="card-content">
-                        <table class="display responsive-table striped highligh">
+                        <table class="display responsive-table highlight">
                             <thead>
                             <tr>
                                 <th class="center-align">ID</th>
@@ -100,7 +100,7 @@
                             @empty
                                 <tr>
                                     <td colspan="6" class="center-align red-text text-lighten-3">
-                                        Nenhum registro encontrado.
+                                        Nenhum lançamento realizado
                                     </td>
                                 </tr>
                             @endforelse

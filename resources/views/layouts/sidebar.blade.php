@@ -1,4 +1,5 @@
-<aside id="slide-out" class="side-nav white fixed">
+{{--<aside id="slide-out" class="side-nav white fixed">--}}
+<aside id="slide-out" class="side-nav white">
     <div class="side-nav-wrapper">
         <div class="sidebar-profile">
             <div class="sidebar-profile-image">
@@ -19,8 +20,13 @@
                     <a href="{{ route('caixa.create') }}"><i class="material-icons">home</i>Página inicial</a>
             </li>
             @endif
-            <li><div class="divider"></div></li>
+            <li class="no-padding{{ Request::is('agenda*') ? ' active' : '' }}">
+                <a href="{{ route('agenda.index') }}">
+                    <i class="material-icons">today</i>Agenda
+                </a>
+            </li>
             @role('Administrador')
+            <li><div class="divider"></div></li>
             <li class="no-padding{{ Request::is('caixa*') ? ' active' : ''}}">
                 <a class="collapsible-header waves-effect waves-grey{{ Request::is('caixa*') ? ' active' : ''}}">
                     <i class="material-icons">monetization_on</i>Caixa<i class="nav-drop-icon material-icons">keyboard_arrow_right</i>
@@ -50,7 +56,7 @@
                 </a>
                 <div class="collapsible-body">
                     <ul>
-                        <li><a href="{{ route('comanda.create') }}" class="{{ Request::is('comanda/cadastrar*') ? ' active-page' : ''}}">Nova comanda</a></li>
+                        <li><a href="{{ route('comanda.create') }}" class="{{ Request::is('comanda/cadastrar*') ? ' active-page' : ''}}">Criar comanda</a></li>
                         <li><a href="{{ route('comanda.index') }}" class="{{ Request::is('comanda') ? ' active-page' : ''}}">Histórico de vendas</a></li>
                     </ul>
                 </div>
@@ -64,12 +70,6 @@
             @endif
             @endrole
             <li><div class="divider"></div></li>
-            {{--<li class="no-padding">--}}
-                {{--<a class="collapsible-header waves-effect waves-grey"--}}
-                   {{--href="{{ route('home') }}">--}}
-                    {{--<i class="material-icons">today</i>Agenda--}}
-                {{--</a>--}}
-            {{--</li>--}}
             <li class="no-padding{{ Request::is('cliente*') ? ' active' : '' }}">
                 <a href="{{ route('cliente.index') }}">
                     <i class="material-icons">contacts</i>Clientes

@@ -11,14 +11,16 @@
                                 <li>
                                     @if (Route::has('caixa.index'))
                                         <a href="{{ route('caixa.index') }}" class="tooltipped"
-                                           data-position="bottom" data-tooltip="Fechar">
+                                           data-position="bottom" data-tooltip="Cancelar">
                                             <i class="material-icons">close</i>
                                         </a>
                                     @endif
                                 </li>
                             </ul>
                         </div>
-                        <span class="card-title">Abrir novo caixa <span class="secondary-title">Informe o valor disponível na gaveta agora</span></span>
+                        <div class="row">
+                            <span class="card-title">Abrir novo caixa <span class="secondary-title">Informe o valor disponível na gaveta agora</span></span>
+                        </div>
                         <div class="row">
                             <form id="caixa-create" class="col s12" method="POST"
                                   action="{{ route('caixa.store') }}">
@@ -55,13 +57,13 @@
                                     </div>
                                 </div>
                                 <div class="col s6 left-align m-t-sm">
-                                    @if (Route::has('caixa.index'))
-                                        <a class="waves-effect waves-grey btn-flat"
-                                           href="{{ route('caixa.index') }}">
-                                            <i class="material-icons left">arrow_back</i>
-                                            Voltar
-                                        </a>
-                                    @endif
+                                    {{--@if (Route::has('caixa.index'))--}}
+                                        {{--<a class="waves-effect waves-grey btn-flat"--}}
+                                           {{--href="{{ route('caixa.index') }}">--}}
+                                            {{--<i class="material-icons left">arrow_back</i>--}}
+                                            {{--Voltar--}}
+                                        {{--</a>--}}
+                                    {{--@endif--}}
                                 </div>
                                 <div class="col s6 right-align m-t-sm">
                                     <button type="submit" class="waves-effect waves-light btn">

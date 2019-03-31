@@ -2,6 +2,8 @@
 
 namespace App\Utils;
 
+use DateTime;
+
 /**
  * Class Utils
  * @package App\Utils
@@ -41,5 +43,39 @@ class Utils
     public static function money(?string $strValor): ?string
     {
         return number_format($strValor, 2, ',', '.');
+    }
+
+    /**
+     * @param $datetime
+     * @param bool $full
+     * @return string
+     */
+    public static function timeElapsedString($datetime, $full = false) {
+        $now = new DateTime;
+        $ago = new DateTime($datetime);
+        $diff = $now->diff($ago);
+
+        $diff->w = floor($diff->d / 7);
+        $diff->d -= $diff->w * 7;
+
+        $string = array(
+            'y' => 'ano',
+            'm' => 'mês',
+            'w' => 'semana',
+            'd' => 'dia',
+            'h' => 'hora',
+            'i' => 'minuto',
+            's' => 'segundo',
+        );
+        foreach ($string as $k => &$v) {
+            if ($diff->$k) {
+                $v = $diff->$k . ' ' . $v . ($diff->$k > 1 ? 's' : '');
+            } else {
+                unset($string[$k]);
+            }
+        }
+
+        if (!$full) $string = array_slice($string, 0, 1);
+        return $string ? implode(', ', $string) . ' atrás' : 'nesse instante';
     }
 }

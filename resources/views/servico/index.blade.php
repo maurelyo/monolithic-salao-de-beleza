@@ -9,7 +9,7 @@
             <div class="col s12 m12 l12">
                 <div class="card">
                     <div class="card-content">
-                        <table id="servico-index" class="display responsive-table striped highlight">
+                        <table id="servico-index" class="display responsive-table highlight">
                             <thead>
                             <tr>
                                 <th class="center-align">ID</th>
@@ -45,14 +45,14 @@
                                                 @if (Route::has('servico.edit'))
                                                     <a href="{{ route("servico.edit", $servico) }}"
                                                        class="waves-effect waves-red btn-flat btn-floating tooltipped"
-                                                       data-position="bottom" data-tooltip="Editar">
+                                                       data-position="bottom" data-tooltip="Editar serviço">
                                                         <i class="material-icons grey-text text-darken-1">edit</i>
                                                     </a>
                                                 @endif
                                                 @if (Route::has('servico.destroy'))
                                                     <a data-url="{{ route('servico.destroy', $servico) }}"
                                                        class="modal-confirmacao waves-effect waves-red btn-flat btn-floating tooltipped"
-                                                       data-position="bottom" data-tooltip="Excluir">
+                                                       data-position="bottom" data-tooltip="Excluir serviço">
                                                         <i class="material-icons grey-text text-darken-1">delete_outline</i>
                                                     </a>
                                                 @endif
@@ -62,7 +62,7 @@
                                     </td>
                                 </tr>
                             @empty
-                                <tr><td colspan="10" class="center-align red-text text-lighten-3">Nenhum registro encontrado.</td></tr>
+                                <tr><td colspan="10" class="center-align red-text text-lighten-3">Nenhum serviço cadastrado</td></tr>
                             @endforelse
                             </tbody>
                         </table>
@@ -74,11 +74,11 @@
                     </div>
                 </div>
             </div>
-            <div class="fixed-action-btn" style="bottom: 120px; right: 24px;">
+            <div class="fixed-action-btn" style="bottom: 68px; right: 24px;">
                 @role('Administrador')
                 @if (Route::has('servico.store'))
-                    <a class="btn-floating btn-large red tooltipped"
-                       data-position="left" data-tooltip="Novo serviço"
+                    <a class="btn-floating btn-large pink darken-3 tooltipped"
+                       data-position="left" data-tooltip="Criar serviço"
                        href="{{ route('servico.create') }}">
                         <i class="large material-icons rotate">add</i>
                     </a>
@@ -86,6 +86,5 @@
                 @endrole
             </div>
         </div>
-        <script src="{{ asset('js/custom/confirmacao.js') }}" defer></script>
     </main>
 @endsection
