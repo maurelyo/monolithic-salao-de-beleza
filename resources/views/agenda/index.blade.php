@@ -96,6 +96,7 @@
             </ul>
         </div>
         @include('evento.create-modal')
+        @include('evento.drop-form')
         <link href="{{ asset('css/datepicker.css') }}" rel="stylesheet">
         <link href="{{ asset('plugins/jquery-ui/jquery-ui.min.css') }}" rel="stylesheet">
         <link href="{{ asset('plugins/fullcalendar/fullcalendar.min.css') }}" rel="stylesheet">

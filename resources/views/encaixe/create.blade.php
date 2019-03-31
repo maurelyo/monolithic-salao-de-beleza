@@ -18,7 +18,9 @@
                                 </li>
                             </ul>
                         </div>
-                        <span class="card-title">Adicionar Cliente Na Fila de Encaixe</span>
+                        <div class="row">
+                            <span class="card-title">Adicionar cliente na fila de encaixe</span>
+                        </div>
                         <div class="row">
                             <form id="encaixe-create" class="col s12" method="POST"
                                   action="{{ isset($encaixe) ? route('encaixe.update', $encaixe) : route('encaixe.store') }}">

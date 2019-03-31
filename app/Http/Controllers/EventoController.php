@@ -130,9 +130,9 @@ class EventoController extends Controller
 
     /**
      * Remove the specified resource from storage.
-     *
-     * @param  EventoEntity  $evento
-     * @return \Illuminate\Http\Response
+     * @param EventoEntity $evento
+     * @param Request $request
+     * @return \Illuminate\Http\RedirectResponse
      */
     public function destroy(EventoEntity $evento, Request $request)
     {

@@ -75,6 +75,24 @@ class EventoService
     }
 
     /**
+     * Validator para alterações (nenhum campo obrigatório)
+     * podendo alterar apenas um ou mais atributos
+     *
+     * @param array $data
+     * @return array
+     */
+    protected function validatorUpdate(array $data)
+    {
+        return Validator::make($data, [
+            'id_profissional'   =>  ['nullable', 'string', 'min:36', 'max:36'],
+            'id_servico'        =>  ['nullable', 'string', 'min:36', 'max:36'],
+            'dt_agenda'         =>  ['required_without:hr_inicial|hr_final', 'string', 'min:10', 'max:10'],
+            'hr_inicial'        =>  ['nullable', 'string', 'min:5', 'max:5'],
+            'hr_final'          =>  ['nullable', 'string', 'min:5', 'max:5'],
+        ])->validate();
+    }
+
+    /**
      * @param array $arrParams[id_cliente, id_profissional, id_servico, dt_inicial, dt_final]
      * @return \Illuminate\Support\Collection
      */
@@ -173,11 +191,14 @@ class EventoService
     {
         $query = DB::table('tb_evento as e')
             ->select(
-                DB::raw( '\'/cliente/\' || e.id_cliente as url')
+                DB::raw( '\'/evento/\' || e.id_evento || \'/editar/\' as url')
                 , 'p.id_profissional as resourceId'
                 , DB::raw('c.no_cliente || \' (\' || s.no_servico || \')\' as title')
                 , 'e.dt_inicial as start'
                 , 'e.dt_final as end'
+                , 'e.id_evento as id'
+                , 'e.id_cliente'
+                , 'e.id_servico'
             )
             ->join('tb_cliente as c', 'c.id_cliente', '=', 'e.id_cliente')
             ->join('tb_profissional as p', 'p.id_profissional', '=', 'e.id_profissional')
@@ -210,23 +231,44 @@ class EventoService
     /**
      * @param string $id
      * @param array $arrParams
-     * @return EventoEntity
+     * @return mixed
      * @throws ValidationException
      */
     public function atualizar(string $id, array $arrParams = array())
     {
-        $this->validator($arrParams);
-        $objCliente = $this->clienteService->cadastrarOuRecuperar($arrParams);
-        $objProfissional = $this->profissionalService->recuperar($arrParams['id_profissional']);
-        $objServico = $this->servicoService->recuperar($arrParams['id_servico']);
-        $objEvento = EventoEntity::where(['id_evento' => $id])->update([
-            'id_cliente' => $objCliente->id_cliente,
-            'id_profissional' => $objProfissional->id_profissional,
-            'id_servico' => $objServico->id_servico,
-            'dt_inicial' => DateTime::createFromFormat('Y-m-dH:i', $arrParams['dt_agenda'] . $arrParams['hr_inicial']),
-            'dt_final' => DateTime::createFromFormat('Y-m-dH:i', $arrParams['dt_agenda']. $arrParams['hr_final']),
-            'id_usuario' => Auth::user()->getAuthIdentifier(),
-        ]);
-        return $objEvento;
+        $this->validatorUpdate($arrParams);
+        $arrAlteracao = $this->popular($arrParams);
+
+        return EventoEntity::where(['id_evento' => $id])->update($arrAlteracao);
+    }
+
+    /**
+     * @param array $arrParams
+     * @return array
+     * @throws ValidationException
+     */
+    private function popular(array $arrParams = array()): array
+    {
+        $arrAlteracao['id_usuario'] = Auth::user()->getAuthIdentifier();
+        if (isset($arrParams['id_cliente']) && !empty($arrParams['id_cliente']) ||
+            isset($arrParams['id_cliente_cadastrado']) && !empty($arrParams['id_cliente_cadastrado'])) {
+            $objCliente = $this->clienteService->cadastrarOuRecuperar($arrParams);
+            $arrAlteracao['id_cliente'] = $objCliente->id_cliente;
+        }
+        if (isset($arrParams['id_profissional']) && !empty($arrParams['id_profissional'])) {
+            $objProfissional = $this->profissionalService->recuperar($arrParams['id_profissional']);
+            $arrAlteracao['id_profissional'] = $objProfissional->id_profissional;
+        }
+        if (isset($arrParams['id_servico']) && !empty($arrParams['id_servico'])) {
+            $objServico = $this->servicoService->recuperar($arrParams['id_servico']);
+            $arrAlteracao['id_servico'] = $objServico->id_servico;
+        }
+        if (isset($arrParams['hr_inicial']) && !empty($arrParams['hr_inicial'])) {
+            $arrAlteracao['dt_inicial'] = DateTime::createFromFormat('Y-m-dH:i', $arrParams['dt_agenda'] . $arrParams['hr_inicial']);
+        }
+        if (isset($arrParams['hr_final']) && !empty($arrParams['hr_final'])) {
+            $arrAlteracao['dt_final'] = DateTime::createFromFormat('Y-m-dH:i', $arrParams['dt_agenda']. $arrParams['hr_final']);
+        }
+        return $arrAlteracao;
     }
 }

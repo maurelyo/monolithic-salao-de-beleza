@@ -73,10 +73,10 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         },
         eventDrop: function(info) {
-            console.log(info);
+            alterarEvento(info);
         },
         eventResize: function(info) {
-            console.log(info);
+            alterarEvento(info);
         },
         eventReceive: function(info) {
             let horaInicial = (info.event.start.getHours() < 10 ? '0' : '') + info.event.start.getHours();
@@ -94,4 +94,30 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
     calendar.render();
+
+    function alterarEvento (info)
+    {
+        let dateStart = info.event.start;
+        let dateEnd = info.event.end;
+
+        let mesSelecionado =  parseInt(dateStart.getMonth()) + 1;
+        let mesTratado = (mesSelecionado < 10 ? '0' : '') + mesSelecionado;
+        let diaTratado = (dateStart.getDate() < 10 ? '0' : '') + dateStart.getDate();
+        let dtAgenda = dateStart.getFullYear() + '-' + mesTratado + '-' + diaTratado;
+
+        let horaInicial = (dateStart.getHours() < 10 ? '0' : '') + dateStart.getHours();
+        let minutoInicial = (dateStart.getMinutes() < 10 ? '0' : '') + dateStart.getMinutes();
+
+        let horaFinal = (dateEnd.getHours() < 10 ? '0' : '') + dateEnd.getHours();
+        let minutoFinal = (dateEnd.getMinutes() < 10 ? '0' : '') + dateEnd.getMinutes();
+
+        if (info.newResource) {
+            $('#evento-drop-form #id_profissional').val(info.newResource.id);
+        }
+        $('#evento-drop-form #dt_agenda').val(dtAgenda);
+        $('#evento-drop-form #hr_inicial').val(horaInicial + ':' + minutoInicial);
+        $('#evento-drop-form #hr_final').val(horaFinal + ':' + minutoFinal);
+        $('#evento-drop-form').attr('action', 'http://' + window.location.host + '/evento/' + info.event.id).submit();
+    }
+
 });

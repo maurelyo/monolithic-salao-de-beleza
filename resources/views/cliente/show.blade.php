@@ -147,7 +147,7 @@
                         @if($comandas)
                         <div class="row">
                             <div class="col s12">
-                                <span class="card-title">Histórico de Atendimentos</span>
+                                <span class="card-title">Histórico de atendimentos</span>
                                 <div class="stats-info">
                                     <ul>
                                         @foreach($comandas as $comanda)
