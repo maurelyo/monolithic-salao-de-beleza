@@ -89,13 +89,13 @@
                                 </div>
                                 <div class="row">
                                     <div class="col s6 left-align m-t-sm">
-                                        @if (Route::has('agenda.index'))
-                                            <a class="waves-effect waves-grey btn-flat"
-                                               href="{{ route('agenda.index') }}">
-                                                <i class="material-icons left">arrow_back</i>
-                                                Voltar
-                                            </a>
-                                        @endif
+                                        {{--@if (Route::has('agenda.index'))--}}
+                                            {{--<a class="waves-effect waves-grey btn-flat"--}}
+                                               {{--href="{{ route('agenda.index') }}">--}}
+                                                {{--<i class="material-icons left">arrow_back</i>--}}
+                                                {{--Voltar--}}
+                                            {{--</a>--}}
+                                        {{--@endif--}}
                                     </div>
                                     <div class="col s6 right-align m-t-sm">
                                         <button type="submit" class="waves-effect waves-light btn">

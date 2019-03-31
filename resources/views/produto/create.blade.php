@@ -122,13 +122,13 @@
                                     </div>
                                 </div>
                                 <div class="col s6 left-align m-t-sm">
-                                    @if (Route::has('produto.index'))
-                                        <a class="waves-effect waves-grey btn-flat"
-                                           href="{{ route('produto.index') }}">
-                                            <i class="material-icons left">arrow_back</i>
-                                            Voltar
-                                        </a>
-                                    @endif
+                                    {{--@if (Route::has('produto.index'))--}}
+                                        {{--<a class="waves-effect waves-grey btn-flat"--}}
+                                           {{--href="{{ route('produto.index') }}">--}}
+                                            {{--<i class="material-icons left">arrow_back</i>--}}
+                                            {{--Voltar--}}
+                                        {{--</a>--}}
+                                    {{--@endif--}}
                                 </div>
                                 <div class="col s6 right-align m-t-sm">
                                     @if (Route::has('produto.store'))

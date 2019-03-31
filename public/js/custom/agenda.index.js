@@ -50,6 +50,14 @@ document.addEventListener('DOMContentLoaded', function() {
             $('#id_servico').val(objEvent.id_servico);
             arg.draggedEl.parentNode.removeChild(arg.draggedEl);
         },
+        eventRender: function(info) {
+            new Tooltip(info.el, {
+                title: info.event.extendedProps.description,
+                placement: 'left',
+                trigger: 'hover',
+                container: 'body'
+            });
+        },
         resources: profissionais,
         events: '/eventos',
         locale: 'pt-BR',
