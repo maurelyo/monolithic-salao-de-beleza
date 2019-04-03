@@ -84,7 +84,7 @@ class ClienteController extends Controller
 
             ],
             'no_cliente' => [
-                Rule::unique('tb_cliente')->ignore($cliente->id_cliente, 'id_cliente'),
+//                Rule::unique('tb_cliente')->ignore($cliente->id_cliente, 'id_cliente'),
                 'required', 'string', 'max:255'
             ],
             'dt_nascimento' => ['nullable', 'string', 'min:10', 'max:10'],
