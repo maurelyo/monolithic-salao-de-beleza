@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Cliente;
+use App\Cliente as ClienteEntity;
 use App\Utils\Utils;
 
 /**
@@ -28,8 +28,11 @@ class PesquisaController extends Controller
      */
     public function index($value)
     {
-        $clientes = Cliente::where('in_ativo', true)
-            ->where('no_cliente', 'ilike', '%' . $value . '%')
+        $clientes = ClienteEntity::where('in_ativo', true)
+            ->whereRaw('unaccent(no_cliente) ilike unaccent(\'%' . $value . '%\')')
+            ->orWhere('nu_telefone', 'ilike', '%' . $value . '%')
+            ->orWhere('no_email', 'ilike', '%' . $value . '%')
+            ->orWhere('dt_nascimento', 'ilike', '%' . $value . '%')
             ->take(3)
             ->get();
         foreach ($clientes as $cliente) {
