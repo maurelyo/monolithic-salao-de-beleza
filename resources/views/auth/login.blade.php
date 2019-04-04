@@ -37,13 +37,13 @@
                                                 </span>
                                             @endif
                                             @if (Route::has('password.request'))
-                                                {{--<span class="badge m-t-n-xs">--}}
-                                                    {{--<small>--}}
-                                                        {{--<a href="{{ route('password.request') }}">--}}
-                                                            {{--Esqueceu a senha?--}}
-                                                        {{--</a>--}}
-                                                    {{--</small>--}}
-                                                {{--</span>--}}
+                                                <span class="badge m-t-n-xs">
+                                                    <small>
+                                                        <a href="{{ route('password.request') }}">
+                                                            Esqueceu a senha?
+                                                        </a>
+                                                    </small>
+                                                </span>
                                             @endif
                                         </div>
                                         <div class="col s12 right-align">
@@ -53,7 +53,7 @@
                                                     {{--Cadastre-se--}}
                                                 {{--</a>--}}
                                             @endif
-                                            <button type="submit" class="waves-effect waves-light btn">
+                                            <button type="submit" class="waves-effect waves-light btn m-t-xxl">
                                                 Prosseguir
                                             </button>
                                         </div>
