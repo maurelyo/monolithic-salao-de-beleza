@@ -9,7 +9,7 @@
                     <div class="col s12 m6 l6 offset-l3 offset-m3">
                         <div class="card white darken-1">
                             <div class="card-content ">
-                                <span class="card-title">Abra sua conta</span>
+                                <span class="card-title">Crie sua conta</span>
                                 <div class="row">
                                     <form class="col s12" method="POST" action="{{ route('register') }}">
                                         @csrf
