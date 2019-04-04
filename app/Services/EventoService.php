@@ -134,7 +134,7 @@ class EventoService
             && $arrParams['dt_final'] instanceof DateTime) {
             $query->where('e.dt_inicial', '<=', $arrParams['dt_final']);
         }
-        return $query->get();
+        return $query->orderBy('e.dt_inicial')->get();
     }
 
     /**

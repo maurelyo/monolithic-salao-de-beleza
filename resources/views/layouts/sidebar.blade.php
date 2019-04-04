@@ -15,17 +15,28 @@
             </div>
         </div>
         <ul class="sidebar-menu collapsible collapsible-accordion" data-collapsible="accordion">
+            @role('Usuário comum')
+            @if (Route::has('profissional.show'))
+                <li class="no-padding{{ Request::is('profissional/{id_profissional}') ? ' active' : ''}}">
+                    <a href="{{ route('profissional.show',  App\Traits\UsuarioLogado::getIdProfissional()) }}"><i class="material-icons">home</i>Página inicial</a>
+                </li>
+            @endif
+            @endrole
+            @role('Administrador')
             @if (Route::has('caixa.create'))
             <li class="no-padding{{ Request::is('home*') ? ' active' : ''}}">
                     <a href="{{ route('caixa.create') }}"><i class="material-icons">home</i>Página inicial</a>
             </li>
             @endif
-            <li class="no-padding{{ Request::is('agenda*') ? ' active' : '' }}">
-                <a href="{{ route('agenda.index') }}">
-                    <i class="material-icons">today</i>Agenda
-                </a>
-            </li>
+            @endrole
             @role('Administrador')
+            @if (Route::has('agenda.index'))
+                <li class="no-padding{{ Request::is('agenda*') ? ' active' : '' }}">
+                    <a href="{{ route('agenda.index') }}">
+                        <i class="material-icons">today</i>Agenda
+                    </a>
+                </li>
+            @endif
             <li><div class="divider"></div></li>
             <li class="no-padding{{ Request::is('caixa*') ? ' active' : ''}}">
                 <a class="collapsible-header waves-effect waves-grey{{ Request::is('caixa*') ? ' active' : ''}}">

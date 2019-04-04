@@ -6,7 +6,9 @@ namespace App\Services;
 use App\Cliente as ClienteEntity;
 use App\Validator\BusinessValidator;
 use DateTime;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 /**
@@ -51,6 +53,28 @@ class ClienteService
     }
 
     /**
+     * @param string $id
+     * @param array $data
+     * @return array
+     * @throws ValidationException
+     */
+    protected function validatorUpdate(string $id, array $data = array())
+    {
+        if (isset($data['dt_nascimento'])) {
+            $this->businessValidator->dtNascimentoIsValid($data['dt_nascimento']);
+        }
+        return Validator::make($data, [
+            'no_email' => [
+                Rule::unique('tb_cliente')->ignore($id, 'id_cliente'),
+                'email', 'min:5', 'max:150', 'nullable'
+            ],
+            'no_cliente'    => ['required', 'string', 'max:255'],
+            'dt_nascimento' => ['nullable', 'string', 'min:10', 'max:10'],
+            'nu_telefone'   => ['required', 'string', 'min:15', 'max:15']
+        ])->validate();
+    }
+
+    /**
      * @param array $arrParams
      * @return ClienteEntity
      * @throws \Illuminate\Validation\ValidationException
@@ -64,6 +88,7 @@ class ClienteService
             'dt_nascimento' => $dtNascimento ? DateTime::createFromFormat('d/m/Y', $dtNascimento) : null,
             'no_email' => $arrParams['no_email'],
             'nu_telefone' => $arrParams['nu_telefone'],
+            'id_usuario' => Auth::user()->getAuthIdentifier(),
         ]);
     }
 
@@ -97,5 +122,24 @@ class ClienteService
         }
         $this->validator($arrParams);
         return $this->cadastrar($arrParams);
+    }
+
+    /**
+     * @param string $id
+     * @param array $arrParams
+     * @return mixed
+     * @throws ValidationException
+     */
+    public function atualizar(string $id, array $arrParams = array())
+    {
+        $this->validatorUpdate($id, $arrParams);
+        return ClienteEntity::where('id_cliente', $id)
+            ->update([
+                'no_cliente' => $arrParams['no_cliente'],
+                'dt_nascimento' => $arrParams['dt_nascimento'] ? \DateTime::createFromFormat('d/m/Y', $arrParams['dt_nascimento']) : null,
+                'no_email' => $arrParams['no_email'],
+                'nu_telefone' => $arrParams['nu_telefone'],
+                'id_usuario' => Auth::user()->getAuthIdentifier(),
+            ]);
     }
 }

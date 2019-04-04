@@ -52,7 +52,7 @@
                         <li class="no-padding">
                             <a class="waves-effect waves-grey" href="{{ route('logout') }}"
                                onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                                <i class="material-icons">exit_to_app</i>Sair com segurança
+                                <i class="material-icons">power_settings_new</i>Sair com segurança
                             </a>
                         </li>
                     </ul>

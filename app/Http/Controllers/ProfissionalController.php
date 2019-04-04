@@ -2,9 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Profissional;
+use App\Profissional as ProfissionalEntity;
 use App\Roles;
+use App\Services\ComandaService;
+use App\Services\EventoService;
 use App\Services\ProfissionalService;
+use App\Services\RetiradaService;
+use App\Traits\Caixa as CaixaTrait;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -14,6 +18,8 @@ use Illuminate\Support\Facades\DB;
  */
 class ProfissionalController extends Controller
 {
+    use CaixaTrait;
+
     const PAGE_SIZE = 10;
 
     /**
@@ -22,15 +28,39 @@ class ProfissionalController extends Controller
     private $profissionalService;
 
     /**
+     * @var EventoService
+     */
+    private $eventoService;
+
+    /**
+     * @var ComandaService
+     */
+    private $comandaService;
+
+    /**
+     * @var RetiradaService
+     */
+    private $retiradaService;
+
+    /**
      * Create a new controller instance.
      *
      * ProfissionalController constructor.
      * @param ProfissionalService $profissionalService
+     * @param EventoService $eventoService
+     * @param ComandaService $comandaService
+     * @param RetiradaService $retiradaService
      */
-    public function __construct(ProfissionalService $profissionalService)
-    {
+    public function __construct(ProfissionalService $profissionalService,
+                                EventoService $eventoService,
+                                ComandaService $comandaService,
+                                RetiradaService $retiradaService
+    ) {
         $this->middleware('auth');
         $this->profissionalService = $profissionalService;
+        $this->eventoService = $eventoService;
+        $this->comandaService = $comandaService;
+        $this->retiradaService = $retiradaService;
     }
 
     /**
@@ -78,14 +108,39 @@ class ProfissionalController extends Controller
 
     /**
      * Remove the specified resource from storage.
-     * @param Profissional $profissional
+     * @param ProfissionalEntity $profissional
      * @param Request $request
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function destroy(Profissional $profissional, Request $request)
+    public function destroy(ProfissionalEntity $profissional, Request $request)
     {
-        Profissional::where('id_profissional', $profissional->id_profissional)->update(['in_ativo' => false]);
+        ProfissionalEntity::where('id_profissional', $profissional->id_profissional)->update(['in_ativo' => false]);
         $request->session()->flash('message', ['text' => 'Profissional excluído com sucesso!', 'class' => 'green']);
         return redirect()->route('profissional.index');
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param ProfissionalEntity $profissional
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     * @throws \Exception
+     */
+    public function show(ProfissionalEntity $profissional)
+    {
+        $dtInicial = CaixaTrait::getDataInicioFaturamento();
+        $dtFinal = CaixaTrait::getDataFechamentoFaturamento();
+        $dtFinalSemana = now();
+        $dtFinalSemana->add(new \DateInterval('P7D'));
+
+        $eventoCollection = $this->eventoService->listar(['id_profissional' => $profissional->id_profissional, 'dt_inicial' => now()]);
+        return view('profissional.show', [
+            'profissional' => $profissional,
+            'eventos' => $eventoCollection->slice(0, 9),
+            'totalServico' => $this->comandaService->getTotalProfissional($profissional, $dtInicial, $dtFinal),
+            'totalRetirada' => $this->retiradaService->getTotalProfissional($profissional, $dtInicial, $dtFinal),
+            'dtInicial' => $dtInicial,
+            'dtFinal' => $dtFinal,
+        ]);
     }
 }

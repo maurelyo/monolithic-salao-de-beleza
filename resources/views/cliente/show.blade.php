@@ -3,9 +3,6 @@
 @section('content')
     <main class="mn-inner">
         <div class="row">
-            <div class="col s12">
-                <div class="page-title">Cliente</div>
-            </div>
             <div class="col s12 m4 l3">
                 <div class="card">
                     <div class="card-options">
@@ -57,11 +54,23 @@
                         <div class="card-content">
                             <div class="row">
                                 <div class="col s12">
-                                    <span class="card-title">Próximo atendimento</span>
-                                    <h4>{{ date('d M, H:i', strtotime($evento->dt_inicial)) }}</h4>
-                                    <p>{{ $evento->no_servico }}
-                                        <b>{{ isset($evento->no_profissional) ? '(' . $evento->no_profissional . ')' : '' }}</b>
-                                    </p>
+                                    <span class="card-title">
+                                        <i class="material-icons m-t-xs prefix grey-text">event</i>
+                                        Próximo atendimento
+                                    </span>
+                                    <div class="message-list">
+                                        <div class="info-item message-item">
+                                            <div class="message-info">
+                                                <div class="message-author">
+                                                    <h4>{{ strftime('%d %b, %Hh%M', strtotime($evento->dt_inicial)) }}</h4>
+                                                </div>
+                                                <small>
+                                                    {{ $evento->no_servico }}
+                                                    <b>{{ isset($evento->no_profissional) ? '(' . $evento->no_profissional . ')' : '' }}</b>
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>

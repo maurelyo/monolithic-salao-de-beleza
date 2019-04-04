@@ -3,6 +3,7 @@
 namespace App\Traits;
 
 use App\Caixa as CaixaEntity;
+use DateTime;
 
 /**
  * Trait Caixa
@@ -49,5 +50,54 @@ trait Caixa
         } else {
             return false;
         }
+    }
+
+    /**
+     * @return DateTime
+     */
+    public static function getDataInicioFaturamento(): \DateTime
+    {
+        return self::calcularPeriodoFaturamento()['dtInicial'];
+    }
+
+    /**
+     * @return DateTime
+     */
+    public static function getDataFechamentoFaturamento(): \DateTime
+    {
+        return self::calcularPeriodoFaturamento()['dtFinal'];
+    }
+
+    /**
+     * @return array
+     */
+    private static function calcularPeriodoFaturamento():array
+    {
+        $diaDePagamento = 10;
+
+        $ultimoMesAno = 12;
+        $diaAtual = date('d');
+        $mesAtual = $mesFinal = date('m');
+        $anoAtual = $anoFinal = date('Y');
+
+        if ($diaAtual >= $diaDePagamento) {
+            ++$mesFinal;
+            if ($mesAtual > $ultimoMesAno) {
+                $mesAtual = 01;
+                ++$anoFinal;
+            }
+        } else {
+            --$mesAtual;
+            $mesAtual = $mesAtual < 10 ? '0' . $mesAtual : $mesAtual;
+            if ($mesAtual == 0) {
+                $mesAtual = $ultimoMesAno;
+                --$anoAtual;
+            }
+        }
+
+        return [
+            'dtInicial' => DateTime::createFromFormat('Ymd', $anoFinal . $mesFinal . $diaDePagamento),
+            'dtFinal' => DateTime::createFromFormat('Ymd', $anoAtual . $mesAtual . $diaDePagamento)
+        ];
     }
 }

@@ -42,7 +42,7 @@ class Cliente extends Model
      * @var array
      */
     protected $fillable = [
-        'no_cliente', 'dt_nascimento', 'no_email', 'nu_telefone', 'tx_foto', 'in_ativo'
+        'no_cliente', 'dt_nascimento', 'no_email', 'nu_telefone', 'tx_foto', 'in_ativo', 'id_usuario'
     ];
 
     /**

@@ -39,39 +39,20 @@ Route::get('/comanda/{comanda}/detalhar', 'ComandaController@show')->name('coman
 // Retirada Resource
 Route::get('/retirada', 'RetiradaController@index')->name('retirada.index');
 
-// Agenda Resource
-Route::get('/agenda/{dtAgenda?}', 'AgendaController@index')->name('agenda.index')
-    ->where('dtAgenda', '\d{4}(\-)(((0)[0-9])|((1)[0-2]))(\-)([0-2][0-9]|(3)[0-1])$');
+Route::get('/profissional/{profissional}', 'ProfissionalController@show')->name('profissional.show');
 
-// Evento Resource
-Route::get('/evento/cadastrar/{dtAgenda}', 'EventoController@create')->name('evento.create')
-    ->where('dtAgenda', '\d{4}(\-)(((0)[0-9])|((1)[0-2]))(\-)([0-2][0-9]|(3)[0-1])$');
-Route::post('/evento/cadastrar', 'EventoController@store')->name('evento.store');
-Route::get('/evento/{evento}', 'EventoController@destroy')->name('evento.destroy');
-Route::get('/evento/{evento}/editar', 'EventoController@edit')->name('evento.edit');
-Route::put('/evento/{evento}', 'EventoController@update')->name('evento.update');
-Route::get('/eventos', 'EventoController@index')->name('evento.index')
-    ->where('dtAgenda', '\d{4}(\-)(((0)[0-9])|((1)[0-2]))(\-)([0-2][0-9]|(3)[0-1])$');
-
-// Encaixe Resource
-Route::get('/encaixe/cadastrar', 'EncaixeController@create')->name('encaixe.create');
-Route::post('/encaixe/cadastrar', 'EncaixeController@store')->name('encaixe.store');
-Route::get('/encaixe/{encaixe}/deletar', 'EncaixeController@destroy')->name('encaixe.destroy');
-Route::get('/encaixe/{encaixe}/editar', 'EncaixeController@edit')->name('encaixe.edit');
-Route::put('/encaixe/{encaixe}', 'EncaixeController@update')->name('encaixe.update');
+// Cliente
+Route::get('/cliente/cadastrar', 'ClienteController@create')->name('cliente.create');
+Route::post('/cliente/cadastrar', 'ClienteController@store')->name('cliente.store');
+Route::get('/cliente/{cliente}/deletar', 'ClienteController@destroy')->name('cliente.destroy');
+Route::get('/cliente/{cliente}/editar', 'ClienteController@edit')->name('cliente.edit');
+Route::put('/cliente/{cliente}', 'ClienteController@update')->name('cliente.update');
+Route::get('/cliente/{cliente}', 'ClienteController@show')->name('cliente.show');
 
 
 Route::group(['middleware' => ['role:Administrador']], function() {
     // Relatorio
     Route::get('/relatorio', 'RelatorioController@index')->name('relatorio');
-
-    // Cliente
-    Route::get('/cliente/cadastrar', 'ClienteController@create')->name('cliente.create');
-    Route::post('/cliente/cadastrar', 'ClienteController@store')->name('cliente.store');
-    Route::get('/cliente/{cliente}/deletar', 'ClienteController@destroy')->name('cliente.destroy');
-    Route::get('/cliente/{cliente}/editar', 'ClienteController@edit')->name('cliente.edit');
-    Route::put('/cliente/{cliente}', 'ClienteController@update')->name('cliente.update');
-    Route::get('/cliente/{cliente}', 'ClienteController@show')->name('cliente.show');
 
     // Profissional
     Route::get('/profissional/cadastrar', 'ProfissionalController@create')->name('profissional.create');
@@ -123,4 +104,25 @@ Route::group(['middleware' => ['role:Administrador']], function() {
     Route::post('/retirada/cadastrar', 'RetiradaController@store')->name('retirada.store');
     Route::get('/retirada/{retirada}/editar', 'RetiradaController@edit')->name('retirada.edit');
     Route::get('/retirada/{retirada}/deletar', 'RetiradaController@destroy')->name('retirada.destroy');
+
+    // Evento Resource
+    Route::get('/evento/cadastrar/{dtAgenda}', 'EventoController@create')->name('evento.create')
+        ->where('dtAgenda', '\d{4}(\-)(((0)[0-9])|((1)[0-2]))(\-)([0-2][0-9]|(3)[0-1])$');
+    Route::post('/evento/cadastrar', 'EventoController@store')->name('evento.store');
+    Route::get('/evento/{evento}', 'EventoController@destroy')->name('evento.destroy');
+    Route::get('/evento/{evento}/editar', 'EventoController@edit')->name('evento.edit');
+    Route::put('/evento/{evento}', 'EventoController@update')->name('evento.update');
+    Route::get('/eventos', 'EventoController@index')->name('evento.index')
+        ->where('dtAgenda', '\d{4}(\-)(((0)[0-9])|((1)[0-2]))(\-)([0-2][0-9]|(3)[0-1])$');
+
+    // Agenda Resource
+    Route::get('/agenda/{dtAgenda?}', 'AgendaController@index')->name('agenda.index')
+        ->where('dtAgenda', '\d{4}(\-)(((0)[0-9])|((1)[0-2]))(\-)([0-2][0-9]|(3)[0-1])$');
+
+    // Encaixe Resource
+    Route::get('/encaixe/cadastrar', 'EncaixeController@create')->name('encaixe.create');
+    Route::post('/encaixe/cadastrar', 'EncaixeController@store')->name('encaixe.store');
+    Route::get('/encaixe/{encaixe}/deletar', 'EncaixeController@destroy')->name('encaixe.destroy');
+    Route::get('/encaixe/{encaixe}/editar', 'EncaixeController@edit')->name('encaixe.edit');
+    Route::put('/encaixe/{encaixe}', 'EncaixeController@update')->name('encaixe.update');
 });
