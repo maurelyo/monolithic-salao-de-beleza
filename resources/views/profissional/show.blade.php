@@ -49,32 +49,62 @@
         <div class="row">
                 @forelse($eventos as $evento)
                 <div class="col s12 m4">
-                    <div class="card">
+                    <div class="card hoverable small">
+                        <div class="card-image">
+                            <img src="{{ asset('images/profile_bg.png') }}" alt="">
+                            <h4>
+                                {{ str_replace('00', '', strftime('%Hh%M', strtotime($evento->dt_inicial))) }}
+                                <small>até</small>
+                                {{ str_replace('00', '', strftime('%Hh%M', strtotime($evento->dt_final))) }}
+                                <br>
+{{--                                <small>{{ str_replace('00', '', strftime('%d de %B', strtotime($evento->dt_final))) }}</small>--}}
+                            </h4>
+                            {{--<span class="card-title">{{ $evento->no_cliente }}</span>--}}
+                        </div>
                         <div class="card-content">
-                            <div class="row">
-                                <div class="col s12">
-                                    <span class="card-title">
-                                        <i class="material-icons m-t-xs prefix grey-text">event</i>
-                                        Próximo atendimento
-                                    </span>
-                                    <div class="message-list">
-                                        <div class="info-item message-item">
-                                            <div class="message-info">
-                                                <div class="message-author">
-                                                    <h4>{{ strftime('%d %b, %Hh%M', strtotime($evento->dt_inicial)) }}</h4>
-                                                </div>
-                                                <small>
-                                                    {{ $evento->no_servico }}
-                                                    <b>{{ isset($evento->no_profissional) ? '(' . $evento->no_profissional . ')' : '' }}</b>
-                                                </small>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                            <img src="{{ asset('images/profile-image-1.png') }}"
+                                 class="circle left image-profile-card-image" alt="{{ $evento->no_cliente }}">
+                            <p class="right">{{ $evento->no_cliente }} {{ $evento->no_servico }}</p>
+                        </div>
+                        <div class="card-action">
+                            <a href="tel:{{ $evento->nu_telefone }}" class="tooltipped"
+                               data-position="bottom" data-tooltip="Ligar">
+                                <i class="material-icons">call</i>
+                            </a>
+                            <a href="https://api.whatsapp.com/send?phone=5561984940134" class="tooltipped"
+                               data-position="bottom" data-tooltip="WhatsApp">
+                                <i class="material-icons">edit</i>
+                            </a>
                         </div>
                     </div>
                 </div>
+                {{--<div class="col s12 m4">--}}
+                    {{--<div class="card">--}}
+                        {{--<div class="card-content">--}}
+                            {{--<div class="row">--}}
+                                {{--<div class="col s12">--}}
+                                    {{--<span class="card-title">--}}
+                                        {{--<i class="material-icons m-t-xs prefix grey-text">event</i>--}}
+                                        {{--Próximo atendimento--}}
+                                    {{--</span>--}}
+                                    {{--<div class="message-list">--}}
+                                        {{--<div class="info-item message-item">--}}
+                                            {{--<div class="message-info">--}}
+                                                {{--<div class="message-author">--}}
+                                                    {{--<h4>{{ strftime('%d %b, %Hh%M', strtotime($evento->dt_inicial)) }}</h4>--}}
+                                                {{--</div>--}}
+                                                {{--<small>--}}
+                                                    {{--{{ $evento->no_servico }}--}}
+                                                    {{--<b>{{ isset($evento->no_profissional) ? '(' . $evento->no_profissional . ')' : '' }}</b>--}}
+                                                {{--</small>--}}
+                                            {{--</div>--}}
+                                        {{--</div>--}}
+                                    {{--</div>--}}
+                                {{--</div>--}}
+                            {{--</div>--}}
+                        {{--</div>--}}
+                    {{--</div>--}}
+                {{--</div>--}}
                 @empty
                     <div class="no-content">
                         <i class="material-icons">event</i>
