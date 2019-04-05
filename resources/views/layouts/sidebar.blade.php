@@ -17,7 +17,7 @@
         <ul class="sidebar-menu collapsible collapsible-accordion" data-collapsible="accordion">
             @role('Usuário comum')
             @if (Route::has('profissional.show'))
-                <li class="no-padding{{ Request::is('profissional/{id_profissional}') ? ' active' : ''}}">
+                <li class="no-padding{{ Request::is('profissional/*') ? ' active' : ''}}">
                     <a href="{{ route('profissional.show',  App\Traits\UsuarioLogado::getIdProfissional()) }}"><i class="material-icons">home</i>Página inicial</a>
                 </li>
             @endif
@@ -86,7 +86,7 @@
                     <i class="material-icons">contacts</i>Clientes
                 </a>
             </li>
-            <li class="no-padding{{ Request::is('profissional*') ? ' active' : ''}}">
+            <li class="no-padding{{ Request::is('profissional') ? ' active' : ''}}">
                 <a href="{{ route('profissional.index') }}">
                     <i class="material-icons">group</i>Profissionais
                 </a>

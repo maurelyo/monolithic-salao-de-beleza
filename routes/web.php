@@ -12,7 +12,13 @@
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    if (!Auth::user()) {
+        return view('welcome');
+    }
+    if (Auth::user()->hasRole('Administrador')) {
+        return redirect()->route('caixa.create');
+    }
+    return redirect()->route('profissional.show', [\App\Traits\UsuarioLogado::getIdProfissional()]);
 });
 
 Auth::routes();

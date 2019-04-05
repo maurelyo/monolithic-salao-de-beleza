@@ -96,8 +96,8 @@ trait Caixa
         }
 
         return [
-            'dtInicial' => DateTime::createFromFormat('Ymd', $anoFinal . $mesFinal . $diaDePagamento),
-            'dtFinal' => DateTime::createFromFormat('Ymd', $anoAtual . $mesAtual . $diaDePagamento)
+            'dtFinal' => DateTime::createFromFormat('Ymd', $anoAtual . $mesAtual . $diaDePagamento),
+            'dtInicial' => DateTime::createFromFormat('Ymd', $anoFinal . $mesFinal . --$diaDePagamento),
         ];
     }
 }
