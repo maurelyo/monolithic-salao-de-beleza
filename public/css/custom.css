@@ -240,17 +240,19 @@ table > tbody > tr > td >  .acoes-listagem > .show-on-hover {
 .image-profile-card-image {
     position: absolute;
     width: 75px;
-    margin-top: -60px;
-}
-
-.card-image > .card-title {
-    top: 61px;
+    margin-top: -73px;
+    right: 25px;
 }
 
 .card-image > h4 {
     position: absolute;
-    top: 61px;
-    left: 0;
-    width: 100%;
-    text-align: center;
+    top: 50px;
+    font-weight: 300;
+    left: 25px;
+}
+
+.card-image > h6 {
+    position: absolute;
+    top: 95px;
+    left: 25px;
 }
