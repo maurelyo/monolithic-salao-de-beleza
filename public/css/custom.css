@@ -236,3 +236,23 @@ table > tbody > tr > td >  .acoes-listagem > .show-on-hover {
     font-size: 22px;
     font-weight: 300;
 }
+
+.image-profile-card-image {
+    position: absolute;
+    width: 75px;
+    margin-top: -73px;
+    right: 25px;
+}
+
+.card-image > h4 {
+    position: absolute;
+    top: 50px;
+    font-weight: 300;
+    left: 25px;
+}
+
+.card-image > h6 {
+    position: absolute;
+    top: 95px;
+    left: 25px;
+}

@@ -36,7 +36,7 @@
                                                 </a>
                                             @endif
                                             <button type="submit" class="waves-effect waves-light btn teal">
-                                                Continuar
+                                                Enviar
                                             </button>
                                         </div>
                                     </form>

@@ -17,7 +17,7 @@
         <ul class="sidebar-menu collapsible collapsible-accordion" data-collapsible="accordion">
             @role('Usuário comum')
             @if (Route::has('profissional.show'))
-                <li class="no-padding{{ Request::is('profissional/{id_profissional}') ? ' active' : ''}}">
+                <li class="no-padding{{ Request::is('profissional/*') ? ' active' : ''}}">
                     <a href="{{ route('profissional.show',  App\Traits\UsuarioLogado::getIdProfissional()) }}"><i class="material-icons">home</i>Página inicial</a>
                 </li>
             @endif
@@ -28,8 +28,6 @@
                     <a href="{{ route('caixa.create') }}"><i class="material-icons">home</i>Página inicial</a>
             </li>
             @endif
-            @endrole
-            @role('Administrador')
             @if (Route::has('agenda.index'))
                 <li class="no-padding{{ Request::is('agenda*') ? ' active' : '' }}">
                     <a href="{{ route('agenda.index') }}">
@@ -72,21 +70,21 @@
                     </ul>
                 </div>
             </li>
-            @if (Route::has('folha-pagamento.index'))
-            <li class="no-padding{{ Request::is('folha-pagamento*') ? ' active' : '' }}">
-                <a href="{{ route('folha-pagamento.index') }}">
-                    <i class="material-icons">account_balance_wallet</i>Faturamento
-                </a>
-            </li>
-            @endif
             @endrole
+            @if (Route::has('folha-pagamento.index'))
+                <li class="no-padding{{ Request::is('folha-pagamento*') ? ' active' : '' }}">
+                    <a href="{{ route('folha-pagamento.index') }}">
+                        <i class="material-icons">account_balance_wallet</i>Faturamento
+                    </a>
+                </li>
+            @endif
             <li><div class="divider"></div></li>
             <li class="no-padding{{ Request::is('cliente*') ? ' active' : '' }}">
                 <a href="{{ route('cliente.index') }}">
                     <i class="material-icons">contacts</i>Clientes
                 </a>
             </li>
-            <li class="no-padding{{ Request::is('profissional*') ? ' active' : ''}}">
+            <li class="no-padding{{ Request::is('profissional') ? ' active' : ''}}">
                 <a href="{{ route('profissional.index') }}">
                     <i class="material-icons">group</i>Profissionais
                 </a>
