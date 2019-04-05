@@ -52,9 +52,11 @@
                                 <div class="row search-tabs-row search-tabs-container grey lighten-4">
                                     <div class="col s12 m6">
                                         <ul class="tabs">
+                                            @role('Administrador')
                                             <li class="tab col s6">
                                                 <a href="#faturamento" class="active">Fluxo de caixa</a>
                                             </li>
+                                            @endrole
                                             <li class="tab col s6">
                                                 <a id="btn-aba-folha-pagamento" href="#folha-pagamento">Folha de
                                                     pagamento</a>
@@ -65,8 +67,10 @@
                                         @if($booOcultar)
                                             <span class="secondary-stats">Nenhum período selecionado</span>
                                         @else
+                                            @role('Administrador')
                                             <span class="m-r-sm">Existem serviços de {{ count($pagamentos) }}
                                                 profissionais</span>
+                                            @endrole
                                         @endif
                                     </div>
                                 </div>
@@ -84,6 +88,7 @@
                 </p>
             </div>
         @else
+            @role('Administrador')
             <div id="faturamento" class="card card-transparent no-m">
                 <div class="card-content invoice-relative-content search-results-container">
 
@@ -181,6 +186,7 @@
                     </div>
                 </div>
             </div>
+            @endrole
             <div id="folha-pagamento" class="card card-transparent no-m">
                 <div class="card-content invoice-relative-content search-results-container">
                     <div class="col s12">

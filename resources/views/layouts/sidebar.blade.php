@@ -28,8 +28,6 @@
                     <a href="{{ route('caixa.create') }}"><i class="material-icons">home</i>Página inicial</a>
             </li>
             @endif
-            @endrole
-            @role('Administrador')
             @if (Route::has('agenda.index'))
                 <li class="no-padding{{ Request::is('agenda*') ? ' active' : '' }}">
                     <a href="{{ route('agenda.index') }}">
@@ -72,14 +70,14 @@
                     </ul>
                 </div>
             </li>
-            @if (Route::has('folha-pagamento.index'))
-            <li class="no-padding{{ Request::is('folha-pagamento*') ? ' active' : '' }}">
-                <a href="{{ route('folha-pagamento.index') }}">
-                    <i class="material-icons">account_balance_wallet</i>Faturamento
-                </a>
-            </li>
-            @endif
             @endrole
+            @if (Route::has('folha-pagamento.index'))
+                <li class="no-padding{{ Request::is('folha-pagamento*') ? ' active' : '' }}">
+                    <a href="{{ route('folha-pagamento.index') }}">
+                        <i class="material-icons">account_balance_wallet</i>Faturamento
+                    </a>
+                </li>
+            @endif
             <li><div class="divider"></div></li>
             <li class="no-padding{{ Request::is('cliente*') ? ' active' : '' }}">
                 <a href="{{ route('cliente.index') }}">

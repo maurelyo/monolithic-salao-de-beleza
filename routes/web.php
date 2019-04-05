@@ -55,6 +55,11 @@ Route::get('/cliente/{cliente}/editar', 'ClienteController@edit')->name('cliente
 Route::put('/cliente/{cliente}', 'ClienteController@update')->name('cliente.update');
 Route::get('/cliente/{cliente}', 'ClienteController@show')->name('cliente.show');
 
+// Folha de pagamento
+Route::get('/folha-pagamento', 'FolhaPagamentoController@index')->name('folha-pagamento.index');
+Route::put('/folha-pagamento', 'FolhaPagamentoController@update')->name('folha-pagamento.update');
+Route::get('/folha-pagamento/{profissional}/{dt_inicial}/{dt_final}', 'FolhaPagamentoController@show')->name('folha-pagamento.show');
+
 
 Route::group(['middleware' => ['role:Administrador']], function() {
     // Relatorio
@@ -99,11 +104,6 @@ Route::group(['middleware' => ['role:Administrador']], function() {
     Route::get('/comanda/{comanda}/produto/{comandaProduto}/deletar', 'ComandaProdutoController@destroy')->name('comanda_produto.destroy');
     Route::post('/comanda/{comanda}/pagamento', 'ComandaPagamentoController@store')->name('comanda_pagamento.store');
     Route::get('/comanda/{comanda}/pagamento/{comandaPagamento}/deletar', 'ComandaPagamentoController@destroy')->name('comanda_pagamento.destroy');
-
-    // Folha de pagamento
-    Route::get('/folha-pagamento', 'FolhaPagamentoController@index')->name('folha-pagamento.index');
-    Route::put('/folha-pagamento', 'FolhaPagamentoController@update')->name('folha-pagamento.update');
-    Route::get('/folha-pagamento/{profissional}/{dt_inicial}/{dt_final}', 'FolhaPagamentoController@show')->name('folha-pagamento.show');
 
     // Retirada
     Route::get('/retirada/cadastrar', 'RetiradaController@create')->name('retirada.create');

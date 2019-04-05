@@ -27,18 +27,35 @@
             </div>
             <div class="col s12 m4">
                 <div class="card stats-card">
+                    <div class="card-options">
+                        <ul>
+                            @if (Route::has('folha-pagamento.show'))
+                                <li>
+                                    <a href="{{ route("folha-pagamento.show",[
+                                                        $profissional,
+                                                        $dtInicial->format('Y-m-d'),
+                                                        $dtFinal->format('Y-m-d')
+                                                    ]) }}"
+                                       class="tooltipped"
+                                       data-position="bottom" data-tooltip="Detalhar">
+                                        <i class="material-icons grey-text text-darken-1">find_in_page</i>
+                                    </a>
+                                </li>
+                            @endif
+                        </ul>
+                    </div>
                     <div class="card-content">
                         <span class="card-title">Líquido a receber</span>
-                        @if ($totalRetirada > 0)
+                        @if (($totalServico - $totalRetirada) > 0)
                             <span class="stats-counter green-text text-darken-4">
-                                    R$<span class="counter">{{ \App\Utils\Utils::money($totalRetirada) }}</span>
+                                    R$<span class="counter">{{ \App\Utils\Utils::money($totalServico - $totalRetirada) }}</span>
                                 </span>
                             <div class="percent-info green-text"><i class="material-icons">trending_up</i></div>
-                        @elseif($totalRetirada == 0)
-                            <span class="stats-counter">R$<span class="counter">{{ \App\Utils\Utils::money($totalRetirada) }}</span></span>
+                        @elseif(($totalServico - $totalRetirada) == 0)
+                            <span class="stats-counter">R$<span class="counter">{{ \App\Utils\Utils::money($totalServico - $totalRetirada) }}</span></span>
                         @else
                             <span class="stats-counter red-text text-darken-4">
-                                    R$<span class="counter">{{ \App\Utils\Utils::money($totalRetirada) }}</span>
+                                    R$<span class="counter">{{ \App\Utils\Utils::money($totalServico - $totalRetirada) }}</span>
                                 </span>
                             <div class="percent-info red-text"><i class="material-icons">trending_down</i></div>
                         @endif
