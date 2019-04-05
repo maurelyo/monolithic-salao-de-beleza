@@ -68,7 +68,7 @@
                 <div class="col s12 m4">
                     <div class="card hoverable">
                         <div class="card-image">
-                            <img src="{{ asset('images/profile_bg.png') }}" alt="">
+                            <img src="{{ asset('images/profile_bg.png') }}" width="75px" alt="">
                             <p>
                                 <h4>
                                     {{ str_replace('00', '', strftime('%Hh%M', strtotime($evento->dt_inicial))) }}
