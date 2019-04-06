@@ -36,6 +36,8 @@
                                                     <strong>{{ $errors->first('password') }}</strong>
                                                 </span>
                                             @endif
+                                        </div>
+                                        <div class="input-field col s12">
                                             @if (Route::has('password.request'))
                                                 <span class="badge m-t-n-xs">
                                                     <small>
