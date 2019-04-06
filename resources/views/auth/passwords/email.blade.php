@@ -30,7 +30,7 @@
                                         </div>
                                         <div class="col s12 right-align m-t-sm">
                                             @if (Route::has('login'))
-                                                <a class="waves-effect waves-grey btn-flat"
+                                                <a class="waves-effect waves-grey btn-flat hide-on-small-only"
                                                    href="{{ route('login') }}">
                                                     Cancelar
                                                 </a>

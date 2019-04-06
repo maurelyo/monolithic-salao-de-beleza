@@ -14,7 +14,6 @@
                         <span class="card-title">Total de serviços</span>
                         <span class="stats-counter">R$<span class="counter"> {{ \App\Utils\Utils::money($totalServico) }}</span><small>Este mês</small></span>
                     </div>
-                    {{--<div id="sparkline-bar"></div>--}}
                 </div>
             </div>
             <div class="col s12 m4">
@@ -27,23 +26,6 @@
             </div>
             <div class="col s12 m4">
                 <div class="card stats-card">
-                    <div class="card-options">
-                        <ul>
-                            @if (Route::has('folha-pagamento.show'))
-                                <li>
-                                    <a href="{{ route("folha-pagamento.show",[
-                                                        $profissional,
-                                                        $dtInicial->format('Y-m-d'),
-                                                        $dtFinal->format('Y-m-d')
-                                                    ]) }}"
-                                       class="tooltipped"
-                                       data-position="bottom" data-tooltip="Detalhar">
-                                        <i class="material-icons grey-text text-darken-1">find_in_page</i>
-                                    </a>
-                                </li>
-                            @endif
-                        </ul>
-                    </div>
                     <div class="card-content">
                         <span class="card-title">Líquido a receber</span>
                         @if (($totalServico - $totalRetirada) > 0)
@@ -60,9 +42,29 @@
                             <div class="percent-info red-text"><i class="material-icons">trending_down</i></div>
                         @endif
                     </div>
+                    <div class="card-action center-align">
+                        @if (Route::has('folha-pagamento.show'))
+                            <a class="waves-effect waves-light btn-flat tooltipped"
+                               href="{{ route("folha-pagamento.show",[
+                                    $profissional,
+                                    $dtInicial->format('Y-m-d'),
+                                    $dtFinal->format('Y-m-d')
+                            ]) }}"
+                               data-position="bottom" data-tooltip="Consultar">
+                                <i class="material-icons left">find_in_page</i>Lançamentos mensais
+                            </a>
+                        @endif
+                    </div>
                 </div>
             </div>
         </div>
+        @if ($eventos->all())
+        <div class="row">
+            <div class="col s12">
+                <div class="page-title">Próximos atendimentos</div>
+            </div>
+        </div>
+        @endif
         <div class="row">
                 @forelse($eventos as $evento)
                 <div class="col s12 m4">

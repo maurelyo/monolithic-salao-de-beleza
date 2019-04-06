@@ -14,7 +14,7 @@
                             <tr>
                                 <th class="center-align">ID</th>
                                 <th>Descrição</th>
-                                <th class="center-align">Duração aproximada<br>(minutos)</th>
+                                <th class="center-align">Duração aproximada</th>
                                 <th>Comentário</th>
                                 <th class="center-align">Desconto promocional</th>
                                 <th class="center-align">Comissão Bibi</th>
@@ -29,7 +29,7 @@
                                 <tr>
                                     <td class="center-align">#{{ strtoupper(substr($servico->id_servico, 1, 5)) }}</td>
                                     <td>{{ $servico->no_servico}}</td>
-                                    <td class="center-align">@if($servico->nu_duracao_aproximada){{$servico->nu_duracao_aproximada}}@else <i>Não informado</i> @endif</td>
+                                    <td class="center-align">@if($servico->nu_duracao_aproximada){{$servico->nu_duracao_aproximada}} minutos @else <i>Não informado</i> @endif</td>
                                     <td>
                                         @if($servico->ds_observacao){{$servico->ds_observacao}}@else<i>Sem comentários</i>@endif
                                     </td>
