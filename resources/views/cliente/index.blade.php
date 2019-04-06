@@ -12,7 +12,7 @@
                         <table id="cliente-index" class="display responsive-table highlight">
                             <thead>
                             <tr>
-                                <th></th>
+                                <th class="hide-on-small-only"></th>
                                 <th>Nome</th>
                                 <th>E-mail</th>
                                 <th class="center-align">Número de telefone</th>
@@ -24,7 +24,7 @@
                             <tbody>
                             @forelse ($clientes as $cliente)
                                 <tr class="pointer" data-id="{{ $cliente->id_cliente }}">
-                                    <td><span class="avatar-center z-depth-1 circle search-circle">{{ substr($cliente->no_cliente, 0, 1) }}</span></td>
+                                    <td class="hide-on-small-only"><span class="avatar-center z-depth-1 circle search-circle">{{ substr($cliente->no_cliente, 0, 1) }}</span></td>
                                     <td>{{ $cliente->no_cliente }}</td>
                                     <td>
                                         @if($cliente->no_email){{$cliente->no_email}}@else<i>Não informado</i>@endif

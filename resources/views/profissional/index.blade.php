@@ -12,7 +12,7 @@
                         <table id="profissional-index" class="display responsive-table highlight">
                             <thead>
                             <tr>
-                                <th></th>
+                                <th class="hide-on-small-only"></th>
                                 <th>Nome</th>
                                 <th>E-mail</th>
                                 <th>Número de telefone</th>
@@ -25,7 +25,7 @@
                             <tbody>
                             @forelse ($profissionals as $profissional)
                                 <tr>
-                                    <td><span class="avatar-center z-depth-1 circle search-circle">{{ substr($profissional->no_profissional, 0, 1) }}</span></td>
+                                    <td class="hide-on-small-only"><span class="avatar-center z-depth-1 circle search-circle">{{ substr($profissional->no_profissional, 0, 1) }}</span></td>
                                     <td>{{ $profissional->no_profissional }}</td>
                                     <td>{{ $profissional->no_email}}</td>
                                     <td>{{ $profissional->nu_telefone}}</td>
