@@ -2,6 +2,13 @@
 
 @section('content')
     <main class="mn-inner">
+        <div class="row">
+            <div class="col s12">
+                <div class="page-title">
+                    <h5>{{ strftime('%d de %B de %Y', strtotime($caixa->created_at)) }}</h5>
+                </div>
+            </div>
+        </div>
         <div class="row no-m-t no-m-b">
             <div class="col s12 m12 l3">
                 <div class="card stats-card">
