@@ -239,7 +239,7 @@ class ComandaController extends Controller
             $comanda->in_pago_cartao = $request->in_pago_cartao;
             $comanda->save();
             $request->session()->flash('message', ['text' => 'Comanda finalizada com sucesso!', 'class' => 'green']);
-            return redirect('comanda');
+            return redirect()->route('caixa.show', $this->getIdCaixaAberto());
         }
         $cliente = $this->clienteService->cadastrarOuRecuperar($request->all());
         $this->alterarComandaCliente($comanda, $cliente);

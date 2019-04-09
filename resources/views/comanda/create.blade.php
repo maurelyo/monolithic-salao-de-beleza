@@ -63,7 +63,7 @@
                             <h6 class="m-t-sm blue-grey-text"><b>Pagamento cartão</b></h6>
                             <h5 class="">R$ {{ number_format($subtotalOpcao, 2, ',', '.') }}</h5>
                             <div class="divider"></div>
-                            <h6 class="m-t-md text-success blue-grey-text"><b>Pagamento</b></h6>
+                            <h6 class="m-t-md text-success blue-grey-text"><b>Pagamento dinheiro</b></h6>
                             <h5 class="text-success stats-counter">R$ <span class="counter">{{ $subtotal }}</span></h5>
                         </div>
                     </div>

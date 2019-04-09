@@ -93,7 +93,7 @@
                             <div class="no-content">
                                 <i class="material-icons">shopping_cart</i>
                                 <p>
-                                    Nenhuma comanda finalizada
+                                    Nenhum pagamento cadastrado
                                 </p>
                             </div>
                         @endif
