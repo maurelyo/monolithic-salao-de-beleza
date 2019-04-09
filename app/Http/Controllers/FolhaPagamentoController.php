@@ -78,6 +78,7 @@ class FolhaPagamentoController extends Controller
         $vlTotalServico = $this->folhaPagamentoService->getTotalFloat($servicos->get(), 'vl_comanda_servico');
         $vlTotalProduto = $this->folhaPagamentoService->getTotalFloat($produtos->get(), 'vl_comanda_produto');
         $vlTotalRetirada = $this->folhaPagamentoService->getTotalFloat($retiradas, 'vl_total_retirada');
+        $vlTotalSalario = $this->folhaPagamentoService->getTotalFloat($folhaPagamento->get(), 'vl_salario_liquido');
 
         return view('folha-pagamento.index', [
             'booOcultar' => false,
@@ -90,7 +91,7 @@ class FolhaPagamentoController extends Controller
             'vlTotalProduto' => Utils::money($vlTotalProduto),
             'vlTotalTaxa' => Utils::money($vlTotalComanda - $vlTotalServico - $vlTotalProduto),
             'vlTotalRetirada' => Utils::money($vlTotalRetirada),
-            'vlTotalSalario' => Utils::money($this->folhaPagamentoService->getTotalFloat($folhaPagamento->get(), 'vl_salario_liquido')),
+            'vlTotalSalario' => Utils::money($vlTotalSalario),
             'vlDisponivel' => Utils::money($vlTotalComanda - $vlTotalRetirada),
         ]);
     }

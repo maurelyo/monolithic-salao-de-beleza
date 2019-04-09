@@ -67,15 +67,17 @@ class ComandaService
         $query = DB::table('tb_comanda_servico as cs')
             ->select(DB::raw('SUM(cs.vl_venda * (100 - se.nu_comissao_percentual)/100) as vl_total'))
             ->join('tb_servico as se', 'se.id_servico', '=', 'cs.id_servico')
+            ->join('tb_comanda as com', 'com.id_comanda', '=', 'cs.id_comanda')
+            ->join('tb_caixa as cax', 'com.id_caixa', '=', 'cax.id_caixa')
             ->where('cs.id_profissional', '=', $profissional->id_profissional);
 
 
         if (isset($dtInicial) && !empty($dtInicial) && $dtInicial instanceof DateTime) {
-            $query->where('cs.created_at', '>=', $dtInicial->format('Y-m-d 00:00:00'));
+            $query->where('cax.created_at', '>=', $dtInicial->format('Y-m-d 00:00:00'));
         }
 
         if (isset($dtFinal) && !empty($dtFinal) && $dtFinal instanceof DateTime) {
-            $query->where('cs.created_at', '<=', $dtFinal->format('Y-m-d 23:59:59'));
+            $query->where('cax.created_at', '<=', $dtFinal->format('Y-m-d 23:59:59'));
         }
 
         return $query->first()->vl_total;
@@ -96,7 +98,9 @@ class ComandaService
                 DB::raw('SUM(cser.vl_venda) * (100 - se.nu_comissao_percentual)/100 as vl_comanda_servico')
             )
             ->join('tb_servico as se', 'se.id_servico', '=', 'cser.id_servico')
-            ->whereBetween('cser.created_at',
+            ->join('tb_comanda as com', 'com.id_comanda', '=', 'cser.id_comanda')
+            ->join('tb_caixa as cax', 'com.id_caixa', '=', 'cax.id_caixa')
+            ->whereBetween('cax.created_at',
                 [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]
             )
             ->groupBy('se.id_servico', 'id_profissional', 'nu_comissao_percentual');
@@ -112,8 +116,12 @@ class ComandaService
     public function getTotalServicoPeriodo(DateTime $dtInicial, DateTime $dtFinal): Builder
     {
         return DB::table('tb_comanda_servico as cser')
-            ->select(DB::raw('SUM(cser.vl_venda) as vl_comanda_servico'))
-            ->whereBetween('cser.created_at',
+            ->select(
+                DB::raw('SUM(cser.nu_quantidade * cser.vl_venda) as vl_comanda_servico')
+            )
+            ->join('tb_comanda as com', 'com.id_comanda', '=', 'cser.id_comanda')
+            ->join('tb_caixa as cax', 'com.id_caixa', '=', 'cax.id_caixa')
+            ->whereBetween('cax.created_at',
                 [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]
             );
     }
@@ -129,7 +137,9 @@ class ComandaService
     {
         return DB::table('tb_comanda_produto as cp')
             ->select(DB::raw('SUM(cp.vl_venda) as vl_comanda_produto'))
-            ->whereBetween('cp.created_at',
+            ->join('tb_comanda as com', 'com.id_comanda', '=', 'cp.id_comanda')
+            ->join('tb_caixa as cax', 'com.id_caixa', '=', 'cax.id_caixa')
+            ->whereBetween('cax.created_at',
                 [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]
             );
     }
@@ -144,9 +154,10 @@ class ComandaService
     public function getTotalPagamentoPeriodo(DateTime $dtInicial, DateTime $dtFinal): Builder
     {
         return DB::table('tb_comanda_pagamento as cp')
-            ->select(DB::raw('SUM(cp.vl_pagamento) - SUM(co.vl_troco) as vl_pagamento'))
-            ->join('tb_comanda as co', 'co.id_comanda', '=', 'cp.id_comanda')
-            ->whereBetween('cp.created_at',
+            ->select(DB::raw('SUM(cp.vl_pagamento) - SUM(com.vl_troco) as vl_pagamento'))
+            ->join('tb_comanda as com', 'com.id_comanda', '=', 'cser.id_comanda')
+            ->join('tb_caixa as cax', 'com.id_caixa', '=', 'cax.id_caixa')
+            ->whereBetween('cax.created_at',
                 [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]
             );
     }
@@ -162,7 +173,8 @@ class ComandaService
     {
         return DB::table('tb_comanda as c')
             ->select(DB::raw('SUM(c.vl_total) as vl_total'))
-            ->whereBetween('c.created_at',
+            ->join('tb_caixa as cax', 'c.id_caixa', '=', 'cax.id_caixa')
+            ->whereBetween('cax.created_at',
                 [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]
             );
     }

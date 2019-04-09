@@ -36,6 +36,18 @@
                 </li>
             @endif
             <li><div class="divider"></div></li>
+            <li class="no-padding{{ Request::is('comanda*') ? ' active' : ''}}">
+                <a class="collapsible-header waves-effect waves-grey tooltipped{{ Request::is('comanda*') ? ' active' : ''}}"
+                   data-position="top" data-tooltip="Vendas">
+                    <i class="material-icons">shopping_cart</i>Comandas<i class="nav-drop-icon material-icons">keyboard_arrow_right</i>
+                </a>
+                <div class="collapsible-body">
+                    <ul>
+                        <li><a href="{{ route('comanda.create') }}" class="{{ Request::is('comanda/cadastrar*') ? ' active-page' : ''}}">Criar comanda</a></li>
+                        <li><a href="{{ route('comanda.index') }}" class="{{ Request::is('comanda') ? ' active-page' : ''}}">Histórico de vendas</a></li>
+                    </ul>
+                </div>
+            </li>
             <li class="no-padding{{ Request::is('caixa*') ? ' active' : ''}}">
                 <a class="collapsible-header waves-effect waves-grey{{ Request::is('caixa*') ? ' active' : ''}}">
                     <i class="material-icons">monetization_on</i>Caixa<i class="nav-drop-icon material-icons">keyboard_arrow_right</i>
@@ -55,18 +67,6 @@
                             <li><a href="{{ route('caixa.create') }}" class="{{ Request::is('caixa/cadastrar') ? ' active-page' : ''}}">Abrir novo caixa</a></li>
                         @endif
                         <li><a href="{{ route('caixa.index') }}" class="{{ Request::is('caixa') ? ' active-page' : ''}}">Caixas antigos</a></li>
-                    </ul>
-                </div>
-            </li>
-            <li class="no-padding{{ Request::is('comanda*') ? ' active' : ''}}">
-                <a class="collapsible-header waves-effect waves-grey tooltipped{{ Request::is('comanda*') ? ' active' : ''}}"
-                   data-position="top" data-tooltip="Vendas">
-                    <i class="material-icons">shopping_cart</i>Comandas<i class="nav-drop-icon material-icons">keyboard_arrow_right</i>
-                </a>
-                <div class="collapsible-body">
-                    <ul>
-                        <li><a href="{{ route('comanda.create') }}" class="{{ Request::is('comanda/cadastrar*') ? ' active-page' : ''}}">Criar comanda</a></li>
-                        <li><a href="{{ route('comanda.index') }}" class="{{ Request::is('comanda') ? ' active-page' : ''}}">Histórico de vendas</a></li>
                     </ul>
                 </div>
             </li>

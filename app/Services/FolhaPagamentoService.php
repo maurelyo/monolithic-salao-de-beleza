@@ -102,7 +102,7 @@ class FolhaPagamentoService
             })
             ->groupBy('cs.id_profissional', 'cstemp.vl_comanda_servico')
             ->where(['ca.in_ativo' => true])
-            ->whereBetween('cs.created_at',
+            ->whereBetween('ca.created_at',
                 [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]);
     }
 
@@ -162,10 +162,11 @@ class FolhaPagamentoService
                 , DB::raw('false as is_retirada')
             )
             ->join('tb_comanda as co', 'co.id_comanda', '=', 'cs.id_comanda')
+            ->join('tb_caixa as cax', 'co.id_caixa', '=', 'cax.id_caixa')
             ->join('tb_cliente as cl', 'co.id_cliente', '=', 'cl.id_cliente')
             ->join('tb_servico as se', 'se.id_servico', '=', 'cs.id_servico')
             ->where('cs.id_profissional', '=', $profissional->id_profissional)
-            ->whereBetween('cs.created_at', [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]);
+            ->whereBetween('cax.created_at', [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]);
 
         if (Auth::user()->hasRole('Usuário comum')) {
             $queryServico->where('cs.id_profissional', UsuarioLogado::getIdProfissional());
