@@ -122,6 +122,7 @@
                         </div>
                         <div class="col s12 m12 l4">
                             <div class="card stats-card card-saidas-fluxo-caixa">
+                                @if(!empty($retiradas->all()))
                                 <div class="card-content">
                                     <span class="card-title">Saídas</span>
                                     <span class="stats-counter">R$ {{ $vlTotalRetirada }}</span>
@@ -140,6 +141,16 @@
                                         </ul>
                                     </div>
                                 </div>
+                                @else
+                                    <div class="card-content">
+                                        <div class="no-content">
+                                            <i class="material-icons">input</i>
+                                            <p>
+                                                Nenhuma retirada cadastrada
+                                            </p>
+                                        </div>
+                                    </div>
+                                @endif
                             </div>
                         </div>
                         <div class="col s12 m12 l4">
