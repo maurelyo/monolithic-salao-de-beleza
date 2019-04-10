@@ -76,9 +76,9 @@ trait Caixa
         $diaDePagamento = 10;
 
         $ultimoMesAno = 12;
-        $diaAtual = date('d');
-        $mesAtual = $mesFinal = date('m');
-        $anoAtual = $anoFinal = date('Y');
+        $diaAtual = (int) date('d');
+        $mesAtual = $mesFinal = (int) date('m');
+        $anoAtual = $anoFinal = (int) date('Y');
 
         if ($diaAtual >= $diaDePagamento) {
             ++$mesFinal;
@@ -88,16 +88,18 @@ trait Caixa
             }
         } else {
             --$mesAtual;
-            $mesAtual = $mesAtual < 10 ? '0' . $mesAtual : $mesAtual;
             if ($mesAtual == 0) {
                 $mesAtual = $ultimoMesAno;
                 --$anoAtual;
             }
         }
-
+        $mesAtual = $mesAtual < 10 ? '0' . $mesAtual : $mesAtual;
+        $mesFinal = $mesFinal < 10 ? '0' . $mesFinal : $mesFinal;
+        $dtInicial = (string) $anoAtual . $mesAtual . $diaDePagamento;
+        $dtFinal = (string) $anoFinal . $mesFinal . --$diaDePagamento;
         return [
-            'dtInicial' => DateTime::createFromFormat('Ymd', $anoAtual . $mesAtual . $diaDePagamento),
-            'dtFinal' => DateTime::createFromFormat('Ymd', $anoFinal . $mesFinal . --$diaDePagamento),
+            'dtInicial' => DateTime::createFromFormat('Ymd', $dtInicial),
+            'dtFinal' => DateTime::createFromFormat('Ymd', $dtFinal),
         ];
     }
 }
