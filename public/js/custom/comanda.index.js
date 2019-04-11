@@ -7,7 +7,7 @@ $(document).ready(function () {
 
                 let divider = "<div class='col s12 no-m-b no-m-t'><div class='divider'></div></div>";
                 let comandaResumoTitulo = "<div class='row no-m-b no-m-t align-baseline'><div class='col s2'><small>QTD</small></div><div class='col s6'><small>DESCRIÇÃO</small></div><div class='col s2'><small>VL UNIT (R$)</small></div><div class='col s2'><small>VL ITEM (R$)</small></div></div>";
-                let text = "<div class='row m-t-n-xxs m-b-n-xxs'><h6 class='col s12'><b>LOJINHA DA BIBI</b></h6></div>";
+                let text = "<div class='row m-t-n-xxs m-b-n-xxs'><h6 class='col s12'><b>BIBI NAILS</b></h6></div>";
                 text += divider;
                 text += "<div class='row m-t-n-xxs m-b-n-xxs'><h6 class='col s12'>CUPOM FISCAL</h6></div>";
                 text += divider;
