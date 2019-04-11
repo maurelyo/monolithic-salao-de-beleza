@@ -81,6 +81,7 @@ class ComandaController extends Controller
             )
             ->leftJoin('tb_cliente', 'tb_comanda.id_cliente', '=', 'tb_cliente.id_cliente')
             ->where('tb_comanda.in_ativo', '=', true)
+            ->orderBy('tb_comanda.in_pago')
             ->orderBy('tb_comanda.updated_at', 'DESC')
             ->paginate(self::PAGE_SIZE);
         return view('comanda.index', array_merge(['comandas' => $comandas], $arrParams));
