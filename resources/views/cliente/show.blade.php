@@ -24,7 +24,9 @@
                         <p class="m-t-lg flow-text">{{ $cliente->no_cliente }}</p>
                         <div class="stats-info left-align">
                             <ul>
+                                @role('Administrador')
                                 <li><div class="percent-info left m-r-md"><i class="material-icons grey-text">phone</i></div>{{ $cliente->nu_telefone }}</li>
+                                @endrole
                                 <li>
                                     <div class="percent-info left m-r-md"><i class="material-icons grey-text">email</i></div>
                                     @if($cliente->no_email){{ $cliente->no_email }}@else<i>Não informado</i>@endif
@@ -157,11 +159,13 @@
                                     <ul>
                                         @foreach($comandas as $comanda)
                                             <li>
+                                                @role('Administrador')
                                                 <div class="right">
                                                     <span class="badge-off">
                                                         {{$comanda->in_pago_cartao ? 'cartão' : 'dinheiro'}}
                                                     </span>
                                                 </div>
+                                                @endrole
                                                 <p>
                                                     {{$comanda->no_servico}} com <b>{{ $comanda->no_profissional }}</b>
                                                 </p>

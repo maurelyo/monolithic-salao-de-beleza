@@ -79,11 +79,13 @@
                 </li>
             @endif
             <li><div class="divider"></div></li>
+            @role('Administrador')
             <li class="no-padding{{ Request::is('cliente*') ? ' active' : '' }}">
                 <a href="{{ route('cliente.index') }}">
                     <i class="material-icons">contacts</i>Clientes
                 </a>
             </li>
+            @endrole
             <li class="no-padding{{ Request::is('profissional') ? ' active' : ''}}">
                 <a href="{{ route('profissional.index') }}">
                     <i class="material-icons">group</i>Profissionais

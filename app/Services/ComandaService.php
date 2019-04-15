@@ -205,7 +205,9 @@ class ComandaService
             ->leftJoin('tb_comanda_produto as cpr', 'cpr.id_comanda', '=', 'c.id_comanda')
             ->leftJoin('tb_produto as p', 'cpr.id_produto', '=', 'p.id_produto')
             ->where('c.in_pago', '=', true)
-            ->where('c.in_ativo', '=', true);
+            ->where('c.in_ativo', '=', true)
+            ->orderBy('c.in_pago')
+            ->orderBy('c.updated_at', 'DESC');
 
 
         if (isset($arrParams['id_cliente']) && !empty($arrParams['id_cliente'])) {

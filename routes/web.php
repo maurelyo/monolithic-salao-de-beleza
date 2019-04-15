@@ -26,9 +26,6 @@ Auth::routes();
 Route::get('/home', 'HomeController@index')->name('home');
 Route::get('/pesquisa/{query}', 'PesquisaController@index')->where('query', '.*');
 
-// Cliente Resource
-Route::get('/cliente', 'ClienteController@index')->name('cliente.index');
-
 // Profissional Resource
 Route::get('/profissional', 'ProfissionalController@index')->name('profissional.index');
 
@@ -47,9 +44,7 @@ Route::get('/retirada', 'RetiradaController@index')->name('retirada.index');
 
 Route::get('/profissional/{profissional}/dashboard', 'ProfissionalController@show')->name('profissional.show');
 
-// Cliente
-Route::get('/cliente/cadastrar', 'ClienteController@create')->name('cliente.create');
-Route::post('/cliente/cadastrar', 'ClienteController@store')->name('cliente.store');
+// Cliente Publico
 Route::get('/cliente/{cliente}/deletar', 'ClienteController@destroy')->name('cliente.destroy');
 Route::get('/cliente/{cliente}/editar', 'ClienteController@edit')->name('cliente.edit');
 Route::put('/cliente/{cliente}', 'ClienteController@update')->name('cliente.update');
@@ -64,6 +59,11 @@ Route::get('/folha-pagamento/{profissional}/{dt_inicial}/{dt_final}', 'FolhaPaga
 Route::group(['middleware' => ['role:Administrador']], function() {
     // Relatorio
     Route::get('/relatorio', 'RelatorioController@index')->name('relatorio');
+
+    // Cliente
+    Route::get('/cliente', 'ClienteController@index')->name('cliente.index');
+    Route::get('/cliente/cadastrar', 'ClienteController@create')->name('cliente.create');
+    Route::post('/cliente/cadastrar', 'ClienteController@store')->name('cliente.store');
 
     // Profissional
     Route::get('/profissional/cadastrar', 'ProfissionalController@create')->name('profissional.create');
