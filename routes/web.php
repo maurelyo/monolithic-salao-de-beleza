@@ -45,7 +45,7 @@ Route::get('/comanda/{comanda}/detalhar', 'ComandaController@show')->name('coman
 // Retirada Resource
 Route::get('/retirada', 'RetiradaController@index')->name('retirada.index');
 
-Route::get('/profissional/{profissional}', 'ProfissionalController@show')->name('profissional.show');
+Route::get('/profissional/{profissional}/dashboard', 'ProfissionalController@show')->name('profissional.show');
 
 // Cliente
 Route::get('/cliente/cadastrar', 'ClienteController@create')->name('cliente.create');
