@@ -9,14 +9,14 @@
             <div class="col s12 m12 l8">
                 <div class="card">
                     <ul class="tabs">
-                        <li class="tab col s3"><a href="#tab-cliente">1. Cliente</a></li>
-                        <li class="tab col s3 {{ isset($comanda) ? '' : 'disabled' }}"><a
+                        <li class="tab col s12"><a href="#tab-cliente">1. Cliente</a></li>
+                        <li class="tab col s12 {{ isset($comanda) ? '' : 'disabled' }}"><a
                                     class="{{ isset($active) && $active == 'tab-servico' ? 'active' : '' }}"
                                     href="#tab-servico">2. Serviços</a></li>
-                        <li class="tab col s3  {{ isset($comanda) ? '' : 'disabled' }}"><a
+                        <li class="tab col s12  {{ isset($comanda) ? '' : 'disabled' }}"><a
                                     class="{{ isset($active) && $active == 'tab-produto' ? 'active' : '' }}"
                                     href="#tab-produto">3. Produtos</a></li>
-                        <li class="tab col s3 {{ isset($comanda) ? '' : 'disabled' }}"><a
+                        <li class="tab col s12 {{ isset($comanda) ? '' : 'disabled' }}"><a
                                     class="{{ isset($active) && $active == 'tab-pagamento' ? 'active' : '' }}"
                                     href="#tab-pagamento">4. Pagamento</a></li>
                     </ul>
@@ -39,17 +39,6 @@
                                 @if(isset($comanda) && isset($produtos) && isset($comandaProdutos))
                                     @include('comanda.create-pagamento')
                                 @endif
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col s6 left-align m-t-sm">
-                                {{--@if (Route::has('comanda.index'))--}}
-                                    {{--<a class="waves-effect waves-grey btn-flat"--}}
-                                       {{--href="{{ route('comanda.index') }}">--}}
-                                        {{--<i class="material-icons left">arrow_back</i>--}}
-                                        {{--Voltar--}}
-                                    {{--</a>--}}
-                                {{--@endif--}}
                             </div>
                         </div>
                     </div>

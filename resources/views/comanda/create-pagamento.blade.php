@@ -15,7 +15,7 @@
                 </span>
             @endif
         </div>
-        <div class="input-field col s12 m4">
+        <div class="input-field col s9 m4">
             <label for="vl_pagamento">Valor (R$) *</label>
             <input id="vl_pagamento" type="text" data-length="20" maxlength="20"
                    class="money-mask validate form-control{{ $errors->has('vl_pagamento') ? ' is-invalid' : '' }}"
@@ -27,7 +27,7 @@
                 </span>
             @endif
         </div>
-        <div class="input-field col s6 m1 right-align">
+        <div class="input-field col s3 m1 right-align">
             @if (Route::has('comanda_pagamento.store'))
                 <button type="submit" class="waves-effect waves-light btn-floating green lighten-1 tooltipped"
                         data-position="bottom" data-tooltip="Adicionar">
@@ -42,7 +42,7 @@
 </div>
 <div class="row">
     <div class="col s12">
-        <table id="comanda-pagamento-index" class="display responsive-table highlight table-border-bottom">
+        <table id="comanda-pagamento-index" class="display responsive-table highlight">
             <thead>
             <tr>
                 <th>Forma de pagamento</th>
@@ -76,9 +76,10 @@
 </div>
 <div class="row">
     <div class="col s12 right-align">
-        <div class="text-right m-r-xxl">
-            <h6 class="m-r-xxl"><b>Total pago</b></h6>
-            <h5 class="m-r-xxl">{{ number_format($totalPago, 2, ',', '.') }}</h5>
+        <div class="divider"></div>
+        <div class="text-right">
+            <h6><b>Total pago</b></h6>
+            <h5>{{ number_format($totalPago, 2, ',', '.') }}</h5>
         </div>
         <div class="divider"></div>
     </div>

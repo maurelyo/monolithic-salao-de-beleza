@@ -2,7 +2,7 @@
     <form id="comanda-servico-create" class="col s12" method="POST"
           action="{{ route('comanda_servico.store', $comanda) }}">
         @csrf
-        <div class="input-field col s10 m5">
+        <div class="input-field col s12 m5">
             <select class="js-states browser-default" tabindex="-1"
                     id="id_servico" name="id_servico" style="width: 100% !important">
                 <option value="">Selecione</option>
@@ -32,7 +32,7 @@
                                                     </span>
             @endif
         </div>
-        <div class="input-field col s12 m1">
+        <div class="input-field col s6 m1">
             <label for="nu_quantidade">Qtde.</label>
             <input id="nu_quantidade" type="number" data-length="20" maxlength="20"
                    class="validate form-control{{ $errors->has('nu_quantidade') ? ' is-invalid' : '' }}"
@@ -44,14 +44,15 @@
                 </span>
             @endif
         </div>
-        <div class="input-field col s12 m1 right-align">
+        <div class="input-field col s6 m1 right-align">
             @if (Route::has('comanda_servico.store'))
-            <button type="submit" class="waves-effect waves-light btn-floating green lighten-1 tooltipped"
-                    data-position="bottom" data-tooltip="Adicionar">
-                <i class="material-icons">add</i>
-            </button>
+                <button type="submit" class="waves-effect waves-light btn-floating green lighten-1 tooltipped"
+                        data-position="bottom" data-tooltip="Adicionar">
+                    <i class="material-icons">add</i>
+                </button>
             @endif
         </div>
+
     </form>
 </div>
 <div class="row">
@@ -59,7 +60,7 @@
 </div>
 <div class="row">
     <div class="col s12">
-        <table id="comanda-servico-index" class="display responsive-table highlight table-border-bottom">
+        <table id="comanda-servico-index" class="display responsive-table highlight">
             <thead>
                 <tr>
                     <th>Descrição</th>
