@@ -42,7 +42,7 @@
     </div>
     @include('cliente.create-form')
     <div class="row">
-        <div class="col s12 right-align">
+        <div class="col s12 right-align m-t-sm">
             <button type="submit" class="waves-effect waves-light btn">
                 @if(isset($comanda))
                     Atualizar
