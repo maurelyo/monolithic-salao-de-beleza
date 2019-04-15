@@ -252,7 +252,7 @@ class EventoService
     private function popular(array $arrParams = array()): array
     {
         $arrAlteracao['id_usuario'] = Auth::user()->getAuthIdentifier();
-        if (isset($arrParams['id_cliente']) && !empty($arrParams['id_cliente']) ||
+        if (isset($arrParams['no_cliente']) && !empty($arrParams['no_cliente']) ||
             isset($arrParams['id_cliente_cadastrado']) && !empty($arrParams['id_cliente_cadastrado'])) {
             $objCliente = $this->clienteService->cadastrarOuRecuperar($arrParams);
             $arrAlteracao['id_cliente'] = $objCliente->id_cliente;

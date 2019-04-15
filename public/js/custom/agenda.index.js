@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', function() {
 
     $('select#id_cliente_cadastrado').select2({placeholder: 'Pesquisar cliente'});
-    $('select#id_servico').select2({placeholder: 'Selecione o serviço'});
+    $('select#id_servico').select2({placeholder: 'Selecione o serviço *'});
 
     var Calendar = FullCalendar.Calendar;
     var Draggable = FullCalendarInteraction.Draggable;

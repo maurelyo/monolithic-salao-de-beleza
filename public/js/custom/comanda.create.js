@@ -1,8 +1,8 @@
 $(document).ready(function () {
     $('select#id_cliente_cadastrado').select2({placeholder: 'Pesquisar cliente'});
-    $('select#id_servico').select2({placeholder: 'Selecione o serviço'});
-    $('select#id_profissional').select2({placeholder: 'Selecione a profissional'});
-    $('select#id_produto').select2({placeholder: 'Selecione o produto'});
+    $('select#id_servico').select2({placeholder: 'Selecione o serviço *'});
+    $('select#id_profissional').select2({placeholder: 'Selecione a profissional *'});
+    $('select#id_produto').select2({placeholder: 'Selecione o produto *'});
     $('.counter').each(function () {
         $(this).prop('Counter',0).animate({
             Counter: $(this).text()

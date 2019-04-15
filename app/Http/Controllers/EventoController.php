@@ -108,7 +108,7 @@ class EventoController extends Controller
             'intervaloagenda' => $this->eventoService->getIntervaloAgendaAberta(),
             'clientes' => ClienteEntity::where('in_ativo', true)->orderBy('no_cliente')->get(),
             'servicos' => ServicoEntity::where('in_ativo', true)->orderBy('no_servico')->get(),
-            'cliente' => $this->clienteService->recuperar($evento->id_cliente),
+//            'cliente' => $this->clienteService->recuperar($evento->id_cliente),
             'servico' => $this->servicoService->recuperar($evento->id_servico)
         ]);
     }

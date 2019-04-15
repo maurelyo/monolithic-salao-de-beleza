@@ -4,7 +4,7 @@
         @csrf
         <div class="input-field col s12 m7">
             <select id="id_tipo_pagamento" name="id_tipo_pagamento">
-                <option value="" disabled selected>Selecione a forma de pagamento</option>
+                <option value="" disabled selected>Selecione a forma de pagamento *</option>
                 @foreach($tipoPagamentos as $tipoPagamento)
                     <option value="{{ $tipoPagamento->id_tipo_pagamento }}">{{ $tipoPagamento->no_tipo_pagamento }}</option>
                 @endforeach
@@ -16,7 +16,7 @@
             @endif
         </div>
         <div class="input-field col s12 m4">
-            <label for="vl_pagamento">Valor (R$)</label>
+            <label for="vl_pagamento">Valor (R$) *</label>
             <input id="vl_pagamento" type="text" data-length="20" maxlength="20"
                    class="money-mask validate form-control{{ $errors->has('vl_pagamento') ? ' is-invalid' : '' }}"
                    name="vl_pagamento"
