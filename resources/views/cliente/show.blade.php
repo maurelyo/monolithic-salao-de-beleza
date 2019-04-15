@@ -43,8 +43,6 @@
             <div class="col s12 m4 l3">
                 @forelse($eventos as $evento)
                     <div class="card">
-
-                        @role('Administrador')
                         <div class="card-options">
                             <ul>
                                 <li>
@@ -57,7 +55,6 @@
                                 </li>
                             </ul>
                         </div>
-                        @endrole
                         <div class="card-content">
                             <div class="row">
                                 <div class="col s12">
@@ -91,8 +88,6 @@
                                     Nenhum agendamento futuro
                                 </p>
                             </div>
-
-                            @role('Administrador')
                             <div class="row no-m-b m-t-n-xxl">
                                 <div class="col s12">
                                     @if (Route::has('agenda.index'))
@@ -104,7 +99,6 @@
                                     @endif
                                 </div>
                             </div>
-                            @endrole
                         </div>
                     </div>
                 @endforelse
