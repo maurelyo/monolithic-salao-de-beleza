@@ -55,6 +55,20 @@ Route::get('/folha-pagamento', 'FolhaPagamentoController@index')->name('folha-pa
 Route::put('/folha-pagamento', 'FolhaPagamentoController@update')->name('folha-pagamento.update');
 Route::get('/folha-pagamento/{profissional}/{dt_inicial}/{dt_final}', 'FolhaPagamentoController@show')->name('folha-pagamento.show');
 
+// Evento Resource
+Route::get('/evento/cadastrar/{dtAgenda}', 'EventoController@create')->name('evento.create')
+    ->where('dtAgenda', '\d{4}(\-)(((0)[0-9])|((1)[0-2]))(\-)([0-2][0-9]|(3)[0-1])$');
+Route::post('/evento/cadastrar', 'EventoController@store')->name('evento.store');
+Route::get('/evento/{evento}', 'EventoController@destroy')->name('evento.destroy');
+Route::get('/evento/{evento}/editar', 'EventoController@edit')->name('evento.edit');
+Route::put('/evento/{evento}', 'EventoController@update')->name('evento.update');
+Route::get('/eventos', 'EventoController@index')->name('evento.index')
+    ->where('dtAgenda', '\d{4}(\-)(((0)[0-9])|((1)[0-2]))(\-)([0-2][0-9]|(3)[0-1])$');
+
+// Agenda Resource
+Route::get('/agenda/{dtAgenda?}', 'AgendaController@index')->name('agenda.index')
+    ->where('dtAgenda', '\d{4}(\-)(((0)[0-9])|((1)[0-2]))(\-)([0-2][0-9]|(3)[0-1])$');
+
 
 Route::group(['middleware' => ['role:Administrador']], function() {
     // Relatorio
@@ -110,20 +124,6 @@ Route::group(['middleware' => ['role:Administrador']], function() {
     Route::post('/retirada/cadastrar', 'RetiradaController@store')->name('retirada.store');
     Route::get('/retirada/{retirada}/editar', 'RetiradaController@edit')->name('retirada.edit');
     Route::get('/retirada/{retirada}/deletar', 'RetiradaController@destroy')->name('retirada.destroy');
-
-    // Evento Resource
-    Route::get('/evento/cadastrar/{dtAgenda}', 'EventoController@create')->name('evento.create')
-        ->where('dtAgenda', '\d{4}(\-)(((0)[0-9])|((1)[0-2]))(\-)([0-2][0-9]|(3)[0-1])$');
-    Route::post('/evento/cadastrar', 'EventoController@store')->name('evento.store');
-    Route::get('/evento/{evento}', 'EventoController@destroy')->name('evento.destroy');
-    Route::get('/evento/{evento}/editar', 'EventoController@edit')->name('evento.edit');
-    Route::put('/evento/{evento}', 'EventoController@update')->name('evento.update');
-    Route::get('/eventos', 'EventoController@index')->name('evento.index')
-        ->where('dtAgenda', '\d{4}(\-)(((0)[0-9])|((1)[0-2]))(\-)([0-2][0-9]|(3)[0-1])$');
-
-    // Agenda Resource
-    Route::get('/agenda/{dtAgenda?}', 'AgendaController@index')->name('agenda.index')
-        ->where('dtAgenda', '\d{4}(\-)(((0)[0-9])|((1)[0-2]))(\-)([0-2][0-9]|(3)[0-1])$');
 
     // Encaixe Resource
     Route::get('/encaixe/cadastrar', 'EncaixeController@create')->name('encaixe.create');
