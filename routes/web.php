@@ -48,7 +48,7 @@ Route::get('/profissional/{profissional}/dashboard', 'ProfissionalController@sho
 Route::get('/cliente/{cliente}/deletar', 'ClienteController@destroy')->name('cliente.destroy');
 Route::get('/cliente/{cliente}/editar', 'ClienteController@edit')->name('cliente.edit');
 Route::put('/cliente/{cliente}', 'ClienteController@update')->name('cliente.update');
-Route::get('/cliente/{cliente}', 'ClienteController@show')->name('cliente.show');
+Route::get('/cliente/{cliente}/dashboard', 'ClienteController@show')->name('cliente.show');
 
 // Folha de pagamento
 Route::get('/folha-pagamento', 'FolhaPagamentoController@index')->name('folha-pagamento.index');
