@@ -9,8 +9,9 @@
                         <div class="card white darken-1">
                             <div class="card-content">
                                 <div class="row">
-                                    <div class="col s12 center-align"><img
-                                                src="{{ asset('images/bibi_grafite_small.png') }}" alt=""></div>
+                                    <div class="col s12 center-align">
+                                        <img src="{{ asset('images/bibinails.png') }}" alt="" width="220px">
+                                    </div>
                                 </div>
                                 <div class="row">
                                     <form class="col s12" method="POST" action="{{ route('login') }}">

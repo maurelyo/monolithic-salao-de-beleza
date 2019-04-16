@@ -41,7 +41,7 @@
             }
 
             .links > a {
-                color: #FFF;
+                color: #2e302e;
                 padding: 0 25px;
                 font-size: 13px;
                 font-weight: 600;
@@ -51,8 +51,22 @@
             }
 
             .flex-center.position-ref.full-height {
-                background: url({{ asset('images/background_mini.jpg') }}) no-repeat center center fixed;
-                background-size: cover;
+                background: url({{ asset('images/bibinails.png') }}) no-repeat center center fixed;
+                background-size: 50%;
+            }
+
+            .footer {
+                position: absolute;
+                bottom: 50px;
+            }
+
+            .footer > a {
+                text-decoration: none;
+                padding: 0 20px;
+            }
+
+            .footer > a:hover {
+                filter: grayscale(20%);
             }
         </style>
     </head>
@@ -71,6 +85,24 @@
                     @endauth
                 </div>
             @endif
+            <div class="footer">
+                <a href="https://api.whatsapp.com/send?phone=5561982369199&text=Olá,%20encontrei%20seu%20site%20bibinails.com.br%20e%20gostaria%20de%20agendar%20um%20horário."
+                   title="WhatsApp"
+                   target="_blank">
+                    <img src="{{ asset('images/iconfinder_whatsapp_gold.png') }}"
+                         width="62px" alt="WhatsApp">
+                </a>
+                <a href="https://www.instagram.com/unhasdabibiana/" target="_blank"
+                   title="Instagram">
+                    <img src="{{ asset('images/iconfinder_instagram_gold.png') }}"
+                         width="62px" alt="Instagram">
+                </a>
+                <a href="https://www.facebook.com/Unhas-Decoradas-da-Bibiana-130873553728825/" target="_blank"
+                   title="Facebook">
+                    <img src="{{ asset('images/iconfinder_facebook_gold.png') }}"
+                         width="62px" alt="Facebook">
+                </a>
+            </div>
         </div>
     </body>
 </html>
