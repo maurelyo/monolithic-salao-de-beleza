@@ -57,7 +57,7 @@
 
             .footer {
                 position: absolute;
-                bottom: 50px;
+                bottom: 120px;
             }
 
             .footer > a {
