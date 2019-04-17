@@ -206,7 +206,7 @@
                                 <table id="pagamento-index" class="display responsive-table highlight">
                                     <thead>
                                     <tr>
-                                        <th></th>
+                                        <th class="hide-on-small-only"></th>
                                         <th>Nome</th>
                                         <th class="center-align">CNPJ</th>
                                         <th class="right-align">Total de serviços (R$)</th>
@@ -225,7 +225,7 @@
                                     <tbody>
                                     @forelse ($pagamentos as $pagamento)
                                         <tr>
-                                            <td>
+                                            <td class="hide-on-small-only">
                                                 <span class="avatar-center z-depth-1 circle search-circle">
                                                     {{ substr($pagamento->no_profissional, 0, 1) }}
                                                 </span>
