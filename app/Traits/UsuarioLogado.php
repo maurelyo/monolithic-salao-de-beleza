@@ -2,6 +2,7 @@
 
 namespace App\Traits;
 
+use App\Domain\ProfissionalEntity;
 use Illuminate\Support\Facades\Auth;
 
 /**
@@ -25,7 +26,7 @@ trait UsuarioLogado
     public static function getIdProfissional()
     {
         $idUsuarioLogado = Auth::user()->getAuthIdentifier();
-        $objRetorno = \App\Profissional::where('in_ativo', true)->where('id_usuario', $idUsuarioLogado)->first();
+        $objRetorno = ProfissionalEntity::where('in_ativo', true)->where('id_usuario', $idUsuarioLogado)->first();
         return $objRetorno->id_profissional ?? null;
     }
 }

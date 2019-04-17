@@ -2,13 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use App\Cliente as ClienteEntity;
-use App\Profissional as ProfissionalEntity;
-use App\Services\EncaixeService;
-use App\Services\EventoService;
-use App\Servico as ServicoEntity;
+use App\Domain\ClienteEntity;
+use App\Domain\ProfissionalEntity;
+use App\Domain\ServicoEntity;
+use App\Http\Services\EncaixeService;
+use App\Http\Services\EventoService;
 use DateTime;
 
+/**
+ * Class AgendaController
+ * @package App\Http\Controllers
+ */
 class AgendaController extends Controller
 {
     /**

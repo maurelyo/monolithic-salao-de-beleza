@@ -2,16 +2,16 @@
 
 namespace App\Http\Controllers;
 
-use App\Cliente;
-use App\Comanda;
-use App\ComandaPagamento;
-use App\ComandaProduto;
-use App\ComandaServico;
-use App\Produto;
-use App\Profissional;
-use App\Services\ClienteService;
-use App\Servico;
-use App\TipoPagamento;
+use App\Domain\ClienteEntity;
+use App\Domain\ComandaEntity;
+use App\Domain\ComandaPagamentoEntity;
+use App\Domain\ComandaProdutoEntity;
+use App\Domain\ComandaServicoEntity;
+use App\Domain\ProdutoEntity;
+use App\Domain\ProfissionalEntity;
+use App\Domain\ServicoEntity;
+use App\Domain\TipoPagamentoEntity;
+use App\Http\Services\ClienteService;
 use App\Traits\Caixa as CaixaTrait;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Request;
@@ -123,17 +123,17 @@ class ComandaController extends Controller
      */
     public function getSelectCliente()
     {
-        $collection = Cliente::select('id_cliente', 'no_cliente', 'nu_telefone')->where('in_ativo', true)->orderBy('no_cliente')->get();
+        $collection = ClienteEntity::select('id_cliente', 'no_cliente', 'nu_telefone')->where('in_ativo', true)->orderBy('no_cliente')->get();
         return ['clientesSelect' => $collection];
     }
 
     /**
      * Show the form for editing the specified resource.
      * @param Request $request
-     * @param Comanda $comanda
+     * @param ComandaEntity $comanda
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
-    public function edit(Request $request, Comanda $comanda)
+    public function edit(Request $request, ComandaEntity $comanda)
     {
         $comandaServicos = $this->listarComandaServico($comanda);
         $comandaProdutos = $this->listarComandaProduto($comanda);
@@ -149,8 +149,8 @@ class ComandaController extends Controller
         $arrPagamentoComCartao = array();
         $arrPagamentoComDinheiro = array();
         foreach ($comandaPagamentos as $key => $item) {
-            if ($item->id_tipo_pagamento === TipoPagamento::ID_CARTAO_DEBITO ||
-                $item->id_tipo_pagamento === TipoPagamento::ID_CARTAO_CREDITO
+            if ($item->id_tipo_pagamento === TipoPagamentoEntity::ID_CARTAO_DEBITO ||
+                $item->id_tipo_pagamento === TipoPagamentoEntity::ID_CARTAO_CREDITO
             ) {
                 $arrPagamentoComCartao[] = $item->vl_pagamento;
             } else {
@@ -169,10 +169,10 @@ class ComandaController extends Controller
         return view('comanda.create', array_merge([
             'active' => $request->tab_active,
             'comanda' => $comanda,
-            'servicos' => Servico::where('in_ativo', true)->orderBy('no_servico')->get(),
-            'produtos' => Produto::where('in_ativo', true)->orderBy('no_produto')->get(),
-            'profissionals' => Profissional::where('in_ativo', true)->get(),
-            'tipoPagamentos' => TipoPagamento::where('in_ativo', true)->orderBy('no_tipo_pagamento')->get(),
+            'servicos' => ServicoEntity::where('in_ativo', true)->orderBy('no_servico')->get(),
+            'produtos' => ProdutoEntity::where('in_ativo', true)->orderBy('no_produto')->get(),
+            'profissionals' => ProfissionalEntity::where('in_ativo', true)->get(),
+            'tipoPagamentos' => TipoPagamentoEntity::where('in_ativo', true)->orderBy('no_tipo_pagamento')->get(),
             'comandaServicos' => $comandaServicos,
             'comandaProdutos' => $comandaProdutos,
             'comandaPagamentos' => $comandaPagamentos,
@@ -225,11 +225,11 @@ class ComandaController extends Controller
 
     /**
      * @param Request $request
-     * @param Comanda $comanda
+     * @param ComandaEntity $comanda
      * @return \Illuminate\Http\RedirectResponse|\Illuminate\Routing\Redirector
      * @throws \Illuminate\Validation\ValidationException
      */
-    public function update(Request $request, Comanda $comanda)
+    public function update(Request $request, ComandaEntity $comanda)
     {
         if ($request->in_pago) {
             $this->validatorFecharComanda($request->all())->validate();
@@ -249,12 +249,12 @@ class ComandaController extends Controller
     }
 
     /**
-     * @param Cliente $cliente
+     * @param ClienteEntity $cliente
      * @return mixed
      */
-    private function cadastrarComanda(Cliente $cliente)
+    private function cadastrarComanda(ClienteEntity $cliente)
     {
-        return Comanda::create([
+        return ComandaEntity::create([
             'id_caixa' => $this->getIdCaixaAberto(),
             'id_cliente' => $cliente->id_cliente,
             'in_pago' => false,
@@ -263,32 +263,32 @@ class ComandaController extends Controller
     }
 
     /**
-     * @param Comanda $comanda
-     * @param Cliente $cliente
+     * @param ComandaEntity $comanda
+     * @param ClienteEntity $cliente
      * @return bool
      */
-    private function alterarComandaCliente(Comanda $comanda, Cliente $cliente)
+    private function alterarComandaCliente(ComandaEntity $comanda, ClienteEntity $cliente)
     {
         $comanda->id_cliente = $cliente->id_cliente;
         return $comanda->save();
     }
 
     /**
-     * @param Comanda $comanda
+     * @param ComandaEntity $comanda
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function redirect(Comanda $comanda)
+    public function redirect(ComandaEntity $comanda)
     {
         return redirect()->route('comanda.edit', [$comanda, 'tab_active' => 'tab-servico']);
     }
 
     /**
-     * @param Comanda $comanda
+     * @param ComandaEntity $comanda
      * @return Collection
      */
-    private function listarComandaServico(Comanda $comanda): Collection
+    private function listarComandaServico(ComandaEntity $comanda): Collection
     {
-        return ComandaServico::select('id_comanda_servico', 'no_servico as no_produto', 'users.name as no_profissional',
+        return ComandaServicoEntity::select('id_comanda_servico', 'no_servico as no_produto', 'users.name as no_profissional',
             'nu_quantidade', 'tb_comanda_servico.vl_venda', 'tb_comanda_servico.vl_venda_cartao', 'tb_servico.nu_desconto_promocional')
             ->join('tb_servico', 'tb_servico.id_servico', '=', 'tb_comanda_servico.id_servico')
             ->join('tb_profissional', 'tb_profissional.id_profissional', '=', 'tb_comanda_servico.id_profissional')
@@ -298,12 +298,12 @@ class ComandaController extends Controller
     }
 
     /**
-     * @param Comanda $comanda
+     * @param ComandaEntity $comanda
      * @return Collection
      */
-    private function listarComandaProduto(Comanda $comanda): Collection
+    private function listarComandaProduto(ComandaEntity $comanda): Collection
     {
-        return ComandaProduto::select('id_comanda_produto', 'no_produto', 'nu_quantidade', 'tb_comanda_produto.vl_venda',
+        return ComandaProdutoEntity::select('id_comanda_produto', 'no_produto', 'nu_quantidade', 'tb_comanda_produto.vl_venda',
             'tb_comanda_produto.vl_venda_cartao', 'tb_produto.nu_desconto_promocional')
             ->join('tb_produto', 'tb_produto.id_produto', '=', 'tb_comanda_produto.id_produto')
             ->where('tb_comanda_produto.id_comanda', $comanda->id_comanda)
@@ -311,22 +311,22 @@ class ComandaController extends Controller
     }
 
     /**
-     * @param Comanda $comanda
+     * @param ComandaEntity $comanda
      * @return Collection
      */
-    private function listarComandaPagamento(Comanda $comanda): Collection
+    private function listarComandaPagamento(ComandaEntity $comanda): Collection
     {
-        return ComandaPagamento::select('id_comanda_pagamento', 'tb_comanda_pagamento.id_tipo_pagamento', 'no_tipo_pagamento', 'vl_pagamento')
+        return ComandaPagamentoEntity::select('id_comanda_pagamento', 'tb_comanda_pagamento.id_tipo_pagamento', 'no_tipo_pagamento', 'vl_pagamento')
             ->join('tb_tipo_pagamento', 'tb_tipo_pagamento.id_tipo_pagamento', '=', 'tb_comanda_pagamento.id_tipo_pagamento')
             ->where('tb_comanda_pagamento.id_comanda', $comanda->id_comanda)
             ->orderBy('tb_comanda_pagamento.created_at', 'DESC')->get();
     }
 
     /**
-     * @param Comanda $comanda
+     * @param ComandaEntity $comanda
      * @return array
      */
-    public function show(Comanda $comanda)
+    public function show(ComandaEntity $comanda)
     {
         $comandaServicos = $this->listarComandaServico($comanda);
         $comandaProdutos = $this->listarComandaProduto($comanda);

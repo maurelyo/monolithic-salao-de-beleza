@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Profissional as ProfissionalEntity;
-use App\Roles;
-use App\Services\ComandaService;
-use App\Services\EventoService;
-use App\Services\ProfissionalService;
-use App\Services\RetiradaService;
+use App\Domain\ProfissionalEntity;
+use App\Domain\RolesEntity;
+use App\Http\Services\ComandaService;
+use App\Http\Services\EventoService;
+use App\Http\Services\ProfissionalService;
+use App\Http\Services\RetiradaService;
 use App\Traits\Caixa as CaixaTrait;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -88,7 +88,7 @@ class ProfissionalController extends Controller
     public function create()
     {
         return view('profissional.create', [
-            'roles' => Roles::all(),
+            'roles' => RolesEntity::all(),
         ]);
     }
 

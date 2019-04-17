@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Cliente as ClienteEntity;
-use App\Services\ClienteService;
-use App\Services\ComandaService;
-use App\Services\EncaixeService;
-use App\Services\EventoService;
+use App\Domain\ClienteEntity;
+use App\Http\Services\ClienteService;
+use App\Http\Services\ComandaService;
+use App\Http\Services\EncaixeService;
+use App\Http\Services\EventoService;
 use App\Utils\Utils;
 use App\Validator\BusinessValidator;
 use Illuminate\Http\Request;

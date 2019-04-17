@@ -2,8 +2,8 @@
 
 namespace Tests\Unit\Service;
 
-use App\Caixa as CaixaEntity;
-use App\Services\CaixaService;
+use App\Domain\CaixaEntity;
+use App\Http\Services\CaixaService;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Validation\ValidationException;
 
@@ -20,11 +20,6 @@ class CaixaServiceTest extends AbstractServiceTest
         $this->caixaService = $this->app->make(CaixaService::class);
     }
 
-    /**
-     * A basic test example.
-     *
-     * @return void
-     */
     public function testListarCaixaAntigo()
     {
         $return = $this->caixaService->listarCaixaAntigo();

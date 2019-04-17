@@ -1,12 +1,12 @@
 <?php
 
-namespace App;
+namespace App\Domain;
 
 use Illuminate\Database\Eloquent\Model;
 
-class ModelHasRoles extends Model
+class ModelHasRolesEntity extends Model
 {
-    const MODEL_TYPE = 'App\User';
+    const MODEL_TYPE = 'App\Domain\UsuarioEntity';
 
     /**
      * The attributes that are mass assignable.

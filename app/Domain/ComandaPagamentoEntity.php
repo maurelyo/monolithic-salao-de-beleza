@@ -1,16 +1,12 @@
 <?php
 
-namespace App;
+namespace App\Domain;
 
 use App\Traits\Uuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
 
-/**
- * Class Comanda
- * @package App
- */
-class Comanda extends Model
+class ComandaPagamentoEntity extends Model
 {
     use Uuids;
     use Notifiable;
@@ -18,12 +14,12 @@ class Comanda extends Model
     /**
      * @var string
      */
-    protected $table = 'tb_comanda';
+    protected $table = 'tb_comanda_pagamento';
 
     /**
      * @var string
      */
-    protected $primaryKey = 'id_comanda';
+    protected $primaryKey = 'id_comanda_pagamento';
 
     /**
      * @var bool
@@ -41,22 +37,14 @@ class Comanda extends Model
      * @var array
      */
     protected $fillable = [
-        'id_caixa', 'id_cliente', 'vl_total', 'vl_pago', 'vl_troco', 'in_ativo', 'in_pago', 'in_pago_cartao', 'id_usuario',
+        'id_comanda', 'id_tipo_pagamento', 'vl_pagamento', 'id_usuario'
     ];
 
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasOne
      */
-    public function caixa()
+    public function comanda()
     {
-        return $this->hasOne('App\Caixa', 'id_caixa');
-    }
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasOne
-     */
-    public function cliente()
-    {
-        return $this->hasOne('App\Cliente', 'id_cliente');
+        return $this->hasOne('App\Domain\ComandaEntity', 'id_comanda');
     }
 }

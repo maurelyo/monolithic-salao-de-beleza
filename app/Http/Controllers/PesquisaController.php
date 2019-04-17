@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Cliente as ClienteEntity;
+use App\Domain\ClienteEntity;
 use App\Utils\Utils;
 
 /**

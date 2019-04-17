@@ -3,15 +3,15 @@
 namespace Tests\Unit\Service;
 
 
-use App\Cliente as ClienteEntity;
-use App\Evento as EventoEntity;
-use App\Profissional as ProfissionalEntity;
-use App\Services\ClienteService;
-use App\Services\EventoService;
-use App\Services\ProfissionalService;
-use App\Services\ServicoService;
-use App\Servico as ServicoEntity;
-use App\User as UserEntity;
+use App\Domain\ClienteEntity;
+use App\Domain\EventoEntity;
+use App\Domain\ProfissionalEntity;
+use App\Domain\ServicoEntity;
+use App\Domain\UsuarioEntity;
+use App\Http\Services\ClienteService;
+use App\Http\Services\EventoService;
+use App\Http\Services\ProfissionalService;
+use App\Http\Services\ServicoService;
 use DateInterval;
 use DateTime;
 use Illuminate\Support\Facades\DB;
@@ -24,7 +24,7 @@ use Tests\TestCase;
 abstract class AbstractServiceTest extends TestCase
 {
     /**
-     * @var UserEntity
+     * @var UsuarioEntity
      */
     protected $user;
 
@@ -42,7 +42,7 @@ abstract class AbstractServiceTest extends TestCase
 
     protected function mockUser()
     {
-        $this->user = factory(UserEntity::class)->create();
+        $this->user = factory(UsuarioEntity::class)->create();
     }
 
     /**

@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace App\Domain;
 
 use App\Traits\Uuids;
 use DateTime;
@@ -8,10 +8,10 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
 
 /**
- * Class Cliente
+ * Class ClienteEntity
  * @package App
  */
-class Cliente extends Model
+class ClienteEntity extends Model
 {
     use Uuids;
     use Notifiable;

@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Services;
+namespace App\Http\Services;
 
 
-use App\Profissional;
+use App\Domain\ProfissionalEntity;
 use App\Traits\UsuarioLogado;
 use DateTime;
 use Illuminate\Database\Query\Builder;
@@ -122,12 +122,12 @@ class FolhaPagamentoService
     }
 
     /**
-     * @param Profissional $profissional
+     * @param ProfissionalEntity $profissional
      * @param DateTime $dtInicial
      * @param DateTime $dtFinal
      * @return Builder
      */
-    public function listarLancamentosMensais(Profissional $profissional, DateTime $dtInicial, DateTime $dtFinal)
+    public function listarLancamentosMensais(ProfissionalEntity $profissional, DateTime $dtInicial, DateTime $dtFinal)
     {
         $arrPeriodo = ['dt_inicial' => $dtInicial, 'dt_final' => $dtFinal];
         $this->validator($arrPeriodo);

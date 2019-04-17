@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\ServicoService;
-use App\Servico;
+use App\Http\Services\ServicoService;
+use App\Domain\ServicoEntity;
 use App\Utils\Utils;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -41,7 +41,7 @@ class ServicoController extends Controller
      */
     public function index()
     {
-        $servicos = Servico::where('in_ativo', true)->orderBy('no_servico')->paginate(self::PAGE_SIZE);
+        $servicos = ServicoEntity::where('in_ativo', true)->orderBy('no_servico')->paginate(self::PAGE_SIZE);
         return view('servico.index', ['servicos' => $servicos]);
     }
     /**
@@ -68,35 +68,35 @@ class ServicoController extends Controller
 
     /**
      * Remove the specified resource from storage.
-     * @param Servico $servico
+     * @param ServicoEntity $servico
      * @param Request $request
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function destroy(Servico $servico, Request $request)
+    public function destroy(ServicoEntity $servico, Request $request)
     {
-        Servico::where('id_servico', $servico->id_servico)->update(['in_ativo' => false]);
+        ServicoEntity::where('id_servico', $servico->id_servico)->update(['in_ativo' => false]);
         $request->session()->flash('message', ['text' => 'Serviço excluído com sucesso!', 'class' => 'green']);
         return redirect()->route('servico.index');
     }
 
     /**
-     * @param Servico $servico
+     * @param ServicoEntity $servico
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
-    public function edit(Servico $servico)
+    public function edit(ServicoEntity $servico)
     {
         return view('servico.create', ['servico' => $servico]);
     }
 
     /**
      * @param Request $request
-     * @param Servico $servico
+     * @param ServicoEntity $servico
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function update(Request $request, Servico $servico)
+    public function update(Request $request, ServicoEntity $servico)
     {
         $this->validatorUpdate($request, $servico)->validate();
-        Servico::where('id_servico', $servico->id_servico)
+        ServicoEntity::where('id_servico', $servico->id_servico)
             ->update([
                 'no_servico' => $request->no_servico,
                 'vl_venda' => Utils::replaceVirgulaPonto($request->vl_venda),
@@ -112,10 +112,10 @@ class ServicoController extends Controller
 
     /**
      * @param Request $request
-     * @param Servico $servico
+     * @param ServicoEntity $servico
      * @return \Illuminate\Contracts\Validation\Validator
      */
-    protected function validatorUpdate(Request $request, Servico $servico)
+    protected function validatorUpdate(Request $request, ServicoEntity $servico)
     {
         return Validator::make($request->all(), [
             'no_servico' => [

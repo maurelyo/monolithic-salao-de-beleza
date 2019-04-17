@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Services;
+namespace App\Http\Services;
 
-use App\Profissional as ProfissionalEntity;
-use App\User as UserEntity;
+use App\Domain\ProfissionalEntity;
+use App\Domain\UsuarioEntity;
 use App\Validator\BusinessValidator;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
@@ -11,7 +11,7 @@ use Illuminate\Validation\ValidationException;
 
 /**
  * Class ProfissionalService
- * @package App\Services
+ * @package App\Http\Services
  */
 class ProfissionalService
 {

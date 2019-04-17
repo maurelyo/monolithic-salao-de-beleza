@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Cliente as ClienteEntity;
-use App\Evento as EventoEntity;
-use App\Services\ClienteService;
-use App\Services\EventoService;
-use App\Services\ServicoService;
-use App\Servico as ServicoEntity;
+use App\Domain\ClienteEntity;
+use App\Domain\EventoEntity;
+use App\Domain\ServicoEntity;
+use App\Http\Services\ClienteService;
+use App\Http\Services\EventoService;
+use App\Http\Services\ServicoService;
 use DateTime;
 use Illuminate\Http\Request;
 

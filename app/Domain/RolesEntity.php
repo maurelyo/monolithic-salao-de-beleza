@@ -1,10 +1,10 @@
 <?php
 
-namespace App;
+namespace App\Domain;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Roles extends Model
+class RolesEntity extends Model
 {
     //
 }
