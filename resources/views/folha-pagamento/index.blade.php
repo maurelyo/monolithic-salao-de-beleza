@@ -42,7 +42,7 @@
                                                 <div class="col s12 m3 right">
                                                     <button type="submit"
                                                             class="waves-effect waves-light btn search-tabs-button right">
-                                                        <i class="material-icons">refresh</i>Atualizar
+                                                        Consultar
                                                     </button>
                                                 </div>
                                             </div>
