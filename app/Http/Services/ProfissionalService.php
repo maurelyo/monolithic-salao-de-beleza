@@ -58,7 +58,7 @@ class ProfissionalService
     public function cadastrar(array $arrParams = array()): ProfissionalEntity
     {
         $this->validator($arrParams);
-        $user = UserEntity::create([
+        $user = UsuarioEntity::create([
             'name' => $arrParams['name'],
             'email' => $arrParams['email'],
             'password' => Hash::make($arrParams['password']),

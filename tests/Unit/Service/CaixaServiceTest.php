@@ -7,6 +7,11 @@ use App\Http\Services\CaixaService;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Validation\ValidationException;
 
+/**
+ * Class CaixaServiceTest
+ * @package Tests\Unit\Service
+ * @group caixa
+ */
 class CaixaServiceTest extends AbstractServiceTest
 {
     /**
@@ -20,6 +25,9 @@ class CaixaServiceTest extends AbstractServiceTest
         $this->caixaService = $this->app->make(CaixaService::class);
     }
 
+    /**
+     * @group testListarCaixaAntigo
+     */
     public function testListarCaixaAntigo()
     {
         $return = $this->caixaService->listarCaixaAntigo();

@@ -31,6 +31,7 @@ class EventoServiceTest extends AbstractServiceTest
     }
 
     /**
+     * @group testListarFiltroCliente
      * @throws \Exception
      */
     public function testListarFiltroCliente()

@@ -51,7 +51,7 @@ abstract class AbstractServiceTest extends TestCase
      */
     protected function cadastrarCliente(array $arrParams = []): ClienteEntity
     {
-        return $this->app->make(ClienteService::class)->cadastrar([
+        return $this->actingAs($this->user)->app->make(ClienteService::class)->cadastrar([
             'no_cliente' => $arrParams['no_cliente'] ?? uniqid(),
             'dt_nascimento' => $arrParams['dt_nascimento'] ?? '01/01/1991',
             'no_email' => $arrParams['no_email'] ?? uniqid() . '@gmail.com',
@@ -65,7 +65,7 @@ abstract class AbstractServiceTest extends TestCase
      */
     protected function cadastrarServico(array $arrParams = []): ServicoEntity
     {
-        return $this->app->make(ServicoService::class)->cadastrar([
+        return $this->actingAs($this->user)->app->make(ServicoService::class)->cadastrar([
             'no_servico' => $arrParams['no_servico'] ?? uniqid(),
             'vl_venda' => $arrParams['vl_venda'] ?? "10,50",
             'vl_venda_cartao' => $arrParams['vl_venda_cartao'] ?? "20,50",
@@ -82,7 +82,7 @@ abstract class AbstractServiceTest extends TestCase
      */
     protected function cadastrarProfissional(array $arrParams = []): ProfissionalEntity
     {
-        return $this->app->make(ProfissionalService::class)->cadastrar([
+        return $this->actingAs($this->user)->app->make(ProfissionalService::class)->cadastrar([
             'co_cnpj' => null,
             'name' => 'Profissional ' . uniqid(),
             'email' => 'profissional' . uniqid() . '@gmail.com',
