@@ -4,8 +4,11 @@
     <main class="mn-inner">
         <div class="row">
             <div class="col s12">
-                <div class="page-title">
+                <div class="page-title hide-on-small-only">
                     <h5>{{ strftime('%d de %B de %Y', strtotime($caixa->created_at)) }}</h5>
+                </div>
+                <div class="page-title hide-on-med-and-up">
+                    <h5 class="m-t-xxl">{{ strftime('%d de %B de %Y', strtotime($caixa->created_at)) }}</h5>
                 </div>
             </div>
         </div>

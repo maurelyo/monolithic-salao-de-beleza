@@ -3,13 +3,13 @@
 @section('content')
     <main class="mn-inner">
         <div class="row">
-            <div class="col s12">
-                <div class="page-title">Produtos</div>
-            </div>
             <div class="col s12 m12 l12">
                 @if(!empty($produtos->all()))
                 <div class="card">
                     <div class="card-content">
+                        <div class="row">
+                            <span class="card-title">Produtos</span>
+                        </div>
                         <table id="produto-index" class="display responsive-table highlight">
                             <thead>
                             <tr>
