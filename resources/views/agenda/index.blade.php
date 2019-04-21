@@ -34,7 +34,7 @@
                                                     @if ($encaixe->in_profissional_flexivel || empty($encaixe->no_profissional))
                                                         <div class="percent-info grey-text right tooltipped"
                                                              data-position="bottom"
-                                                             data-tooltip="Aceito ser atendida por outra profissional">
+                                                             data-tooltip="Aceito ser atendida por outro profissional">
                                                             <i class="material-icons">favorite_border</i>
                                                         </div>
                                                     @else

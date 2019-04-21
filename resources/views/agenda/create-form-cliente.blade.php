@@ -39,11 +39,16 @@
         </a>
     </div>
 </div>
-<div id="form-cadastrar-cliente" style="display: none">
-    <div class="row">
-        <div class="col s12">
-            <span class="secondary-title">Caso não encontre a cliente desejada, você pode cadastrá-la agora!</span>
-        </div>
+<div class="row">
+    <div class="col s12">
+        <div class="divider"></div>
     </div>
+</div>
+<div class="row">
+    <div class="col s12">
+        <span class="secondary-title">Caso não encontre o cliente desejado, você pode cadastrá-lo agora!</span>
+    </div>
+</div>
+<div id="form-cadastrar-cliente" style="display: none">
     @include('cliente.create-form')
 </div>

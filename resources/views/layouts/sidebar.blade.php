@@ -86,11 +86,6 @@
                 </a>
             </li>
             @endrole
-            <li class="no-padding{{ Request::is('profissional') ? ' active' : ''}}">
-                <a href="{{ route('profissional.index') }}">
-                    <i class="material-icons">group</i>Profissionais
-                </a>
-            </li>
             <li class="no-padding{{ Request::is('servico*') ? ' active' : '' }}">
                 <a href="{{ route('servico.index') }}">
                     <i class="material-icons">category</i>Serviços
@@ -99,6 +94,11 @@
             <li class="no-padding{{ Request::is('produto*') ? ' active' : ''}}">
                 <a href="{{ route('produto.index') }}">
                     <i class="material-icons">local_mall</i>Produtos
+                </a>
+            </li>
+            <li class="no-padding{{ Request::is('profissional') ? ' active' : ''}}">
+                <a href="{{ route('profissional.index') }}">
+                    <i class="material-icons">group</i>Profissionais
                 </a>
             </li>
             {{--<li class="no-padding">--}}

@@ -31,7 +31,7 @@
                                 <div class="row">
                                     <div class="input-field col s12 m6">
                                         <i class="material-icons prefix">notes</i>
-                                        <label for="no_servico">Descrição *</label>
+                                        <label for="no_servico">Descrição</label>
                                         <input id="no_servico" type="text" maxlength="200"
                                                class="required validate form-control{{ $errors->has('no_servico') ? ' is-invalid' : '' }}"
                                                data-length="200"
@@ -44,7 +44,7 @@
                                     </div>
                                     <div class="input-field col s12 m6">
                                         <i class="material-icons prefix">supervised_user_circle</i>
-                                        <label for="nu_comissao_percentual">Comissão Bibi % *</label>
+                                        <label for="nu_comissao_percentual">Comissão Bibi %</label>
                                         <input id="nu_comissao_percentual" type="number" data-length="3" maxlength="3"
                                                class="required validate form-control{{ $errors->has('nu_comissao_percentual') ? ' is-invalid' : '' }}"
                                                name="nu_comissao_percentual"
@@ -59,7 +59,7 @@
                                 <div class="row">
                                     <div class="input-field col s12 m6">
                                         <i class="material-icons prefix">attach_money</i>
-                                        <label for="vl_venda">Valor em dinheiro *</label>
+                                        <label for="vl_venda">Valor em dinheiro</label>
                                         <input id="vl_venda" type="text"
                                                class="money-mask validate form-control{{ $errors->has('vl_venda') ? ' is-invalid' : '' }}"
                                                name="vl_venda"  value="{{ isset($servico->vl_venda) ? $servico->getVlVenda() : old('vl_venda') }}" required>
@@ -71,7 +71,7 @@
                                     </div>
                                     <div class="input-field col s12 m6">
                                         <i class="material-icons prefix">credit_card</i>
-                                        <label for="vl_venda_cartao">Valor em cartão *</label>
+                                        <label for="vl_venda_cartao">Valor em cartão</label>
                                         <input id="vl_venda_cartao" type="text"
                                                class="money-mask validate form-control{{ $errors->has('vl_venda_cartao') ? ' is-invalid' : '' }}"
                                                name="vl_venda_cartao"  value="{{ isset($servico->vl_venda_cartao) ? $servico->getVlVendaCartao() : old('vl_venda_cartao') }}" required>
@@ -113,7 +113,7 @@
                                 <div class="row">
                                     <div class="input-field col s12">
                                         <i class="material-icons prefix">comment</i>
-                                        <label for="ds_observacao">Comentário (opcional)</label>
+                                        <label for="ds_observacao">Alguma observação?</label>
                                         <textarea id="ds_observacao" name="ds_observacao"
                                                   class="materialize-textarea validate form-control{{ $errors->has('ds_observacao') ? ' is-invalid' : '' }}"
                                                   maxlength="500" data-length="500">{{ isset($servico->ds_observacao) ? $servico->ds_observacao : old('ds_observacao') }}</textarea>

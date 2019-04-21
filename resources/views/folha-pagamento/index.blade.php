@@ -84,7 +84,7 @@
             <div class="no-content">
                 <i class="material-icons">date_range</i>
                 <p>
-                    Selecione o período desejado para iniciar
+                    Escolha o período para consulta
                 </p>
             </div>
         @else

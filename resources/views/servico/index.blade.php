@@ -15,7 +15,7 @@
                                 <th class="center-align">ID</th>
                                 <th>Descrição</th>
                                 <th class="center-align">Duração aproximada</th>
-                                <th>Comentário</th>
+                                <th>Observação</th>
                                 <th class="center-align">Desconto promocional</th>
                                 <th class="center-align">Comissão Bibi</th>
                                 <th class="center-align">Última atualização</th>
@@ -31,7 +31,7 @@
                                     <td>{{ $servico->no_servico}}</td>
                                     <td class="center-align">@if($servico->nu_duracao_aproximada){{$servico->nu_duracao_aproximada}} minutos @else <i>Não informado</i> @endif</td>
                                     <td>
-                                        @if($servico->ds_observacao){{$servico->ds_observacao}}@else<i>Sem comentários</i>@endif
+                                        @if($servico->ds_observacao){{$servico->ds_observacao}}@else<i>Sem observação</i>@endif
                                     </td>
                                     <td class="center-align">@if($servico->nu_desconto_promocional) {{$servico->nu_desconto_promocional}} % @else - @endif</td>
                                     <td class="center-align">{{$servico->nu_comissao_percentual}} %</td>

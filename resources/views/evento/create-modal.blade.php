@@ -7,7 +7,11 @@
 @endif
 <div id="modal-agendamento" class="modal">
     <div class="modal-content">
-        <h4>Marcar horário</h4>
+        <div class="row">
+            <div class="col s12">
+                <span class="modal-title">Marcar horário</span>
+            </div>
+        </div>
         @include('evento.create-form')
     </div>
     <div class="modal-footer">

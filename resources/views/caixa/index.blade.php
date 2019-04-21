@@ -16,7 +16,7 @@
                                 <th class="center-align">Data de abertura</th>
                                 <th class="center-align">Data de fechamento</th>
                                 <th class="center-align">Responsável</th>
-                                <th>Observações</th>
+                                <th>Observação</th>
                                 <th class="right-align">Saldo inicial (R$)</th>
                                 <th class="right-align">Entrada (R$)</th>
                                 <th class="right-align">Saída (R$)</th>
@@ -31,7 +31,7 @@
                                     <td class="center-align">{{ date('d/m/Y \à\s H:i', strtotime($caixa->created_at))}}</td>
                                     <td class="center-align">{{ date('d/m/Y \à\s H:i', strtotime($caixa->dt_fechamento))}}</td>
                                     <td class="center-align">{{ $caixa->no_usuario }}</td>
-                                    <td>@if($caixa->ds_observacao){{$caixa->ds_observacao}}@else<i>Sem comentários</i>@endif</td>
+                                    <td>@if($caixa->ds_observacao){{$caixa->ds_observacao}}@else<i>Sem observação</i>@endif</td>
                                     <td class="right-align">{{ \App\Utils\Utils::money($caixa->vl_inicial) }}</td>
                                     <td class="right-align">{{ \App\Utils\Utils::money($caixa->vl_total) }}</td>
                                     <td class="right-align">{{ \App\Utils\Utils::money($caixa->vl_total_retirada) }}</td>

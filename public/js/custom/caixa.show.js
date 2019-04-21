@@ -54,7 +54,7 @@ $(document).ready(function () {
             confirmButtonText: "Fechar",
             confirmButtonColor: "#26a69a",
             closeOnConfirm: false,
-            inputPlaceholder: "Observação"
+            inputPlaceholder: "Alguma observação?"
         }, function (confirm) {
             if (confirm !== false) {
                 $('#ds_observacao').val(confirm);

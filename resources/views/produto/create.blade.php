@@ -31,7 +31,7 @@
                                 <div class="row">
                                     <div class="input-field col s12 m6">
                                         <i class="material-icons prefix">notes</i>
-                                        <label for="no_produto">Descrição *</label>
+                                        <label for="no_produto">Descrição</label>
                                         <input id="no_produto" type="text" maxlength="200"
                                                class="required validate form-control{{ $errors->has('no_produto') ? ' is-invalid' : '' }}"
                                                data-length="200"
@@ -58,7 +58,7 @@
                                 <div class="row">
                                     <div class="input-field col s12 m6">
                                         <i class="material-icons prefix">attach_money</i>
-                                        <label for="vl_venda">Valor em dinheiro *</label>
+                                        <label for="vl_venda">Valor em dinheiro</label>
                                         <input id="vl_venda" type="text"
                                                class="money-mask validate form-control{{ $errors->has('vl_venda') ? ' is-invalid' : '' }}"
                                                name="vl_venda"  value="{{ isset($produto->vl_venda) ? $produto->getVlVenda() : old('vl_venda') }}" required>
@@ -70,7 +70,7 @@
                                     </div>
                                     <div class="input-field col s12 m6">
                                         <i class="material-icons prefix">credit_card</i>
-                                        <label for="vl_venda_cartao">Valor em cartão *</label>
+                                        <label for="vl_venda_cartao">Valor em cartão</label>
                                         <input id="vl_venda_cartao" type="text"
                                                class="money-mask validate form-control{{ $errors->has('vl_venda_cartao') ? ' is-invalid' : '' }}"
                                                name="vl_venda_cartao"  value="{{ isset($produto->vl_venda_cartao) ? $produto->getVlVendaCartao() : old('vl_venda_cartao') }}" required>
@@ -97,7 +97,7 @@
                                     </div>
                                     <div class="input-field col s12 m6">
                                         <i class="material-icons prefix">store</i>
-                                        <label for="vl_custo">Preço de Custo (opcional)</label>
+                                        <label for="vl_custo">Preço de custo (opcional)</label>
                                         <input id="vl_custo" type="text"
                                                class="money-mask validate form-control{{ $errors->has('vl_custo') ? ' is-invalid' : '' }}"
                                                name="vl_custo" value="{{ isset($produto->vl_custo) ? $produto->getVlCusto() : old('vl_custo') }}">
@@ -111,7 +111,7 @@
                                 <div class="row">
                                     <div class="input-field col s12">
                                         <i class="material-icons prefix">comment</i>
-                                        <label for="ds_observacao">Comentário (opcional)</label>
+                                        <label for="ds_observacao">Alguma observação?</label>
                                         <textarea id="ds_observacao" name="ds_observacao"
                                                   class="materialize-textarea validate form-control{{ $errors->has('ds_observacao') ? ' is-invalid' : '' }}"
                                                   maxlength="500" data-length="500">{{ isset($produto->ds_observacao) ? $produto->ds_observacao : old('ds_observacao') }}</textarea>

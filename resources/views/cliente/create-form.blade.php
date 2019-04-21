@@ -6,7 +6,7 @@
                maxlength="200"
                class="validate form-control{{ $errors->has('no_cliente') ? ' is-invalid' : '' }}"
                data-length="200" autofocus value="{{ isset($cliente->no_cliente) ? $cliente->no_cliente : old('no_cliente') }}">
-        <label for="no_cliente">Nome completo *</label>
+        <label for="no_cliente">Nome completo</label>
         @if ($errors->has('no_cliente'))
             <span class="invalid-feedback" role="alert">
                 <strong>{{ $errors->first('no_cliente') }}</strong>
@@ -18,7 +18,7 @@
         <input id="nu_telefone" name="nu_telefone" type="tel"
                class="validate form-control{{ $errors->has('dt_nascimento') ? ' is-invalid' : '' }}"
                value="{{ isset($cliente->nu_telefone) ? $cliente->nu_telefone : old('nu_telefone') }}">
-        <label for="nu_telefone">Celular *</label>
+        <label for="nu_telefone">Celular</label>
         @if ($errors->has('nu_telefone'))
             <span class="invalid-feedback" role="alert">
             <strong>{{ $errors->first('nu_telefone') }}</strong>

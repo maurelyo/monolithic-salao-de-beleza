@@ -3,7 +3,7 @@
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
-class ModelHasRoles extends Seeder
+class ModelHasRolesSeeder extends Seeder
 {
     /**
      * Run the database seeds.

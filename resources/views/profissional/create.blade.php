@@ -29,7 +29,7 @@
                                     <div class="input-field col s12 m8">
                                         <i class="material-icons prefix">supervised_user_circle</i>
                                         <select id="role" name="role" required>
-                                            <option value="" disabled selected>Selecione o perfil de acesso *</option>
+                                            <option value="" disabled selected>Escolha o perfil</option>
                                             @foreach($roles as $role)
                                                 <option value="{{ $role->name }}">{{ $role->name }}</option>
                                             @endforeach
@@ -44,7 +44,7 @@
                                 <div class="row">
                                     <div class="input-field col s12 m8">
                                         <i class="material-icons prefix">assignment_ind</i>
-                                        <label for="name">Nome completo *</label>
+                                        <label for="name">Nome completo</label>
                                         <input id="name" type="text" maxlength="200"
                                                class="validate form-control{{ $errors->has('name') ? ' is-invalid' : '' }}"
                                                data-length="200"
@@ -57,7 +57,7 @@
                                     </div>
                                     <div class="input-field col s12 m4">
                                         <i class="material-icons prefix">phone</i>
-                                        <label for="nu_telefone">Celular *</label>
+                                        <label for="nu_telefone">Celular</label>
                                         <input id="nu_telefone" type="text"
                                                class="validate form-control{{ $errors->has('nu_telefone') ? ' is-invalid' : '' }}"
                                                name="nu_telefone" value="{{ old('nu_telefone') }}" required>
@@ -71,7 +71,7 @@
                                 <div class="row">
                                     <div class="input-field col s12 m8">
                                         <i class="material-icons prefix">alternate_email</i>
-                                        <label for="email">E-mail *</label>
+                                        <label for="email">E-mail</label>
                                         <input id="email" type="email"
                                                maxlength="150"
                                                class="validate form-control{{ $errors->has('email') ? ' is-invalid' : '' }}"
@@ -85,7 +85,7 @@
                                     </div>
                                     <div class="input-field col s12 m4">
                                         <i class="material-icons prefix">cake</i>
-                                        <label for="dt_nascimento">Aniversário *</label>
+                                        <label for="dt_nascimento">Aniversário</label>
                                         <input id="dt_nascimento" type="text"
                                                class="validate form-control{{ $errors->has('dt_nascimento') ? ' is-invalid' : '' }}"
                                                name="dt_nascimento" value="{{ old('dt_nascimento') }}" required>
@@ -99,7 +99,7 @@
                                 <div class="row">
                                     <div class="input-field col s12 m4">
                                         <i class="material-icons prefix">lock</i>
-                                        <label for="password">Nova senha *</label>
+                                        <label for="password">Nova senha</label>
                                         <input id="password" type="password"
                                                class="validate form-control{{ $errors->has('password') ? ' is-invalid' : '' }}"
                                                name="password" required>

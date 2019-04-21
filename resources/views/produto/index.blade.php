@@ -15,7 +15,7 @@
                             <tr>
                                 <th class="center-align">Código de barras</th>
                                 <th>Descrição</th>
-                                <th>Comentário</th>
+                                <th>Observação</th>
                                 <th class="center-align">Desconto promocional</th>
                                 <th class="center-align">Última atualização</th>
                                 <th class="right-align">Valor em Dinheiro (R$)</th>
@@ -31,7 +31,7 @@
                                     </td>
                                     <td>{{ $produto->no_produto }}</td>
                                     <td>
-                                         @if($produto->ds_observacao){{$produto->ds_observacao}}@else<i>Sem comentários</i>@endif
+                                         @if($produto->ds_observacao){{$produto->ds_observacao}}@else<i>Sem observação</i>@endif
                                     </td>
                                     <td class="center-align">
                                         @if($produto->nu_desconto_promocional){{$produto->nu_desconto_promocional}} %@else - @endif
