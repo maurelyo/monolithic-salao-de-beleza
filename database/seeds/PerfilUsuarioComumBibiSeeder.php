@@ -2,6 +2,7 @@
 
 use App\Domain\UsuarioEntity;
 use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Role;
 
 class PerfilUsuarioComumBibiSeeder extends Seeder
 {
@@ -16,6 +17,7 @@ class PerfilUsuarioComumBibiSeeder extends Seeder
     public function run()
     {
         $usuario = UsuarioEntity::find(self::ID_USUARIO_ADMIN);
-        $usuario->assignRole(self::NO_PERFIL_USUARIO_COMUM);
+        $role = Role::findByName(self::NO_PERFIL_USUARIO_COMUM);
+        $usuario->assignRole($role);
     }
 }

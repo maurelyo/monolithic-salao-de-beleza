@@ -18,9 +18,9 @@ class PerfilSecretariaSeeder extends Seeder
     public function run()
     {
         // Criação do usuário Recepcionista secretária
-        $role = Role::create(['name' => self::NO_PERFIL_SECRETEARIA]);
+        $role = Role::findByName(self::NO_PERFIL_SECRETEARIA);
         $role->givePermissionTo(Permission::all());
         $usuario = UsuarioEntity::find(self::ID_USUARIO_SECRETEARIA);
-        $usuario->assignRole(self::NO_PERFIL_SECRETEARIA);
+        $usuario->assignRole($role);
     }
 }
