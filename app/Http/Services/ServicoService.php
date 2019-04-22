@@ -1,15 +1,15 @@
 <?php
 
-namespace App\Services;
+namespace App\Http\Services;
 
-use App\Servico as ServicoEntity;
+use App\Domain\ServicoEntity;
 use App\Utils\Utils;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 
 /**
  * Class ServicoService
- * @package App\Services
+ * @package App\Http\Services
  */
 class ServicoService
 {

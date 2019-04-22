@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Domain\ProfissionalEntity;
+use App\Domain\UsuarioEntity;
 use App\Http\Controllers\Controller;
-use App\Profissional;
-use App\User;
 use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
@@ -63,18 +63,18 @@ class RegisterController extends Controller
      * Create a new user instance after a valid registration.
      *
      * @param  array  $data
-     * @return \App\User
+     * @return \App\Domain\UsuarioEntity
      */
     protected function create(array $data)
     {
-        $user = User::create([
+        $user = UsuarioEntity::create([
             'name' => $data['name'],
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
         ]);
         // Adicionando perfil de usuario comum
         $user->assignRole('Usuário comum');
-        Profissional::create([
+        ProfissionalEntity::create([
             'id_usuario' => $user->id,
             'co_cnpj' => $data['co_cnpj'],
             'dt_nascimento' => \DateTime::createFromFormat('d/m/Y', $data['dt_nascimento']),

@@ -1,16 +1,16 @@
 <?php
 
-namespace App;
+namespace App\Domain;
 
 use App\Traits\Uuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
 
 /**
- * Class Caixa
+ * Class ComandaEntity
  * @package App
  */
-class Caixa extends Model
+class ComandaEntity extends Model
 {
     use Uuids;
     use Notifiable;
@@ -18,12 +18,12 @@ class Caixa extends Model
     /**
      * @var string
      */
-    protected $table = 'tb_caixa';
+    protected $table = 'tb_comanda';
 
     /**
      * @var string
      */
-    protected $primaryKey = 'id_caixa';
+    protected $primaryKey = 'id_comanda';
 
     /**
      * @var bool
@@ -41,14 +41,22 @@ class Caixa extends Model
      * @var array
      */
     protected $fillable = [
-        'vl_inicial', 'vl_final', 'dt_fechamento', 'ds_observacao', 'in_ativo', 'id_usuario',
+        'id_caixa', 'id_cliente', 'vl_total', 'vl_pago', 'vl_troco', 'in_ativo', 'in_pago', 'in_pago_cartao', 'id_usuario',
     ];
 
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasOne
      */
-    public function user()
+    public function caixa()
     {
-        return $this->hasOne('App\User', 'id', 'id_usuario');
+        return $this->hasOne('App\Domain\CaixaEntity', 'id_caixa');
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     */
+    public function cliente()
+    {
+        return $this->hasOne('App\Domain\ClienteEntity', 'id_cliente');
     }
 }

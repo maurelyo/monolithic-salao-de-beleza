@@ -1,16 +1,16 @@
 <?php
 
-namespace App;
+namespace App\Domain;
 
 use App\Traits\Uuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
 
 /**
- * Class Servico
+ * Class ServicoEntity
  * @package App
  */
-class Servico extends Model
+class ServicoEntity extends Model
 {
     use Uuids;
     use Notifiable;

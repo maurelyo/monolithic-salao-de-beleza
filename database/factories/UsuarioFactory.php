@@ -1,5 +1,6 @@
 <?php
 
+use App\Domain\UsuarioEntity;
 use Faker\Generator as Faker;
 
 /*
@@ -13,8 +14,9 @@ use Faker\Generator as Faker;
 |
 */
 
-$factory->define(App\User::class, function (Faker $faker) {
+$factory->define(UsuarioEntity::class, function (Faker $faker) {
     return [
+//        'id' => 500,
         'name' => $faker->name,
         'email' => $faker->unique()->safeEmail,
         'email_verified_at' => now(),

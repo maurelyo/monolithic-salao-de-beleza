@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Services;
+namespace App\Http\Services;
 
 
-use App\Profissional as ProfissionalEntity;
+use App\Domain\ProfissionalEntity;
 use App\Traits\Caixa as CaixaTrait;
 use DateTime;
 use Illuminate\Database\Query\Builder;
@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * Class RetiradaService
- * @package App\Services
+ * @package App\Http\Services
  */
 class RetiradaService
 {

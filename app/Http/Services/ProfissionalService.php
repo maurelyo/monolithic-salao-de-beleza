@@ -1,9 +1,10 @@
 <?php
 
-namespace App\Services;
+namespace App\Http\Services;
 
-use App\Profissional as ProfissionalEntity;
-use App\User as UserEntity;
+use App\Domain\ProfissionalEntity;
+use App\Domain\ProfissionalRepository;
+use App\Domain\UsuarioEntity;
 use App\Validator\BusinessValidator;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
@@ -11,7 +12,7 @@ use Illuminate\Validation\ValidationException;
 
 /**
  * Class ProfissionalService
- * @package App\Services
+ * @package App\Http\Services
  */
 class ProfissionalService
 {
@@ -19,6 +20,10 @@ class ProfissionalService
      * @var BusinessValidator
      */
     protected $businessValidator;
+    /**
+     * @var ProfissionalRepository
+     */
+    protected $repository;
 
     /**
      * ClienteService constructor.
@@ -27,6 +32,7 @@ class ProfissionalService
     public function __construct(BusinessValidator $businessValidator = null)
     {
         $this->businessValidator = $businessValidator;
+        $this->repository = new ProfissionalRepository();
     }
 
     /**
@@ -58,7 +64,7 @@ class ProfissionalService
     public function cadastrar(array $arrParams = array()): ProfissionalEntity
     {
         $this->validator($arrParams);
-        $user = UserEntity::create([
+        $user = UsuarioEntity::create([
             'name' => $arrParams['name'],
             'email' => $arrParams['email'],
             'password' => Hash::make($arrParams['password']),
@@ -85,5 +91,14 @@ class ProfissionalService
                 ['id_profissional' => 'Profissional não encontrado para o parâmetro informado']);
         }
         return $objProfissional;
+    }
+
+    /**
+     * @param bool $booUsuarioComum
+     * @return \Illuminate\Support\Collection
+     */
+    public function listar($booUsuarioComum = false)
+    {
+        return $this->repository->listarProfissionais($booUsuarioComum)->get();
     }
 }

@@ -2,11 +2,16 @@
 
 namespace Tests\Unit\Service;
 
-use App\Caixa as CaixaEntity;
-use App\Services\CaixaService;
+use App\Domain\CaixaEntity;
+use App\Http\Services\CaixaService;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Validation\ValidationException;
 
+/**
+ * Class CaixaServiceTest
+ * @package Tests\Unit\Service
+ * @group caixa
+ */
 class CaixaServiceTest extends AbstractServiceTest
 {
     /**
@@ -21,9 +26,7 @@ class CaixaServiceTest extends AbstractServiceTest
     }
 
     /**
-     * A basic test example.
-     *
-     * @return void
+     * @group testListarCaixaAntigo
      */
     public function testListarCaixaAntigo()
     {

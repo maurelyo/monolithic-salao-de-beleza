@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Services;
+namespace App\Http\Services;
 
 
-use App\Caixa as CaixaEntity;
-use App\Profissional as ProfissionalEntity;
-use App\TipoPagamento as TipoPagamentoEntity;
+use App\Domain\CaixaEntity;
+use App\Domain\ProfissionalEntity;
+use App\Domain\TipoPagamentoEntity;
 use DateTime;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Query\Builder;
@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * Class ComandaService
- * @package App\Services
+ * @package App\Http\Services
  */
 class ComandaService
 {

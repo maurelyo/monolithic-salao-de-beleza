@@ -3,19 +3,19 @@
 @section('content')
     <main class="mn-inner">
         <div class="row">
-            <div class="col s12">
-                <div class="page-title">Produtos</div>
-            </div>
             <div class="col s12 m12 l12">
                 @if(!empty($produtos->all()))
                 <div class="card">
                     <div class="card-content">
+                        <div class="row">
+                            <span class="card-title">Produtos</span>
+                        </div>
                         <table id="produto-index" class="display responsive-table highlight">
                             <thead>
                             <tr>
                                 <th class="center-align">Código de barras</th>
                                 <th>Descrição</th>
-                                <th>Comentário</th>
+                                <th>Observação</th>
                                 <th class="center-align">Desconto promocional</th>
                                 <th class="center-align">Última atualização</th>
                                 <th class="right-align">Valor em Dinheiro (R$)</th>
@@ -31,7 +31,7 @@
                                     </td>
                                     <td>{{ $produto->no_produto }}</td>
                                     <td>
-                                         @if($produto->ds_observacao){{$produto->ds_observacao}}@else<i>Sem comentários</i>@endif
+                                         @if($produto->ds_observacao){{$produto->ds_observacao}}@else<i>Sem observação</i>@endif
                                     </td>
                                     <td class="center-align">
                                         @if($produto->nu_desconto_promocional){{$produto->nu_desconto_promocional}} %@else - @endif

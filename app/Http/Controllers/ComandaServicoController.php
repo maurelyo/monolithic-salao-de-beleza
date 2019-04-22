@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Comanda;
-use App\ComandaServico;
-use App\Servico;
+use App\Domain\ComandaEntity;
+use App\Domain\ComandaServicoEntity;
+use App\Domain\ServicoEntity;
 use App\Utils\Utils;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -41,14 +41,14 @@ class ComandaServicoController extends Controller
      * Store a newly created resource in storage.
      *
      * @param Request $request
-     * @param Comanda $comanda
+     * @param ComandaEntity $comanda
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request, Comanda $comanda)
+    public function store(Request $request, ComandaEntity $comanda)
     {
         $this->validator($request->all())->validate();
-        $servico = Servico::find($request->id_servico);
-        ComandaServico::create([
+        $servico = ServicoEntity::find($request->id_servico);
+        ComandaServicoEntity::create([
             'id_comanda' => $comanda->id_comanda,
             'id_servico' => $servico->id_servico,
             'id_profissional' => $request->id_profissional,
@@ -64,14 +64,14 @@ class ComandaServicoController extends Controller
 
     /**
      * Remove the specified resource from storage.
-     * @param Comanda $comanda
-     * @param ComandaServico $comandaServico
+     * @param ComandaEntity $comanda
+     * @param ComandaServicoEntity $comandaServico
      * @param Request $request
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function destroy(Comanda $comanda, ComandaServico $comandaServico, Request $request)
+    public function destroy(ComandaEntity $comanda, ComandaServicoEntity $comandaServico, Request $request)
     {
-        ComandaServico::where('id_comanda_servico', $comandaServico->id_comanda_servico)->delete();
+        ComandaServicoEntity::where('id_comanda_servico', $comandaServico->id_comanda_servico)->delete();
         $request->session()->flash('message', ['text' => 'Serviço removido com sucesso!', 'class' => 'green']);
         return redirect()->route('comanda.edit', [$comanda, 'tab_active' => 'tab-servico']);
     }

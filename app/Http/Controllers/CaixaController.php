@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Caixa as CaixaEntity;
-use App\Comanda as ComandaEntity;
-use App\Services\CaixaService;
-use App\Services\ComandaService;
-use App\Services\RetiradaService;
+use App\Domain\CaixaEntity;
+use App\Domain\ComandaEntity;
+use App\Http\Services\CaixaService;
+use App\Http\Services\ComandaService;
+use App\Http\Services\RetiradaService;
 use App\Traits\Caixa as CaixaTrait;
 use Illuminate\Http\Request;
 
@@ -116,6 +116,7 @@ class CaixaController extends Controller
      * @param CaixaEntity $caixa
      * @param Request $request
      * @return \Illuminate\Http\RedirectResponse
+     * @throws \Exception
      */
     public function update(CaixaEntity $caixa, Request $request)
     {

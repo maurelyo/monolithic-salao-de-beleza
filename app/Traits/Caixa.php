@@ -2,7 +2,7 @@
 
 namespace App\Traits;
 
-use App\Caixa as CaixaEntity;
+use App\Domain\CaixaEntity;
 use DateTime;
 
 /**
@@ -25,8 +25,8 @@ trait Caixa
      */
     public static function isCaixaAberto(): bool
     {
-        $caixaAberto = \App\Caixa::where('in_ativo', true)->whereNull('dt_fechamento')->first();
-        return $caixaAberto instanceof \App\Caixa;
+        $caixaAberto = CaixaEntity::where('in_ativo', true)->whereNull('dt_fechamento')->first();
+        return $caixaAberto instanceof CaixaEntity;
     }
 
     /**
@@ -35,7 +35,7 @@ trait Caixa
      */
     public static function getIdCaixaAberto()
     {
-        $caixaAberto = \App\Caixa::where('in_ativo', true)->whereNull('dt_fechamento')->first();
+        $caixaAberto = CaixaEntity::where('in_ativo', true)->whereNull('dt_fechamento')->first();
         return $caixaAberto->id_caixa ?? null;
     }
 
@@ -71,14 +71,14 @@ trait Caixa
     /**
      * @return array
      */
-    private static function calcularPeriodoFaturamento():array
+    private static function calcularPeriodoFaturamento(): array
     {
         $diaDePagamento = 10;
 
         $ultimoMesAno = 12;
-        $diaAtual = (int) date('d');
-        $mesAtual = $mesFinal = (int) date('m');
-        $anoAtual = $anoFinal = (int) date('Y');
+        $diaAtual = (int)date('d');
+        $mesAtual = $mesFinal = (int)date('m');
+        $anoAtual = $anoFinal = (int)date('Y');
 
         if ($diaAtual >= $diaDePagamento) {
             ++$mesFinal;
@@ -95,8 +95,8 @@ trait Caixa
         }
         $mesAtual = $mesAtual < 10 ? '0' . $mesAtual : $mesAtual;
         $mesFinal = $mesFinal < 10 ? '0' . $mesFinal : $mesFinal;
-        $dtInicial = (string) $anoAtual . $mesAtual . $diaDePagamento;
-        $dtFinal = (string) $anoFinal . $mesFinal . --$diaDePagamento;
+        $dtInicial = (string)$anoAtual . $mesAtual . $diaDePagamento;
+        $dtFinal = (string)$anoFinal . $mesFinal . --$diaDePagamento;
         return [
             'dtInicial' => DateTime::createFromFormat('Ymd', $dtInicial),
             'dtFinal' => DateTime::createFromFormat('Ymd', $dtFinal),

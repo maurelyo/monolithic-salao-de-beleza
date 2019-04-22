@@ -2,13 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use App\Cliente as ClienteEntity;
-use App\Profissional as ProfissionalEntity;
-use App\Services\EncaixeService;
-use App\Services\EventoService;
-use App\Servico as ServicoEntity;
+use App\Domain\ClienteEntity;
+use App\Domain\ServicoEntity;
+use App\Http\Services\EncaixeService;
+use App\Http\Services\EventoService;
+use App\Http\Services\ProfissionalService;
 use DateTime;
 
+/**
+ * Class AgendaController
+ * @package App\Http\Controllers
+ */
 class AgendaController extends Controller
 {
     /**
@@ -22,17 +26,26 @@ class AgendaController extends Controller
     protected $encaixeService;
 
     /**
+     * @var ProfissionalService
+     */
+    protected $profissionalService;
+
+    /**
      * Create a new controller instance.
      *
      * EventoController constructor.
      * @param EventoService $eventoService
      * @param EncaixeService $encaixeService
+     * @param ProfissionalService $profissionalService
      */
-    public function __construct(EventoService $eventoService, EncaixeService $encaixeService)
-    {
+    public function __construct(EventoService $eventoService,
+                                EncaixeService $encaixeService,
+                                ProfissionalService $profissionalService
+    ) {
         $this->middleware('auth');
         $this->eventoService = $eventoService;
         $this->encaixeService = $encaixeService;
+        $this->profissionalService = $profissionalService;
     }
 
     /**
@@ -48,7 +61,7 @@ class AgendaController extends Controller
             'dt_agenda' => $dtAgenda,
             'eventos' => $this->eventoService->listar(),
             'encaixes' => $this->encaixeService->listar(['dt_encaixe' => DateTime::createFromFormat('Y-m-d', $dtAgenda)]),
-            'profissionals' => ProfissionalEntity::where('in_ativo', true)->get(),
+            'profissionals' => $this->profissionalService->listar(true),
             'clientes' => ClienteEntity::where('in_ativo', true)->orderBy('no_cliente')->get(),
             'servicos' => ServicoEntity::where('in_ativo', true)->orderBy('no_servico')->get(),
             'intervaloagenda' => $this->eventoService->getIntervaloAgendaAberta(),

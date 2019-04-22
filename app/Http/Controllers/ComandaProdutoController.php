@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Comanda;
-use App\ComandaProduto;
-use App\Produto;
+use App\Domain\ComandaEntity;
+use App\Domain\ComandaProdutoEntity;
+use App\Domain\ProdutoEntity;
 use App\Utils\Utils;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -40,14 +40,14 @@ class ComandaProdutoController extends Controller
      * Store a newly created resource in storage.
      *
      * @param Request $request
-     * @param Comanda $comanda
+     * @param ComandaEntity $comanda
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request, Comanda $comanda)
+    public function store(Request $request, ComandaEntity $comanda)
     {
         $this->validator($request->all())->validate();
-        $produto = Produto::find($request->id_produto);
-        ComandaProduto::create([
+        $produto = ProdutoEntity::find($request->id_produto);
+        ComandaProdutoEntity::create([
             'id_comanda' => $comanda->id_comanda,
             'id_produto' => $produto->id_produto,
             'id_profissional' => $request->id_profissional,
@@ -63,14 +63,14 @@ class ComandaProdutoController extends Controller
 
     /**
      * Remove the specified resource from storage.
-     * @param Comanda $comanda
-     * @param ComandaProduto $comandaProduto
+     * @param ComandaEntity $comanda
+     * @param ComandaProdutoEntity $comandaProduto
      * @param Request $request
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function destroy(Comanda $comanda, ComandaProduto $comandaProduto, Request $request)
+    public function destroy(ComandaEntity $comanda, ComandaProdutoEntity $comandaProduto, Request $request)
     {
-        ComandaProduto::where('id_comanda_produto', $comandaProduto->id_comanda_produto)->delete();
+        ComandaProdutoEntity::where('id_comanda_produto', $comandaProduto->id_comanda_produto)->delete();
         $request->session()->flash('message', ['text' => 'Produto removido com sucesso!', 'class' => 'green']);
         return redirect()->route('comanda.edit', [$comanda, 'tab_active' => 'tab-produto']);
     }

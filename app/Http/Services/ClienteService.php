@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Services;
+namespace App\Http\Services;
 
 
-use App\Cliente as ClienteEntity;
+use App\Domain\ClienteEntity;
 use App\Validator\BusinessValidator;
 use DateTime;
 use Illuminate\Support\Facades\Auth;
@@ -13,7 +13,7 @@ use Illuminate\Validation\ValidationException;
 
 /**
  * Class ClienteService
- * @package App\Services
+ * @package App\Http\Services
  */
 class ClienteService
 {

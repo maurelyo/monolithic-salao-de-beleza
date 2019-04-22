@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Profissional;
-use App\Services\ComandaService;
-use App\Services\FolhaPagamentoService;
-use App\Services\RetiradaService;
+use App\Domain\ProfissionalEntity;
+use App\Http\Services\ComandaService;
+use App\Http\Services\FolhaPagamentoService;
+use App\Http\Services\RetiradaService;
 use App\Utils\Utils;
 use DateTime;
 use Illuminate\Http\Request;
@@ -99,12 +99,12 @@ class FolhaPagamentoController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param Profissional $profissional
+     * @param ProfissionalEntity $profissional
      * @param string $dtInicial
      * @param string $dtFinal
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
-    public function show(Profissional $profissional, string $dtInicial, string $dtFinal)
+    public function show(ProfissionalEntity $profissional, string $dtInicial, string $dtFinal)
     {
         $dtInicial = DateTime::createFromFormat('Y-m-d', $dtInicial);
         $dtFinal = DateTime::createFromFormat('Y-m-d', $dtFinal);

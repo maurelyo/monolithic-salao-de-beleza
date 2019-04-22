@@ -1,16 +1,25 @@
 <?php
 
-namespace App;
+namespace App\Domain;
 
 use App\Notifications\MailPasswordResetNotification;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
 
-class User extends Authenticatable
+/**
+ * Class UsuarioEntity
+ * @package App\Domain
+ */
+class UsuarioEntity extends Authenticatable
 {
     use Notifiable;
     use HasRoles;
+
+    /**
+     * @var string
+     */
+    protected $table = 'users';
 
     /**
      * The attributes that are mass assignable.

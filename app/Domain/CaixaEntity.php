@@ -1,17 +1,16 @@
 <?php
 
-namespace App;
+namespace App\Domain;
 
 use App\Traits\Uuids;
-use DateTime;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
 
 /**
- * Class Profissional
+ * Class CaixaEntity
  * @package App
  */
-class Profissional extends Model
+class CaixaEntity extends Model
 {
     use Uuids;
     use Notifiable;
@@ -19,12 +18,12 @@ class Profissional extends Model
     /**
      * @var string
      */
-    protected $table = 'tb_profissional';
+    protected $table = 'tb_caixa';
 
     /**
      * @var string
      */
-    protected $primaryKey = 'id_profissional';
+    protected $primaryKey = 'id_caixa';
 
     /**
      * @var bool
@@ -42,7 +41,7 @@ class Profissional extends Model
      * @var array
      */
     protected $fillable = [
-        'co_cnpj', 'dt_nascimento', 'nu_telefone', 'tx_foto', 'in_ativo', 'id_usuario',
+        'vl_inicial', 'vl_final', 'dt_fechamento', 'ds_observacao', 'in_ativo', 'id_usuario',
     ];
 
     /**
@@ -50,15 +49,6 @@ class Profissional extends Model
      */
     public function user()
     {
-        return $this->hasOne('App\User', 'id', 'id_usuario');
-    }
-
-    /**
-     * @return string
-     */
-    public function getDtNascimento()
-    {
-        $date = new DateTime($this->dt_nascimento);
-        return $date->format('d-m-Y');
+        return $this->hasOne('App\Domain\UsuarioEntity', 'id', 'id_usuario');
     }
 }

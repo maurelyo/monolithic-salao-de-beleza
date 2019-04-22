@@ -1,12 +1,16 @@
 <?php
 
-namespace App;
+namespace App\Domain;
 
 use App\Traits\Uuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
 
-class Evento extends Model
+/**
+ * Class ComandaServicoEntity
+ * @package App
+ */
+class ComandaServicoEntity extends Model
 {
     use Uuids;
     use Notifiable;
@@ -14,12 +18,12 @@ class Evento extends Model
     /**
      * @var string
      */
-    protected $table = 'tb_evento';
+    protected $table = 'tb_comanda_servico';
 
     /**
      * @var string
      */
-    protected $primaryKey = 'id_evento';
+    protected $primaryKey = 'id_comanda_servico';
 
     /**
      * @var bool
@@ -37,14 +41,14 @@ class Evento extends Model
      * @var array
      */
     protected $fillable = [
-        'id_cliente', 'id_profissional', 'id_servico', 'dt_inicial', 'dt_final', 'in_ativo', 'id_usuario',
+        'id_comanda', 'id_servico', 'id_profissional', 'vl_venda', 'vl_venda_cartao', 'nu_quantidade', 'id_usuario'
     ];
 
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasOne
      */
-    public function profissional()
+    public function comanda()
     {
-        return $this->hasOne('App\Profissional', 'id_profissional', 'id_profissional');
+        return $this->hasOne('App\Domain\ComandaEntity', 'id_comanda');
     }
 }

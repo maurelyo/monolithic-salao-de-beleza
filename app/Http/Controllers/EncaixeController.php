@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Cliente as ClienteEntity;
-use App\Encaixe as EncaixeEntity;
-use App\Profissional as ProfissionalEntity;
-use App\Services\EncaixeService;
-use App\Servico as ServicoEntity;
+use App\Domain\ClienteEntity;
+use App\Domain\EncaixeEntity;
+use App\Domain\ProfissionalEntity;
+use App\Domain\ServicoEntity;
+use App\Http\Services\EncaixeService;
 use Illuminate\Http\Request;
 
 class EncaixeController extends Controller
@@ -82,7 +82,7 @@ class EncaixeController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Encaixe  $encaixe
+     * @param  \App\Domain\EncaixeEntity  $encaixe
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, EncaixeEntity $encaixe)

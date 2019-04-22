@@ -49,6 +49,7 @@ class Utils
      * @param $datetime
      * @param bool $full
      * @return string
+     * @throws \Exception
      */
     public static function timeElapsedString($datetime, $full = false) {
         $now = new DateTime;

@@ -5,7 +5,7 @@
         <?php
         $arrProfissionaisFormat = [];
         foreach ($profissionals as $profissinal) {
-            $arrProfissionaisFormat[] = ['id' => $profissinal->id_profissional, 'title' => $profissinal->user->name];
+            $arrProfissionaisFormat[] = ['id' => $profissinal->id_profissional, 'title' => $profissinal->no_profissional];
         }
         echo 'profissionais = ' . json_encode($arrProfissionaisFormat) . ';';
         ?>
@@ -34,7 +34,7 @@
                                                     @if ($encaixe->in_profissional_flexivel || empty($encaixe->no_profissional))
                                                         <div class="percent-info grey-text right tooltipped"
                                                              data-position="bottom"
-                                                             data-tooltip="Aceito ser atendida por outra profissional">
+                                                             data-tooltip="Aceito ser atendida por outro profissional">
                                                             <i class="material-icons">favorite_border</i>
                                                         </div>
                                                     @else

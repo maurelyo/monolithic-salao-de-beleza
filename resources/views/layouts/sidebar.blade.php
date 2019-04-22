@@ -16,18 +16,19 @@
         </div>
         <ul class="sidebar-menu collapsible collapsible-accordion" data-collapsible="accordion">
             @role('Usuário comum')
-            @if (Route::has('profissional.show'))
-                <li class="no-padding{{ Request::is('profissional/*') ? ' active' : ''}}">
-                    <a href="{{ route('profissional.show',  App\Traits\UsuarioLogado::getIdProfissional()) }}"><i class="material-icons">home</i>Página inicial</a>
-                </li>
-            @endif
+                @if (Route::has('profissional.show'))
+                    <li class="no-padding{{ Request::is('profissional/*') ? ' active' : ''}}">
+                        <a href="{{ route('profissional.show',  App\Traits\UsuarioLogado::getIdProfissional()) }}"><i class="material-icons">home</i>Página inicial</a>
+                    </li>
+                @endif
+            @else
+                @if (Route::has('caixa.create'))
+                    <li class="no-padding{{ Request::is('home*') ? ' active' : ''}}">
+                        <a href="{{ route('caixa.create') }}"><i class="material-icons">home</i>Página inicial</a>
+                    </li>
+                @endif
             @endrole
             @role('Administrador')
-            @if (Route::has('caixa.create'))
-            <li class="no-padding{{ Request::is('home*') ? ' active' : ''}}">
-                    <a href="{{ route('caixa.create') }}"><i class="material-icons">home</i>Página inicial</a>
-            </li>
-            @endif
             @if (Route::has('agenda.index'))
                 <li class="no-padding{{ Request::is('agenda*') ? ' active' : '' }}">
                     <a href="{{ route('agenda.index') }}">
@@ -86,11 +87,6 @@
                 </a>
             </li>
             @endrole
-            <li class="no-padding{{ Request::is('profissional') ? ' active' : ''}}">
-                <a href="{{ route('profissional.index') }}">
-                    <i class="material-icons">group</i>Profissionais
-                </a>
-            </li>
             <li class="no-padding{{ Request::is('servico*') ? ' active' : '' }}">
                 <a href="{{ route('servico.index') }}">
                     <i class="material-icons">category</i>Serviços
@@ -99,6 +95,11 @@
             <li class="no-padding{{ Request::is('produto*') ? ' active' : ''}}">
                 <a href="{{ route('produto.index') }}">
                     <i class="material-icons">local_mall</i>Produtos
+                </a>
+            </li>
+            <li class="no-padding{{ Request::is('profissional') ? ' active' : ''}}">
+                <a href="{{ route('profissional.index') }}">
+                    <i class="material-icons">group</i>Profissionais
                 </a>
             </li>
             {{--<li class="no-padding">--}}

@@ -30,7 +30,7 @@
                                         <i class="material-icons prefix">description</i>
                                         <select id="id_tipo_retirada" name="id_tipo_retirada"
                                                 class="form-control{{ $errors->has('id_tipo_retirada') ? ' is-invalid' : '' }}">
-                                            <option value="" disabled selected>Selecione o motivo *</option>
+                                            <option value="" disabled selected>Escolha o motivo</option>
                                             @foreach($tipoRetiradas as $tipoRetirada)
 
                                                 @if($tipoRetirada->id_tipo_retirada == old('id_tipo_retirada') )
@@ -50,7 +50,7 @@
                                 <div class="row">
                                     <div class="input-field col s12">
                                         <i class="material-icons prefix">comment</i>
-                                        <label for="ds_observacao">Justificativa *</label>
+                                        <label for="ds_observacao">Justificativa</label>
                                         <textarea id="ds_observacao" name="ds_observacao"
                                                   class="materialize-textarea validate form-control{{ $errors->has('ds_observacao') ? ' is-invalid' : '' }}"
                                                   maxlength="500" data-length="500">{{ old('ds_observacao') }}</textarea>
@@ -64,7 +64,7 @@
                                 <div class="row">
                                     <div class="input-field col s12 m4">
                                         <i class="material-icons prefix">attach_money</i>
-                                        <label for="vl_total">Valor *</label>
+                                        <label for="vl_total">Valor</label>
                                         <input id="vl_total" type="text"
                                                class="money-mask validate form-control{{ $errors->has('vl_total') ? ' is-invalid' : '' }}"
                                                name="vl_total"  value="{{ old('vl_total') }}">

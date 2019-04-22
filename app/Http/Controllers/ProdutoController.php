@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Produto;
+use App\Domain\ProdutoEntity;
 use App\Utils\Utils;
 use App\Validator\BusinessValidator;
 use Illuminate\Http\Request;
@@ -59,7 +59,7 @@ class ProdutoController extends Controller
      */
     public function index()
     {
-        $produtos = Produto::where('in_ativo', true)->orderBy('no_produto')->paginate(self::PAGE_SIZE);
+        $produtos = ProdutoEntity::where('in_ativo', true)->orderBy('no_produto')->paginate(self::PAGE_SIZE);
         return view('produto.index', ['produtos' => $produtos]);
     }
     /**
@@ -79,7 +79,7 @@ class ProdutoController extends Controller
     public function store(Request $request)
     {
         $this->validator($request->all())->validate();
-        Produto::create([
+        ProdutoEntity::create([
             'co_produto' => $request->co_produto,
             'no_produto' => $request->no_produto,
             'vl_custo' => $request->vl_custo ? Utils::replaceVirgulaPonto($request->vl_custo) : $request->vl_custo,
@@ -94,35 +94,35 @@ class ProdutoController extends Controller
 
     /**
      * Remove the specified resource from storage.
-     * @param Produto $produto
+     * @param ProdutoEntity $produto
      * @param Request $request
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function destroy(Produto $produto, Request $request)
+    public function destroy(ProdutoEntity $produto, Request $request)
     {
-        Produto::where('id_produto', $produto->id_produto)->update(['in_ativo' => false]);
+        ProdutoEntity::where('id_produto', $produto->id_produto)->update(['in_ativo' => false]);
         $request->session()->flash('message', ['text' => 'Produto excluído com sucesso!', 'class' => 'green']);
         return redirect()->route('produto.index');
     }
 
     /**
-     * @param Produto $produto
+     * @param ProdutoEntity $produto
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
-    public function edit(Produto $produto)
+    public function edit(ProdutoEntity $produto)
     {
         return view('produto.create', ['produto' => $produto]);
     }
 
     /**
      * @param Request $request
-     * @param Produto $produto
+     * @param ProdutoEntity $produto
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function update(Request $request, Produto $produto)
+    public function update(Request $request, ProdutoEntity $produto)
     {
         $this->validatorUpdate($request, $produto)->validate();
-        Produto::where('id_produto', $produto->id_produto)
+        ProdutoEntity::where('id_produto', $produto->id_produto)
             ->update([
                 'co_produto' => $request->co_produto,
                 'no_produto' => $request->no_produto,
@@ -138,10 +138,10 @@ class ProdutoController extends Controller
 
     /**
      * @param Request $request
-     * @param Produto $produto
+     * @param ProdutoEntity $produto
      * @return \Illuminate\Contracts\Validation\Validator
      */
-    protected function validatorUpdate(Request $request, Produto $produto)
+    protected function validatorUpdate(Request $request, ProdutoEntity $produto)
     {
         return Validator::make($request->all(), [
             'co_produto' => [

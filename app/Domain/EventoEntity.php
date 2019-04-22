@@ -1,12 +1,12 @@
 <?php
 
-namespace App;
+namespace App\Domain;
 
 use App\Traits\Uuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
 
-class Retirada extends Model
+class EventoEntity extends Model
 {
     use Uuids;
     use Notifiable;
@@ -14,12 +14,12 @@ class Retirada extends Model
     /**
      * @var string
      */
-    protected $table = 'tb_retirada';
+    protected $table = 'tb_evento';
 
     /**
      * @var string
      */
-    protected $primaryKey = 'id_retirada';
+    protected $primaryKey = 'id_evento';
 
     /**
      * @var bool
@@ -37,23 +37,14 @@ class Retirada extends Model
      * @var array
      */
     protected $fillable = [
-        'id_caixa', 'id_tipo_retirada', 'id_profissional', 'id_produto', 'vl_total', 'ds_observacao', 'in_ativo',
-        'id_usuario'
+        'id_cliente', 'id_profissional', 'id_servico', 'dt_inicial', 'dt_final', 'in_ativo', 'id_usuario',
     ];
 
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasOne
      */
-    public function caixa()
+    public function profissional()
     {
-        return $this->hasOne('App\Caixa', 'id_caixa');
-    }
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasOne
-     */
-    public function tipoRetirada()
-    {
-        return $this->hasOne('App\TipoRetirada', 'id_tipo_retirada');
+        return $this->hasOne('App\Domain\ProfissionalEntity', 'id_profissional', 'id_profissional');
     }
 }

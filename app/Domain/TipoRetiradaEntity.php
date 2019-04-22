@@ -1,11 +1,11 @@
 <?php
 
-namespace App;
+namespace App\Domain;
 
 use App\Traits\Uuids;
 use Illuminate\Database\Eloquent\Model;
 
-class TipoRetirada extends Model
+class TipoRetiradaEntity extends Model
 {
     use Uuids;
 

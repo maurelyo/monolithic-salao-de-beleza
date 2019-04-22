@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Produto;
-use App\Profissional;
-use App\Retirada;
-use App\Services\RetiradaService;
-use App\TipoRetirada;
+use App\Domain\ProdutoEntity;
+use App\Domain\ProfissionalEntity;
+use App\Domain\RetiradaEntity;
+use App\Domain\TipoRetiradaEntity;
+use App\Http\Services\RetiradaService;
 use App\Traits\Caixa as CaixaTrait;
 use App\Utils\Utils;
 use Illuminate\Http\Request;
@@ -69,9 +69,9 @@ class RetiradaController extends Controller
     public function create()
     {
         return view('retirada.create', [
-            'tipoRetiradas' => TipoRetirada::where('in_ativo', true)->get(),
-            'profissionals' => Profissional::where('in_ativo', true)->get(),
-            'produtos' => Produto::where('in_ativo', true)->orderBy('no_produto')->get(),
+            'tipoRetiradas' => TipoRetiradaEntity::where('in_ativo', true)->get(),
+            'profissionals' => ProfissionalEntity::where('in_ativo', true)->get(),
+            'produtos' => ProdutoEntity::where('in_ativo', true)->orderBy('no_produto')->get(),
         ]);
     }
 
@@ -85,7 +85,7 @@ class RetiradaController extends Controller
     {
         $this->validator($request->all())->validate();
         $caixa = $this->getIdCaixaAberto();
-        Retirada::create([
+        RetiradaEntity::create([
             'id_caixa' => $caixa,
             'id_tipo_retirada' => $request->id_tipo_retirada,
             'id_profissional' => $request->id_profissional,
@@ -100,10 +100,10 @@ class RetiradaController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\Retirada $retirada
+     * @param  \App\Domain\RetiradaEntity $retirada
      * @return \Illuminate\Http\Response
      */
-    public function show(Retirada $retirada)
+    public function show(RetiradaEntity $retirada)
     {
         //
     }
@@ -111,10 +111,10 @@ class RetiradaController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Retirada $retirada
+     * @param  \App\Domain\RetiradaEntity $retirada
      * @return \Illuminate\Http\Response
      */
-    public function edit(Retirada $retirada)
+    public function edit(RetiradaEntity $retirada)
     {
         //
     }
@@ -123,10 +123,10 @@ class RetiradaController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request $request
-     * @param  \App\Retirada $retirada
+     * @param  \App\Domain\RetiradaEntity $retirada
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, Retirada $retirada)
+    public function update(Request $request, RetiradaEntity $retirada)
     {
         //
     }
@@ -134,10 +134,10 @@ class RetiradaController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Retirada $retirada
+     * @param  \App\Domain\RetiradaEntity $retirada
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Retirada $retirada)
+    public function destroy(RetiradaEntity $retirada)
     {
         //
     }

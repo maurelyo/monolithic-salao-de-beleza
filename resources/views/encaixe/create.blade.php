@@ -82,7 +82,7 @@
                                                        type="checkbox"
                                                         {{ isset($encaixe->in_profissional_flexivel) ? $encaixe->in_profissional_flexivel ? 'checked' : '' : 'checked' }}>
                                                 <span class="lever"></span>
-                                                Aceito outra profissional
+                                                Aceito outro profissional
                                             </label>
                                         </div>
                                     </div>

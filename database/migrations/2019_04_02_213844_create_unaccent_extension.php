@@ -12,7 +12,7 @@ class CreateUnaccentExtension extends Migration
      */
     public function up()
     {
-        DB::statement("CREATE EXTENSION unaccent");
+        DB::statement("CREATE EXTENSION IF NOT EXISTS unaccent");
     }
 
     /**

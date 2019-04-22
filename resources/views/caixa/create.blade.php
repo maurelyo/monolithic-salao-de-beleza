@@ -43,7 +43,7 @@
                                 <div class="row">
                                     <div class="input-field col s12">
                                         <i class="material-icons prefix">comment</i>
-                                        <label for="ds_observacao">Comentário (opcional)</label>
+                                        <label for="ds_observacao">Alguma observação?</label>
                                         <textarea id="ds_observacao" name="ds_observacao"
                                                   class="materialize-textarea validate form-control{{ $errors->has('ds_observacao') ? ' is-invalid' : '' }}"
                                                   maxlength="500"  data-length="200"></textarea>

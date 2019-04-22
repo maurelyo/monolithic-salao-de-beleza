@@ -3,7 +3,7 @@
 namespace Tests\Unit\Service;
 
 
-use App\Services\EventoService;
+use App\Http\Services\EventoService;
 use Illuminate\Support\Collection;
 
 /**
@@ -31,6 +31,7 @@ class EventoServiceTest extends AbstractServiceTest
     }
 
     /**
+     * @group testListarFiltroCliente
      * @throws \Exception
      */
     public function testListarFiltroCliente()

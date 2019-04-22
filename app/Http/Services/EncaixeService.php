@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Services;
+namespace App\Http\Services;
 
-use App\Encaixe as EncaixeEntity;
-use App\Encaixe;
+use App\Domain\EncaixeEntity;
+use App\Domain\EventoEntity;
 use DateTime;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -12,7 +12,7 @@ use Illuminate\Validation\ValidationException;
 
 /**
  * Class EncaixeService
- * @package App\Services
+ * @package App\Http\Services
  */
 class EncaixeService
 {

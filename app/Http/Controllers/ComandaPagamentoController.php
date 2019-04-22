@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Comanda;
-use App\ComandaPagamento;
+use App\Domain\ComandaEntity;
+use App\Domain\ComandaPagamentoEntity;
 use App\Utils\Utils;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -39,13 +39,13 @@ class ComandaPagamentoController extends Controller
      * Store a newly created resource in storage.
      *
      * @param Request $request
-     * @param Comanda $comanda
+     * @param ComandaEntity $comanda
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request, Comanda $comanda)
+    public function store(Request $request, ComandaEntity $comanda)
     {
         $this->validator($request->all())->validate();
-        ComandaPagamento::create([
+        ComandaPagamentoEntity::create([
             'id_comanda' => $comanda->id_comanda,
             'id_tipo_pagamento' => $request->id_tipo_pagamento,
             'vl_pagamento' => Utils::replaceVirgulaPonto($request->vl_pagamento),
@@ -59,14 +59,14 @@ class ComandaPagamentoController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param Comanda $comanda
-     * @param ComandaPagamento $comandaPagamento
+     * @param ComandaEntity $comanda
+     * @param ComandaPagamentoEntity $comandaPagamento
      * @param Request $request
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function destroy(Comanda $comanda, ComandaPagamento $comandaPagamento, Request $request)
+    public function destroy(ComandaEntity $comanda, ComandaPagamentoEntity $comandaPagamento, Request $request)
     {
-        ComandaPagamento::where('id_comanda_pagamento', $comandaPagamento->id_comanda_pagamento)->delete();
+        ComandaPagamentoEntity::where('id_comanda_pagamento', $comandaPagamento->id_comanda_pagamento)->delete();
         $request->session()->flash('message', ['text' => 'Pagamento removido com sucesso!', 'class' => 'green']);
         return redirect()->route('comanda.edit', [$comanda, 'tab_active' => 'tab-pagamento']);
     }

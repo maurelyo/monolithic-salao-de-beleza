@@ -256,3 +256,19 @@ table > tbody > tr > td >  .acoes-listagem > .show-on-hover {
     top: 95px;
     left: 25px;
 }
+
+@media screen and (max-width: 640px) {
+    .mn-inner {
+        padding: 0;
+    }
+
+    .mn-inner .row .col {
+        padding: 0;
+    }
+}
+
+.modal-title {
+    line-height: 48px;
+    font-size: 24px;
+    font-weight: 300;
+}

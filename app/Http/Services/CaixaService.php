@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Services;
+namespace App\Http\Services;
 
 
-use App\Caixa as CaixaEntity;
+use App\Domain\CaixaEntity;
 use App\Utils\Utils;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -12,7 +12,7 @@ use stdClass;
 
 /**
  * Class CaixaService
- * @package App\Services
+ * @package App\Http\Services
  */
 class CaixaService
 {

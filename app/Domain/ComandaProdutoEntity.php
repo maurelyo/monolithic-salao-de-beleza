@@ -1,12 +1,12 @@
 <?php
 
-namespace App;
+namespace App\Domain;
 
 use App\Traits\Uuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
 
-class Encaixe extends Model
+class ComandaProdutoEntity extends Model
 {
     use Uuids;
     use Notifiable;
@@ -14,12 +14,12 @@ class Encaixe extends Model
     /**
      * @var string
      */
-    protected $table = 'tb_encaixe';
+    protected $table = 'tb_comanda_produto';
 
     /**
      * @var string
      */
-    protected $primaryKey = 'id_encaixe';
+    protected $primaryKey = 'id_comanda_produto';
 
     /**
      * @var bool
@@ -37,6 +37,14 @@ class Encaixe extends Model
      * @var array
      */
     protected $fillable = [
-        'id_cliente', 'id_profissional', 'in_profissional_flexivel', 'id_servico', 'dt_encaixe', 'in_ativo', 'id_usuario',
+        'id_comanda', 'id_produto', 'vl_venda', 'vl_venda_cartao', 'nu_quantidade', 'id_usuario'
     ];
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     */
+    public function comanda()
+    {
+        return $this->hasOne('App\Domain\ComandaEntity', 'id_comanda');
+    }
 }
