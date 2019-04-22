@@ -6,11 +6,14 @@ namespace Tests\Unit\Service;
 use App\Domain\ClienteEntity;
 use App\Domain\EventoEntity;
 use App\Domain\ProfissionalEntity;
+use App\Domain\RetiradaEntity;
 use App\Domain\ServicoEntity;
+use App\Domain\TipoRetiradaEntity;
 use App\Domain\UsuarioEntity;
 use App\Http\Services\ClienteService;
 use App\Http\Services\EventoService;
 use App\Http\Services\ProfissionalService;
+use App\Http\Services\RetiradaService;
 use App\Http\Services\ServicoService;
 use DateInterval;
 use DateTime;
@@ -116,6 +119,22 @@ abstract class AbstractServiceTest extends TestCase
             'dt_agenda' => $arrParams['dt_inicial'] ?? $this->getDataAgenda(),
             'hr_inicial' => $arrParams['hr_inicial'] ?? $this->getHoraInicial(),
             'hr_final' => $arrParams['hr_final'] ?? $this->getHoraFinal(),
+        ]);
+    }
+
+    /**
+     * @param array $arrParams
+     * @return RetiradaEntity
+     */
+    protected function cadastrarRetirada(array $arrParams = []): RetiradaEntity
+    {
+        $objProfissional = $this->cadastrarProfissional();
+        $objTipoRetirada = TipoRetiradaEntity::first();
+        return $this->actingAs($this->user)->app->make(RetiradaService::class)->cadastrar([
+            'id_tipo_retirada' => $arrParams['id_tipo_retirada'] ?? $objTipoRetirada->id_tipo_retirada,
+            'id_profissional' => $arrParams['id_profissional'] ?? $objProfissional->id_profissional,
+            'vl_total' => $arrParams['vl_total'] ?? '123,99',
+            'ds_observacao' => $arrParams['ds_observacao'] ?? 'Teste_Unitário',
         ]);
     }
 

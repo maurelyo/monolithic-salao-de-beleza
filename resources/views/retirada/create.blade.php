@@ -80,9 +80,9 @@
                                             <option value="">Selecione</option>
                                             @foreach($profissionals as $profissional)
                                                 @if($profissional->id_profissional == old('id_profissional') )
-                                                    <option value="{{ $profissional->id_profissional }}" selected="selected">{{ $profissional->user->name }}</option>
+                                                    <option value="{{ $profissional->id_profissional }}" selected="selected">{{ $profissional->no_profissional }}</option>
                                                 @else
-                                                    <option value="{{ $profissional->id_profissional }}">{{ $profissional->user->name }}</option>
+                                                    <option value="{{ $profissional->id_profissional }}">{{ $profissional->no_profissional }}</option>
                                                 @endif
                                             @endforeach
                                         </select>

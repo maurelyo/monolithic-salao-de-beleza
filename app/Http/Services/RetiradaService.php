@@ -3,12 +3,17 @@
 namespace App\Http\Services;
 
 
+use App\Domain\CaixaEntity;
 use App\Domain\ProfissionalEntity;
+use App\Domain\RetiradaEntity;
 use App\Traits\Caixa as CaixaTrait;
+use App\Utils\Utils;
 use DateTime;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
 
 /**
  * Class RetiradaService
@@ -17,6 +22,23 @@ use Illuminate\Support\Facades\DB;
 class RetiradaService
 {
     use CaixaTrait;
+
+    /**
+     * Get a validator for an incoming registration request.
+     *
+     * @param array $data
+     * @return array
+     */
+    protected function validator(array $data)
+    {
+        return Validator::make($data, [
+            'id_tipo_retirada'  => ['required', 'uuid'],
+            'id_profissional'   => ['nullable', 'uuid'],
+            'id_produto'        => ['nullable', 'uuid'],
+            'vl_total'          => ['required', 'string'],
+            'ds_observacao'     => ['required', 'string', 'min:1', 'max:1000'],
+        ])->validate();
+    }
 
     /**
      * @param array $arrParams[id_caixa, dt_inicial, dt_final, id_profissional]
@@ -41,7 +63,8 @@ class RetiradaService
             )
             ->leftJoin('tb_profissional', 'tb_profissional.id_profissional', '=', 'tb_retirada.id_profissional')
             ->leftJoin('tb_tipo_retirada', 'tb_tipo_retirada.id_tipo_retirada', '=', 'tb_retirada.id_tipo_retirada')
-            ->leftJoin('users', 'tb_profissional.id_usuario', '=', 'users.id');
+            ->leftJoin('users', 'tb_profissional.id_usuario', '=', 'users.id')
+            ->where('tb_retirada.in_ativo', true);
 
         if (isset($arrParams['id_caixa']) && !empty($arrParams['id_caixa'])) {
             $query->where('tb_retirada.id_caixa', '=', $arrParams['id_caixa']);
@@ -128,5 +151,68 @@ class RetiradaService
                 [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]
             )
             ->groupBy('tr.id_tipo_retirada', 'tr.no_tipo_retirada')->get();
+    }
+
+    /**
+     * @param array $arrParams
+     * @return RetiradaEntity
+     */
+    public function cadastrar(array $arrParams = array()): RetiradaEntity
+    {
+        $this->validator($arrParams);
+
+        $objRetirada = new RetiradaEntity();
+        $this->popular($objRetirada, $arrParams);
+        $objRetirada->save();
+
+        return $objRetirada;
+    }
+
+    /**
+     * @param string $id
+     * @param array $arrParams
+     * @return RetiradaEntity
+     */
+    public function atualizar(string $id, array $arrParams = array()): RetiradaEntity
+    {
+        $this->validator($arrParams);
+
+        $objRetirada = RetiradaEntity::find($id);
+        $this->popular($objRetirada, $arrParams);
+        $objRetirada->save();
+
+        return $objRetirada;
+    }
+
+    /**
+     * @param RetiradaEntity $objRetirada
+     * @param array $arrParams
+     */
+    private function popular(RetiradaEntity $objRetirada, array $arrParams = array()): void
+    {
+        $caixa = $this->getIdCaixaAberto();
+        $objRetirada->id_caixa = $caixa;
+        $objRetirada->id_tipo_retirada = $arrParams['id_tipo_retirada'];
+        $objRetirada->id_profissional = $arrParams['id_profissional'];
+        $objRetirada->vl_total = Utils::replaceVirgulaPonto($arrParams['vl_total']);
+        $objRetirada->ds_observacao = $arrParams['ds_observacao'];
+        $objRetirada->id_usuario = Auth::user()->getAuthIdentifier();
+    }
+
+    /**
+     * Altera o status para inativo
+     * @param string $id
+     * @return RetiradaEntity
+     * @throws \Exception
+     */
+    public function deletar(string $id): RetiradaEntity
+    {
+        $objRetirada = RetiradaEntity::find($id);
+        $objCaixa = CaixaEntity::find($objRetirada->id_caixa);
+        if ($objCaixa->isAberto()) {
+            throw new \Exception('Este caixa já foi finalizado', 412);
+        }
+        $objRetirada->update(['in_ativo' => false]);
+        return $objRetirada;
     }
 }

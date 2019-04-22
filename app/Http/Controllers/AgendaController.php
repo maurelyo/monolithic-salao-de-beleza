@@ -61,7 +61,7 @@ class AgendaController extends Controller
             'dt_agenda' => $dtAgenda,
             'eventos' => $this->eventoService->listar(),
             'encaixes' => $this->encaixeService->listar(['dt_encaixe' => DateTime::createFromFormat('Y-m-d', $dtAgenda)]),
-            'profissionals' => $this->profissionalService->listar(true),
+            'profissionals' => $this->profissionalService->listar(true)->get(),
             'clientes' => ClienteEntity::where('in_ativo', true)->orderBy('no_cliente')->get(),
             'servicos' => ServicoEntity::where('in_ativo', true)->orderBy('no_servico')->get(),
             'intervaloagenda' => $this->eventoService->getIntervaloAgendaAberta(),

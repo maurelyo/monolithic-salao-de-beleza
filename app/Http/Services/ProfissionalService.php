@@ -95,10 +95,10 @@ class ProfissionalService
 
     /**
      * @param bool $booUsuarioComum
-     * @return \Illuminate\Support\Collection
+     * @return \Illuminate\Database\Query\Builder
      */
     public function listar($booUsuarioComum = false)
     {
-        return $this->repository->listarProfissionais($booUsuarioComum)->get();
+        return $this->repository->listarProfissionais($booUsuarioComum);
     }
 }
