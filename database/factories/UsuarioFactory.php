@@ -16,7 +16,6 @@ use Faker\Generator as Faker;
 
 $factory->define(UsuarioEntity::class, function (Faker $faker) {
     return [
-//        'id' => 500,
         'name' => $faker->name,
         'email' => $faker->unique()->safeEmail,
         'email_verified_at' => now(),

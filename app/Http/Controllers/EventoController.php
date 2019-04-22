@@ -145,7 +145,7 @@ class EventoController extends Controller
      */
     public function destroy(EventoEntity $evento, Request $request)
     {
-        $this->eventoService->deletar($evento);
+        $this->eventoService->deletar($evento->id_evento);
         $request->session()->flash('message', ['text' => 'Agendamento excluído com sucesso!', 'class' => 'green']);
         return redirect()->route('agenda.index', ['dt_agenda' => substr($evento->dt_inicial, 0, 10)]);
     }

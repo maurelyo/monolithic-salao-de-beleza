@@ -161,7 +161,7 @@ class EventoService
             'id_profissional' => $objProfissional->id_profissional,
             'id_servico' => $objServico->id_servico,
             'dt_inicial' => DateTime::createFromFormat('Y-m-dH:i', $arrParams['dt_agenda'] . $arrParams['hr_inicial']),
-            'dt_final' => DateTime::createFromFormat('Y-m-dH:i', $arrParams['dt_agenda']. $arrParams['hr_final']),
+            'dt_final' => DateTime::createFromFormat('Y-m-dH:i', $arrParams['dt_agenda'] . $arrParams['hr_final']),
             'in_ativo' => true,
             'id_usuario' => Auth::user()->getAuthIdentifier(),
         ]);
@@ -222,26 +222,31 @@ class EventoService
 
     /**
      * Altera o status para inativo
-     * @param EventoEntity $objEvento
+     * @param string $id
      * @return mixed
      */
-    public function deletar(EventoEntity $objEvento)
+    public function deletar(string $id)
     {
-        return EventoEntity::where('id_evento', $objEvento->id_evento)->update(['in_ativo' => false]);
+        $objEvento = EventoEntity::find($id);
+        $objEvento->update(['in_ativo' => false]);
+        return $objEvento;
     }
 
     /**
      * @param string $id
      * @param array $arrParams
-     * @return mixed
+     * @return EventoEntity
      * @throws ValidationException
      */
-    public function atualizar(string $id, array $arrParams = array())
+    public function atualizar(string $id, array $arrParams = array()): EventoEntity
     {
         $this->validatorUpdate($arrParams);
-        $arrAlteracao = $this->popular($arrParams);
 
-        return EventoEntity::where(['id_evento' => $id])->update($arrAlteracao);
+        $objEvento = EventoEntity::find($id);
+        $arrAlteracao = $this->popular($arrParams);
+        $objEvento->update($arrAlteracao);
+
+        return $objEvento;
     }
 
     /**

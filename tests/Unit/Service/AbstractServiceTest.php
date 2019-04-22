@@ -28,6 +28,11 @@ abstract class AbstractServiceTest extends TestCase
      */
     protected $user;
 
+    /**
+     * @var DateTime
+     */
+    protected $dtAgenda;
+
     public function setUp()
     {
         parent::setUp();
@@ -104,15 +109,51 @@ abstract class AbstractServiceTest extends TestCase
         $objCliente = $this->cadastrarCliente();
         $objServico = $this->cadastrarServico();
         $objProfissional = $this->cadastrarProfissional();
-        $dtInicial = new DateTime(now());
-        $dtFinal = clone $dtInicial;
-        $dtFinal->add(new DateInterval('PT1H'));
         return $this->actingAs($this->user)->app->make(EventoService::class)->cadastrar([
-            'id_cliente' => $arrParams['id_cliente'] ?? $objCliente->id_cliente,
+            'id_cliente_cadastrado' => $arrParams['id_cliente'] ?? $objCliente->id_cliente,
             'id_profissional' => $arrParams['id_profissional'] ?? $objProfissional->id_profissional,
             'id_servico' => $arrParams['id_servico'] ?? $objServico->id_servico,
-            'dt_inicial' => $arrParams['dt_inicial'] ?? $dtInicial->format('d/m/Y H:i'),
-            'dt_final' => $arrParams['dt_final'] ?? $dtFinal->format('d/m/Y H:i'),
+            'dt_agenda' => $arrParams['dt_inicial'] ?? $this->getDataAgenda(),
+            'hr_inicial' => $arrParams['hr_inicial'] ?? $this->getHoraInicial(),
+            'hr_final' => $arrParams['hr_final'] ?? $this->getHoraFinal(),
         ]);
+    }
+
+    /**
+     * @return string
+     * @throws \Exception
+     */
+    protected function getDataAgenda(): string
+    {
+        if (!$this->dtAgenda) {
+            $this->dtAgenda = new DateTime(now());
+        }
+        return $this->dtAgenda->format('Y-m-d');
+    }
+
+    /**
+     * @return string
+     * @throws \Exception
+     */
+    protected function getHoraInicial(): string
+    {
+        if (!$this->dtAgenda) {
+            $this->dtAgenda = new DateTime(now());
+        }
+        return $this->dtAgenda->format('H:i');
+    }
+
+    /**
+     * @return string
+     * @throws \Exception
+     */
+    protected function getHoraFinal(): string
+    {
+        if (!$this->dtAgenda) {
+            $this->dtAgenda = new DateTime(now());
+        }
+        $dtFinal = clone $this->dtAgenda;
+        $dtFinal->add(new DateInterval('PT1H'));
+        return $dtFinal->format('H:i');
     }
 }
