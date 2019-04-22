@@ -16,18 +16,19 @@
         </div>
         <ul class="sidebar-menu collapsible collapsible-accordion" data-collapsible="accordion">
             @role('Usuário comum')
-            @if (Route::has('profissional.show'))
-                <li class="no-padding{{ Request::is('profissional/*') ? ' active' : ''}}">
-                    <a href="{{ route('profissional.show',  App\Traits\UsuarioLogado::getIdProfissional()) }}"><i class="material-icons">home</i>Página inicial</a>
-                </li>
-            @endif
+                @if (Route::has('profissional.show'))
+                    <li class="no-padding{{ Request::is('profissional/*') ? ' active' : ''}}">
+                        <a href="{{ route('profissional.show',  App\Traits\UsuarioLogado::getIdProfissional()) }}"><i class="material-icons">home</i>Página inicial</a>
+                    </li>
+                @endif
+            @else
+                @if (Route::has('caixa.create'))
+                    <li class="no-padding{{ Request::is('home*') ? ' active' : ''}}">
+                        <a href="{{ route('caixa.create') }}"><i class="material-icons">home</i>Página inicial</a>
+                    </li>
+                @endif
             @endrole
             @role('Administrador')
-            @if (Route::has('caixa.create'))
-            <li class="no-padding{{ Request::is('home*') ? ' active' : ''}}">
-                    <a href="{{ route('caixa.create') }}"><i class="material-icons">home</i>Página inicial</a>
-            </li>
-            @endif
             @if (Route::has('agenda.index'))
                 <li class="no-padding{{ Request::is('agenda*') ? ' active' : '' }}">
                     <a href="{{ route('agenda.index') }}">

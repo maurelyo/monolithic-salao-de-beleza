@@ -5,7 +5,7 @@
         <?php
         $arrProfissionaisFormat = [];
         foreach ($profissionals as $profissinal) {
-            $arrProfissionaisFormat[] = ['id' => $profissinal->id_profissional, 'title' => $profissinal->user->name];
+            $arrProfissionaisFormat[] = ['id' => $profissinal->id_profissional, 'title' => $profissinal->no_profissional];
         }
         echo 'profissionais = ' . json_encode($arrProfissionaisFormat) . ';';
         ?>

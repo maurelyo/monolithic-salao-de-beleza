@@ -3,6 +3,7 @@
 namespace App\Http\Services;
 
 use App\Domain\ProfissionalEntity;
+use App\Domain\ProfissionalRepository;
 use App\Domain\UsuarioEntity;
 use App\Validator\BusinessValidator;
 use Illuminate\Support\Facades\Hash;
@@ -19,6 +20,10 @@ class ProfissionalService
      * @var BusinessValidator
      */
     protected $businessValidator;
+    /**
+     * @var ProfissionalRepository
+     */
+    protected $repository;
 
     /**
      * ClienteService constructor.
@@ -27,6 +32,7 @@ class ProfissionalService
     public function __construct(BusinessValidator $businessValidator = null)
     {
         $this->businessValidator = $businessValidator;
+        $this->repository = new ProfissionalRepository();
     }
 
     /**
@@ -85,5 +91,14 @@ class ProfissionalService
                 ['id_profissional' => 'Profissional não encontrado para o parâmetro informado']);
         }
         return $objProfissional;
+    }
+
+    /**
+     * @param bool $booUsuarioComum
+     * @return \Illuminate\Support\Collection
+     */
+    public function listar($booUsuarioComum = false)
+    {
+        return $this->repository->listarProfissionais($booUsuarioComum)->get();
     }
 }

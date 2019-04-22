@@ -7,6 +7,7 @@ use App\Domain\EventoEntity;
 use App\Domain\ServicoEntity;
 use App\Http\Services\ClienteService;
 use App\Http\Services\EventoService;
+use App\Http\Services\ProfissionalService;
 use App\Http\Services\ServicoService;
 use DateTime;
 use Illuminate\Http\Request;
@@ -29,21 +30,29 @@ class EventoController extends Controller
     protected $servicoService;
 
     /**
+     * @var ProfissionalService
+     */
+    protected $profissionalService;
+
+    /**
      * Create a new controller instance.
      *
      * EventoController constructor.
      * @param EventoService $eventoService
      * @param ClienteService $clienteService
      * @param ServicoService $servicoService
+     * @param ProfissionalService $profissionalService
      */
     public function __construct(EventoService $eventoService,
                                 ClienteService $clienteService,
-                                ServicoService $servicoService)
-    {
+                                ServicoService $servicoService,
+                                ProfissionalService $profissionalService
+    ) {
         $this->middleware('auth');
         $this->eventoService = $eventoService;
         $this->clienteService = $clienteService;
         $this->servicoService = $servicoService;
+        $this->profissionalService = $profissionalService;
     }
 
     /**
@@ -108,7 +117,7 @@ class EventoController extends Controller
             'intervaloagenda' => $this->eventoService->getIntervaloAgendaAberta(),
             'clientes' => ClienteEntity::where('in_ativo', true)->orderBy('no_cliente')->get(),
             'servicos' => ServicoEntity::where('in_ativo', true)->orderBy('no_servico')->get(),
-//            'cliente' => $this->clienteService->recuperar($evento->id_cliente),
+            'profissionals' => $this->profissionalService->listar(true),
             'servico' => $this->servicoService->recuperar($evento->id_servico)
         ]);
     }

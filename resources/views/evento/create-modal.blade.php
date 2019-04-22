@@ -7,11 +7,16 @@
 @endif
 <div id="modal-agendamento" class="modal">
     <div class="modal-content">
-        <div class="row">
-            <div class="col s12">
-                <span class="modal-title">Marcar horário</span>
-            </div>
+        <div class="card-options">
+            <ul>
+                <li>
+                    <a class="modal-close tooltipped" data-position="bottom" data-tooltip="Cancelar">
+                        <i class="material-icons">close</i>
+                    </a>
+                </li>
+            </ul>
         </div>
+        <span class="modal-title">Marcar horário</span>
         @include('evento.create-form')
     </div>
     <div class="modal-footer">
@@ -22,6 +27,5 @@
         <a class="modal-close waves-effect waves-grey btn-flat">
             Cancelar
         </a>
-        {{--<a href="#!" class="modal-close waves-effect waves-green btn-flat">Agree</a>--}}
     </div>
 </div>

@@ -266,3 +266,9 @@ table > tbody > tr > td >  .acoes-listagem > .show-on-hover {
         padding: 0;
     }
 }
+
+.modal-title {
+    line-height: 48px;
+    font-size: 24px;
+    font-weight: 300;
+}

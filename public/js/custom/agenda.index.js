@@ -77,8 +77,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 $('#hr_inicial').val(horaInicial + ':' + minutoInicial).material_select();
                 $('#hr_final').val(horaFinal + ':' + minutoFinal).material_select();
 
-                $('#no_profissional_agendamento').html('').html(info.resource.title);
-                $('#id_profissional').val(info.resource.id);
+                $('#id_profissional').select2('val', info.resource.id);
                 $('#modal-agendamento').openModal();
             }
         },
@@ -91,14 +90,15 @@ document.addEventListener('DOMContentLoaded', function() {
         eventReceive: function(info) {
             let horaInicial = (info.event.start.getHours() < 10 ? '0' : '') + info.event.start.getHours();
             let minutoInicial = (info.event.start.getMinutes() < 10 ? '0' : '') + info.event.start.getMinutes();
-            let hrFinal = new Date();
-            hrFinal.setHours(horaInicial + 1);
-            let horaFinal = (hrFinal.getHours() < 10 ? '0' : '') + hrFinal.getHours();
+
             $('#hr_inicial').val(horaInicial + ':' + minutoInicial).material_select();
+
+            let dateFinal = new Date();
+            dateFinal.setHours(++horaInicial);
+            let horaFinal = (dateFinal.getHours() < 10 ? '0' : '') + dateFinal.getHours();
             $('#hr_final').val(horaFinal + ':' + minutoInicial).material_select();
 
-            $('#no_profissional_agendamento').html('').html(info.event.getResources()[0].title);
-            $('#id_profissional').val(info.event.getResources()[0].id);
+            $('#id_profissional').select2('val', info.event.getResources()[0].id);
             $('.hide-on-encaixe').hide();
             $('#modal-agendamento').openModal();
         }

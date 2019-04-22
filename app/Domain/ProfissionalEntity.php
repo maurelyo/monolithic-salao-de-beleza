@@ -55,6 +55,7 @@ class ProfissionalEntity extends Model
 
     /**
      * @return string
+     * @throws \Exception
      */
     public function getDtNascimento()
     {

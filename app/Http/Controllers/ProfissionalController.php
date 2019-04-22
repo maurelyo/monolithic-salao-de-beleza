@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Domain\PerfilEntity;
 use App\Domain\ProfissionalEntity;
-use App\Domain\RolesEntity;
 use App\Http\Services\ComandaService;
 use App\Http\Services\EventoService;
 use App\Http\Services\ProfissionalService;
@@ -88,7 +88,7 @@ class ProfissionalController extends Controller
     public function create()
     {
         return view('profissional.create', [
-            'roles' => RolesEntity::all(),
+            'roles' => PerfilEntity::all(),
         ]);
     }
 

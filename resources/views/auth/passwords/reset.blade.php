@@ -8,7 +8,7 @@
                 <div class="row">
                     <div class="col s12 m6 l6 offset-l3 offset-m3">
                         <div class="card white darken-1">
-                            <div class="card-content ">
+                            <div class="card-content">
                                 <span class="card-title">Redefinição de senha</span>
                                 <div class="row">
                                     <form class="col s12" method="POST" action="{{ route('password.update') }}">
