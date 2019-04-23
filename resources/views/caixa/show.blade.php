@@ -122,6 +122,9 @@
                                 <th>Justificativa</th>
                                 <th class="center-align">Horário</th>
                                 <th class="right-align">Valor (R$)</th>
+                                @if(is_null($caixa->dt_fechamento))
+                                    <th></th>
+                                @endif
                             </tr>
                             </thead>
                             <tbody>
@@ -131,6 +134,28 @@
                                     <td>{{ $saida->ds_observacao }}</td>
                                     <td class="center-align">{{ date('d M, H:i', strtotime($saida->created_at)) }}</td>
                                     <td class="right-align red-text text-darken-4">{{ number_format($saida->vl_total, 2, ',', '.') }}</td>
+                                    @if(is_null($caixa->dt_fechamento))
+                                    <td>
+                                        <div class="acoes-listagem">
+                                            <div class="show-on-hover">
+                                                @if (Route::has('retirada.edit'))
+                                                    <a href="{{ route("retirada.edit", $saida->id_retirada) }}"
+                                                       class="waves-effect waves-red btn-flat btn-floating tooltipped"
+                                                       data-position="bottom" data-tooltip="Editar retirada">
+                                                        <i class="material-icons grey-text text-darken-1">edit</i>
+                                                    </a>
+                                                @endif
+                                                @if (Route::has('retirada.destroy'))
+                                                    <a data-url="{{ route("retirada.destroy", $saida->id_retirada) }}"
+                                                       class="modal-confirmacao waves-effect waves-red btn-flat btn-floating tooltipped"
+                                                       data-position="bottom" data-tooltip="Excluir retirada">
+                                                        <i class="material-icons grey-text text-darken-1">delete_outline</i>
+                                                    </a>
+                                                @endif
+                                            </div>
+                                        </div>
+                                    </td>
+                                    @endif
                                 </tr>
                             @endforeach
                             </tbody>
@@ -164,7 +189,7 @@
                     @if (Route::has('retirada.create'))
                         <li>
                             <a class="btn-floating cyan darken-1 tooltipped"
-                               data-position="left" data-tooltip="Criar retirada"
+                               data-position="left" data-tooltip="Fazer retirada"
                                href="{{ route('retirada.create') }}">
                                 <i class="large material-icons">input</i>
                             </a>

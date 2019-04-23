@@ -56,4 +56,12 @@ class RetiradaEntity extends Model
     {
         return $this->hasOne('App\Domain\TipoRetiradaEntity', 'id_tipo_retirada');
     }
+
+    /**
+     * @return string
+     */
+    public function getVlTotal()
+    {
+        return number_format($this->vl_total, 2, '', '');
+    }
 }

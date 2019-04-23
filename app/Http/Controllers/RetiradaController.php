@@ -115,7 +115,7 @@ class RetiradaController extends Controller
             'tipoRetiradas' => $this->tipoRetiradaService->listar()->get(),
             'profissionals' => $this->profissionalService->listar(true)->get(),
             'produtos' => $this->produtoService->listar()->get(),
-            'retitrada' => $retirada
+            'retirada' => $retirada
         ]);
     }
 
