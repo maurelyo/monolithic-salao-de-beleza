@@ -18,7 +18,7 @@
         <div class="col s12 m2">
             <p style="margin-bottom: 23px;">
                 <span class="light-blue-text">Dia</span><br>
-                <b>{{ DateTime::createFromFormat('Y-m-d', $dt_agenda)->format('d/m/Y') }}</b>
+                <b id="dt_agenda_label">{{ DateTime::createFromFormat('Y-m-d', $dt_agenda)->format('d/m/Y') }}</b>
             </p>
         </div>
         <div class="col s5 m2">

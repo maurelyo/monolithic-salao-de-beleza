@@ -85,7 +85,7 @@
         </div>
         <div class="row no-m-t no-m-b">
             <div class="col s12 m12 l12">
-                <div class="card invoices-card">
+                <div class="card">
                     <div class="card-content">
                         <div class="card-options">
                             <input id="pesquisar-comandas" name="pesquisar-comandas" type="text" class="expand-search" autocomplete="off">

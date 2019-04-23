@@ -13,13 +13,12 @@
     <main class="mn-inner">
         <div class="row no-m-t no-m-b">
             <div class="col s12 m12 l3">
-                <div class="card invoices-card">
+                <div class="card">
                     <div class="card-content">
-                        <span class="card-title">Calendário</span>
-                        <div id="dt_agenda" class="datepicker-fixed"></div>
+                        <div id="datepicker_agenda" class="datepicker-fixed"></div>
                     </div>
                 </div>
-                <div class="card invoices-card">
+                <div class="card">
                     <div class="card-content">
                         @if(!empty($encaixes->all()))
                         <span class="card-title">Fila de Encaixe</span>
@@ -80,9 +79,8 @@
                 </div>
             </div>
             <div class="col s12 m12 l9">
-                <div class="card invoices-card">
+                <div class="card">
                     <div class="card-content">
-                        <span class="card-title">Agenda</span>
                         <div id='calendar'></div>
                     </div>
                 </div>

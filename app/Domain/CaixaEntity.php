@@ -51,4 +51,22 @@ class CaixaEntity extends Model
     {
         return $this->hasOne('App\Domain\UsuarioEntity', 'id', 'id_usuario');
     }
+
+    /**
+     * Informa se o registro ainda esta aberto
+     * @return bool
+     */
+    public function isAberto(): bool
+    {
+        return is_null($this->dt_fechamento) && $this->in_ativo;
+    }
+
+    /**
+     * Informa se o registro ainda esta aberto
+     * @return bool
+     */
+    public function hasComandaAberta(): bool
+    {
+        return ComandaEntity::where(['id_caixa' => $this->id_caixa, 'in_pago' => false])->count() > 0;
+    }
 }

@@ -17,17 +17,17 @@ class EventoServiceTest extends AbstractServiceTest
     /**
      * @var EventoService
      */
-    protected $eventoService;
+    protected $objService;
 
     public function setUp()
     {
         parent::setUp();
-        $this->eventoService = $this->app->make(EventoService::class);
+        $this->objService = $this->app->make(EventoService::class);
     }
 
     public function testListarCollection()
     {
-        $mixRetorno = $this->eventoService->listar();
+        $mixRetorno = $this->objService->listar();
         $this->assertInstanceOf(Collection::class, $mixRetorno);
     }
 
@@ -38,7 +38,7 @@ class EventoServiceTest extends AbstractServiceTest
     public function testListarFiltroCliente()
     {
         $objEvento = $this->cadastrarEvento();
-        $mixRetorno = $this->eventoService->listar(['id_cliente' => $objEvento->id_cliente]);
+        $mixRetorno = $this->objService->listar(['id_cliente' => $objEvento->id_cliente]);
         $this->assertInstanceOf(Collection::class, $mixRetorno);
         $this->assertGreaterThan(0, $mixRetorno->count());
     }
@@ -51,7 +51,7 @@ class EventoServiceTest extends AbstractServiceTest
     {
         $objEvento = $this->cadastrarEvento();
         $objProfissional = $this->cadastrarProfissional();
-        $mixRetorno = $this->eventoService->atualizar($objEvento->id_evento, [
+        $mixRetorno = $this->objService->atualizar($objEvento->id_evento, [
             'id_profissional' => $objProfissional->id_profissional,
             'dt_agenda' => $this->getDataAgenda(),
         ]);
@@ -67,7 +67,7 @@ class EventoServiceTest extends AbstractServiceTest
     public function testDeletarEvento()
     {
         $objEvento = $this->cadastrarEvento();
-        $mixRetorno = $this->eventoService->deletar($objEvento->id_evento);
+        $mixRetorno = $this->objService->deletar($objEvento->id_evento);
         $this->assertInstanceOf(EventoEntity::class, $mixRetorno);
         $this->assertFalse($mixRetorno->in_ativo);
     }
@@ -77,7 +77,7 @@ class EventoServiceTest extends AbstractServiceTest
      */
     public function testIntervaloAgendaAberta()
     {
-        $arrIntervalo = $this->eventoService->getIntervaloAgendaAberta();
+        $arrIntervalo = $this->objService->getIntervaloAgendaAberta();
         $this->assertTrue(is_array($arrIntervalo));
         $this->assertCount(27, $arrIntervalo);
         $this->assertEquals('08:00', $arrIntervalo[0]);

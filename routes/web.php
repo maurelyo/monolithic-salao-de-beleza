@@ -123,6 +123,7 @@ Route::group(['middleware' => ['role:Administrador']], function() {
     Route::get('/retirada/cadastrar', 'RetiradaController@create')->name('retirada.create');
     Route::post('/retirada/cadastrar', 'RetiradaController@store')->name('retirada.store');
     Route::get('/retirada/{retirada}/editar', 'RetiradaController@edit')->name('retirada.edit');
+    Route::put('/retirada/{retirada}', 'RetiradaController@update')->name('retirada.update');
     Route::get('/retirada/{retirada}/deletar', 'RetiradaController@destroy')->name('retirada.destroy');
 
     // Encaixe Resource

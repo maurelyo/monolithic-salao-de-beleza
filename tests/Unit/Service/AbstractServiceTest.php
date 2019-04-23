@@ -3,15 +3,21 @@
 namespace Tests\Unit\Service;
 
 
+use App\Domain\CaixaEntity;
 use App\Domain\ClienteEntity;
 use App\Domain\EventoEntity;
 use App\Domain\ProfissionalEntity;
+use App\Domain\RetiradaEntity;
 use App\Domain\ServicoEntity;
+use App\Domain\TipoRetiradaEntity;
 use App\Domain\UsuarioEntity;
+use App\Http\Services\CaixaService;
 use App\Http\Services\ClienteService;
 use App\Http\Services\EventoService;
 use App\Http\Services\ProfissionalService;
+use App\Http\Services\RetiradaService;
 use App\Http\Services\ServicoService;
+use App\Traits\Caixa as CaixaTrait;
 use DateInterval;
 use DateTime;
 use Illuminate\Support\Facades\DB;
@@ -23,6 +29,8 @@ use Tests\TestCase;
  */
 abstract class AbstractServiceTest extends TestCase
 {
+    use CaixaTrait;
+
     /**
      * @var UsuarioEntity
      */
@@ -120,6 +128,23 @@ abstract class AbstractServiceTest extends TestCase
     }
 
     /**
+     * @param array $arrParams
+     * @return RetiradaEntity
+     */
+    protected function cadastrarRetirada(array $arrParams = []): RetiradaEntity
+    {
+        $this->abrirCaixa();
+        $objProfissional = $this->cadastrarProfissional();
+        $objTipoRetirada = TipoRetiradaEntity::first();
+        return $this->actingAs($this->user)->app->make(RetiradaService::class)->cadastrar([
+            'id_tipo_retirada' => $arrParams['id_tipo_retirada'] ?? $objTipoRetirada->id_tipo_retirada,
+            'id_profissional' => $arrParams['id_profissional'] ?? $objProfissional->id_profissional,
+            'vl_total' => $arrParams['vl_total'] ?? '123,99',
+            'ds_observacao' => $arrParams['ds_observacao'] ?? 'Teste_Unitário',
+        ]);
+    }
+
+    /**
      * @return string
      * @throws \Exception
      */
@@ -155,5 +180,27 @@ abstract class AbstractServiceTest extends TestCase
         $dtFinal = clone $this->dtAgenda;
         $dtFinal->add(new DateInterval('PT1H'));
         return $dtFinal->format('H:i');
+    }
+
+    /**
+     * Caso não haja nenhum caixa aberto
+     */
+    protected function abrirCaixa()
+    {
+        if (!$this->isCaixaAberto()) {
+            $this->actingAs($this->user)->app->make(CaixaService::class)->cadastrar(
+                ['vl_inicial' => null, 'ds_observacao' => null]);
+        }
+    }
+
+    /**
+     * Caso não haja nenhum caixa aberto
+     */
+    protected function fecharCaixa()
+    {
+        $objCaixa = CaixaEntity::find($this->getIdCaixaAberto());
+        if ($this->isCaixaAberto()) {
+            $this->actingAs($this->user)->app->make(CaixaService::class)->fecharCaixa($objCaixa);
+        }
     }
 }

@@ -39,7 +39,8 @@ document.addEventListener('DOMContentLoaded', function() {
     var calendar = new Calendar(calendarEl, {
         plugins: [ 'interaction', 'dayGrid', 'timeGrid', 'list', 'resourceDayGrid', 'resourceTimeGrid' ],
         header: {
-            left: 'title',
+            left: 'prev,next',
+            center: 'title',
             right: 'resourceTimeGridDay,resourceTimeGridTwoDay,timeGridWeek,dayGridMonth,listWeek'
         },
         editable: true,
@@ -88,9 +89,14 @@ document.addEventListener('DOMContentLoaded', function() {
             alterarEvento(info);
         },
         eventReceive: function(info) {
-            let horaInicial = (info.event.start.getHours() < 10 ? '0' : '') + info.event.start.getHours();
-            let minutoInicial = (info.event.start.getMinutes() < 10 ? '0' : '') + info.event.start.getMinutes();
+            let dateStart = info.event.start;
+            let horaInicial = (dateStart.getHours() < 10 ? '0' : '') + dateStart.getHours();
+            let minutoInicial = (dateStart.getMinutes() < 10 ? '0' : '') + dateStart.getMinutes();
+            let diaTratado = getDiaTratado(dateStart);
+            let mesTratado = getMesTratado(dateStart);
 
+            $('#dt_agenda').val(dateStart.getFullYear() + '-' + mesTratado + '-' + diaTratado);
+            $('#dt_agenda_label').html(diaTratado + '/' + mesTratado + '/' + dateStart.getFullYear());
             $('#hr_inicial').val(horaInicial + ':' + minutoInicial).material_select();
 
             let dateFinal = new Date();
@@ -110,9 +116,8 @@ document.addEventListener('DOMContentLoaded', function() {
         let dateStart = info.event.start;
         let dateEnd = info.event.end;
 
-        let mesSelecionado =  parseInt(dateStart.getMonth()) + 1;
-        let mesTratado = (mesSelecionado < 10 ? '0' : '') + mesSelecionado;
-        let diaTratado = (dateStart.getDate() < 10 ? '0' : '') + dateStart.getDate();
+        let mesTratado = getMesTratado(dateStart);
+        let diaTratado = getDiaTratado(dateStart);
         let dtAgenda = dateStart.getFullYear() + '-' + mesTratado + '-' + diaTratado;
 
         let horaInicial = (dateStart.getHours() < 10 ? '0' : '') + dateStart.getHours();
@@ -128,6 +133,17 @@ document.addEventListener('DOMContentLoaded', function() {
         $('#evento-drop-form #hr_inicial').val(horaInicial + ':' + minutoInicial);
         $('#evento-drop-form #hr_final').val(horaFinal + ':' + minutoFinal);
         $('#evento-drop-form').attr('action', 'http://' + window.location.host + '/evento/' + info.event.id).submit();
+    }
+
+    function getDiaTratado(dateStart)
+    {
+        return (dateStart.getDate() < 10 ? '0' : '') + dateStart.getDate();
+    }
+
+    function getMesTratado(dateStart)
+    {
+        let mesSelecionado =  parseInt(dateStart.getMonth()) + 1;
+        return (mesSelecionado < 10 ? '0' : '') + mesSelecionado
     }
 
 });
