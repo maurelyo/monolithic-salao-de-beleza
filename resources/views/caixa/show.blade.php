@@ -68,7 +68,7 @@
         </div>
         <div class="row no-m-t no-m-b">
             <div class="col s12 m12 l6">
-                <div class="card invoices-card">
+                <div class="card">
                     <div class="card-content">
                         @if(!empty($entradas->all()))
                             <span class="card-title">Entradas</span>
@@ -111,7 +111,7 @@
                 </div>
             </div>
             <div class="col s12 m12 l6">
-                <div class="card invoices-card">
+                <div class="card">
                     <div class="card-content">
                         @if(!empty($saidas->all()))
                         <span class="card-title">Saídas</span>
