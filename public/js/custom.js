@@ -52,7 +52,7 @@ $(document).ready(function () {
     let mesnow =  parseInt(datenow.getMonth()) + 1;
     let defaultDate = date[2] ? date[2] : datenow.getFullYear() + '-' + mesnow + '-' + datenow.getDate();
     if ($.datepicker) {
-        $('#dt_agenda').datepicker(
+        $('#datepicker_agenda').datepicker(
             {
                 closeText: datePickerPtBr.close, // Display text for close link
                 prevText: datePickerPtBr.labelMonthPrev, // Display text for previous month link

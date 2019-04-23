@@ -15,7 +15,7 @@
             <div class="col s12 m12 l3">
                 <div class="card">
                     <div class="card-content">
-                        <div id="dt_agenda" class="datepicker-fixed"></div>
+                        <div id="datepicker_agenda" class="datepicker-fixed"></div>
                     </div>
                 </div>
                 <div class="card">
