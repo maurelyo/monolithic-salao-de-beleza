@@ -6,6 +6,7 @@ namespace App\Http\Services;
 use App\Domain\CaixaEntity;
 use App\Domain\ProfissionalEntity;
 use App\Domain\RetiradaEntity;
+use App\Exceptions\BusinessException;
 use App\Traits\Caixa as CaixaTrait;
 use App\Utils\Utils;
 use DateTime;
@@ -191,6 +192,7 @@ class RetiradaService
     private function popular(RetiradaEntity $objRetirada, array $arrParams = array()): void
     {
         $caixa = $this->getIdCaixaAberto();
+        $this->validatorCaixaAberto($caixa);
         $objRetirada->id_caixa = $caixa;
         $objRetirada->id_tipo_retirada = $arrParams['id_tipo_retirada'];
         $objRetirada->id_profissional = $arrParams['id_profissional'];
@@ -208,11 +210,21 @@ class RetiradaService
     public function deletar(string $id): RetiradaEntity
     {
         $objRetirada = RetiradaEntity::find($id);
-        $objCaixa = CaixaEntity::find($objRetirada->id_caixa);
-        if ($objCaixa->isAberto()) {
-            throw new \Exception('Este caixa já foi finalizado', 412);
-        }
+        $this->validatorCaixaAberto($objRetirada->id_caixa);
         $objRetirada->update(['in_ativo' => false]);
         return $objRetirada;
+    }
+
+    /**
+     * Verifica se o Caixa dessa retirada já foi fechado
+     *
+     * @param string $idCaixa
+     */
+    protected function validatorCaixaAberto(?string $idCaixa): void
+    {
+        $objCaixa = CaixaEntity::find($idCaixa);
+        if (empty($idCaixa) || !$objCaixa->isAberto()) {
+            throw new BusinessException('Não é possível alterar um caixa fechado');
+        }
     }
 }

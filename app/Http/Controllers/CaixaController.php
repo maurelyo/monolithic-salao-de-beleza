@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Domain\CaixaEntity;
-use App\Domain\ComandaEntity;
 use App\Http\Services\CaixaService;
 use App\Http\Services\ComandaService;
 use App\Http\Services\RetiradaService;
@@ -120,18 +119,7 @@ class CaixaController extends Controller
      */
     public function update(CaixaEntity $caixa, Request $request)
     {
-        $request->validate([
-            'ds_observacao' => ['nullable', 'string', 'max:1000'],
-        ]);
-        $comanda = ComandaEntity::where(['id_caixa' => $caixa->id_caixa, 'in_pago' => false])->count();
-        if ($comanda) {
-            $request->session()->flash('message', ['text' => 'Finalize todas as comandas do caixa e tente novamente!', 'class' => 'red']);
-            return redirect()->route('comanda.index');
-        }
-        $caixa->ds_observacao = trim($caixa->ds_observacao . ' ' . $request->ds_observacao);
-        $caixa->vl_final = $this->caixaService->getSaldo($caixa);
-        $caixa->dt_fechamento = new \DateTime();
-        $caixa->save();
+        $this->caixaService->fecharCaixa($caixa, $request->ds_observacao);
         $request->session()->flash('message', ['text' => 'Caixa fechado com sucesso!', 'class' => 'green']);
         return redirect()->route('caixa.index');
     }

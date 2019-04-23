@@ -4,6 +4,7 @@ namespace Tests\Unit\Service;
 
 use App\Domain\RetiradaEntity;
 use App\Domain\TipoRetiradaEntity;
+use App\Exceptions\BusinessException;
 use App\Http\Services\RetiradaService;
 
 /**
@@ -31,6 +32,8 @@ class RetiradaServiceTest extends AbstractServiceTest
     {
         $objProfissional = $this->cadastrarProfissional();
         $objTipoRetirada = TipoRetiradaEntity::first();
+
+        $this->abrirCaixa();
         $mixRetorno = $this->objService->cadastrar([
             'id_tipo_retirada' => $objTipoRetirada->id_tipo_retirada,
             'id_profissional' => $objProfissional->id_profissional,
@@ -76,5 +79,22 @@ class RetiradaServiceTest extends AbstractServiceTest
         $objRetirada = $this->cadastrarRetirada();
         $mixRetorno = $this->objService->deletar($objRetirada->id_retirada);
         $this->assertFalse($mixRetorno->in_ativo);
+    }
+
+    /**
+     * @group testDeletarRetiradaCaixaFechado
+     * @throws \Exception
+     */
+    public function testDeletarRetiradaCaixaFechado()
+    {
+        $objRetirada = $this->cadastrarRetirada();
+        $this->fecharCaixa();
+        $this->assertFalse($this->isCaixaAberto());
+
+        $this->expectException(BusinessException::class);
+        $this->expectExceptionCode(412);
+        $this->expectExceptionMessage('Não é possível alterar um caixa fechado');
+
+        $this->objService->deletar($objRetirada->id_retirada);
     }
 }
