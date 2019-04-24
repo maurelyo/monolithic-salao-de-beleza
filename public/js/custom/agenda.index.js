@@ -3,13 +3,13 @@ document.addEventListener('DOMContentLoaded', function() {
     $('select#id_cliente_cadastrado').select2({placeholder: 'Pesquisar cliente'});
     $('select#id_servico').select2({placeholder: 'Selecione o serviço *'});
 
-    var Calendar = FullCalendar.Calendar;
-    var Draggable = FullCalendarInteraction.Draggable;
+    let Calendar = FullCalendar.Calendar;
+    let Draggable = FullCalendarInteraction.Draggable;
 
     /* initialize the external events
     -----------------------------------------------------------------*/
 
-    var containerEl = document.getElementById('external-encaixes');
+    let containerEl = document.getElementById('external-encaixes');
     if (containerEl) {
         new Draggable(containerEl, {
             itemSelector: '.item-encaixe',
@@ -24,9 +24,9 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    var calendarEl = document.getElementById('calendar');
-    var url = new URL(window.location.href);
-    var date = url.pathname.split('/');
+    let calendarEl = document.getElementById('calendar');
+    let url = new URL(window.location.href);
+    let date = url.pathname.split('/');
     let datenow = new Date();
     let mesnow =  parseInt(datenow.getMonth()) + 1;
     let defaultDate = date[2] ? date[2] : datenow.getFullYear() + '-' + mesnow + '-' + datenow.getDate();
@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', function() {
         profissional.eventBackgroundColor = arrCores[id];
         return profissional;
     });
-    var calendar = new Calendar(calendarEl, {
+    let calendar = new Calendar(calendarEl, {
         plugins: [ 'interaction', 'dayGrid', 'timeGrid', 'list', 'resourceDayGrid', 'resourceTimeGrid' ],
         header: {
             left: 'prev,next',

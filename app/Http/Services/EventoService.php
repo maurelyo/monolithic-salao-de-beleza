@@ -228,7 +228,9 @@ class EventoService
     public function deletar(string $id)
     {
         $objEvento = EventoEntity::find($id);
-        $objEvento->update(['in_ativo' => false]);
+        $objEvento->in_ativo = false;
+        $objEvento->id_usuario = Auth::user()->getAuthIdentifier();
+        $objEvento->save();
         return $objEvento;
     }
 
