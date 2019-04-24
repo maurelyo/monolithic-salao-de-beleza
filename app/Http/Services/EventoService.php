@@ -210,12 +210,12 @@ class EventoService
 
         if (isset($arrParams['dt_inicial']) && !empty($arrParams['dt_inicial'])
             && $arrParams['dt_inicial'] instanceof DateTime) {
-            $query->where('e.dt_inicial', '>=', $arrParams['dt_inicial']);
+            $query->where('e.dt_inicial', '>=', $arrParams['dt_inicial']->format('Y-m-d 00:00:00'));
         }
 
         if (isset($arrParams['dt_final']) && !empty($arrParams['dt_final'])
             && $arrParams['dt_final'] instanceof DateTime) {
-            $query->where('e.dt_inicial', '<=', $arrParams['dt_final']);
+            $query->where('e.dt_inicial', '<=', $arrParams['dt_final']->format('Y-m-d 00:00:00'));
         }
         return $query->get();
     }
@@ -228,7 +228,9 @@ class EventoService
     public function deletar(string $id)
     {
         $objEvento = EventoEntity::find($id);
-        $objEvento->update(['in_ativo' => false]);
+        $objEvento->in_ativo = false;
+        $objEvento->id_usuario = Auth::user()->getAuthIdentifier();
+        $objEvento->save();
         return $objEvento;
     }
 

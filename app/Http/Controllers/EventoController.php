@@ -63,8 +63,8 @@ class EventoController extends Controller
      */
     public function index(Request $request)
     {
-        $dtInicial = DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $request->start);
-        $dtFinal = DateTime::createFromFormat('Y-m-d\TH:i:s\Z', $request->end);
+        $dtInicial = DateTime::createFromFormat('Y-m-d', substr($request->start, 0, 10));
+        $dtFinal = DateTime::createFromFormat('Y-m-d', substr($request->end, 0, 10));
         return $this->eventoService->listarFullCalendar([
             'dt_inicial' => $dtInicial,
             'dt_final' => $dtFinal,
