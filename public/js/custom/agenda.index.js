@@ -67,6 +67,9 @@ $(document).ready(function() {
         maxTime: '21:00:00',
         defaultDate: defaultDate,
         loading: false,
+        height: 'auto',
+        contentHeight: 'auto',
+        // aspectRatio: 4,
         select: function(info) {
             if (info.resource && info.resource.id) {
                 let dateStart = info.start;

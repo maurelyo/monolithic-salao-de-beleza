@@ -80,7 +80,7 @@
             </div>
             <div class="col s12 m12 l9">
                 <div class="card">
-                    <div class="card-content" style="min-height: 900px;">
+                    <div class="card-content">
                         <div id='calendar'></div>
                     </div>
                 </div>

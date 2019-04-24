@@ -1,8 +1,8 @@
 @media screen and (max-width: 640px) {
     .fc-view-container, .fc-view, .fc-view > table,
     .fc-scroller {
-        min-height: 640px !important;
-        height: 640px !important;
+        /*min-height: 640px !important;*/
+        /*height: 640px !important;*/
     }
 
     th.fc-day-header, td.fc-day {
