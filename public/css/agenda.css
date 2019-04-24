@@ -1,6 +1,12 @@
 @media screen and (max-width: 640px) {
-    th.fc-resource-cell {
-        min-width: 100px;
+    .fc-view-container, .fc-view, .fc-view > table,
+    .fc-scroller {
+        min-height: 640px !important;
+        height: 640px !important;
+    }
+
+    th.fc-day-header, td.fc-day {
+        /*width: 100px;*/
     }
 
     .fc-toolbar.fc-header-toolbar {
@@ -11,7 +17,7 @@
     }
 
     .fc-left, .fc-center, .fc-right {
-        float: left;
+        /*float: left;*/
         box-sizing: border-box;
         padding: 1rem 0.75rem;
         min-height: 1px;
@@ -21,4 +27,12 @@
         right: auto;
         text-align: center;
     }
+}
+
+a.fc-day-number, .fc-day-header > a {
+    color: #77677e;
+}
+
+#modal-agendamento {
+    min-height: 561px;
 }

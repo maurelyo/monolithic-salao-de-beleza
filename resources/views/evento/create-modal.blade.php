@@ -5,7 +5,7 @@
         }, 1000);
     </script>
 @endif
-<div id="modal-agendamento" class="modal">
+<div id="modal-agendamento" class="modal modal-fixed-footer">
     <div class="modal-content">
         <div class="card-options">
             <ul>

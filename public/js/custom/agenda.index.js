@@ -1,7 +1,7 @@
 $(document).ready(function() {
 
-    $('select#id_cliente_cadastrado').select2({placeholder: 'Pesquisar cliente'});
-    $('select#id_servico').select2({placeholder: 'Selecione o serviço *'});
+    $('select#id_cliente_cadastrado').select2({placeholder: 'Escolha o cliente'});
+    $('select#id_servico').select2({placeholder: 'Escolha o serviço'});
 
     /* initialize the external events
     -----------------------------------------------------------------*/
@@ -66,6 +66,7 @@ $(document).ready(function() {
         minTime: '08:00:00',
         maxTime: '21:00:00',
         defaultDate: defaultDate,
+        loading: false,
         select: function(info) {
             if (info.resource && info.resource.id) {
                 let dateStart = info.start;
@@ -117,7 +118,11 @@ $(document).ready(function() {
 
     setTimeout(function () {
         calendar.render();
-    }, 500);
+        // let profissionalSelecionado = calendar.getResourceById('a4d76c60-2e00-11e9-a437-adf87a2e0b47');
+        // calendar.getResources().map(profissional => profissional.remove());
+        // calendar.addResource(profissionalSelecionado);
+        // $('.fc-scroller').attr('style', '');
+    }, 1000);
 
 
     function alterarEvento (info)
