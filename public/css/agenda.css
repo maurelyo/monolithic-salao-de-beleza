@@ -1,0 +1,5 @@
+@media screen and (max-width: 640px) {
+    .fc-event-container {
+        min-width: 100px !important;
+    }
+}
