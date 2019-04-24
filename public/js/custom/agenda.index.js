@@ -36,10 +36,11 @@ $(document).ready(function() {
     let calendar = new FullCalendar.Calendar(calendarEl, {
         plugins: [ 'interaction', 'dayGrid', 'timeGrid', 'list', 'resourceDayGrid', 'resourceTimeGrid' ],
         header: {
-            left: 'prev,next',
-            center: 'title',
-            right: 'resourceTimeGridDay,resourceTimeGridTwoDay,timeGridWeek,dayGridMonth,listWeek'
+            left: 'title',
+            center: 'resourceTimeGridDay,resourceTimeGridTwoDay,timeGridWeek,dayGridMonth,listWeek',
+            right: 'prev,next'
         },
+        navLinks: true,
         editable: true,
         droppable: true,
         drop: function(arg) {
@@ -67,10 +68,17 @@ $(document).ready(function() {
         defaultDate: defaultDate,
         select: function(info) {
             if (info.resource && info.resource.id) {
-                let horaInicial = (info.start.getHours() < 10 ? '0' : '') + info.start.getHours();
-                let minutoInicial = (info.start.getMinutes() < 10 ? '0' : '') + info.start.getMinutes();
+                let dateStart = info.start;
+                let horaInicial = (dateStart.getHours() < 10 ? '0' : '') + dateStart.getHours();
+                let minutoInicial = (dateStart.getMinutes() < 10 ? '0' : '') + dateStart.getMinutes();
                 let horaFinal = (info.end.getHours() < 10 ? '0' : '') + info.end.getHours();
                 let minutoFinal = (info.end.getMinutes() < 10 ? '0' : '') + info.end.getMinutes();
+
+                let diaTratado = getDiaTratado(dateStart);
+                let mesTratado = getMesTratado(dateStart);
+
+                $('#dt_agenda').val(dateStart.getFullYear() + '-' + mesTratado + '-' + diaTratado);
+                $('#dt_agenda_label').html(diaTratado + '/' + mesTratado + '/' + dateStart.getFullYear());
 
                 $('#hr_inicial').val(horaInicial + ':' + minutoInicial).material_select();
                 $('#hr_final').val(horaFinal + ':' + minutoFinal).material_select();
