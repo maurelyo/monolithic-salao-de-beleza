@@ -37,11 +37,11 @@
                 </div>
             </div>
             <div class="col s12 m12 l3">
-{{--                <div class="card hide-on-small-only">--}}
-{{--                    <div class="card-content">--}}
-{{--                        <div id="datepicker_agenda" class="datepicker-fixed"></div>--}}
-{{--                    </div>--}}
-{{--                </div>--}}
+                <div class="card">
+                    <div class="card-content">
+                        <div id="datepicker_agenda" class="datepicker-fixed"></div>
+                    </div>
+                </div>
                 <div class="card">
                     <div class="card-content">
                         @if(!empty($encaixes->all()))
