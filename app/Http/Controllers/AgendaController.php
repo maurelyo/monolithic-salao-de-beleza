@@ -59,7 +59,6 @@ class AgendaController extends Controller
         $dtAgenda = $dtAgenda ?? now()->format('Y-m-d');
         return view('agenda.index', [
             'dt_agenda' => $dtAgenda,
-            'eventos' => $this->eventoService->listar(),
             'encaixes' => $this->encaixeService->listar(['dt_encaixe' => DateTime::createFromFormat('Y-m-d', $dtAgenda)]),
             'profissionals' => $this->profissionalService->listar(true)->get(),
             'clientes' => ClienteEntity::where('in_ativo', true)->orderBy('no_cliente')->get(),

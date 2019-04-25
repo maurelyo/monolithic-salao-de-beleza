@@ -4,6 +4,8 @@ namespace App\Http\Services;
 
 use App\Domain\EncaixeEntity;
 use App\Domain\EventoEntity;
+use App\Domain\PerfilEntity;
+use App\Traits\UsuarioLogado as UsuarioLogadoTrait;
 use DateTime;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -16,6 +18,8 @@ use Illuminate\Validation\ValidationException;
  */
 class EventoService
 {
+    use UsuarioLogadoTrait;
+
     /**
      * @var ClienteService
      */
@@ -185,7 +189,7 @@ class EventoService
     }
 
     /**
-     * @param array $arrParams[dt_inicial, dt_final]
+     * @param array $arrParams[dt_inicial, dt_final, id_profissional]
      * @return \Illuminate\Support\Collection
      */
     public function listarFullCalendar(array $arrParams = array())
@@ -217,6 +221,15 @@ class EventoService
             && $arrParams['dt_final'] instanceof DateTime) {
             $query->where('e.dt_inicial', '<=', $arrParams['dt_final']->format('Y-m-d 00:00:00'));
         }
+
+        if (isset($arrParams['id_profissional']) && !empty($arrParams['id_profissional'])) {
+            $query->where('p.id_profissional', $arrParams['id_profissional']);
+        }
+
+        if (!Auth::user()->hasRole(PerfilEntity::NO_PERFIL_ADMIN)) {
+            $query->where('p.id_profissional', $this->getIdProfissionalLogado());
+        }
+
         return $query->get();
     }
 

@@ -4,6 +4,8 @@
 namespace App\Domain;
 
 
+use App\Traits\UsuarioLogado as UsuarioLogadoTrait;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -12,6 +14,8 @@ use Illuminate\Support\Facades\DB;
  */
 class ProfissionalRepository
 {
+    use UsuarioLogadoTrait;
+
     /**
      * Lista os profissionais com acesso ao sistema
      * e perfil de Usuario comum
@@ -42,6 +46,10 @@ class ProfissionalRepository
             ->orderBy('users.name');
         if ($booUsuarioComum) {
             $queryBuilder->where('rol.id', PerfilEntity::ID_PERFIL_USUARIO_COMUM);
+        }
+
+        if (!Auth::user()->hasRole(PerfilEntity::NO_PERFIL_ADMIN)) {
+            $queryBuilder->where('pro.id_profissional', $this->getIdProfissionalLogado());
         }
         return $queryBuilder;
     }

@@ -74,7 +74,7 @@ class FolhaPagamentoService
             })
             ->groupBy('users.name', 'pr.id_profissional', 'pr.co_cnpj', 're.vl_total_retirada');
         if (Auth::user()->hasRole('Usuário comum')) {
-            $query->where('pr.id_profissional', UsuarioLogado::getIdProfissional());
+            $query->where('pr.id_profissional', UsuarioLogado::getIdProfissionalLogado());
         }
         return $query->orderBy('users.name');
     }
@@ -148,7 +148,7 @@ class FolhaPagamentoService
             ->whereBetween('tb_retirada.created_at', [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]);
 
         if (Auth::user()->hasRole('Usuário comum')) {
-            $queryRetirada->where('tb_profissional.id_profissional', UsuarioLogado::getIdProfissional());
+            $queryRetirada->where('tb_profissional.id_profissional', UsuarioLogado::getIdProfissionalLogado());
         }
 
         $queryServico = DB::table('tb_comanda_servico as cs')
@@ -169,7 +169,7 @@ class FolhaPagamentoService
             ->whereBetween('cax.created_at', [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]);
 
         if (Auth::user()->hasRole('Usuário comum')) {
-            $queryServico->where('cs.id_profissional', UsuarioLogado::getIdProfissional());
+            $queryServico->where('cs.id_profissional', UsuarioLogado::getIdProfissionalLogado());
         }
 
         return $queryServico->union($queryRetirada)->orderBy('created_at');

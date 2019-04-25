@@ -12,12 +12,36 @@
     </script>
     <main class="mn-inner">
         <div class="row no-m-t no-m-b">
-            <div class="col s12 m12 l3">
+            <div class="col s12 m12 l9">
                 <div class="card">
                     <div class="card-content">
-                        <div id="datepicker_agenda" class="datepicker-fixed"></div>
+
+                        @role('Administrador')
+                        <div class="row hide-on-med-and-up">
+                            <div class="col s12">
+                                <p>
+                                    <span class="light-blue-text">Profissional</span>
+                                    <select class="js-states browser-default" tabindex="-1"
+                                            id="id_profissional_agenda" name="id_profissional_agenda" style="width: 100% !important">
+                                        <option value="">Selecione</option>
+                                        @foreach($profissionals as $profissionalSelect)
+                                            <option value="{{ $profissionalSelect->id_profissional }}">{{ $profissionalSelect->no_profissional }}</option>
+                                        @endforeach
+                                    </select>
+                                </p>
+                            </div>
+                        </div>
+                        @endrole
+                        <div id='calendar'></div>
                     </div>
                 </div>
+            </div>
+            <div class="col s12 m12 l3">
+{{--                <div class="card hide-on-small-only">--}}
+{{--                    <div class="card-content">--}}
+{{--                        <div id="datepicker_agenda" class="datepicker-fixed"></div>--}}
+{{--                    </div>--}}
+{{--                </div>--}}
                 <div class="card">
                     <div class="card-content">
                         @if(!empty($encaixes->all()))
@@ -75,13 +99,6 @@
                                 @endif
                             </div>
                         </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col s12 m12 l9">
-                <div class="card">
-                    <div class="card-content">
-                        <div id='calendar'></div>
                     </div>
                 </div>
             </div>

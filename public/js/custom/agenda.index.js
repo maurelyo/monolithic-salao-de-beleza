@@ -1,7 +1,5 @@
 $(document).ready(function() {
-
-    $('select#id_cliente_cadastrado').select2({placeholder: 'Escolha o cliente'});
-    $('select#id_servico').select2({placeholder: 'Escolha o serviço'});
+    let profissionalSelecionado = null;
 
     /* initialize the external events
     -----------------------------------------------------------------*/
@@ -37,7 +35,7 @@ $(document).ready(function() {
         plugins: [ 'interaction', 'dayGrid', 'timeGrid', 'list', 'resourceDayGrid', 'resourceTimeGrid' ],
         header: {
             left: 'title',
-            center: 'resourceTimeGridDay,resourceTimeGridTwoDay,timeGridWeek,dayGridMonth,listWeek',
+            center: 'resourceTimeGridDay,timeGridWeek,dayGridMonth,listWeek',
             right: 'prev,next'
         },
         navLinks: true,
@@ -58,7 +56,16 @@ $(document).ready(function() {
             });
         },
         resources: profissionais,
-        events: '/eventos',
+        events: {
+            url: '/eventos',
+            extraParams: function() {
+                if (profissionalSelecionado) {
+                    return {
+                        idProfissional: getProfissionalSelecionado()
+                    };
+                }
+            }
+        },
         locale: 'pt-BR',
         defaultView: 'resourceTimeGridDay',
         selectable: true,
@@ -121,12 +128,12 @@ $(document).ready(function() {
 
     setTimeout(function () {
         calendar.render();
-        // let profissionalSelecionado = calendar.getResourceById('a4d76c60-2e00-11e9-a437-adf87a2e0b47');
-        // calendar.getResources().map(profissional => profissional.remove());
-        // calendar.addResource(profissionalSelecionado);
-        // $('.fc-scroller').attr('style', '');
     }, 1000);
 
+    function getProfissionalSelecionado()
+    {
+        return profissionalSelecionado;
+    }
 
     function alterarEvento (info)
     {
@@ -162,4 +169,16 @@ $(document).ready(function() {
         let mesSelecionado =  parseInt(dateStart.getMonth()) + 1;
         return (mesSelecionado < 10 ? '0' : '') + mesSelecionado
     }
+
+    $('select#id_cliente_cadastrado').select2({placeholder: 'Escolha o cliente'});
+    $('select#id_servico').select2({placeholder: 'Escolha o serviço'});
+    $('select#id_profissional_agenda').select2({placeholder: 'Escolha o profissional'}).change(function(elem) {
+        profissionalSelecionado = elem.target.value;
+
+        calendar.refetchResources();
+        let objProfissional = calendar.getResourceById(profissionalSelecionado);
+        calendar.getResources().map(profissional => profissional.remove());
+        calendar.addResource(objProfissional);
+        calendar.refetchEvents();
+    });
 });
