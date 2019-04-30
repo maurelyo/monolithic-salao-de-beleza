@@ -73,9 +73,9 @@ $(document).ready(function() {
         minTime: '08:00:00',
         maxTime: '21:00:00',
         defaultDate: defaultDate,
-        loading: false,
         height: 'auto',
         contentHeight: 'auto',
+        // loading: false,
         // aspectRatio: 4,
         select: function(info) {
             if (info.resource && info.resource.id) {
@@ -88,7 +88,7 @@ $(document).ready(function() {
                 let diaTratado = getDiaTratado(dateStart);
                 let mesTratado = getMesTratado(dateStart);
 
-                $('#dt_agenda').val(dateStart.getFullYear() + '-' + mesTratado + '-' + diaTratado);
+                $('#dt_agenda').val(diaTratado + '/' + mesTratado + '/' + dateStart.getFullYear());
                 $('#dt_agenda_label').html(diaTratado + '/' + mesTratado + '/' + dateStart.getFullYear());
 
                 $('#hr_inicial').val(horaInicial + ':' + minutoInicial).material_select();
@@ -111,7 +111,7 @@ $(document).ready(function() {
             let diaTratado = getDiaTratado(dateStart);
             let mesTratado = getMesTratado(dateStart);
 
-            $('#dt_agenda').val(dateStart.getFullYear() + '-' + mesTratado + '-' + diaTratado);
+            $('#dt_agenda').val(diaTratado + '/' + mesTratado + '/' + dateStart.getFullYear());
             $('#dt_agenda_label').html(diaTratado + '/' + mesTratado + '/' + dateStart.getFullYear());
             $('#hr_inicial').val(horaInicial + ':' + minutoInicial).material_select();
 
@@ -128,7 +128,7 @@ $(document).ready(function() {
 
     setTimeout(function () {
         calendar.render();
-    }, 1000);
+    }, 1500);
 
     function getProfissionalSelecionado()
     {
@@ -142,7 +142,7 @@ $(document).ready(function() {
 
         let mesTratado = getMesTratado(dateStart);
         let diaTratado = getDiaTratado(dateStart);
-        let dtAgenda = dateStart.getFullYear() + '-' + mesTratado + '-' + diaTratado;
+        // let dtAgenda = dateStart.getFullYear() + '-' + mesTratado + '-' + diaTratado;
 
         let horaInicial = (dateStart.getHours() < 10 ? '0' : '') + dateStart.getHours();
         let minutoInicial = (dateStart.getMinutes() < 10 ? '0' : '') + dateStart.getMinutes();
@@ -153,7 +153,7 @@ $(document).ready(function() {
         if (info.newResource) {
             $('#evento-drop-form #id_profissional').val(info.newResource.id);
         }
-        $('#evento-drop-form #dt_agenda').val(dtAgenda);
+        $('#evento-drop-form #dt_agenda').val(diaTratado + '/' + mesTratado + '/' + dateStart.getFullYear());
         $('#evento-drop-form #hr_inicial').val(horaInicial + ':' + minutoInicial);
         $('#evento-drop-form #hr_final').val(horaFinal + ':' + minutoFinal);
         $('#evento-drop-form').attr('action', 'http://' + window.location.host + '/evento/' + info.event.id).submit();

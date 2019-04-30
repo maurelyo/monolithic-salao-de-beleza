@@ -4,7 +4,7 @@
     @if(isset($evento))
         @method('PUT')
     @endif
-    <input type="hidden" id="dt_agenda" name="dt_agenda" value="{{ $dt_agenda }}">
+{{--    <input type="hidden" id="dt_agenda" name="dt_agenda" value="{{ $dt_agenda }}">--}}
     <input type="hidden" id="id_encaixe" name="id_encaixe" value="{{ old('id_encaixe') }}">
     <div class="hide-on-encaixe">
         @include('agenda.create-form-cliente')
@@ -18,7 +18,15 @@
         <div class="col s12 m2">
             <p style="margin-bottom: 23px;">
                 <span class="light-blue-text">Dia</span><br>
-                <b id="dt_agenda_label">{{ DateTime::createFromFormat('Y-m-d', $dt_agenda)->format('d/m/Y') }}</b>
+                <input id="dt_agenda" name="dt_agenda" type="text" class="datepicker"
+                       required
+                       value="{{ isset($dt_agenda) ? $dt_agenda->format('d/m/Y') : old('dt_agenda') }}">
+                @if ($errors->has('dt_agenda'))
+                    <span class="invalid-feedback" role="alert">
+                        <strong>{{ $errors->first('dt_agenda') }}</strong>
+                    </span>
+                @endif
+{{--                <b id="dt_agenda_label">{{ DateTime::createFromFormat('Y-m-d', $dt_agenda)->format('d/m/Y') }}</b>--}}
             </p>
         </div>
         <div class="col s5 m2">

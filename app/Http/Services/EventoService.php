@@ -164,8 +164,8 @@ class EventoService
             'id_cliente' => $objCliente->id_cliente,
             'id_profissional' => $objProfissional->id_profissional,
             'id_servico' => $objServico->id_servico,
-            'dt_inicial' => DateTime::createFromFormat('Y-m-dH:i', $arrParams['dt_agenda'] . $arrParams['hr_inicial']),
-            'dt_final' => DateTime::createFromFormat('Y-m-dH:i', $arrParams['dt_agenda'] . $arrParams['hr_final']),
+            'dt_inicial' => DateTime::createFromFormat('d/m/YH:i', $arrParams['dt_agenda'] . $arrParams['hr_inicial']),
+            'dt_final' => DateTime::createFromFormat('d/m/YH:i', $arrParams['dt_agenda'] . $arrParams['hr_final']),
             'in_ativo' => true,
             'id_usuario' => Auth::user()->getAuthIdentifier(),
         ]);
@@ -286,10 +286,10 @@ class EventoService
             $arrAlteracao['id_servico'] = $objServico->id_servico;
         }
         if (isset($arrParams['hr_inicial']) && !empty($arrParams['hr_inicial'])) {
-            $arrAlteracao['dt_inicial'] = DateTime::createFromFormat('Y-m-dH:i', $arrParams['dt_agenda'] . $arrParams['hr_inicial']);
+            $arrAlteracao['dt_inicial'] = DateTime::createFromFormat('d/m/YH:i', $arrParams['dt_agenda'] . $arrParams['hr_inicial']);
         }
         if (isset($arrParams['hr_final']) && !empty($arrParams['hr_final'])) {
-            $arrAlteracao['dt_final'] = DateTime::createFromFormat('Y-m-dH:i', $arrParams['dt_agenda']. $arrParams['hr_final']);
+            $arrAlteracao['dt_final'] = DateTime::createFromFormat('d/m/YH:i', $arrParams['dt_agenda'] . $arrParams['hr_final']);
         }
         return $arrAlteracao;
     }

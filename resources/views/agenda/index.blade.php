@@ -88,20 +88,34 @@
                             </p>
                         </div>
                         @endif
-                        <div class="row no-m-b m-t-n-xxl">
-                            <div class="col s12">
-                                @if (Route::has('encaixe.create'))
-                                    <a class="btn-floating btn-flat pink darken-3 tooltipped right"
-                                       data-position="left" data-tooltip="Adicionar"
-                                       href="{{ route('encaixe.create') }}">
-                                        <i class="material-icons rotate">add</i>
-                                    </a>
-                                @endif
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
+        </div>
+        <div class="fixed-action-btn" style="bottom: 68px; right: 24px;">
+            <a class="btn-floating btn-large pink darken-3">
+                <i class="large material-icons rotate">add</i>
+            </a>
+            <ul>
+                @if (Route::has('evento.create'))
+                    <li>
+                        <a class="btn-floating amber lighten-1 tooltipped" data-position="left"
+                           data-tooltip="Criar agendamento"
+                           href="{{ route('evento.create', $dt_agenda->format('Y-m-d')) }}">
+                            <i class="large material-icons blue-grey-text text-darken-4">today</i>
+                        </a>
+                    </li>
+                @endif
+                @if (Route::has('encaixe.create'))
+                    <li>
+                        <a class="btn-floating cyan darken-1 tooltipped"
+                           data-position="left" data-tooltip="Criar encaixe"
+                           href="{{ route('encaixe.create') }}">
+                            <i class="large material-icons">low_priority</i>
+                        </a>
+                    </li>
+                @endif
+            </ul>
         </div>
         @include('evento.create-modal')
         @include('evento.drop-form')
