@@ -5,9 +5,9 @@
         }, 1000);
     </script>
 @endif
-<div id="modal-agendamento" class="modal">
+<div id="modal-agendamento" class="modal modal-fixed-footer">
     <div class="modal-content">
-        <div class="card-options">
+        <div class="card-options hide-on-encaixe">
             <ul>
                 <li>
                     <a class="modal-close tooltipped" data-position="bottom" data-tooltip="Cancelar">
@@ -24,7 +24,7 @@
            onclick="event.preventDefault(); document.getElementById('evento-create').submit();">
             Salvar
         </a>
-        <a class="modal-close waves-effect waves-grey btn-flat">
+        <a class="modal-close waves-effect waves-grey btn-flat hide-on-encaixe">
             Cancelar
         </a>
     </div>

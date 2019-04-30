@@ -63,12 +63,16 @@ class EventoController extends Controller
      */
     public function index(Request $request)
     {
-        $dtInicial = DateTime::createFromFormat('Y-m-d', substr($request->start, 0, 10));
-        $dtFinal = DateTime::createFromFormat('Y-m-d', substr($request->end, 0, 10));
-        return $this->eventoService->listarFullCalendar([
+        $dtInicial = DateTime::createFromFormat('Y-m-d', substr($request->query('start'), 0, 10));
+        $dtFinal = DateTime::createFromFormat('Y-m-d', substr($request->query('end'), 0, 10));
+        $arrParams = [
             'dt_inicial' => $dtInicial,
             'dt_final' => $dtFinal,
-        ]);
+        ];
+        if ($request->has('idProfissional')) {
+            $arrParams['id_profissional'] = $request->query('idProfissional');
+        }
+        return $this->eventoService->listarFullCalendar($arrParams);
     }
 
     /**
@@ -78,10 +82,11 @@ class EventoController extends Controller
      */
     public function create($dtAgenda = null)
     {
-        $dtAgenda = $dtAgenda ?? now()->format('Y-m-d');
+        $dtAgenda = $dtAgenda ? DateTime::createFromFormat('Y-m-d', $dtAgenda) : now();
         return view('evento.create', [
             'dt_agenda' => $dtAgenda,
             'intervaloagenda' => $this->eventoService->getIntervaloAgendaAberta(),
+            'profissionals' => $this->profissionalService->listar(true)->get(),
             'clientes' => ClienteEntity::where('in_ativo', true)->orderBy('no_cliente')->get(),
             'servicos' => ServicoEntity::where('in_ativo', true)->orderBy('no_servico')->get(),
         ]);
@@ -97,8 +102,9 @@ class EventoController extends Controller
     public function store(Request $request)
     {
         $this->eventoService->cadastrar($request->all());
+        $dtAgenda = DateTime::createFromFormat('d/m/Y', $request->dt_agenda)->format('Y-m-d');
         $request->session()->flash('message', ['text' => 'Agendamento realizado com sucesso!', 'class' => 'green']);
-        return redirect()->route('agenda.index', ['dt_agenda' => $request->dt_agenda]);
+        return redirect()->route('agenda.index', ['dt_agenda' => $dtAgenda]);
     }
 
     /**
@@ -109,9 +115,11 @@ class EventoController extends Controller
      */
     public function edit(EventoEntity $evento)
     {
+        $strDtEvento = substr($evento->dt_inicial, 0, 10);
+        $dtAgenda = DateTime::createFromFormat('Y-m-d', $strDtEvento);
         return view('evento.create', [
             'evento' => $evento,
-            'dt_agenda' => substr($evento->dt_inicial, 0, 10),
+            'dt_agenda' => $dtAgenda,
             'hr_inicial' => substr($evento->dt_inicial, 11, 5),
             'hr_final' => substr($evento->dt_final, 11, 5),
             'intervaloagenda' => $this->eventoService->getIntervaloAgendaAberta(),

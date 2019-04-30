@@ -38,8 +38,8 @@ $(document).ready(function () {
         clear: 'Limpar',
         close: 'Fechar',
         format: 'dd/mm/yyyy',
-        onSet: function () {
-            if (this.get()) {
+        onSet: function (context) {
+            if (context.select) {
                 this.close();
             }
         }

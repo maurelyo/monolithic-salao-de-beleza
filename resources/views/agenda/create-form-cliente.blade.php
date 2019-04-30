@@ -7,10 +7,10 @@
                 @if((isset($evento) && isset($evento->id_cliente) && $evento->id_cliente == $clienteSelect->id_cliente) ||
                         old('id_cliente_cadastrado') == $clienteSelect->id_cliente)
                     <option selected="selected" value="{{ $clienteSelect->id_cliente }}">{{ $clienteSelect->no_cliente }}
-                        - {{ $clienteSelect->nu_telefone }}</option>
+                       @role('Administrador') - {{ $clienteSelect->nu_telefone }} @endrole</option>
                 @else
                     <option value="{{ $clienteSelect->id_cliente }}">{{ $clienteSelect->no_cliente }}
-                        - {{ $clienteSelect->nu_telefone }}</option>
+                        @role('Administrador') - {{ $clienteSelect->nu_telefone }}@endrole</option>
                 @endif
             @endforeach
         </select>

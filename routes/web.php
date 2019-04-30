@@ -18,7 +18,7 @@ Route::get('/', function () {
     if (Auth::user()->hasRole('Administrador')) {
         return redirect()->route('caixa.create');
     }
-    return redirect()->route('profissional.show', [\App\Traits\UsuarioLogado::getIdProfissional()]);
+    return redirect()->route('profissional.show', [\App\Traits\UsuarioLogado::getIdProfissionalLogado()]);
 });
 
 Auth::routes();
@@ -62,8 +62,14 @@ Route::post('/evento/cadastrar', 'EventoController@store')->name('evento.store')
 Route::get('/evento/{evento}', 'EventoController@destroy')->name('evento.destroy');
 Route::get('/evento/{evento}/editar', 'EventoController@edit')->name('evento.edit');
 Route::put('/evento/{evento}', 'EventoController@update')->name('evento.update');
-Route::get('/eventos', 'EventoController@index')->name('evento.index')
-    ->where('dtAgenda', '\d{4}(\-)(((0)[0-9])|((1)[0-2]))(\-)([0-2][0-9]|(3)[0-1])$');
+Route::get('/eventos', 'EventoController@index')->name('evento.index');
+
+// Encaixe Resource
+Route::get('/encaixe/cadastrar', 'EncaixeController@create')->name('encaixe.create');
+Route::post('/encaixe/cadastrar', 'EncaixeController@store')->name('encaixe.store');
+Route::get('/encaixe/{encaixe}/deletar', 'EncaixeController@destroy')->name('encaixe.destroy');
+Route::get('/encaixe/{encaixe}/editar', 'EncaixeController@edit')->name('encaixe.edit');
+Route::put('/encaixe/{encaixe}', 'EncaixeController@update')->name('encaixe.update');
 
 // Agenda Resource
 Route::get('/agenda/{dtAgenda?}', 'AgendaController@index')->name('agenda.index')
@@ -125,11 +131,4 @@ Route::group(['middleware' => ['role:Administrador']], function() {
     Route::get('/retirada/{retirada}/editar', 'RetiradaController@edit')->name('retirada.edit');
     Route::put('/retirada/{retirada}', 'RetiradaController@update')->name('retirada.update');
     Route::get('/retirada/{retirada}/deletar', 'RetiradaController@destroy')->name('retirada.destroy');
-
-    // Encaixe Resource
-    Route::get('/encaixe/cadastrar', 'EncaixeController@create')->name('encaixe.create');
-    Route::post('/encaixe/cadastrar', 'EncaixeController@store')->name('encaixe.store');
-    Route::get('/encaixe/{encaixe}/deletar', 'EncaixeController@destroy')->name('encaixe.destroy');
-    Route::get('/encaixe/{encaixe}/editar', 'EncaixeController@edit')->name('encaixe.edit');
-    Route::put('/encaixe/{encaixe}', 'EncaixeController@update')->name('encaixe.update');
 });

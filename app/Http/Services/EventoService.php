@@ -4,6 +4,8 @@ namespace App\Http\Services;
 
 use App\Domain\EncaixeEntity;
 use App\Domain\EventoEntity;
+use App\Domain\PerfilEntity;
+use App\Traits\UsuarioLogado as UsuarioLogadoTrait;
 use DateTime;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -16,6 +18,8 @@ use Illuminate\Validation\ValidationException;
  */
 class EventoService
 {
+    use UsuarioLogadoTrait;
+
     /**
      * @var ClienteService
      */
@@ -160,8 +164,8 @@ class EventoService
             'id_cliente' => $objCliente->id_cliente,
             'id_profissional' => $objProfissional->id_profissional,
             'id_servico' => $objServico->id_servico,
-            'dt_inicial' => DateTime::createFromFormat('Y-m-dH:i', $arrParams['dt_agenda'] . $arrParams['hr_inicial']),
-            'dt_final' => DateTime::createFromFormat('Y-m-dH:i', $arrParams['dt_agenda'] . $arrParams['hr_final']),
+            'dt_inicial' => DateTime::createFromFormat('d/m/YH:i', $arrParams['dt_agenda'] . $arrParams['hr_inicial']),
+            'dt_final' => DateTime::createFromFormat('d/m/YH:i', $arrParams['dt_agenda'] . $arrParams['hr_final']),
             'in_ativo' => true,
             'id_usuario' => Auth::user()->getAuthIdentifier(),
         ]);
@@ -185,7 +189,7 @@ class EventoService
     }
 
     /**
-     * @param array $arrParams[dt_inicial, dt_final]
+     * @param array $arrParams[dt_inicial, dt_final, id_profissional]
      * @return \Illuminate\Support\Collection
      */
     public function listarFullCalendar(array $arrParams = array())
@@ -217,6 +221,15 @@ class EventoService
             && $arrParams['dt_final'] instanceof DateTime) {
             $query->where('e.dt_inicial', '<=', $arrParams['dt_final']->format('Y-m-d 00:00:00'));
         }
+
+        if (isset($arrParams['id_profissional']) && !empty($arrParams['id_profissional'])) {
+            $query->where('p.id_profissional', $arrParams['id_profissional']);
+        }
+
+        if (!Auth::user()->hasRole(PerfilEntity::NO_PERFIL_ADMIN)) {
+            $query->where('p.id_profissional', $this->getIdProfissionalLogado());
+        }
+
         return $query->get();
     }
 
@@ -273,10 +286,10 @@ class EventoService
             $arrAlteracao['id_servico'] = $objServico->id_servico;
         }
         if (isset($arrParams['hr_inicial']) && !empty($arrParams['hr_inicial'])) {
-            $arrAlteracao['dt_inicial'] = DateTime::createFromFormat('Y-m-dH:i', $arrParams['dt_agenda'] . $arrParams['hr_inicial']);
+            $arrAlteracao['dt_inicial'] = DateTime::createFromFormat('d/m/YH:i', $arrParams['dt_agenda'] . $arrParams['hr_inicial']);
         }
         if (isset($arrParams['hr_final']) && !empty($arrParams['hr_final'])) {
-            $arrAlteracao['dt_final'] = DateTime::createFromFormat('Y-m-dH:i', $arrParams['dt_agenda']. $arrParams['hr_final']);
+            $arrAlteracao['dt_final'] = DateTime::createFromFormat('d/m/YH:i', $arrParams['dt_agenda'] . $arrParams['hr_final']);
         }
         return $arrAlteracao;
     }

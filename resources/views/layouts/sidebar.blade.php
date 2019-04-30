@@ -18,7 +18,7 @@
             @role('Usuário comum')
                 @if (Route::has('profissional.show'))
                     <li class="no-padding{{ Request::is('profissional/*') ? ' active' : ''}}">
-                        <a href="{{ route('profissional.show',  App\Traits\UsuarioLogado::getIdProfissional()) }}"><i class="material-icons">home</i>Página inicial</a>
+                        <a href="{{ route('profissional.show',  App\Traits\UsuarioLogado::getIdProfissionalLogado()) }}"><i class="material-icons">home</i>Página inicial</a>
                     </li>
                 @endif
             @else
@@ -28,7 +28,6 @@
                     </li>
                 @endif
             @endrole
-            @role('Administrador')
             @if (Route::has('agenda.index'))
                 <li class="no-padding{{ Request::is('agenda*') ? ' active' : '' }}">
                     <a href="{{ route('agenda.index') }}">
@@ -37,6 +36,7 @@
                 </li>
             @endif
             <li><div class="divider"></div></li>
+            @role('Administrador')
             <li class="no-padding{{ Request::is('comanda*') ? ' active' : ''}}">
                 <a class="collapsible-header waves-effect waves-grey tooltipped{{ Request::is('comanda*') ? ' active' : ''}}"
                    data-position="top" data-tooltip="Vendas">
