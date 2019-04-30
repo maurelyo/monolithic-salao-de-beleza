@@ -178,33 +178,6 @@ table > tbody > tr > td >  .acoes-listagem > .show-on-hover {
     min-height: 150px;
 }
 
-#external-encaixes li.item-encaixe {
-    cursor: pointer;
-    padding: 10px;
-    background-color: #f7f7f7;
-    margin: 3px 0px;
-    border-radius: 2px;
-}
-
-#external-encaixes li.item-encaixe:hover {
-    box-shadow: 0 2px 5px 0 rgba(0,0,0,0.16), 0 2px 10px 0 rgba(0,0,0,0.12);
-    background-color: #64b5f69e;
-}
-
-#datepicker_agenda .ui-state-active {
-    background-color: #00acc1 !important;
-    border-color: #005c67 !important;
-    color: #fff !important;
-}
-
-.fc-content {
-    background-color: transparent !important;
-}
-
-.fc-event {
-    white-space: nowrap
-}
-
 .pointer {
     cursor: pointer;
 }
@@ -271,20 +244,4 @@ table > tbody > tr > td >  .acoes-listagem > .show-on-hover {
     line-height: 48px;
     font-size: 24px;
     font-weight: 300;
-}
-
-.fc-button-group > .fc-button {
-    text-align: center;
-    line-height: inherit;
-    box-sizing: border-box;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 2px 10px;
-    text-shadow: none;
-    border-radius: 2px !important;
-    height: 20px;
-}
-
-.fc-button-group > .fc-button:hover {
-    color: #ad1457;
 }

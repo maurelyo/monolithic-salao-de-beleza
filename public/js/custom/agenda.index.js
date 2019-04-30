@@ -32,6 +32,31 @@ $(document).ready(function() {
         return profissional;
     });
     let calendar = new FullCalendar.Calendar(calendarEl, {
+        views: {
+            resourceTimeGridDay: {
+                allDaySlot: false,
+                slotLabelFormat: [
+                    {
+                        // omitZeroMinute: true,
+                        hour: 'numeric',
+                        minute: '2-digit',
+                        meridiem: 'short'
+                    }
+                ],
+            },
+            timeGridWeek: {
+                allDaySlot: false,
+                slotLabelFormat: [
+                    {
+                        // omitZeroMinute: true,
+                        hour: 'numeric',
+                        minute: '2-digit',
+                        meridiem: 'short'
+                    }
+                ]
+                // timeGridEventMinHeight: 150,
+            }
+        },
         plugins: [ 'interaction', 'dayGrid', 'timeGrid', 'list', 'resourceDayGrid', 'resourceTimeGrid' ],
         header: {
             left: 'title',
