@@ -43,7 +43,6 @@
             <div class="col s12 m4 l3">
                 @forelse($eventos as $evento)
                     <div class="card">
-                        @role('Administrador')
                         <div class="card-options">
                             <ul>
                                 <li>
@@ -56,7 +55,6 @@
                                 </li>
                             </ul>
                         </div>
-                        @endrole
                         <div class="card-content">
                             <div class="row">
                                 <div class="col s12">
@@ -95,7 +93,7 @@
                                 <div class="col s12">
                                     @if (Route::has('agenda.index'))
                                         <a class="btn-floating btn-flat pink darken-3 tooltipped right"
-                                           data-position="left" data-tooltip="Agendar"
+                                           data-position="left" data-tooltip="Criar agendamento"
                                            href="{{ route('agenda.index') }}">
                                             <i class="material-icons rotate">add</i>
                                         </a>
@@ -134,7 +132,7 @@
                                 <div class="col s12">
                                     @if (Route::has('encaixe.create'))
                                         <a class="btn-floating btn-flat pink darken-3 tooltipped right"
-                                           data-position="left" data-tooltip="Adicionar cliente na fila de encaixe"
+                                           data-position="left" data-tooltip="Criar encaixe"
                                            href="{{ route('encaixe.create') }}">
                                             <i class="material-icons rotate">add</i>
                                         </a>
