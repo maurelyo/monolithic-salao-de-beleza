@@ -12,6 +12,61 @@
     </script>
     <main class="mn-inner">
         <div class="row no-m-t no-m-b">
+            <div class="col s12 m12 l3">
+                <div class="card">
+                    <div class="card-content">
+                        <div id="datepicker_agenda" class="datepicker-fixed"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        @if(!empty($encaixes->all()))
+                            <span class="card-title">Fila de Encaixe</span>
+                            <div class="stats-info">
+                                <ul id="external-encaixes">
+                                    @foreach ($encaixes as $encaixe)
+                                        <li class="item-encaixe" data-event="{{ json_encode($encaixe) }}">
+                                            <div class="info-item message-item">
+                                                <div class="message-info">
+                                                    <div class="message-author">
+                                                        {{ $encaixe->no_cliente }}
+                                                        @if ($encaixe->in_profissional_flexivel || empty($encaixe->no_profissional))
+                                                            <div class="percent-info grey-text right tooltipped"
+                                                                 data-position="bottom"
+                                                                 data-tooltip="Aceito ser atendida por outro profissional">
+                                                                <i class="material-icons">favorite_border</i>
+                                                            </div>
+                                                        @else
+                                                            <div class="percent-info grey-text right tooltipped"
+                                                                 data-position="bottom"
+                                                                 data-tooltip="Quero ser atendida pela {{ $encaixe->no_profissional }}">
+                                                                <i class="material-icons">favorite</i>
+                                                            </div>
+                                                        @endif
+                                                    </div>
+                                                    <small>
+                                                        {{ $encaixe->no_servico }}
+                                                        @if ($encaixe->no_profissional)
+                                                            ({{ $encaixe->no_profissional }})
+                                                        @endif
+                                                    </small>
+                                                </div>
+                                            </div>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @else
+                            <div class="no-content">
+                                <i class="material-icons">low_priority</i>
+                                <p>
+                                    Ninguém aguardando encaixe
+                                </p>
+                            </div>
+                        @endif
+                    </div>
+                </div>
+            </div>
             <div class="col s12 m12 l9">
                 <div class="card">
                     <div class="card-content">
@@ -33,61 +88,6 @@
                         </div>
                         @endrole
                         <div id='calendar'></div>
-                    </div>
-                </div>
-            </div>
-            <div class="col s12 m12 l3">
-                <div class="card">
-                    <div class="card-content">
-                        <div id="datepicker_agenda" class="datepicker-fixed"></div>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-content">
-                        @if(!empty($encaixes->all()))
-                        <span class="card-title">Fila de Encaixe</span>
-                        <div class="stats-info">
-                            <ul id="external-encaixes">
-                                @foreach ($encaixes as $encaixe)
-                                    <li class="item-encaixe" data-event="{{ json_encode($encaixe) }}">
-                                        <div class="info-item message-item">
-                                            <div class="message-info">
-                                                <div class="message-author">
-                                                    {{ $encaixe->no_cliente }}
-                                                    @if ($encaixe->in_profissional_flexivel || empty($encaixe->no_profissional))
-                                                        <div class="percent-info grey-text right tooltipped"
-                                                             data-position="bottom"
-                                                             data-tooltip="Aceito ser atendida por outro profissional">
-                                                            <i class="material-icons">favorite_border</i>
-                                                        </div>
-                                                    @else
-                                                        <div class="percent-info grey-text right tooltipped"
-                                                             data-position="bottom"
-                                                             data-tooltip="Quero ser atendida pela {{ $encaixe->no_profissional }}">
-                                                            <i class="material-icons">favorite</i>
-                                                        </div>
-                                                    @endif
-                                                </div>
-                                                <small>
-                                                    {{ $encaixe->no_servico }}
-                                                    @if ($encaixe->no_profissional)
-                                                        ({{ $encaixe->no_profissional }})
-                                                    @endif
-                                                </small>
-                                            </div>
-                                        </div>
-                                    </li>
-                                @endforeach
-                            </ul>
-                        </div>
-                        @else
-                        <div class="no-content">
-                            <i class="material-icons">low_priority</i>
-                            <p>
-                                Ninguém aguardando encaixe
-                            </p>
-                        </div>
-                        @endif
                     </div>
                 </div>
             </div>
