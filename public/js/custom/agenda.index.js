@@ -81,16 +81,84 @@ $(document).ready(function() {
             });
         },
         resources: profissionais,
-        events: {
-            url: '/eventos',
-            extraParams: function() {
-                if (profissionalSelecionado) {
-                    return {
-                        idProfissional: getProfissionalSelecionado()
-                    };
-                }
+        events: [
+            {
+                "url": "/evento/25720ff0-5b95-11e9-b467-9359da57e489/editar/",
+                "resourceId": "25058310-2a54-11e9-a75a-65d659098ee9",
+                "title": "Celia Cristina de Oliveira",
+                "description": "Celia Cristina de Oliveira (Alongamento - manutenção com Bibiane Nogueira)",
+                "start": "2019-05-01 08:00:00",
+                "end": "2019-05-01 09:30:00",
+                "id": "25720ff0-5b95-11e9-b467-9359da57e489",
+                "id_cliente": "a3b1e510-4599-11e9-a96d-d7a674679090",
+                "id_servico": "ff620880-2a77-11e9-8fd9-73ecf89a7a0a"
+            },
+            {
+                "url": "/evento/3637f970-5b95-11e9-a69f-9b12a1560742/editar/",
+                "resourceId": "25058310-2a54-11e9-a75a-65d659098ee9",
+                "title": "Loyane Oliveira de Couto",
+                "description": "Loyane Oliveira de Couto (Alongamento - manutenção com Bibiane Nogueira)",
+                "start": "2019-05-01 09:30:00",
+                "end": "2019-05-01 11:00:00",
+                "id": "3637f970-5b95-11e9-a69f-9b12a1560742",
+                "id_cliente": "dad9ab70-561f-11e9-8ca2-c1adb0c469aa",
+                "id_servico": "ff620880-2a77-11e9-8fd9-73ecf89a7a0a"
+            },
+            {
+                "url": "/evento/6a7293a0-57ac-11e9-a4b8-458b7c2da29e/editar/",
+                "resourceId": "25058310-2a54-11e9-a75a-65d659098ee9",
+                "title": "Juliana Ivo",
+                "description": "Juliana Ivo (Alongamento - manutenção com Bibiane Nogueira)",
+                "start": "2019-05-01 11:00:00",
+                "end": "2019-05-01 12:30:00",
+                "id": "6a7293a0-57ac-11e9-a4b8-458b7c2da29e",
+                "id_cliente": "f764dbc0-57ab-11e9-8f31-4b4ece22e6ae",
+                "id_servico": "ff620880-2a77-11e9-8fd9-73ecf89a7a0a"
+            },
+            {
+                "url": "/evento/9df992a0-5b98-11e9-b139-6336c4727fbb/editar/",
+                "resourceId": "4530f700-2e02-11e9-ae6d-ffeb6c01f7f4",
+                "title": "Lorena Bernardes Rodrigues",
+                "description": "Lorena Bernardes Rodrigues (Alongamento - manutenção com Marly Francisca)",
+                "start": "2019-05-01 08:00:00",
+                "end": "2019-05-01 10:00:00",
+                "id": "9df992a0-5b98-11e9-b139-6336c4727fbb",
+                "id_cliente": "691daaa0-5b98-11e9-8126-7f03abdc4d17",
+                "id_servico": "ff620880-2a77-11e9-8fd9-73ecf89a7a0a"
+            },
+            {
+                "url": "/evento/913fb6f0-5b9c-11e9-ab61-a55a15aff715/editar/",
+                "resourceId": "4530f700-2e02-11e9-ae6d-ffeb6c01f7f4",
+                "title": "Gislaine da Silva",
+                "description": "Gislaine da Silva (Alongamento - manutenção com Marly Francisca)",
+                "start": "2019-05-01 11:00:00",
+                "end": "2019-05-01 13:00:00",
+                "id": "913fb6f0-5b9c-11e9-ab61-a55a15aff715",
+                "id_cliente": "599c3af0-5b9c-11e9-ad39-235b22621b65",
+                "id_servico": "ff620880-2a77-11e9-8fd9-73ecf89a7a0a"
+            },
+            {
+                "url": "/evento/bc52c2e0-6afa-11e9-8851-73519d325dc8/editar/",
+                "resourceId": "a4d76c60-2e00-11e9-a437-adf87a2e0b47",
+                "title": "Adriana Cordeiro de Macedo",
+                "description": "Adriana Cordeiro de Macedo (Alongamento - manutenção com Bruna Rodrigues)",
+                "start": "2019-05-01 16:00:00",
+                "end": "2019-05-01 16:30:00",
+                "id": "bc52c2e0-6afa-11e9-8851-73519d325dc8",
+                "id_cliente": "327fe6a0-5bb0-11e9-a30f-259873f274fb",
+                "id_servico": "ff620880-2a77-11e9-8fd9-73ecf89a7a0a"
             }
-        },
+        ],
+        // events: {
+        //     url: '/eventos',
+        //     extraParams: function() {
+        //         if (profissionalSelecionado) {
+        //             return {
+        //                 idProfissional: getProfissionalSelecionado()
+        //             };
+        //         }
+        //     }
+        // },
         locale: 'pt-BR',
         defaultView: 'resourceTimeGridDay',
         selectable: true,
