@@ -1,33 +1,16 @@
 $(document).ready(function() {
-    let profissionalSelecionado = null;
 
-    let calendarEl = document.getElementById('calendar');
+    // let calendarEl = document.getElementById('calendar');
+    let calendarEl = $('#calendar')[0];
+    // console.log(calendarEl);
+    // console.log(calendarEl1.get());
     let calendar = new FullCalendar.Calendar(calendarEl, {
         plugins: [ 'interaction', 'dayGrid', 'timeGrid', 'list', 'resourceDayGrid', 'resourceTimeGrid' ],
         header: {
-            center: 'resourceTimeGridDay,timeGridWeek,dayGridMonth,listWeek',
+            center: 'resourceTimeGridDay,timeGridWeek',
         },
         resources: profissionais,
-        events: {
-            url: '/eventos',
-            extraParams: function() {
-                if (profissionalSelecionado) {
-                    return {
-                        idProfissional: getProfissionalSelecionado()
-                    };
-                }
-            }
-        },
-    });
-
-    $('select#id_profissional_agenda').select2({placeholder: 'Escolha o profissional'}).change(function(elem) {
-        profissionalSelecionado = elem.target.value;
-
-        calendar.refetchResources();
-        let objProfissional = calendar.getResourceById(profissionalSelecionado);
-        calendar.getResources().map(profissional => profissional.remove());
-        calendar.addResource(objProfissional);
-        calendar.refetchEvents();
+        events: '/eventos'
     });
     calendar.render();
 });
