@@ -190,3 +190,7 @@ td.fc-axis.fc-time.fc-widget-content {
     color: #185abc !important;
     background-color: #d2e3fc !important;
 }
+
+.fc-license-message {
+    display: none !important;
+}
