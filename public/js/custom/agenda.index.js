@@ -1,67 +1,21 @@
 $(document).ready(function() {
-    let profissionalSelecionado = null;
 
     /* initialize the external events
     -----------------------------------------------------------------*/
 
-    let containerEl = document.getElementById('external-encaixes');
-    if (containerEl) {
-        new FullCalendarInteraction.Draggable(containerEl, {
-            itemSelector: '.item-encaixe',
-            eventData: function(eventEl) {
-                let objEvent = $(eventEl).data('event');
-                return {
-                    title: objEvent.no_cliente + ' (' + objEvent.no_servico + ')',
-                    id: objEvent.id_encaixe,
-                    source: objEvent
-                }
-            }
-        });
-    }
 
-    let calendarEl = document.getElementById('calendar');
-    let url = new URL(window.location.href);
-    let date = url.pathname.split('/');
-    let datenow = new Date();
-    let mesnow =  parseInt(datenow.getMonth()) + 1;
-    let defaultDate = date[2] ? date[2] : datenow.getFullYear() + '-' + mesnow + '-' + datenow.getDate();
-
+    let calendarEl = $('#calendar')[0];
     let arrCores = ['#b71c1c','#4a148c','#1a237e','#01579b','#004d40','#33691e','#f57f17','#e65100','#3e2723'];
-    profissionais.map((profissional, id) =>{
-        profissional.eventBackgroundColor = arrCores[id];
-        return profissional;
-    });
     let calendar = new FullCalendar.Calendar(calendarEl, {
-        views: {
-            resourceTimeGridDay: {
-                allDaySlot: false,
-                slotLabelFormat: [
-                    {
-                        // omitZeroMinute: true,
-                        hour: 'numeric',
-                        minute: '2-digit',
-                        meridiem: 'short'
-                    }
-                ],
-            },
-            timeGridWeek: {
-                allDaySlot: false,
-                slotLabelFormat: [
-                    {
-                        // omitZeroMinute: true,
-                        hour: 'numeric',
-                        minute: '2-digit',
-                        meridiem: 'short'
-                    }
-                ]
-                // timeGridEventMinHeight: 150,
-            }
-        },
-        plugins: [ 'interaction', 'dayGrid', 'timeGrid', 'list', 'resourceDayGrid', 'resourceTimeGrid' ],
+        // plugins: [ 'interaction', 'dayGrid', 'timeGrid', 'list', 'resourceDayGrid', 'resourceTimeGrid' ],
+        // header: {
+        //     left: 'title',
+        //     center: 'resourceTimeGridDay,timeGridWeek,dayGridMonth,listWeek',
+        //     right: 'prev,next'
+        // },
+        plugins: ['dayGrid'],
         header: {
-            left: 'title',
-            center: 'resourceTimeGridDay,timeGridWeek,dayGridMonth,listWeek',
-            right: 'prev,next'
+            center: 'timeGridWeek',
         },
         navLinks: true,
         editable: true,
@@ -72,32 +26,26 @@ $(document).ready(function() {
             $('#id_servico').val(objEvent.id_servico);
             arg.draggedEl.parentNode.removeChild(arg.draggedEl);
         },
-        eventRender: function(info) {
-            new Tooltip(info.el, {
-                title: info.event.extendedProps.description,
-                placement: 'left',
-                trigger: 'hover',
-                container: 'body'
-            });
-        },
-        resources: profissionais,
-        events: {
-            url: '/eventos',
-            extraParams: function() {
-                if (profissionalSelecionado) {
-                    return {
-                        idProfissional: getProfissionalSelecionado()
-                    };
-                }
-            }
-        },
+        // resources: profissionais,
+        resources: [{"id":"25058310-2a54-11e9-a75a-65d659098ee9","no_profissional":"Bibiane Nogueira"},{"id":"a4d76c60-2e00-11e9-a437-adf87a2e0b47","no_profissional":"Bruna Rodrigues"},{"id":"0a724530-2ecf-11e9-ae31-a74d5ccf0f91","no_profissional":"Fernanda Rodrigues"},{"id":"ceb42420-2e01-11e9-af17-45affef7a94b","no_profissional":"Francislene Rodrigues"},{"id":"772cc9f0-2e31-11e9-b212-c5d48f9a60a3","no_profissional":"Hercules Lopes"},{"id":"0f2d45a0-2e02-11e9-aa79-ef3abdc65940","no_profissional":"Marli de Matos"},{"id":"4530f700-2e02-11e9-ae6d-ffeb6c01f7f4","no_profissional":"Marly Francisca"},{"id":"5c1609b0-312d-11e9-9337-eda96c6f264e","no_profissional":"Tatiane Rodrigues"}],
+        // events: {
+        //     url: '/eventos',
+        //     extraParams: function() {
+        //         if (profissionalSelecionado) {
+        //             return {
+        //                 idProfissional: getProfissionalSelecionado()
+        //             };
+        //         }
+        //     }
+        // },
+        events: [{"url":"\/evento\/25d3e640-557a-11e9-a374-6d4b7a3fd85d\/editar\/","resourceId":"25058310-2a54-11e9-a75a-65d659098ee9","title":"Camilla Moreira","description":"Camilla Moreira (Alongamento - manuten\u00e7\u00e3o com Bibiane Nogueira)","start":"2019-05-02 14:30:00","end":"2019-05-02 16:00:00","id":"25d3e640-557a-11e9-a374-6d4b7a3fd85d","id_cliente":"5c4cb5c0-5579-11e9-ae7b-a5cc94fc9213","id_servico":"ff620880-2a77-11e9-8fd9-73ecf89a7a0a"},{"url":"\/evento\/52c08840-558c-11e9-ac11-5753049c80db\/editar\/","resourceId":"ceb42420-2e01-11e9-af17-45affef7a94b","title":"Willanna Livia Pinheiro","description":"Willanna Livia Pinheiro (Unha - somente M\u00e3o com Francislene Rodrigues)","start":"2019-05-04 15:30:00","end":"2019-05-04 16:30:00","id":"52c08840-558c-11e9-ac11-5753049c80db","id_cliente":"a29c60a0-481c-11e9-8dde-0346a05ff1cb","id_servico":"ff6183b0-2a77-11e9-a45e-3faef64a4b2e"}],
         locale: 'pt-BR',
-        defaultView: 'resourceTimeGridDay',
+        // defaultView: 'resourceTimeGridDay',
         selectable: true,
         eventLimit: true, // allow "more" link when too many events
         minTime: '08:00:00',
         maxTime: '21:00:00',
-        defaultDate: defaultDate,
+        defaultDate: '2019-05-02',
         height: 'auto',
         contentHeight: 'auto',
         // loading: false,
@@ -151,14 +99,7 @@ $(document).ready(function() {
         }
     });
 
-    setTimeout(function () {
-        calendar.render();
-    }, 1500);
-
-    function getProfissionalSelecionado()
-    {
-        return profissionalSelecionado;
-    }
+    calendar.render();
 
     function alterarEvento (info)
     {
@@ -197,13 +138,4 @@ $(document).ready(function() {
 
     $('select#id_cliente_cadastrado').select2({placeholder: 'Escolha o cliente'});
     $('select#id_servico').select2({placeholder: 'Escolha o serviço'});
-    $('select#id_profissional_agenda').select2({placeholder: 'Escolha o profissional'}).change(function(elem) {
-        profissionalSelecionado = elem.target.value;
-
-        calendar.refetchResources();
-        let objProfissional = calendar.getResourceById(profissionalSelecionado);
-        calendar.getResources().map(profissional => profissional.remove());
-        calendar.addResource(objProfissional);
-        calendar.refetchEvents();
-    });
 });
