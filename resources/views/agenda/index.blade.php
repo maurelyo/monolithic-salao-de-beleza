@@ -12,6 +12,30 @@
     </script>
     <main class="mn-inner">
         <div class="row no-m-t no-m-b">
+            <div class="col s12 m12 l9">
+                <div class="card">
+                    <div class="card-content">
+                        @role('Administrador')
+                        <div class="row hide-on-med-and-up">
+                            <div class="col s12">
+                                <p>
+                                    <span class="light-blue-text">Profissional</span>
+                                    <select class="js-states browser-default" tabindex="-1"
+                                            id="id_profissional_agenda" name="id_profissional_agenda" style="width: 100% !important">
+                                        <option value="">Selecione</option>
+                                        @foreach($profissionals as $profissionalSelect)
+                                            <option value="{{ $profissionalSelect->id_profissional }}">{{ $profissionalSelect->no_profissional }}</option>
+                                        @endforeach
+                                    </select>
+                                </p>
+                            </div>
+                        </div>
+                        @endrole
+                        <div id='calendar'></div>
+                    </div>
+                </div>
+            </div>
+            @role('Administrador')
             <div class="col s12 m12 l3">
                 <div class="card">
                     <div class="card-content">
@@ -67,32 +91,11 @@
                     </div>
                 </div>
             </div>
-            <div class="col s12 m12 l9">
-                <div class="card">
-                    <div class="card-content">
-
-                        @role('Administrador')
-                        <div class="row hide-on-med-and-up">
-                            <div class="col s12">
-                                <p>
-                                    <span class="light-blue-text">Profissional</span>
-                                    <select class="js-states browser-default" tabindex="-1"
-                                            id="id_profissional_agenda" name="id_profissional_agenda" style="width: 100% !important">
-                                        <option value="">Selecione</option>
-                                        @foreach($profissionals as $profissionalSelect)
-                                            <option value="{{ $profissionalSelect->id_profissional }}">{{ $profissionalSelect->no_profissional }}</option>
-                                        @endforeach
-                                    </select>
-                                </p>
-                            </div>
-                        </div>
-                        @endrole
-                        <div id='calendar'></div>
-                    </div>
-                </div>
-            </div>
+            @endrole
         </div>
         <div class="fixed-action-btn" style="bottom: 68px; right: 24px;">
+
+            @role('Administrador')
             <a class="btn-floating btn-large pink darken-3">
                 <i class="large material-icons rotate">add</i>
             </a>
@@ -116,6 +119,16 @@
                     </li>
                 @endif
             </ul>
+            @else
+                @if (Route::has('evento.create'))
+                    <a class="btn-floating btn-large pink darken-3 tooltipped"
+                       data-position="left" data-tooltip="Criar agendamento"
+                       href="{{ route('evento.create', $dt_agenda->format('Y-m-d')) }}">
+                        <i class="large material-icons rotate">add</i>
+                    </a>
+                @endif
+            @endrole
+
         </div>
         @include('evento.create-modal')
         @include('evento.drop-form')

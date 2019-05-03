@@ -37,7 +37,7 @@
                         </div>
                         <div class="row">
                             <div class="col s12">
-                                <span class="card-title">{{ isset($evento) ? 'Editar' : 'Criar' }} evento</span>
+                                <span class="card-title">{{ isset($evento) ? 'Editar' : 'Criar' }} agendamento</span>
                             </div>
                         </div>
                         <div class="row">
