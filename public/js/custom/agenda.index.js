@@ -20,11 +20,9 @@ $(document).ready(function() {
     }
 
     let calendarEl = $('#calendar')[0];
-    // let url = new URL(window.location.href);
-    // let date = url.pathname.split('/');
-    // let datenow = new Date();
-    // let mesnow =  parseInt(datenow.getMonth()) + 1;
-    // let defaultDate = date[2] ? date[2] : datenow.getFullYear() + '-' + mesnow + '-' + datenow.getDate();
+    let url = new URL(window.location.href);
+    let date = url.pathname.split('/');
+    let defaultDate = date[2] ? date[2] : null;
 
     let arrCores = ['#b71c1c','#4a148c','#1a237e','#01579b','#004d40','#33691e','#f57f17','#e65100','#3e2723'];
     profissionais.map((profissional, id) =>{
@@ -97,7 +95,7 @@ $(document).ready(function() {
         eventLimit: true, // allow "more" link when too many events
         minTime: '08:00:00',
         maxTime: '21:00:00',
-        // defaultDate: defaultDate,
+        defaultDate: defaultDate,
         height: 'auto',
         contentHeight: 'auto',
         // loading: false,
