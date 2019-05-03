@@ -30,6 +30,7 @@ $(document).ready(function() {
         return profissional;
     });
     let calendar = new FullCalendar.Calendar(calendarEl, {
+        schedulerLicenseKey: 'GPL-My-Project-Is-Open-Source',
         views: {
             resourceTimeGridDay: {
                 allDaySlot: false,
