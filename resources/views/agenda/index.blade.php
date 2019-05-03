@@ -128,7 +128,7 @@
         <link href="{{ asset('plugins/fullcalendar/list/main.min.css') }}" rel="stylesheet">
         <link href="{{ asset('css/popper-tooltip.css') }}" rel="stylesheet">
 
-        <script src="{{ asset('plugins/jquery-ui/jquery-ui.min.js') }}"></script>
+        <script src="{{ asset('plugins/jquery-ui/jquery-ui.min.js') }}" defer></script>
         <script src="{{ asset('plugins/fullcalendar/fullcalendar.min.js') }}"></script>
         <script src="{{ asset('plugins/fullcalendar/locales-all.min.js') }}"></script>
         <script src="{{ asset('plugins/fullcalendar/interaction/main.min.js') }}"></script>
@@ -143,6 +143,6 @@
         <script src="{{ asset('plugins/fullcalendar/resource-daygrid/main.min.js') }}"></script>
         <script src="{{ asset('plugins/fullcalendar/resource-timegrid/main.min.js') }}"></script>
 
-        <script src="{{ asset('js/custom/agenda.index.js') }}"></script>
+        <script src="{{ asset('js/custom/agenda.index.js') }}" defer></script>
     </div>
 @endsection
