@@ -1,6 +1,6 @@
-{{--@extends('layouts.app')--}}
+@extends('layouts.app')
 
-{{--@section('content')--}}
+@section('content')
     <script>
         <?php
         $arrProfissionaisFormat = [];
@@ -45,4 +45,4 @@
 {{--        <script src="{{ asset('plugins/fullcalendar/resource-timegrid/main.min.js') }}"></script>--}}
 
         <script src="{{ asset('js/custom/agenda.index.js') }}" defer></script>
-{{--@endsection--}}
+@endsection
