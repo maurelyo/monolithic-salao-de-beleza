@@ -67,7 +67,7 @@ $(document).ready(function() {
                 $('#hr_inicial').val(horaInicial + ':' + minutoInicial).material_select();
                 $('#hr_final').val(horaFinal + ':' + minutoFinal).material_select();
 
-                $('#id_profissional').select2('val', info.resource.id);
+                // $('#id_profissional').select2('val', info.resource.id);
                 $('#modal-agendamento').openModal();
             }
         },
@@ -93,7 +93,7 @@ $(document).ready(function() {
             let horaFinal = (dateFinal.getHours() < 10 ? '0' : '') + dateFinal.getHours();
             $('#hr_final').val(horaFinal + ':' + minutoInicial).material_select();
 
-            $('#id_profissional').select2('val', info.event.getResources()[0].id);
+            // $('#id_profissional').select2('val', info.event.getResources()[0].id);
             $('.hide-on-encaixe').hide();
             $('#modal-agendamento').openModal();
         }
@@ -136,6 +136,6 @@ $(document).ready(function() {
         return (mesSelecionado < 10 ? '0' : '') + mesSelecionado
     }
 
-    $('select#id_cliente_cadastrado').select2({placeholder: 'Escolha o cliente'});
-    $('select#id_servico').select2({placeholder: 'Escolha o serviço'});
+    // $('select#id_cliente_cadastrado').select2({placeholder: 'Escolha o cliente'});
+    // $('select#id_servico').select2({placeholder: 'Escolha o serviço'});
 });
