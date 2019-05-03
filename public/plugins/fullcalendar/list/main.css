@@ -1,5 +1,5 @@
 /*!
-@fullcalendar/list v4.0.1
+FullCalendar List View Plugin v4.1.0
 Docs & License: https://fullcalendar.io/
 (c) 2019 Adam Shaw
 */

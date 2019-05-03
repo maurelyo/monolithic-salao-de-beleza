@@ -36,3 +36,161 @@ a.fc-day-number, .fc-day-header > a {
 #modal-agendamento {
     min-height: 561px;
 }
+
+#external-encaixes li.item-encaixe {
+    cursor: pointer;
+    padding: 10px;
+    background-color: #f7f7f7;
+    margin: 3px 0px;
+    border-radius: 2px;
+}
+
+#external-encaixes li.item-encaixe:hover {
+    box-shadow: 0 2px 5px 0 rgba(0,0,0,0.16), 0 2px 10px 0 rgba(0,0,0,0.12);
+    background-color: #64b5f69e;
+}
+
+.fc-content {
+    background-color: transparent !important;
+}
+
+.fc-event {
+    white-space: nowrap
+}
+
+.fc-button-group > .fc-button {
+    text-shadow: none;
+    background-color: transparent;
+    border: 1px solid #dadce0;
+    -webkit-border-radius: 4px;
+    border-radius: 4px;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    height: 36px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .25px;
+    text-transform: none;
+    opacity: 1;
+    color: #3c4043;
+    line-height: 20px;
+    padding: 7px 12px 5px 12px;
+}
+
+.fc-button-group > .fc-button:hover {
+    color: #3c4043;
+    background-color: #f1f3f4;
+    border: 1px solid #dadce0;
+}
+
+.fc-button-active {
+    color: #3c4043 !important;
+    background-color: #f1f3f4 !important;
+    border: 1px solid #dadce0 !important;
+}
+
+td.fc-axis.fc-time.fc-widget-content {
+    color: #70757a;
+    -webkit-font-smoothing: subpixel-antialiased;
+    font-size: 10px;
+    text-align: right;
+}
+
+.fc-resource-cell, .fc-day-header.fc-widget-header {
+    color: #70757a;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .8px;
+    margin-left: 0;
+    margin-top: 8px;
+    text-indent: .8px;
+    text-transform: uppercase;
+}
+
+.fc-button .fc-icon {
+    color: #5f6368;
+    fill: #5f6368;
+    opacity: 1;
+}
+
+.fc-right > .fc-button-group > .fc-button {
+    margin-left: -1px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    -webkit-user-select: none;
+    -webkit-transition: background .3s;
+    transition: background .3s;
+    border: 0;
+    -webkit-border-radius: 50%;
+    border-radius: 50% !important;
+    cursor: pointer;
+    display: inline-block;
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0;
+    height: 32px;
+    outline: none;
+    overflow: hidden;
+    position: relative;
+    text-align: center;
+    -webkit-tap-highlight-color: transparent;
+    width: 32px;
+    z-index: 0;
+}
+
+.fc-right > .fc-button-group > .fc-button:focus {
+    /*border: solid 1px !important;*/
+    /*opacity: 0.3;*/
+}
+
+.fc-right > .fc-button-group > .fc-button:first-child span {
+    margin-left: -2px;
+}
+
+.fc-right > .fc-button-group > .fc-button:last-child span {
+    margin-left: -1px;
+}
+
+/*Datepicker*/
+#datepicker_agenda  .ui-datepicker-inline.ui-datepicker.ui-widget.ui-widget-content.ui-helper-clearfix.ui-corner-all {
+    border: none;
+}
+
+#datepicker_agenda .ui-state-default {
+    width: 24px;
+    height: 24px;
+    line-height: 24px;
+    margin: auto;
+    -webkit-border-radius: 50%;
+    border-radius: 50%;
+    border: none;
+    position: relative;
+    background-color: white;
+    transition: background-color 100ms linear;
+    /*display: table-cell;*/
+    font-size: 10px;
+    font-weight: 500;
+    vertical-align: middle;
+    /*color: #70757a;*/
+    color: #3c4043;
+    cursor: pointer;
+    outline: none;
+    /*position: relative;*/
+}
+
+#datepicker_agenda .ui-state-default:hover {
+    background: #f1f3f4;
+}
+
+#datepicker_agenda td a {
+    text-align: center;
+}
+
+#datepicker_agenda .ui-state-active {
+    border-color: #d2e3fc !important;
+    color: #185abc !important;
+    background-color: #d2e3fc !important;
+}
+
+.fc-license-message {
+    display: none !important;
+}

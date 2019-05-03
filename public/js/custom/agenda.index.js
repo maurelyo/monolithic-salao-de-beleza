@@ -4,7 +4,7 @@ $(document).ready(function() {
     /* initialize the external events
     -----------------------------------------------------------------*/
 
-    let containerEl = document.getElementById('external-encaixes');
+    let containerEl = $('#external-encaixes')[0];
     if (containerEl) {
         new FullCalendarInteraction.Draggable(containerEl, {
             itemSelector: '.item-encaixe',
@@ -19,12 +19,10 @@ $(document).ready(function() {
         });
     }
 
-    let calendarEl = document.getElementById('calendar');
+    let calendarEl = $('#calendar')[0];
     let url = new URL(window.location.href);
     let date = url.pathname.split('/');
-    let datenow = new Date();
-    let mesnow =  parseInt(datenow.getMonth()) + 1;
-    let defaultDate = date[2] ? date[2] : datenow.getFullYear() + '-' + mesnow + '-' + datenow.getDate();
+    let defaultDate = date[2] ? date[2] : null;
 
     let arrCores = ['#b71c1c','#4a148c','#1a237e','#01579b','#004d40','#33691e','#f57f17','#e65100','#3e2723'];
     profissionais.map((profissional, id) =>{
@@ -32,6 +30,31 @@ $(document).ready(function() {
         return profissional;
     });
     let calendar = new FullCalendar.Calendar(calendarEl, {
+        views: {
+            resourceTimeGridDay: {
+                allDaySlot: false,
+                slotLabelFormat: [
+                    {
+                        // omitZeroMinute: true,
+                        hour: 'numeric',
+                        minute: '2-digit',
+                        meridiem: 'short'
+                    }
+                ],
+            },
+            timeGridWeek: {
+                allDaySlot: false,
+                slotLabelFormat: [
+                    {
+                        // omitZeroMinute: true,
+                        hour: 'numeric',
+                        minute: '2-digit',
+                        meridiem: 'short'
+                    }
+                ]
+                // timeGridEventMinHeight: 150,
+            }
+        },
         plugins: [ 'interaction', 'dayGrid', 'timeGrid', 'list', 'resourceDayGrid', 'resourceTimeGrid' ],
         header: {
             left: 'title',

@@ -1,5 +1,5 @@
 /*!
-@fullcalendar/interaction v4.0.1
+FullCalendar Interaction Plugin v4.1.0
 Docs & License: https://fullcalendar.io/
 (c) 2019 Adam Shaw
 */
@@ -1053,6 +1053,7 @@ Docs & License: https://fullcalendar.io/
         };
         HitDragging.prototype.prepareHits = function () {
             this.offsetTrackers = core.mapHash(this.droppableStore, function (interactionSettings) {
+                interactionSettings.component.buildPositionCaches();
                 return new OffsetTracker(interactionSettings.el);
             });
         };
@@ -1346,7 +1347,7 @@ Docs & License: https://fullcalendar.io/
                         if (mutation) {
                             mutatedRelevantEvents = core.applyMutationToEventStore(relevantEvents, receivingCalendar.eventUiBases, mutation, receivingCalendar);
                             interaction.mutatedEvents = mutatedRelevantEvents;
-                            if (!_this.component.isInteractionValid(interaction)) {
+                            if (!receivingComponent.isInteractionValid(interaction)) {
                                 isInvalid = true;
                                 mutation = null;
                                 mutatedRelevantEvents = null;
@@ -1960,7 +1961,7 @@ Docs & License: https://fullcalendar.io/
             var transform = _a[_i];
             __assign(defProps, transform(dateSpan, dragMeta));
         }
-        var def = core.parseEventDef(defProps, dragMeta.sourceId, dateSpan.allDay, Boolean(dragMeta.duration), // hasEnd
+        var def = core.parseEventDef(defProps, dragMeta.sourceId, dateSpan.allDay, calendar.opt('forceEventDuration') || Boolean(dragMeta.duration), // hasEnd
         calendar);
         var start = dateSpan.range.start;
         // only rely on time info if drop zone is all-day,
@@ -1997,8 +1998,8 @@ Docs & License: https://fullcalendar.io/
     */
     var ExternalDraggable = /** @class */ (function () {
         function ExternalDraggable(el, settings) {
-            if (settings === void 0) { settings = {}; }
             var _this = this;
+            if (settings === void 0) { settings = {}; }
             this.handlePointerDown = function (ev) {
                 var dragging = _this.dragging;
                 var _a = _this.settings, minDistance = _a.minDistance, longPressDelay = _a.longPressDelay;
@@ -2144,11 +2145,11 @@ Docs & License: https://fullcalendar.io/
         elementDraggingImpl: FeaturefulElementDragging
     });
 
-    exports.default = main;
+    exports.Draggable = ExternalDraggable;
     exports.FeaturefulElementDragging = FeaturefulElementDragging;
     exports.PointerDragging = PointerDragging;
-    exports.Draggable = ExternalDraggable;
     exports.ThirdPartyDraggable = ThirdPartyDraggable;
+    exports.default = main;
 
     Object.defineProperty(exports, '__esModule', { value: true });
 
