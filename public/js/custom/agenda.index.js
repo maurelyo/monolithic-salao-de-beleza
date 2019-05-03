@@ -31,11 +31,11 @@ $(document).ready(function() {
         events: {
             url: '/eventos',
             extraParams: function() {
-                if (profissionalSelecionado) {
-                    return {
-                        idProfissional: getProfissionalSelecionado()
-                    };
-                }
+                // if (profissionalSelecionado) {
+                //     return {
+                //         idProfissional: getProfissionalSelecionado()
+                //     };
+                // }
             }
         },
         // events: [{"url":"\/evento\/25d3e640-557a-11e9-a374-6d4b7a3fd85d\/editar\/","resourceId":"25058310-2a54-11e9-a75a-65d659098ee9","title":"Camilla Moreira","description":"Camilla Moreira (Alongamento - manuten\u00e7\u00e3o com Bibiane Nogueira)","start":"2019-05-02 14:30:00","end":"2019-05-02 16:00:00","id":"25d3e640-557a-11e9-a374-6d4b7a3fd85d","id_cliente":"5c4cb5c0-5579-11e9-ae7b-a5cc94fc9213","id_servico":"ff620880-2a77-11e9-8fd9-73ecf89a7a0a"},{"url":"\/evento\/52c08840-558c-11e9-ac11-5753049c80db\/editar\/","resourceId":"ceb42420-2e01-11e9-af17-45affef7a94b","title":"Willanna Livia Pinheiro","description":"Willanna Livia Pinheiro (Unha - somente M\u00e3o com Francislene Rodrigues)","start":"2019-05-04 15:30:00","end":"2019-05-04 16:30:00","id":"52c08840-558c-11e9-ac11-5753049c80db","id_cliente":"a29c60a0-481c-11e9-8dde-0346a05ff1cb","id_servico":"ff6183b0-2a77-11e9-a45e-3faef64a4b2e"}],
