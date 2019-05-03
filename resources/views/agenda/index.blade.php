@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="pt-BR">
 <head>
     <meta charset="utf-8">
 </head>
 <body>
 
-<main class="mn-inner">
     <div id='calendar'></div>
 
 
@@ -27,6 +26,5 @@
         });
 
     </script>
-</main>
 </body>
 </html>
