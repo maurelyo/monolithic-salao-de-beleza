@@ -129,7 +129,7 @@
         <link href="{{ asset('css/popper-tooltip.css') }}" rel="stylesheet">
 
         <script src="{{ asset('plugins/jquery-ui/jquery-ui.min.js') }}" defer></script>
-        <script src="https://unpkg.com/@fullcalendar/core@4.1.0/main.min.js"></script>
+        <script src="https://unpkg.com/@fullcalendar/core@4.0.1/main.min.js"></script>
 {{--        <script src="{{ asset('plugins/fullcalendar/fullcalendar.min.js') }}" defer></script>--}}
         <script src="{{ asset('plugins/fullcalendar/locales-all.min.js') }}" defer></script>
         <script src="{{ asset('plugins/fullcalendar/interaction/main.min.js') }}" defer></script>
