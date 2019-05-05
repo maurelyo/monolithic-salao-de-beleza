@@ -77,7 +77,7 @@
                         <td class="right-align">{{ $comandaServico->nu_quantidade }}</td>
                         <td class="right-align">
                             @if (Route::has('comanda_servico.destroy') && isset($comanda) && isset($comandaServico))
-                                <a class="waves-effect waves-red btn-flat btn-floating tooltipped btn-small"
+                                <a class="waves-effect waves-light btn-flat btn-floating tooltipped btn-small"
                                    data-position="bottom" data-tooltip="Remover"
                                    href="{{ route('comanda_servico.destroy', [$comanda, $comandaServico]) }}">
                                     <i class="material-icons grey-text">close</i>

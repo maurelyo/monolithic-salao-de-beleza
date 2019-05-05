@@ -44,7 +44,7 @@
                                                 @role('Administrador')
                                                 @if (Route::has('servico.edit'))
                                                     <a href="{{ route("servico.edit", $servico) }}"
-                                                       class="waves-effect waves-red btn-flat btn-floating tooltipped"
+                                                       class="waves-effect waves-light btn-flat btn-floating tooltipped"
                                                        data-position="bottom" data-tooltip="Editar serviço">
                                                         <i class="material-icons grey-text text-darken-1">edit</i>
                                                     </a>

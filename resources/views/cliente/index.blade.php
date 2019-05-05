@@ -39,7 +39,7 @@
                                             <div class="show-on-hover">
                                                 @if (Route::has('cliente.edit'))
                                                     <a href="{{ route("cliente.edit", $cliente) }}"
-                                                       class="waves-effect waves-red btn-flat btn-floating tooltipped"
+                                                       class="waves-effect waves-light btn-flat btn-floating tooltipped"
                                                        data-position="bottom" data-tooltip="Editar cliente">
                                                         <i class="material-icons grey-text text-darken-1">edit</i>
                                                     </a>
