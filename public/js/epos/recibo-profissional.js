@@ -20,8 +20,8 @@ $(document).ready(function() {
             }
         });
         swal({
-            title: "Imprimir",
-            text: "Comprovantes dos profissionais?",
+            title: "Imprimir?",
+            text: "Comprovantes de todos profissionais desta comanda?",
             type: "info",
             showCancelButton: true,
             cancelButtonText: "Cancelar",
