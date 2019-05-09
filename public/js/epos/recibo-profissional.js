@@ -20,7 +20,7 @@ $(document).ready(function() {
             }
         });
         swal({
-            title: "Imprimir?",
+            title: "Imprimir",
             text: "Comprovantes de todos profissionais desta comanda?",
             type: "info",
             showCancelButton: true,
