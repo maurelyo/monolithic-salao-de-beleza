@@ -60,24 +60,11 @@
                                                     </a>
                                                 @endif
 
-                                                <a data-url="{{ route('comanda.show', $comanda->id_comanda) }}"
+                                                <a data-comanda="{{ $comanda->id_comanda }}"
                                                    class="btn-comprovante-profissional waves-effect waves-teal btn-flat btn-floating tooltipped"
                                                    data-position="bottom" data-tooltip="Comprovante do profissional">
                                                     <i class="material-icons grey-text text-darken-1">print</i>
                                                 </a>
-
-{{--                                                <a class="dropdown-button waves-effect waves-teal btn-flat btn-floating tooltipped" href="#"--}}
-{{--                                                   data-position="bottom" data-tooltip="Mais ações" data-activates="dropdown">--}}
-{{--                                                    <i class="material-icons grey-text">more_vert</i>--}}
-{{--                                                </a>--}}
-{{--                                                <ul id="dropdown" class="dropdown-content">--}}
-{{--                                                    <li>--}}
-{{--                                                        <a class="" href="#">--}}
-{{--                                                            <i class="material-icons">print</i>--}}
-{{--                                                            Comprovante do profissional--}}
-{{--                                                        </a>--}}
-{{--                                                    </li>--}}
-{{--                                                </ul>--}}
                                             </div>
                                         </div>
                                     </td>

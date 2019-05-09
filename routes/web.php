@@ -124,6 +124,7 @@ Route::group(['middleware' => ['role:Administrador']], function() {
     Route::get('/comanda/{comanda}/produto/{comandaProduto}/deletar', 'ComandaProdutoController@destroy')->name('comanda_produto.destroy');
     Route::post('/comanda/{comanda}/pagamento', 'ComandaPagamentoController@store')->name('comanda_pagamento.store');
     Route::get('/comanda/{comanda}/pagamento/{comandaPagamento}/deletar', 'ComandaPagamentoController@destroy')->name('comanda_pagamento.destroy');
+    Route::get('/comanda-servico/{comanda}', 'ComandaServicoController@show')->name('comanda_servico.show');
 
     // Retirada
     Route::get('/retirada/cadastrar', 'RetiradaController@create')->name('retirada.create');
