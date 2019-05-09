@@ -1,6 +1,6 @@
 $(document).ready(function() {
     $.ajax({
-        url: '//192.168.86.29:8008',
+        url: '//177.205.117.249:8008',
         // port: '8008',
         type: "POST",
         data: {
