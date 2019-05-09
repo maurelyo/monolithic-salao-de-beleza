@@ -13,8 +13,7 @@ $(document).ready(function() {
                     conteudoImpressao += ('COMANDA: #' + comprovanteProfissional.id_comanda_servico.substr(0, 5) +
                         ' DATA: ' + dataFinalizacao.getDate() + '/'  + dataFinalizacao.getMonth() + '/'  + dataFinalizacao.getFullYear() + ' ÀS '  + dataFinalizacao.getHours() + ':'  + dataFinalizacao.getMinutes() + '\n');
                     conteudoImpressao += ('SERVIÇO REALIZADO: ' + comprovanteProfissional.no_produto + '\n');
-                    conteudoImpressao += ('CLIENTE: ' + comprovanteProfissional.no_cliente + '\n');
-                    conteudoImpressao += ('QTD: ' + comprovanteProfissional.nu_quantidade + ' COMISSÃO: R$' + comprovanteProfissional.vl_total + '\n');
+                    conteudoImpressao += ('QTD: ' + comprovanteProfissional.nu_quantidade + ' COMISSÃO: R$' + comprovanteProfissional.vl_total + ' CLIENTE: ' + comprovanteProfissional.no_cliente);
                     arrListaImpressao.push(conteudoImpressao);
                 });
             }
