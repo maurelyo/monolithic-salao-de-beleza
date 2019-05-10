@@ -37,9 +37,9 @@ $(document).ready(function() {
         }, function () {
             $('.confirm').attr("disabled", true);
             let arrImpressao = [];
-            arrListaImpressao.forEach((conteudoImpressao) => {
+            arrListaImpressao.forEach((conteudoImpressao, index) => {
                 arrImpressao.push(
-                    new Promise(function (resolve) {
+                    new Promise(function (resolve, reject) {
                         setTimeout(function () {
                             $.ajax({
                                 url: '//127.0.0.1:8008',
@@ -50,8 +50,11 @@ $(document).ready(function() {
                                 success: function(){
                                     resolve()
                                 },
+                                error: function(){
+                                    reject()
+                                },
                             })
-                        }, 1000)
+                        }, index * 1000)
                     })
                 );
             });
