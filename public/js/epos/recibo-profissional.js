@@ -38,20 +38,21 @@ $(document).ready(function() {
             $('.confirm').attr("disabled", true);
             let arrImpressao = [];
             arrListaImpressao.forEach((conteudoImpressao) => {
-                setTimeout(function () {
-                    arrImpressao.push(
-                        setTimeout(function () {
-                            $.ajax({
-                                url: '//127.0.0.1:8008',
-                                type: "POST",
-                                data: {
-                                    conteudo: conteudoImpressao.toUpperCase()
-                                },
-                                timeout: 4000
-                            })
-                        }, 3000)
-                    );
-                }, 200)
+                arrImpressao.push(
+                    $.ajax({
+                        url: '//127.0.0.1:8008',
+                        type: "POST",
+                        data: {
+                            conteudo: conteudoImpressao.toUpperCase()
+                        },
+                        timeout: 1000,
+                        success: function(sucessResponse){
+                            setTimeout(function () {
+                                console.log(sucessResponse);
+                            }, 1000);
+                        },
+                    })
+                );
             });
             Promise.all(arrImpressao).then(() => {
                 swal("Pronto!", "Impressão realizada com sucesso.", "success")
