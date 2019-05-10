@@ -54,7 +54,7 @@ $(document).ready(function() {
                                     reject()
                                 },
                             })
-                        }, index * 2000)
+                        }, index * 3000)
                     })
                 );
             });
