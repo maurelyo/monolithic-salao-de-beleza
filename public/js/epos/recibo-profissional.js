@@ -44,14 +44,22 @@ $(document).ready(function() {
                             $.ajax({
                                 url: '//127.0.0.1:8008',
                                 type: "POST",
+                                tryCount: 0,
+                                retryLimit: 3,
                                 data: {
                                     conteudo: conteudoImpressao.toUpperCase()
                                 },
-                                success: function(){
+                                success: function () {
                                     resolve()
                                 },
-                                error: function(){
-                                    reject()
+                                error: function () {
+                                    this.tryCount++;
+                                    if (this.tryCount <= this.retryLimit) {
+                                        //try again
+                                        $.ajax(this);
+                                    } else {
+                                        reject()
+                                    }
                                 },
                             })
                         }, index * 3000)
