@@ -48,7 +48,7 @@ $(document).ready(function() {
                             }
                         })
                     );
-                }, 1000)
+                }, 3000)
             });
             Promise.all(arrImpressao).then(() => {
                 swal("Pronto!", "Impressão realizada com sucesso.", "success")
