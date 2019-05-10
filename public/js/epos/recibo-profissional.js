@@ -9,7 +9,7 @@ $(document).ready(function() {
                 response.forEach((comprovanteProfissional) => {
                     let conteudoImpressao = '';
                     let dataFinalizacao = new Date(comprovanteProfissional.updated_at);
-                    conteudoImpressao += ('COMPROVANTE DE REGISTRO DE ATENDIMENTO REALIZADO\n\n');
+                    conteudoImpressao += ('COMPROVANTE DE REGISTRO DE ATENDIMENTO REALIZADO\n\n\n');
                     conteudoImpressao += ('NOME: ' + comprovanteProfissional.no_profissional + ' COMISSÃO: R$' + comprovanteProfissional.vl_total + '\n');
                     conteudoImpressao += ('COMANDA: #' + idComanda.substr(1, 5) + ' DATA: '
                         + getDecimalTratado(dataFinalizacao.getDate()) + '/'
@@ -18,8 +18,9 @@ $(document).ready(function() {
                         + getDecimalTratado(dataFinalizacao.getHours()) + ':'
                         + getDecimalTratado(dataFinalizacao.getMinutes()) + '\n');
                     conteudoImpressao += ('SERVIÇO: ' + comprovanteProfissional.no_produto + ' QTDE:' + comprovanteProfissional.nu_quantidade + '\n');
-                    conteudoImpressao += ('CLIENTE: ' + comprovanteProfissional.no_cliente + '\n\n');
-                    conteudoImpressao += (comprovanteProfissional.id_comanda_servico);
+                    conteudoImpressao += ('CLIENTE: ' + comprovanteProfissional.no_cliente + '\n');
+                    conteudoImpressao += ('------------------------------------------------\n');
+                    conteudoImpressao += ('NR.AUTENTIC ' + comprovanteProfissional.id_comanda_servico);
                     arrListaImpressao.push(conteudoImpressao);
                 });
             }
@@ -45,6 +46,7 @@ $(document).ready(function() {
                                 url: '//127.0.0.1:8008',
                                 type: "POST",
                                 data: {
+                                    id: idComanda,
                                     conteudo: conteudoImpressao.toUpperCase()
                                 },
                                 success: function () {
