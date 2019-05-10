@@ -9,11 +9,18 @@ $(document).ready(function() {
                 response.forEach((comprovanteProfissional) => {
                     let conteudoImpressao = '';
                     let dataFinalizacao = new Date(comprovanteProfissional.updated_at);
-                    conteudoImpressao += ('COMPROVANTE DO PROFISSIONAL ' + comprovanteProfissional.no_profissional + '\n');
-                    conteudoImpressao += ('COMANDA: #' + comprovanteProfissional.id_comanda_servico.substr(0, 5) +
-                        ' DATA: ' + dataFinalizacao.getDate() + '/'  + dataFinalizacao.getMonth() + '/'  + dataFinalizacao.getFullYear() + ' ÀS '  + dataFinalizacao.getHours() + ':'  + dataFinalizacao.getMinutes() + '\n');
-                    conteudoImpressao += ('SERVIÇO REALIZADO: ' + comprovanteProfissional.no_produto + '\n');
-                    conteudoImpressao += ('QTD: ' + comprovanteProfissional.nu_quantidade + ' COMISSÃO: R$' + comprovanteProfissional.vl_total + ' CLIENTE: ' + comprovanteProfissional.no_cliente);
+                    conteudoImpressao += ('COMPROVANTE DE REGISTRO DE ATENDIMENTO REALIZADO\n\n');
+                    conteudoImpressao += ('NOME: ' + comprovanteProfissional.no_profissional + '\n');
+                    conteudoImpressao += ('COMANDA: #' + idComanda.substr(0, 5) + ' DATA: '
+                        + getDecimalTratado(dataFinalizacao.getDate()) + '/'
+                        + getDecimalTratado(dataFinalizacao.getMonth() + 1) + '/'
+                        + getDecimalTratado(dataFinalizacao.getFullYear()) + ' HORA: '
+                        + getDecimalTratado(dataFinalizacao.getHours()) + ':'
+                        + getDecimalTratado(dataFinalizacao.getMinutes()) + '\n');
+                    conteudoImpressao += ('SERVIÇO: ' + comprovanteProfissional.no_produto + ' QTDE:' + comprovanteProfissional.nu_quantidade + '\n');
+                    conteudoImpressao += ('CLIENTE: ' + comprovanteProfissional.no_cliente + '\n');
+                    conteudoImpressao += ('COMISSÃO: R$' + comprovanteProfissional.vl_total + '\n');
+                    conteudoImpressao += (comprovanteProfissional.id_comanda_servico);
                     arrListaImpressao.push(conteudoImpressao);
                 });
             }
@@ -51,4 +58,8 @@ $(document).ready(function() {
         });
     });
 
+    function getDecimalTratado(strNumero)
+    {
+        return (parseInt(strNumero) < 10 ? '0' : '') + strNumero
+    }
 });
