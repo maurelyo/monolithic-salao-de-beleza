@@ -26,7 +26,7 @@ $(document).ready(function() {
         });
         swal({
             title: "Imprimir",
-            text: "Comprovantes de todos profissionais desta comanda?",
+            text: "Pretende imprimir todos comprovantes da comanda selecionada?",
             type: "info",
             showCancelButton: true,
             cancelButtonText: "Cancelar",
