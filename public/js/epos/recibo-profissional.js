@@ -46,7 +46,7 @@ $(document).ready(function() {
                                 url: '//127.0.0.1:8008',
                                 type: "POST",
                                 data: {
-                                    id: idComanda,
+                                    id: idComanda + index,
                                     conteudo: conteudoImpressao.toUpperCase()
                                 },
                                 success: function () {
