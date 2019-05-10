@@ -38,8 +38,8 @@ $(document).ready(function() {
             $('.confirm').attr("disabled", true);
             let arrImpressao = [];
             arrListaImpressao.forEach((conteudoImpressao) => {
-                setTimeout(function () {
-                    arrImpressao.push(
+                arrImpressao.push(
+                    setTimeout(function () {
                         $.ajax({
                             url: '//127.0.0.1:8008',
                             type: "POST",
@@ -47,8 +47,8 @@ $(document).ready(function() {
                                 conteudo: conteudoImpressao.toUpperCase()
                             }
                         })
-                    );
-                }, 3000)
+                    }, 3000)
+                );
             });
             Promise.all(arrImpressao).then(() => {
                 swal("Pronto!", "Impressão realizada com sucesso.", "success")
