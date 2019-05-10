@@ -39,18 +39,19 @@ $(document).ready(function() {
             let arrImpressao = [];
             arrListaImpressao.forEach((conteudoImpressao) => {
                 arrImpressao.push(
-                    $.ajax({
-                        url: '//127.0.0.1:8008',
-                        type: "POST",
-                        data: {
-                            conteudo: conteudoImpressao.toUpperCase()
-                        },
-                        timeout: 1000,
-                        success: function(sucessResponse){
-                            setTimeout(function () {
-                                console.log(sucessResponse);
-                            }, 1000);
-                        },
+                    new Promise(function (resolve) {
+                        setTimeout(function () {
+                            $.ajax({
+                                url: '//127.0.0.1:8008',
+                                type: "POST",
+                                data: {
+                                    conteudo: conteudoImpressao.toUpperCase()
+                                },
+                                success: function(){
+                                    resolve()
+                                },
+                            })
+                        }, 1000)
                     })
                 );
             });
