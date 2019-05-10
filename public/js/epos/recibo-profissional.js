@@ -40,7 +40,7 @@ $(document).ready(function() {
             arrListaImpressao.forEach((conteudoImpressao) => {
                 arrImpressao.push(
                     $.ajax({
-                        url: '//127.0.0.1:8008',
+                        url: '//192.186.86.36:8008',
                         type: "POST",
                         data: {
                             conteudo: conteudoImpressao.toUpperCase()
