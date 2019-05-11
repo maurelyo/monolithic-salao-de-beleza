@@ -68,7 +68,7 @@ $(document).ready(function() {
                     title: "Pronto!",
                     text: "Impressão realizada com sucesso.",
                     type: "success",
-                    buttons: false,
+                    buttons: {confirm: false},
                     timer: 1000,
                 })
             }).catch(() => {
