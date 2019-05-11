@@ -11,7 +11,7 @@ $(document).ready(function() {
                     let dataFinalizacao = new Date(comprovanteProfissional.updated_at);
                     conteudoImpressao += ('COMPROVANTE DE REGISTRO DE ATENDIMENTO REALIZADO\n\n\n');
                     conteudoImpressao += ('NOME: ' + comprovanteProfissional.no_profissional + ' COMISSÃO: R$' + comprovanteProfissional.vl_total + '\n');
-                    conteudoImpressao += ('COMANDA: #' + idComanda.substr(1, 5) + ' \,\,\,\,DATA: '
+                    conteudoImpressao += ('COMANDA: #' + idComanda.substr(1, 5) + '     DATA: '
                         + getDecimalTratado(dataFinalizacao.getDate()) + '/'
                         + getDecimalTratado(dataFinalizacao.getMonth() + 1) + '/'
                         + getDecimalTratado(dataFinalizacao.getFullYear()) + ' HORA: '
