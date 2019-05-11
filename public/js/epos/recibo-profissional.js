@@ -11,7 +11,7 @@ $(document).ready(function() {
                     let dataFinalizacao = new Date(comprovanteProfissional.updated_at);
                     conteudoImpressao += ('COMPROVANTE DE REGISTRO DE ATENDIMENTO REALIZADO\n\n\n');
                     conteudoImpressao += ('NOME: ' + comprovanteProfissional.no_profissional + ' COMISSÃO: R$' + comprovanteProfissional.vl_total + '\n');
-                    conteudoImpressao += ('COMANDA: #' + idComanda.substr(1, 5) + ' DATA: '
+                    conteudoImpressao += ('COMANDA: #' + idComanda.substr(1, 5) + ' \,\,\,\,DATA: '
                         + getDecimalTratado(dataFinalizacao.getDate()) + '/'
                         + getDecimalTratado(dataFinalizacao.getMonth() + 1) + '/'
                         + getDecimalTratado(dataFinalizacao.getFullYear()) + ' HORA: '
@@ -68,11 +68,11 @@ $(document).ready(function() {
                     title: "Pronto!",
                     text: "Impressão realizada com sucesso.",
                     type: "success",
-                    buttons: {confirm: false},
-                    timer: 1000,
+                    showConfirmButton: false,
+                    timer: 1500,
                 })
             }).catch(() => {
-                swal("Falhou :(", "Houve um erro ao conectar com a impressora.", "error")
+                swal("Falhou :(", "Houve um erro ao conectar com a impressora. Tente novamente em instantes.", "error")
             });
         });
     });
