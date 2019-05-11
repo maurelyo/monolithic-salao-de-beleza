@@ -58,13 +58,12 @@
                                                        data-position="bottom" data-tooltip="Ver recibo">
                                                         <i class="material-icons grey-text text-darken-1">receipt</i>
                                                     </a>
+                                                    <a data-comanda="{{ $comanda->id_comanda }}"
+                                                       class="btn-comprovante-profissional waves-effect waves-teal btn-flat btn-floating tooltipped"
+                                                       data-position="bottom" data-tooltip="Comprovante do profissional">
+                                                        <i class="material-icons grey-text text-darken-1">print</i>
+                                                    </a>
                                                 @endif
-
-                                                <a data-comanda="{{ $comanda->id_comanda }}"
-                                                   class="btn-comprovante-profissional waves-effect waves-teal btn-flat btn-floating tooltipped"
-                                                   data-position="bottom" data-tooltip="Comprovante do profissional">
-                                                    <i class="material-icons grey-text text-darken-1">print</i>
-                                                </a>
                                             </div>
                                         </div>
                                     </td>
