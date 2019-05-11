@@ -21,7 +21,10 @@ $(document).ready(function() {
                     conteudoImpressao += ('CLIENTE: ' + comprovanteProfissional.no_cliente + '\n');
                     conteudoImpressao += ('------------------------------------------------\n');
                     conteudoImpressao += ('NR.AUTENTIC ' + comprovanteProfissional.id_comanda_servico);
-                    arrListaImpressao.push(conteudoImpressao);
+                    arrListaImpressao.push({
+                        conteudoImpressao,
+                        id: comprovanteProfissional.id_comanda_servico
+                    });
                 });
             }
         });
@@ -38,7 +41,7 @@ $(document).ready(function() {
         }, function () {
             $('.confirm').attr("disabled", true);
             let arrImpressao = [];
-            arrListaImpressao.forEach((conteudoImpressao, index) => {
+            arrListaImpressao.forEach((conteudo, index) => {
                 arrImpressao.push(
                     new Promise(function (resolve, reject) {
                         setTimeout(function () {
@@ -46,8 +49,8 @@ $(document).ready(function() {
                                 url: '//127.0.0.1:8008',
                                 type: "POST",
                                 data: {
-                                    id: idComanda + index,
-                                    conteudo: conteudoImpressao.toUpperCase()
+                                    id: conteudo.id,
+                                    conteudo: conteudo.conteudoImpressao.toUpperCase()
                                 },
                                 success: function () {
                                     resolve()
@@ -56,7 +59,7 @@ $(document).ready(function() {
                                     reject();
                                 },
                             })
-                        }, index * 10000)
+                        }, index * 1000)
                     })
                 );
             });
