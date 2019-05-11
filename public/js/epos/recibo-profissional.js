@@ -64,10 +64,15 @@ $(document).ready(function() {
                 );
             });
             Promise.all(arrImpressao).then(() => {
-                swal("Pronto!", "Impressão realizada com sucesso.", "success")
+                swal({
+                    title: "Pronto!",
+                    text: "Impressão realizada com sucesso.",
+                    type: "success",
+                    buttons: false,
+                    timer: 1000,
+                })
             }).catch(() => {
-
-                swal("Falhou.", "Houve um erro ao conectar com a impressora.", "error")
+                swal("Falhou :(", "Houve um erro ao conectar com a impressora.", "error")
             });
         });
     });
