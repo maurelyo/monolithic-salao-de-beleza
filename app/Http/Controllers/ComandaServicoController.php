@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Domain\ComandaEntity;
 use App\Domain\ComandaServicoEntity;
 use App\Domain\ServicoEntity;
+use App\Http\Services\ComandaService;
 use App\Utils\Utils;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -13,13 +14,20 @@ use Illuminate\Support\Facades\Validator;
 class ComandaServicoController extends Controller
 {
     /**
+     * @var ComandaService
+     */
+    private $comandaService;
+
+    /**
      * Create a new controller instance.
      *
-     * @return void
+     * ComandaServicoController constructor.
+     * @param ComandaService $comandaService
      */
-    public function __construct()
+    public function __construct(ComandaService $comandaService)
     {
         $this->middleware('auth');
+        $this->comandaService = $comandaService;
     }
 
     /**
@@ -74,5 +82,14 @@ class ComandaServicoController extends Controller
         ComandaServicoEntity::where('id_comanda_servico', $comandaServico->id_comanda_servico)->delete();
         $request->session()->flash('message', ['text' => 'Serviço removido com sucesso!', 'class' => 'green']);
         return redirect()->route('comanda.edit', [$comanda, 'tab_active' => 'tab-servico']);
+    }
+
+    /**
+     * @param ComandaEntity $comanda
+     * @return mixed
+     */
+    public function show(ComandaEntity $comanda)
+    {
+        return $this->comandaService->listarComandaServico($comanda)->get();
     }
 }

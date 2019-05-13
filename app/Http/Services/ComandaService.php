@@ -4,6 +4,8 @@ namespace App\Http\Services;
 
 
 use App\Domain\CaixaEntity;
+use App\Domain\ComandaEntity;
+use App\Domain\ComandaServicoEntity;
 use App\Domain\ProfissionalEntity;
 use App\Domain\TipoPagamentoEntity;
 use DateTime;
@@ -215,5 +217,32 @@ class ComandaService
         }
 
         return $query->get();
+    }
+
+    /**
+     * @param ComandaEntity $comanda
+     * @return mixed
+     */
+    public function listarComandaServico(ComandaEntity $comanda)
+    {
+        return ComandaServicoEntity::select(
+            'id_comanda_servico'
+            , 'no_servico as no_produto'
+            , 'users.name as no_profissional'
+            , 'nu_quantidade'
+            , 'tb_comanda_servico.vl_venda'
+            , 'tb_comanda_servico.vl_venda_cartao'
+            , 'tb_servico.nu_desconto_promocional'
+            , DB::raw('(nu_quantidade * tb_comanda_servico.vl_venda) * (100 - tb_servico.nu_comissao_percentual)/100 as vl_total')
+            , 'tb_cliente.no_cliente'
+            , 'tb_comanda.updated_at'
+        )
+            ->join('tb_comanda', 'tb_comanda.id_comanda', '=', 'tb_comanda_servico.id_comanda')
+            ->join('tb_cliente', 'tb_cliente.id_cliente', '=', 'tb_comanda.id_cliente')
+            ->join('tb_servico', 'tb_servico.id_servico', '=', 'tb_comanda_servico.id_servico')
+            ->join('tb_profissional', 'tb_profissional.id_profissional', '=', 'tb_comanda_servico.id_profissional')
+            ->join('users', 'tb_profissional.id_usuario', '=', 'users.id')
+            ->where('tb_comanda_servico.id_comanda', $comanda->id_comanda)
+            ->orderBy('tb_comanda_servico.created_at', 'DESC');
     }
 }

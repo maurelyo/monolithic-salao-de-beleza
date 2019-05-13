@@ -140,7 +140,7 @@
                                             <div class="show-on-hover">
                                                 @if (Route::has('retirada.edit'))
                                                     <a href="{{ route("retirada.edit", $saida->id_retirada) }}"
-                                                       class="waves-effect waves-red btn-flat btn-floating tooltipped"
+                                                       class="waves-effect waves-light btn-flat btn-floating tooltipped"
                                                        data-position="bottom" data-tooltip="Editar retirada">
                                                         <i class="material-icons grey-text text-darken-1">edit</i>
                                                     </a>

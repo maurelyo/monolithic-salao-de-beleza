@@ -58,6 +58,11 @@
                                                        data-position="bottom" data-tooltip="Ver recibo">
                                                         <i class="material-icons grey-text text-darken-1">receipt</i>
                                                     </a>
+                                                    <a data-comanda="{{ $comanda->id_comanda }}"
+                                                       class="btn-comprovante-profissional waves-effect waves-teal btn-flat btn-floating tooltipped"
+                                                       data-position="bottom" data-tooltip="Comprovante do profissional">
+                                                        <i class="material-icons grey-text text-darken-1">print</i>
+                                                    </a>
                                                 @endif
                                             </div>
                                         </div>
@@ -89,5 +94,7 @@
             </div>
         </div>
         <script src="{{ asset('js/custom/comanda.index.js') }}" defer></script>
+        <script src="{{ asset('js/epos/epos-2.9.0.js') }}" defer></script>
+        <script src="{{ asset('js/epos/recibo-profissional.js') }}" defer></script>
     </main>
 @endsection

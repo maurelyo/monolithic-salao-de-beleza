@@ -6,12 +6,12 @@ use App\Domain\ClienteEntity;
 use App\Domain\ComandaEntity;
 use App\Domain\ComandaPagamentoEntity;
 use App\Domain\ComandaProdutoEntity;
-use App\Domain\ComandaServicoEntity;
 use App\Domain\ProdutoEntity;
 use App\Domain\ProfissionalEntity;
 use App\Domain\ServicoEntity;
 use App\Domain\TipoPagamentoEntity;
 use App\Http\Services\ClienteService;
+use App\Http\Services\ComandaService;
 use App\Traits\Caixa as CaixaTrait;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Request;
@@ -35,15 +35,23 @@ class ComandaController extends Controller
     protected $clienteService;
 
     /**
+     * @var ComandaService
+     */
+    protected $comandaService;
+
+    /**
      * Create a new controller instance.
      *
      * ComandaController constructor.
      * @param ClienteService $clienteService
+     * @param ComandaService $comandaService
      */
-    public function __construct(ClienteService $clienteService)
-    {
+    public function __construct(ClienteService $clienteService,
+                                ComandaService $comandaService
+    ) {
         $this->middleware('auth');
         $this->clienteService = $clienteService;
+        $this->comandaService = $comandaService;
     }
 
     /**
@@ -135,7 +143,7 @@ class ComandaController extends Controller
      */
     public function edit(Request $request, ComandaEntity $comanda)
     {
-        $comandaServicos = $this->listarComandaServico($comanda);
+        $comandaServicos = $this->comandaService->listarComandaServico($comanda)->get();
         $comandaProdutos = $this->listarComandaProduto($comanda);
         $comandaPagamentos = $this->listarComandaPagamento($comanda);
         $comandaResumo = $comandaServicos->merge($comandaProdutos);
@@ -286,21 +294,6 @@ class ComandaController extends Controller
      * @param ComandaEntity $comanda
      * @return Collection
      */
-    private function listarComandaServico(ComandaEntity $comanda): Collection
-    {
-        return ComandaServicoEntity::select('id_comanda_servico', 'no_servico as no_produto', 'users.name as no_profissional',
-            'nu_quantidade', 'tb_comanda_servico.vl_venda', 'tb_comanda_servico.vl_venda_cartao', 'tb_servico.nu_desconto_promocional')
-            ->join('tb_servico', 'tb_servico.id_servico', '=', 'tb_comanda_servico.id_servico')
-            ->join('tb_profissional', 'tb_profissional.id_profissional', '=', 'tb_comanda_servico.id_profissional')
-            ->join('users', 'tb_profissional.id_usuario', '=', 'users.id')
-            ->where('tb_comanda_servico.id_comanda', $comanda->id_comanda)
-            ->orderBy('tb_comanda_servico.created_at', 'DESC')->get();
-    }
-
-    /**
-     * @param ComandaEntity $comanda
-     * @return Collection
-     */
     private function listarComandaProduto(ComandaEntity $comanda): Collection
     {
         return ComandaProdutoEntity::select('id_comanda_produto', 'no_produto', 'nu_quantidade', 'tb_comanda_produto.vl_venda',
@@ -328,7 +321,7 @@ class ComandaController extends Controller
      */
     public function show(ComandaEntity $comanda)
     {
-        $comandaServicos = $this->listarComandaServico($comanda);
+        $comandaServicos = $this->comandaService->listarComandaServico($comanda)->get();
         $comandaProdutos = $this->listarComandaProduto($comanda);
         $comandaResumo = $comandaServicos->merge($comandaProdutos);
         $valorSubtotal = 0;
