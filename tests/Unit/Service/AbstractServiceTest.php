@@ -77,8 +77,17 @@ abstract class AbstractServiceTest extends TestCase
         return factory(ServicoEntity::class)->create();
     }
 
+    /**
+     * @param array $arrParams
+     * @return mixed
+     * @throws \Exception
+     */
     protected function mockEvento($arrParams = array())
     {
+        $date = now();
+        $dateFinal = clone $date;
+        $dateFinal->add(new DateInterval('PT30M'));
+
         $objCliente = $this->mockCliente();
         $objProfissional = $this->mockProfissional();
         $objServico = $this->mockServico();
@@ -86,6 +95,8 @@ abstract class AbstractServiceTest extends TestCase
             'id_cliente' => $arrParams['id_cliente'] ?? $objCliente->id_cliente,
             'id_profissional' => $arrParams['id_profissional'] ?? $objProfissional->id_profissional,
             'id_servico' => $arrParams['id_servico'] ?? $objServico->id_servico,
+            'dt_inicial' => $arrParams['dt_inicial'] ?? $date,
+            'dt_final' => $arrParams['dt_final'] ?? $dateFinal,
             'id_usuario' => $this->user->id
         ]);
     }

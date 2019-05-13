@@ -105,13 +105,15 @@ class EventoService
         $query = DB::table('tb_evento as e')
         ->select(
             'c.no_cliente'
-            , 'u.name as no_profissional'
-            , 's.no_servico'
-            , 'e.dt_inicial'
-            , 'e.dt_final'
-            , 'e.id_evento'
+            , 'c.id_cliente'
             , 'c.nu_telefone'
             , 'p.id_profissional'
+            , 'u.name as no_profissional'
+            , 's.id_servico'
+            , 's.no_servico'
+            , 'e.id_evento'
+            , 'e.dt_inicial'
+            , 'e.dt_final'
         )
         ->join('tb_cliente as c', 'c.id_cliente', '=', 'e.id_cliente')
         ->join('tb_profissional as p', 'p.id_profissional', '=', 'e.id_profissional')
