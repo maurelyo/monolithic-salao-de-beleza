@@ -49,4 +49,12 @@ class UsuarioEntity extends Authenticatable
     {
         $this->notify(new MailPasswordResetNotification($token));
     }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     */
+    public function profissional()
+    {
+        return $this->hasOne('App\Domain\ProfissionalEntity', 'id_usuario', 'id');
+    }
 }
