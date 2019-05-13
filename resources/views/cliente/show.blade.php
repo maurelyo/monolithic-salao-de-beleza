@@ -46,7 +46,9 @@
                         <div class="card-options">
                             <ul>
                                 <li>
-                                    @if (Route::has('evento.edit'))
+                                    @if ((Auth::user()->hasRole(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN) ||
+                                            $evento->id_profissional === Auth::user()->profissional->id_profissional) &&
+                                            Route::has('evento.edit'))
                                         <a href="{{ route('evento.edit', $evento->id_evento) }}" class="tooltipped"
                                            data-position="bottom" data-tooltip="Editar">
                                             <i class="material-icons">edit</i>

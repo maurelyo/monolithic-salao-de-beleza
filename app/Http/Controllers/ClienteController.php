@@ -137,8 +137,9 @@ class ClienteController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  ClienteEntity $cliente
-     * @return \Illuminate\Http\Response
+     * @param ClienteEntity $cliente
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     * @throws \Exception
      */
     public function show(ClienteEntity $cliente)
     {
