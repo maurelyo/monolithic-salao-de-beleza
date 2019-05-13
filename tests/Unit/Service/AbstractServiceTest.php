@@ -58,6 +58,38 @@ abstract class AbstractServiceTest extends TestCase
         $this->user = factory(UsuarioEntity::class)->create();
     }
 
+    protected function mockCliente()
+    {
+        return factory(ClienteEntity::class)->create([
+            'id_usuario' => $this->user->id
+        ]);
+    }
+
+    protected function mockProfissional()
+    {
+        return factory(ProfissionalEntity::class)->create([
+            'id_usuario' => $this->user->id
+        ]);
+    }
+
+    protected function mockServico()
+    {
+        return factory(ServicoEntity::class)->create();
+    }
+
+    protected function mockEvento($arrParams = array())
+    {
+        $objCliente = $this->mockCliente();
+        $objProfissional = $this->mockProfissional();
+        $objServico = $this->mockServico();
+        return factory(EventoEntity::class)->create([
+            'id_cliente' => $arrParams['id_cliente'] ?? $objCliente->id_cliente,
+            'id_profissional' => $arrParams['id_profissional'] ?? $objProfissional->id_profissional,
+            'id_servico' => $arrParams['id_servico'] ?? $objServico->id_servico,
+            'id_usuario' => $this->user->id
+        ]);
+    }
+
     /**
      * @param array $arrParams
      * @return ClienteEntity

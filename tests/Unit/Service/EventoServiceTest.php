@@ -10,7 +10,7 @@ use Illuminate\Support\Collection;
 /**
  * Class EventoServiceTest
  * @package Tests\Unit\Service
- * @group EventoServiceTest
+ * @group evento
  */
 class EventoServiceTest extends AbstractServiceTest
 {
@@ -37,7 +37,7 @@ class EventoServiceTest extends AbstractServiceTest
      */
     public function testListarFiltroCliente()
     {
-        $objEvento = $this->cadastrarEvento();
+        $objEvento = $this->mockEvento();
         $mixRetorno = $this->objService->listar(['id_cliente' => $objEvento->id_cliente]);
         $this->assertInstanceOf(Collection::class, $mixRetorno);
         $this->assertGreaterThan(0, $mixRetorno->count());
