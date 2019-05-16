@@ -143,7 +143,7 @@ class ClienteController extends Controller
      */
     public function show(ClienteEntity $cliente)
     {
-        $comandaCollection = $this->comandaService->listar(['id_cliente' => $cliente->id_cliente]);
+        $comandaCollection = $this->comandaService->listar(['id_cliente' => $cliente->id_cliente])->get();
         foreach ($comandaCollection->all() as $comanda) {
             $comanda->dt_atendimento = Utils::timeElapsedString($comanda->updated_at);
         }
