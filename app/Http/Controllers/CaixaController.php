@@ -17,8 +17,6 @@ class CaixaController extends Controller
 {
     use CaixaTrait;
 
-    const PAGE_SIZE = 10;
-
     /**
      * @var CaixaService
      */
@@ -97,7 +95,7 @@ class CaixaController extends Controller
     public function show(CaixaEntity $caixa)
     {
         $entradas = $this->comandaService->listarPagamento($caixa)->paginate(self::PAGE_SIZE);
-        $saidas = $this->retiradaService->listar(['id_caixa' => $caixa->id_caixa]);
+        $saidas = $this->retiradaService->listar(['id_caixa' => $caixa->id_caixa])->get();
         $totalPagamento = $this->caixaService->getTotalPagamento($caixa);
         $totalServico = $this->caixaService->getTotalServicoCaixa($caixa);
         $totalProduto = $this->caixaService->getTotalProdutoCaixa($caixa);

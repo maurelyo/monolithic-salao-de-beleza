@@ -23,8 +23,6 @@ class ComandaController extends Controller
 {
     use CaixaTrait;
 
-    const PAGE_SIZE = 10;
-
     /**
      * @var ClienteService
      */

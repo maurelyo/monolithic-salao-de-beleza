@@ -15,8 +15,6 @@ use Illuminate\Validation\Rule;
  */
 class ProdutoController extends Controller
 {
-    const PAGE_SIZE = 10;
-
     /**
      * @var BusinessValidator
      */

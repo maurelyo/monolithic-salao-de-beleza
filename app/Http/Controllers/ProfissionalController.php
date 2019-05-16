@@ -133,7 +133,7 @@ class ProfissionalController extends Controller
         $dtFinalSemana = now();
         $dtFinalSemana->add(new \DateInterval('P7D'));
 
-        $eventoCollection = $this->eventoService->listar(['id_profissional' => $profissional->id_profissional, 'dt_inicial' => now()]);
+        $eventoCollection = $this->eventoService->listar(['id_profissional' => $profissional->id_profissional, 'dt_inicial' => now()])->get();
         return view('profissional.show', [
             'profissional' => $profissional,
             'eventos' => $eventoCollection->slice(0, 9),

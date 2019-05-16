@@ -114,7 +114,7 @@ class CaixaService
      */
     public function getTotalRetirada(CaixaEntity $caixa): float
     {
-        $saidas = $this->retiradaService->listar(['id_caixa' => $caixa->id_caixa]);
+        $saidas = $this->retiradaService->listar(['id_caixa' => $caixa->id_caixa])->get();
         $saldoRetirada = 0;
         foreach ($saidas as $item) {
             $saldoRetirada += $item->vl_total;

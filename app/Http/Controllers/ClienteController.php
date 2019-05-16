@@ -149,8 +149,8 @@ class ClienteController extends Controller
         }
         return view('cliente.show', [
             'cliente' => $cliente,
-            'encaixes' => $this->encaixeService->listar(['id_cliente' => $cliente->id_cliente]),
-            'eventos' => $this->eventoService->listar(['id_cliente' => $cliente->id_cliente, 'dt_inicial' => now()]),
+            'encaixes' => $this->encaixeService->listar(['id_cliente' => $cliente->id_cliente])->get(),
+            'eventos' => $this->eventoService->listar(['id_cliente' => $cliente->id_cliente, 'dt_inicial' => now()])->get(),
             'comandas' => $comandaCollection,
         ]);
     }
