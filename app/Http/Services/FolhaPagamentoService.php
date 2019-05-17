@@ -87,6 +87,6 @@ class FolhaPagamentoService
     public function listarLancamentosMensais(ProfissionalEntity $profissional, DateTime $dtInicial, DateTime $dtFinal)
     {
         $this->validator(['dt_inicial' => $dtInicial, 'dt_final' => $dtFinal]);
-        return $this->profissionalRepository->listarLancamentosMensais($profissional, $dtFinal, $dtFinal);
+        return $this->profissionalRepository->listarLancamentosMensais($profissional, $dtInicial, $dtFinal);
     }
 }

@@ -174,6 +174,7 @@ class ProfissionalRepository
             $queryRetirada->where('tb_profissional.id_profissional', UsuarioLogadoTrait::getIdProfissionalLogado());
         }
 
+        $idProfissional = Auth::user()->hasRole('Usuário comum') ? UsuarioLogadoTrait::getIdProfissionalLogado() : $profissional->id_profissional;
         $queryServico = DB::table('tb_comanda_servico as cs')
             ->select(
                 'cs.id_comanda_servico as id'
@@ -188,12 +189,8 @@ class ProfissionalRepository
             ->join('tb_caixa as cax', 'co.id_caixa', '=', 'cax.id_caixa')
             ->join('tb_cliente as cl', 'co.id_cliente', '=', 'cl.id_cliente')
             ->join('tb_servico as se', 'se.id_servico', '=', 'cs.id_servico')
-            ->where('cs.id_profissional', '=', $profissional->id_profissional)
+            ->where('cs.id_profissional', '=', $idProfissional)
             ->whereBetween('cax.created_at', [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]);
-
-        if (Auth::user()->hasRole('Usuário comum')) {
-            $queryServico->where('cs.id_profissional', UsuarioLogadoTrait::getIdProfissionalLogado());
-        }
 
         return $queryServico->union($queryRetirada)->orderBy('created_at');
     }
