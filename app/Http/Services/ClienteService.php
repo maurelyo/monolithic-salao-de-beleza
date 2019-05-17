@@ -57,7 +57,8 @@ class ClienteService
             'no_cliente'            => ['required_if:id_cliente_cadastrado,' . null, 'nullable', 'string', 'max:200'],
             'dt_nascimento'         => ['string', 'min:10', 'max:10', 'nullable'],
             'no_email'              => ['email', 'min:5', 'max:150', 'nullable'],
-            'nu_telefone'           => ['required_if:id_cliente_cadastrado,' . null, 'string', 'min:15', 'max:15', 'nullable']
+            'nu_telefone'           => ['required_if:id_cliente_cadastrado,' . null, 'string', 'min:15', 'max:15', 'nullable'],
+            'in_aceita_sms'         => ['nullable', 'string', 'max:2'],
         ])->validate();
     }
 
@@ -79,7 +80,8 @@ class ClienteService
             ],
             'no_cliente'    => ['required', 'string', 'max:255'],
             'dt_nascimento' => ['nullable', 'string', 'min:10', 'max:10'],
-            'nu_telefone'   => ['required', 'string', 'min:15', 'max:15']
+            'nu_telefone'   => ['required', 'string', 'min:15', 'max:15'],
+            'in_aceita_sms' => ['nullable', 'string', 'max:2'],
         ])->validate();
     }
 
@@ -98,6 +100,7 @@ class ClienteService
             'no_email' => $arrParams['no_email'],
             'nu_telefone' => $arrParams['nu_telefone'],
             'id_usuario' => Auth::user()->getAuthIdentifier(),
+            'in_aceita_sms' => isset($arrParams['in_aceita_sms']),
         ]);
     }
 
@@ -149,6 +152,7 @@ class ClienteService
                 'no_email' => $arrParams['no_email'],
                 'nu_telefone' => $arrParams['nu_telefone'],
                 'id_usuario' => Auth::user()->getAuthIdentifier(),
+                'in_aceita_sms' => isset($arrParams['in_aceita_sms']),
             ]);
     }
 

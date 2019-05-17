@@ -21,11 +21,25 @@
                     @endrole
                     <div class="card-content center-align">
                         <img src="{{ asset('images/profile-image-1.png') }}" class="responsive-img circle" width="128px" alt="">
-                        <p class="m-t-lg flow-text">{{ $cliente->no_cliente }}</p>
+                        <p class="m-t-lg flow-text">{{ $cliente->no_cliente }}
+                            <span class="badge lighten-1">
+                                            @if($cliente->in_aceita_sms)
+                                    <i class="material-icons grey-text tooltipped"
+                                       data-position="bottom" data-tooltip="Aceito receber SMS">sms</i>
+                                @else
+                                    <i class="material-icons grey-text tooltipped"
+                                       data-position="bottom" data-tooltip="Não desejo receber SMS, obrigado">sms_failed</i>
+                                @endif
+                            </span>
+                        </p>
                         <div class="stats-info left-align">
                             <ul>
                                 @role('Administrador')
-                                <li><div class="percent-info left m-r-md"><i class="material-icons grey-text">phone</i></div>{{ $cliente->nu_telefone }}</li>
+                                <li>
+                                    <div class="percent-info left m-r-md">
+                                        <i class="material-icons grey-text">phone</i>
+                                    </div>{{ $cliente->nu_telefone }}
+                                </li>
                                 @endrole
                                 <li>
                                     <div class="percent-info left m-r-md"><i class="material-icons grey-text">email</i></div>

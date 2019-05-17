@@ -23,8 +23,6 @@ Route::get('/', function () {
 
 Auth::routes();
 
-Route::get('/sms', 'QueueController@index');
-
 Route::get('/home', 'HomeController@index')->name('home');
 Route::get('/pesquisa/{query}', 'PesquisaController@index')->where('query', '.*');
 
