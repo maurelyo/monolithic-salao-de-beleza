@@ -12,8 +12,6 @@ use Illuminate\Http\Request;
 
 class FolhaPagamentoController extends Controller
 {
-    const PAGE_SIZE = 10;
-
     /**
      * @var RetiradaService
      */
@@ -68,15 +66,15 @@ class FolhaPagamentoController extends Controller
         $dtFinal = DateTime::createFromFormat('d/m/Y', $request->dt_final);
 
         $folhaPagamento = $this->folhaPagamentoService->getFolhaPagamento($dtInicial, $dtFinal);
-        $comandas = $this->comandaService->getTotalPeriodo($dtInicial, $dtFinal);
-        $retiradas = $this->retiradaService->getTotalPeriodo($dtInicial, $dtFinal);
-        $servicos = $this->comandaService->getTotalServicoPeriodo($dtInicial, $dtFinal);
-        $produtos = $this->comandaService->getTotalProdutoPeriodo($dtInicial, $dtFinal);
+        $comandas = $this->comandaService->getTotalPeriodo($dtInicial, $dtFinal)->get();
+        $retiradas = $this->retiradaService->getTotalPeriodo($dtInicial, $dtFinal)->get();
+        $servicos = $this->comandaService->getTotalServicoPeriodo($dtInicial, $dtFinal)->get();
+        $produtos = $this->comandaService->getTotalProdutoPeriodo($dtInicial, $dtFinal)->get();
 //        $pagamentos = $this->comandaService->getTotalPagamentoPeriodo($dtInicial, $dtFinal);
-        $vlTotalComanda = $this->folhaPagamentoService->getTotalFloat($comandas->get(), 'vl_total');
+        $vlTotalComanda = $this->folhaPagamentoService->getTotalFloat($comandas, 'vl_total');
 //        $vlTotalPagamento = $this->getTotalFloat($pagamentos->get(), 'vl_pagamento');
-        $vlTotalServico = $this->folhaPagamentoService->getTotalFloat($servicos->get(), 'vl_comanda_servico');
-        $vlTotalProduto = $this->folhaPagamentoService->getTotalFloat($produtos->get(), 'vl_comanda_produto');
+        $vlTotalServico = $this->folhaPagamentoService->getTotalFloat($servicos, 'vl_comanda_servico');
+        $vlTotalProduto = $this->folhaPagamentoService->getTotalFloat($produtos, 'vl_comanda_produto');
         $vlTotalRetirada = $this->folhaPagamentoService->getTotalFloat($retiradas, 'vl_total_retirada');
         $vlTotalSalario = $this->folhaPagamentoService->getTotalFloat($folhaPagamento->get(), 'vl_salario_liquido');
 

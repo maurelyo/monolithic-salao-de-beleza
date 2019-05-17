@@ -72,7 +72,7 @@ class EventoController extends Controller
         if ($request->has('idProfissional')) {
             $arrParams['id_profissional'] = $request->query('idProfissional');
         }
-        return $this->eventoService->listarFullCalendar($arrParams);
+        return $this->eventoService->listarFullCalendar($arrParams)->get();
     }
 
     /**

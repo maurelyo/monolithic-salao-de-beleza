@@ -55,7 +55,7 @@ class CaixaController extends Controller
     public function index()
     {
         return view('caixa.index', [
-            'caixas' => $this->caixaService->listarCaixaAntigo(),
+            'caixas' => $this->caixaService->listarCaixaAntigo()->paginate(self::PAGE_SIZE),
         ]);
     }
 
@@ -94,8 +94,8 @@ class CaixaController extends Controller
      */
     public function show(CaixaEntity $caixa)
     {
-        $entradas = $this->comandaService->listarPagamento($caixa);
-        $saidas = $this->retiradaService->listar(['id_caixa' => $caixa->id_caixa]);
+        $entradas = $this->comandaService->listarPagamento($caixa)->paginate(self::PAGE_SIZE);
+        $saidas = $this->retiradaService->listar(['id_caixa' => $caixa->id_caixa])->get();
         $totalPagamento = $this->caixaService->getTotalPagamento($caixa);
         $totalServico = $this->caixaService->getTotalServicoCaixa($caixa);
         $totalProduto = $this->caixaService->getTotalProdutoCaixa($caixa);

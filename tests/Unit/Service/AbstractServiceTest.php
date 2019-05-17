@@ -58,6 +58,49 @@ abstract class AbstractServiceTest extends TestCase
         $this->user = factory(UsuarioEntity::class)->create();
     }
 
+    protected function mockCliente()
+    {
+        return factory(ClienteEntity::class)->create([
+            'id_usuario' => $this->user->id
+        ]);
+    }
+
+    protected function mockProfissional()
+    {
+        return factory(ProfissionalEntity::class)->create([
+            'id_usuario' => $this->user->id
+        ]);
+    }
+
+    protected function mockServico()
+    {
+        return factory(ServicoEntity::class)->create();
+    }
+
+    /**
+     * @param array $arrParams
+     * @return mixed
+     * @throws \Exception
+     */
+    protected function mockEvento($arrParams = array())
+    {
+        $date = now();
+        $dateFinal = clone $date;
+        $dateFinal->add(new DateInterval('PT30M'));
+
+        $objCliente = $this->mockCliente();
+        $objProfissional = $this->mockProfissional();
+        $objServico = $this->mockServico();
+        return factory(EventoEntity::class)->create([
+            'id_cliente' => $arrParams['id_cliente'] ?? $objCliente->id_cliente,
+            'id_profissional' => $arrParams['id_profissional'] ?? $objProfissional->id_profissional,
+            'id_servico' => $arrParams['id_servico'] ?? $objServico->id_servico,
+            'dt_inicial' => $arrParams['dt_inicial'] ?? $date,
+            'dt_final' => $arrParams['dt_final'] ?? $dateFinal,
+            'id_usuario' => $this->user->id
+        ]);
+    }
+
     /**
      * @param array $arrParams
      * @return ClienteEntity

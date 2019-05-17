@@ -4,8 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Domain\ClienteEntity;
 use App\Domain\ComandaEntity;
-use App\Domain\ComandaPagamentoEntity;
-use App\Domain\ComandaProdutoEntity;
 use App\Domain\ProdutoEntity;
 use App\Domain\ProfissionalEntity;
 use App\Domain\ServicoEntity;
@@ -13,9 +11,7 @@ use App\Domain\TipoPagamentoEntity;
 use App\Http\Services\ClienteService;
 use App\Http\Services\ComandaService;
 use App\Traits\Caixa as CaixaTrait;
-use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
@@ -26,8 +22,6 @@ use Illuminate\Support\Facades\Validator;
 class ComandaController extends Controller
 {
     use CaixaTrait;
-
-    const PAGE_SIZE = 10;
 
     /**
      * @var ClienteService
@@ -121,7 +115,7 @@ class ComandaController extends Controller
     public function store(Request $request)
     {
         $cliente = $this->clienteService->cadastrarOuRecuperar($request->all());
-        $comanda = $this->cadastrarComanda($cliente);
+        $comanda = $this->comandaService->cadastrarComanda($cliente);
         $request->session()->flash('message', ['text' => 'Comanda cadastrada com sucesso!', 'class' => 'green']);
         return $this->redirect($comanda);
     }
@@ -144,8 +138,8 @@ class ComandaController extends Controller
     public function edit(Request $request, ComandaEntity $comanda)
     {
         $comandaServicos = $this->comandaService->listarComandaServico($comanda)->get();
-        $comandaProdutos = $this->listarComandaProduto($comanda);
-        $comandaPagamentos = $this->listarComandaPagamento($comanda);
+        $comandaProdutos = $this->comandaService->listarComandaProduto($comanda)->get();
+        $comandaPagamentos = $this->comandaService->listarComandaPagamento($comanda)->get();
         $comandaResumo = $comandaServicos->merge($comandaProdutos);
         $subtotal = $subtotalCartao = $valorPago = 0;
         foreach ($comandaResumo as $key => $item) {
@@ -167,8 +161,8 @@ class ComandaController extends Controller
             $valorPago += $item->vl_pagamento;
         }
         $booCartao = sizeof($arrPagamentoComCartao) > 0;
-        $totalOpcao = $this->calcularTaxaCartao($subtotal, $subtotalCartao, $arrPagamentoComDinheiro, $arrPagamentoComCartao);
-        $totalDesconto = $this->calcularDescontoDinheiro($subtotal, $subtotalCartao, $arrPagamentoComDinheiro, $arrPagamentoComCartao);
+        $totalOpcao = $this->comandaService->calcularTaxaCartao($subtotal, $subtotalCartao, $arrPagamentoComDinheiro, $arrPagamentoComCartao);
+        $totalDesconto = $this->comandaService->calcularDescontoDinheiro($subtotal, $subtotalCartao, $arrPagamentoComDinheiro, $arrPagamentoComCartao);
         $total = $booCartao ?  $totalOpcao - $valorPago : $subtotal - $valorPago;
         $booPago = $booCartao ? $totalOpcao <= 0 : $total <= 0;
         if ($totalDesconto < 0 || $booPago) {
@@ -197,41 +191,6 @@ class ComandaController extends Controller
     }
 
     /**
-     * @param $subtotal
-     * @param $subtotalCartao
-     * @param $arrPagamentoComDinheiro
-     * @param $arrPagamentoComCartao
-     * @return float|int
-     */
-    private function calcularDescontoDinheiro($subtotal, $subtotalCartao, $arrPagamentoComDinheiro, $arrPagamentoComCartao)
-    {
-        if ($subtotal === 0) return $subtotal;
-        $valorPagoCartao = array_sum($arrPagamentoComCartao);
-        $valorPagoDinheiro = array_sum($arrPagamentoComDinheiro);
-        if ($valorPagoCartao === 0) return $subtotal - $valorPagoDinheiro;
-        $taxa = $subtotalCartao - $subtotal;
-        $percentualRestante = 100 - (($valorPagoCartao * 100)/$subtotalCartao);
-        return round((($percentualRestante/100) * $taxa) + ($subtotal - $valorPagoCartao) - $valorPagoDinheiro, 2);
-    }
-
-    /**
-     * @param $subtotal
-     * @param $subtotalCartao
-     * @param $arrPagamentoComDinheiro
-     * @param $arrPagamentoComCartao
-     * @return float|int
-     */
-    private function calcularTaxaCartao($subtotal, $subtotalCartao, $arrPagamentoComDinheiro, $arrPagamentoComCartao)
-    {
-        if ($subtotal === 0) return $subtotal;
-        $valorPagoCartao = array_sum($arrPagamentoComCartao);
-        $valorPagoDinheiro = array_sum($arrPagamentoComDinheiro);
-        $taxa = $subtotalCartao - $subtotal;
-        $percentualRestante = 100 - (($valorPagoDinheiro * 100)/$subtotal);
-        return round((($percentualRestante/100) * $taxa) + ($subtotal - $valorPagoDinheiro) - $valorPagoCartao, 2);
-    }
-
-    /**
      * @param Request $request
      * @param ComandaEntity $comanda
      * @return \Illuminate\Http\RedirectResponse|\Illuminate\Routing\Redirector
@@ -251,34 +210,9 @@ class ComandaController extends Controller
             return redirect()->route('caixa.show', $this->getIdCaixaAberto());
         }
         $cliente = $this->clienteService->cadastrarOuRecuperar($request->all());
-        $this->alterarComandaCliente($comanda, $cliente);
+        $this->comandaService->alterarComandaCliente($comanda, $cliente);
         $request->session()->flash('message', ['text' => 'Comanda atualizada com sucesso!', 'class' => 'green']);
         return $this->redirect($comanda);
-    }
-
-    /**
-     * @param ClienteEntity $cliente
-     * @return mixed
-     */
-    private function cadastrarComanda(ClienteEntity $cliente)
-    {
-        return ComandaEntity::create([
-            'id_caixa' => $this->getIdCaixaAberto(),
-            'id_cliente' => $cliente->id_cliente,
-            'in_pago' => false,
-            'id_usuario' => Auth::user()->getAuthIdentifier(),
-        ]);
-    }
-
-    /**
-     * @param ComandaEntity $comanda
-     * @param ClienteEntity $cliente
-     * @return bool
-     */
-    private function alterarComandaCliente(ComandaEntity $comanda, ClienteEntity $cliente)
-    {
-        $comanda->id_cliente = $cliente->id_cliente;
-        return $comanda->save();
     }
 
     /**
@@ -292,37 +226,12 @@ class ComandaController extends Controller
 
     /**
      * @param ComandaEntity $comanda
-     * @return Collection
-     */
-    private function listarComandaProduto(ComandaEntity $comanda): Collection
-    {
-        return ComandaProdutoEntity::select('id_comanda_produto', 'no_produto', 'nu_quantidade', 'tb_comanda_produto.vl_venda',
-            'tb_comanda_produto.vl_venda_cartao', 'tb_produto.nu_desconto_promocional')
-            ->join('tb_produto', 'tb_produto.id_produto', '=', 'tb_comanda_produto.id_produto')
-            ->where('tb_comanda_produto.id_comanda', $comanda->id_comanda)
-            ->orderBy('tb_comanda_produto.created_at', 'DESC')->get();
-    }
-
-    /**
-     * @param ComandaEntity $comanda
-     * @return Collection
-     */
-    private function listarComandaPagamento(ComandaEntity $comanda): Collection
-    {
-        return ComandaPagamentoEntity::select('id_comanda_pagamento', 'tb_comanda_pagamento.id_tipo_pagamento', 'no_tipo_pagamento', 'vl_pagamento')
-            ->join('tb_tipo_pagamento', 'tb_tipo_pagamento.id_tipo_pagamento', '=', 'tb_comanda_pagamento.id_tipo_pagamento')
-            ->where('tb_comanda_pagamento.id_comanda', $comanda->id_comanda)
-            ->orderBy('tb_comanda_pagamento.created_at', 'DESC')->get();
-    }
-
-    /**
-     * @param ComandaEntity $comanda
      * @return array
      */
     public function show(ComandaEntity $comanda)
     {
         $comandaServicos = $this->comandaService->listarComandaServico($comanda)->get();
-        $comandaProdutos = $this->listarComandaProduto($comanda);
+        $comandaProdutos = $this->comandaService->listarComandaProduto($comanda)->get();
         $comandaResumo = $comandaServicos->merge($comandaProdutos);
         $valorSubtotal = 0;
         foreach ($comandaResumo as $item) {

@@ -15,8 +15,6 @@ use Illuminate\Validation\Rule;
  */
 class ServicoController extends Controller
 {
-    const PAGE_SIZE = 10;
-
     /**
      * @var ServicoService
      */
