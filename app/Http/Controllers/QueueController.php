@@ -3,47 +3,16 @@
 namespace App\Http\Controllers;
 
 use App\Domain\QueueSMSEntity;
-use App\Utils\TWWLibrary;
+use App\Jobs\EnviarSMS;
 use Illuminate\Http\Request;
 
 class QueueController extends Controller
 {
     /**
-     * @var TWWLibrary
-     */
-    protected $api;
-
-    /**
      * QueueController constructor.
-     * @param TWWLibrary $api
      */
-    public function __construct(TWWLibrary $api)
+    public function __construct()
     {
-        $this->api = $api;
-
-        /** __TWW_NUMUSU__ - Login ( ID ), 10 alphanumeric characters long.
-         * @var String __TWW_NUMUSU__
-         */
-        define("__TWW_NUMUSU__", config('sms.username'));
-
-        /** __TWW_SENHA__ - ( Password ) – 18 alphanumeric characters long
-         * @var String __TWW_SENHA__
-         */
-        define("__TWW_SENHA__", config('sms.password'));
-
-        /** __TWW_URL__ - (Optional parameter) Webservice URL
-         * @var String __TWW_URL__ Default is https://webservices.twwwireless.com.br/reluzcap/
-         */
-
-        define("__TWW_URL__",  "https://webservices.twwwireless.com.br/reluzcap/");
-
-        /** __TWW_SOAP_ACTION__ - (Optional parameter)  SOAP 1.1 ACTION URI
-         * @var String __TWW_SOAP_ACTION__ Default is https://www.twwwireless.com.br/reluzcap/wsreluzcap/
-         */
-
-        define("__TWW_SOAP_ACTION__", "https://www.twwwireless.com.br/reluzcap/wsreluzcap/");
-
-//        header('Content-Type: text/html; charset=utf-8');
     }
 
     /**
@@ -53,13 +22,7 @@ class QueueController extends Controller
      */
     public function index()
     {
-//        $result = $this->api->EnviaSMS('5561984940134', 'BibiNails: Ola :)');
-//        echo $result;
-//        var_dump($this->api->StatusSMS('5561983404655'));
-//        var_dump($this->api->StatusSMS('5561984940134'));
-//        var_dump($this->api->StatusSMSNaoLido());
-//        var_dump($this->api->VerCredito());
-//        var_dump($this->api->VerValidade());
+        EnviarSMS::dispatch('5561984940134', 'Teste de rotina Laravel')->onQueue('sms');
     }
 
     /**
