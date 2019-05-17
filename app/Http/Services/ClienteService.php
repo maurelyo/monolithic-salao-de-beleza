@@ -4,6 +4,7 @@ namespace App\Http\Services;
 
 
 use App\Domain\ClienteEntity;
+use App\Domain\ClienteRepository;
 use App\Validator\BusinessValidator;
 use DateTime;
 use Illuminate\Support\Facades\Auth;
@@ -23,12 +24,20 @@ class ClienteService
     protected $businessValidator;
 
     /**
-     * ClienteService constructor.
-     * @param BusinessValidator|null $businessValidator
+     * @var ClienteRepository
      */
-    public function __construct(BusinessValidator $businessValidator = null)
+    protected $repository;
+
+    /**
+     * ClienteService constructor.
+     * @param BusinessValidator $businessValidator
+     * @param ClienteRepository $clienteRepository
+     */
+    public function __construct(BusinessValidator $businessValidator,
+                                ClienteRepository $clienteRepository)
     {
         $this->businessValidator = $businessValidator;
+        $this->repository = $clienteRepository;
     }
 
     /**
@@ -141,5 +150,14 @@ class ClienteService
                 'nu_telefone' => $arrParams['nu_telefone'],
                 'id_usuario' => Auth::user()->getAuthIdentifier(),
             ]);
+    }
+
+    /**
+     * @param $mixTextoPesquisa
+     * @return mixed
+     */
+    public function pesquisar($mixTextoPesquisa = null)
+    {
+        return $this->repository->pesquisar($mixTextoPesquisa);
     }
 }

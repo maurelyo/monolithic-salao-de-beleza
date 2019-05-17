@@ -26,13 +26,15 @@ class ProfissionalService
     protected $repository;
 
     /**
-     * ClienteService constructor.
+     * ProfissionalService constructor.
      * @param BusinessValidator|null $businessValidator
+     * @param ProfissionalRepository $profissionalRepository
      */
-    public function __construct(BusinessValidator $businessValidator = null)
+    public function __construct(BusinessValidator $businessValidator,
+                                ProfissionalRepository $profissionalRepository)
     {
         $this->businessValidator = $businessValidator;
-        $this->repository = new ProfissionalRepository();
+        $this->repository = $profissionalRepository;
     }
 
     /**

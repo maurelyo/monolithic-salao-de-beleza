@@ -143,14 +143,14 @@ class ClienteController extends Controller
      */
     public function show(ClienteEntity $cliente)
     {
-        $comandaCollection = $this->comandaService->listar(['id_cliente' => $cliente->id_cliente]);
+        $comandaCollection = $this->comandaService->listar(['id_cliente' => $cliente->id_cliente])->get();
         foreach ($comandaCollection->all() as $comanda) {
             $comanda->dt_atendimento = Utils::timeElapsedString($comanda->updated_at);
         }
         return view('cliente.show', [
             'cliente' => $cliente,
-            'encaixes' => $this->encaixeService->listar(['id_cliente' => $cliente->id_cliente]),
-            'eventos' => $this->eventoService->listar(['id_cliente' => $cliente->id_cliente, 'dt_inicial' => now()]),
+            'encaixes' => $this->encaixeService->listar(['id_cliente' => $cliente->id_cliente])->get(),
+            'eventos' => $this->eventoService->listar(['id_cliente' => $cliente->id_cliente, 'dt_inicial' => now()])->get(),
             'comandas' => $comandaCollection,
         ]);
     }

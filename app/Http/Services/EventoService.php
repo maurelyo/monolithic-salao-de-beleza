@@ -4,11 +4,10 @@ namespace App\Http\Services;
 
 use App\Domain\EncaixeEntity;
 use App\Domain\EventoEntity;
-use App\Domain\PerfilEntity;
+use App\Domain\EventoRepository;
 use App\Traits\UsuarioLogado as UsuarioLogadoTrait;
 use DateTime;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 
@@ -41,23 +40,31 @@ class EventoService
     protected $encaixeService;
 
     /**
+     * @var EventoRepository
+     */
+    protected $repository;
+
+    /**
      * EventoService constructor.
      * @param ClienteService $clienteService
      * @param ProfissionalService $profissionalService
      * @param ServicoService $servicoService
      * @param EncaixeService $encaixeService
+     * @param EventoRepository $eventoRepository
      */
     public function __construct(
         ClienteService $clienteService,
         ProfissionalService $profissionalService,
         ServicoService $servicoService,
-        EncaixeService $encaixeService
+        EncaixeService $encaixeService,
+        EventoRepository $eventoRepository
     )
     {
         $this->clienteService = $clienteService;
         $this->profissionalService = $profissionalService;
         $this->servicoService = $servicoService;
         $this->encaixeService = $encaixeService;
+        $this->repository = $eventoRepository;
     }
 
     /**
@@ -98,49 +105,11 @@ class EventoService
 
     /**
      * @param array $arrParams[id_cliente, id_profissional, id_servico, dt_inicial, dt_final]
-     * @return \Illuminate\Support\Collection
+     * @return \Illuminate\Database\Query\Builder
      */
     public function listar(array $arrParams = array())
     {
-        $query = DB::table('tb_evento as e')
-        ->select(
-            'c.no_cliente'
-            , 'u.name as no_profissional'
-            , 's.no_servico'
-            , 'e.dt_inicial'
-            , 'e.dt_final'
-            , 'e.id_evento'
-            , 'c.nu_telefone'
-            , 'p.id_profissional'
-        )
-        ->join('tb_cliente as c', 'c.id_cliente', '=', 'e.id_cliente')
-        ->join('tb_profissional as p', 'p.id_profissional', '=', 'e.id_profissional')
-        ->join('users as u', 'u.id', '=', 'p.id_usuario')
-        ->join('tb_servico as s', 's.id_servico', '=', 'e.id_servico')
-        ->where('e.in_ativo', '=', true);
-
-        if (isset($arrParams['id_cliente']) && !empty($arrParams['id_cliente'])) {
-            $query->where('e.id_cliente', '=', $arrParams['id_cliente']);
-        }
-
-        if (isset($arrParams['id_profissional']) && !empty($arrParams['id_profissional'])) {
-            $query->where('e.id_profissional', '=', $arrParams['id_profissional']);
-        }
-
-        if (isset($arrParams['id_servico']) && !empty($arrParams['id_servico'])) {
-            $query->where('e.id_servico', '=', $arrParams['id_servico']);
-        }
-
-        if (isset($arrParams['dt_inicial']) && !empty($arrParams['dt_inicial'])
-            && $arrParams['dt_inicial'] instanceof DateTime) {
-            $query->where('e.dt_inicial', '>=', $arrParams['dt_inicial']);
-        }
-
-        if (isset($arrParams['dt_final']) && !empty($arrParams['dt_final'])
-            && $arrParams['dt_final'] instanceof DateTime) {
-            $query->where('e.dt_inicial', '<=', $arrParams['dt_final']);
-        }
-        return $query->orderBy('e.dt_inicial')->get();
+        return $this->repository->listar($arrParams);
     }
 
     /**
@@ -191,47 +160,11 @@ class EventoService
 
     /**
      * @param array $arrParams[dt_inicial, dt_final, id_profissional]
-     * @return \Illuminate\Support\Collection
+     * @return \Illuminate\Database\Query\Builder
      */
     public function listarFullCalendar(array $arrParams = array())
     {
-        $query = DB::table('tb_evento as e')
-            ->select(
-                DB::raw('\'/evento/\' || e.id_evento || \'/editar/\' as url')
-                , 'p.id_profissional as resourceId'
-                , DB::raw('c.no_cliente as title')
-                , DB::raw('c.no_cliente || \' (\' || s.no_servico || \' com \' || u.name || \')\' as description')
-                , 'e.dt_inicial as start'
-                , 'e.dt_final as end'
-                , 'e.id_evento as id'
-                , 'e.id_cliente'
-                , 'e.id_servico'
-            )
-            ->join('tb_cliente as c', 'c.id_cliente', '=', 'e.id_cliente')
-            ->join('tb_profissional as p', 'p.id_profissional', '=', 'e.id_profissional')
-            ->join('users as u', 'u.id', '=', 'p.id_usuario')
-            ->join('tb_servico as s', 's.id_servico', '=', 'e.id_servico')
-            ->where('e.in_ativo', '=', true);
-
-        if (isset($arrParams['dt_inicial']) && !empty($arrParams['dt_inicial'])
-            && $arrParams['dt_inicial'] instanceof DateTime) {
-            $query->where('e.dt_inicial', '>=', $arrParams['dt_inicial']->format('Y-m-d 00:00:00'));
-        }
-
-        if (isset($arrParams['dt_final']) && !empty($arrParams['dt_final'])
-            && $arrParams['dt_final'] instanceof DateTime) {
-            $query->where('e.dt_inicial', '<=', $arrParams['dt_final']->format('Y-m-d 00:00:00'));
-        }
-
-        if (isset($arrParams['id_profissional']) && !empty($arrParams['id_profissional'])) {
-            $query->where('p.id_profissional', $arrParams['id_profissional']);
-        }
-
-        if (!Auth::user()->hasRole(PerfilEntity::NO_PERFIL_ADMIN)) {
-            $query->where('p.id_profissional', $this->getIdProfissionalLogado());
-        }
-
-        return $query->get();
+        return $this->repository->listarFullCalendar($arrParams);
     }
 
     /**
