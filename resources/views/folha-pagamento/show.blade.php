@@ -14,7 +14,7 @@
                             <div class="mailbox-view-header">
                                 <div class="left">
                                     <div class="left">
-                                        <span class="mailbox-title">{{ $profissional->user->name }}</span>
+                                        <span class="mailbox-title">{{ $profissional->usuario->name }}</span>
                                         <span class="mailbox-author">
                                             CNPJ: {{ $profissional->co_cnpj ?? 'Não informado' }}
                                         </span>

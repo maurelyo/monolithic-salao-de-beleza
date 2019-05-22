@@ -49,8 +49,8 @@ class ProfissionalService
         $this->businessValidator->dtNascimentoIsValid($data['dt_nascimento']);
         return Validator::make($data, [
             'co_cnpj' =>        ['string', 'min:18', 'max:18', 'nullable'],
-            'name' =>           ['required', 'string', 'max:255', 'unique:users'],
-            'email' =>          ['required', 'string', 'email', 'max:255', 'unique:users'],
+            'name' =>           ['required', 'string', 'max:255', 'unique:tb_usuario'],
+            'email' =>          ['required', 'string', 'email', 'max:255', 'unique:tb_usuario'],
             'dt_nascimento' =>  ['required', 'string', 'min:10', 'max:10'],
             'nu_telefone' =>    ['required', 'string', 'min:15', 'max:15'],
             'password' =>       ['required', 'string', 'min:6', 'confirmed'],

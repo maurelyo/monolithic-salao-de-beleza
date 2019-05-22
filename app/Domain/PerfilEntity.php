@@ -17,5 +17,5 @@ class PerfilEntity extends Model
     /**
      * @var string
      */
-    protected $table = 'roles';
+    protected $table = 'tb_perfil';
 }

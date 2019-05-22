@@ -36,7 +36,7 @@ class CaixaRepository
                 $join->on('co.id_caixa', '=', 'ca.id_caixa')
                     ->where('co.in_ativo', true);
             })
-            ->leftJoin('users as us', 'us.id', '=', 'ca.id_usuario')
+            ->leftJoin('tb_usuario as us', 'us.id', '=', 'ca.id_usuario')
             ->leftJoinSub($retiradasSubQuery, 're', function ($join) {
                 $join->on('re.id_caixa', '=', 'ca.id_caixa');
             })

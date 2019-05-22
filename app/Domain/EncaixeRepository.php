@@ -35,7 +35,7 @@ class EncaixeRepository
             ->join('tb_cliente as c', 'c.id_cliente', '=', 'e.id_cliente')
             ->join('tb_servico as s', 's.id_servico', '=', 'e.id_servico')
             ->leftJoin('tb_profissional as p', 'p.id_profissional', '=', 'e.id_profissional')
-            ->leftJoin('users as u', 'u.id', '=', 'p.id_usuario')
+            ->leftJoin('tb_usuario as u', 'u.id', '=', 'p.id_usuario')
             ->where('e.in_ativo', '=', true);
 
         if (isset($arrParams['id_cliente']) && !empty($arrParams['id_cliente'])) {

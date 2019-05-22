@@ -71,9 +71,9 @@ class ProfissionalController extends Controller
     public function index()
     {
         $profissionals = DB::table('tb_profissional')
-            ->select('id_profissional', 'users.name as no_profissional','users.email as no_email',
+            ->select('id_profissional', 'tb_usuario.name as no_profissional','tb_usuario.email as no_email',
                 'nu_telefone', 'dt_nascimento', 'co_cnpj', 'tb_profissional.updated_at')
-            ->join('users', 'users.id', '=', 'tb_profissional.id_usuario')
+            ->join('tb_usuario', 'tb_usuario.id', '=', 'tb_profissional.id_usuario')
             ->where('in_ativo', true)
             ->orderBy('name')
             ->paginate(self::PAGE_SIZE);

@@ -19,7 +19,7 @@ class UsuarioEntity extends Authenticatable
     /**
      * @var string
      */
-    protected $table = 'users';
+    protected $table = 'tb_usuario';
 
     /**
      * The attributes that are mass assignable.

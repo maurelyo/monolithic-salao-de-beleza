@@ -59,14 +59,14 @@ class ProfissionalRepository
                 , 'pro.created_at'
                 , 'pro.updated_at'
                 , 'pro.id_usuario'
-                , 'users.name as no_profissional'
-                , 'users.email as no_email'
+                , 'tb_usuario.name as no_profissional'
+                , 'tb_usuario.email as no_email'
             )
-            ->join('users', 'users.id', '=', 'pro.id_usuario')
-            ->leftJoin('model_has_roles as mhr', 'mhr.model_id', '=', 'users.id')
-            ->join('roles as rol', 'rol.id', '=', 'mhr.role_id')
+            ->join('tb_usuario', 'tb_usuario.id', '=', 'pro.id_usuario')
+            ->leftJoin('tb_usuario_perfil as mhr', 'mhr.model_id', '=', 'tb_usuario.id')
+            ->join('tb_perfil as rol', 'rol.id', '=', 'mhr.role_id')
             ->where('pro.in_ativo', true)
-            ->orderBy('users.name');
+            ->orderBy('tb_usuario.name');
         if ($booUsuarioComum) {
             $queryBuilder->where('rol.id', PerfilEntity::ID_PERFIL_USUARIO_COMUM);
         }
@@ -91,7 +91,7 @@ class ProfissionalRepository
 
         $query = DB::table("tb_profissional as pr")
             ->select(
-                'users.name as no_profissional'
+                'tb_usuario.name as no_profissional'
                 , 'pr.id_profissional'
                 , 'pr.co_cnpj'
                 , DB::raw('SUM(salario.vl_comanda_servico) as vl_salario')
@@ -105,18 +105,18 @@ class ProfissionalRepository
                     END as vl_salario_liquido
                 ')
             )
-            ->join('users', 'users.id', '=', 'pr.id_usuario')
+            ->join('tb_usuario', 'tb_usuario.id', '=', 'pr.id_usuario')
             ->joinSub($servicoPeriodoSubQuery, 'salario', function ($join) {
                 $join->on('pr.id_profissional', '=', 'salario.id_profissional');
             })
             ->leftJoinSub($retiradasSubQuery, 're', function ($join) {
                 $join->on('re.id_profissional', '=', 'pr.id_profissional');
             })
-            ->groupBy('users.name', 'pr.id_profissional', 'pr.co_cnpj', 're.vl_total_retirada');
+            ->groupBy('tb_usuario.name', 'pr.id_profissional', 'pr.co_cnpj', 're.vl_total_retirada');
         if (Auth::user()->hasRole('Usuário comum')) {
             $query->where('pr.id_profissional', UsuarioLogadoTrait::getIdProfissionalLogado());
         }
-        return $query->orderBy('users.name');
+        return $query->orderBy('tb_usuario.name');
     }
 
     /**
@@ -166,7 +166,7 @@ class ProfissionalRepository
             )
             ->leftJoin('tb_profissional', 'tb_profissional.id_profissional', '=', 'tb_retirada.id_profissional')
             ->leftJoin('tb_tipo_retirada', 'tb_tipo_retirada.id_tipo_retirada', '=', 'tb_retirada.id_tipo_retirada')
-            ->leftJoin('users', 'tb_profissional.id_usuario', '=', 'users.id')
+            ->leftJoin('tb_usuario', 'tb_profissional.id_usuario', '=', 'tb_usuario.id')
             ->where([['tb_retirada.id_profissional', $profissional->id_profissional], ['tb_retirada.in_ativo', true]])
             ->whereBetween('tb_retirada.created_at', [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]);
 
