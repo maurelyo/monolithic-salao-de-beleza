@@ -32,7 +32,15 @@ return [
     |--------------------------------------------------------------------------
     */
 
-    'baseUrl' => env('SMS_URL', 'https://webservices2.twwwireless.com.br/reluzcap/'),
+    'urlBase' => env('SMS_URL', 'https://webservices2.twwwireless.com.br/reluzcap/wsreluzcap.asmx/'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | __TWW_URL__ - (Optional parameter) Webservice URL
+    |--------------------------------------------------------------------------
+    */
+
+    'urlBaseChatbot' => env('SMS_CHATBOT_URL', 'https://wssim2.tww.com.br/wssim/simservices.asmx/'),
 
     /*
     |--------------------------------------------------------------------------
@@ -40,6 +48,33 @@ return [
     |--------------------------------------------------------------------------
     */
 
-    'enviaSMSUrl' => 'wsreluzcap.asmx/EnviaSMS',
+    'urlEnviaSMS' => 'EnviaSMS',
+
+    /*
+    |--------------------------------------------------------------------------
+    | Rota para nova companha
+    |--------------------------------------------------------------------------
+    */
+
+    'urlCriarCampanha' => 'CampanhaNova',
+
+    /*
+    |--------------------------------------------------------------------------
+    | Rota para Adicionar Membro na campanha
+    |--------------------------------------------------------------------------
+    */
+
+    'urlAddTelefoneCampanha' => 'CampanhaAdicionarMembro',
+
+    /*
+    |--------------------------------------------------------------------------
+    | Modelo geral para agendamento.
+    |--------------------------------------------------------------------------
+    |
+    | APP_NAME - Nome da Empresa | CLIENTE - Primeiro nome do cliente | DIA - Data da entrevista | HORA - Horário
+    |
+    */
+
+    'idTemplateConfirmacaoAgenda' => 987,
 
 ];

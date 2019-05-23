@@ -110,4 +110,36 @@ class EventoRepository
 
         return $query;
     }
+
+    /**
+     * @param array $arrParams[dt_inicial, dt_final]
+     * @return \Illuminate\Database\Query\Builder
+     */
+    public function listarClienteParaNotificar(array $arrParams = array())
+    {
+        $query = DB::table('tb_evento as e')
+            ->select(
+                DB::raw('split_part(c.no_cliente, \' \', 1) as cliente')
+                , DB::raw('MIN(e.dt_inicial)')
+                , DB::raw('CONCAT (\'55\', regexp_replace(nu_telefone, \'[^Z0-9]+\', \'\', \'g\')) as telefone')
+                , DB::raw('to_char(MIN(dt_inicial), \'DD/MM\') as dia')
+                , DB::raw('to_char(MIN(dt_inicial), \'HH24:MI\') as hora')
+            )
+            ->join('tb_cliente as c', 'c.id_cliente', '=', 'e.id_cliente')
+            ->groupBy('c.no_cliente', 'c.nu_telefone')
+            ->where('e.in_ativo', '=', true)
+            ->where('c.in_ativo', '=', true)
+            ->where('c.in_aceita_sms', '=', true);
+
+        if (isset($arrParams['dt_inicial']) && !empty($arrParams['dt_inicial'])
+            && $arrParams['dt_inicial'] instanceof DateTime) {
+            $query->where('e.dt_inicial', '>=', $arrParams['dt_inicial']->format('Y-m-d 00:00:00'));
+        }
+
+        if (isset($arrParams['dt_final']) && !empty($arrParams['dt_final'])
+            && $arrParams['dt_final'] instanceof DateTime) {
+            $query->where('e.dt_inicial', '<=', $arrParams['dt_final']->format('Y-m-d 23:59:59'));
+        }
+        return $query;
+    }
 }

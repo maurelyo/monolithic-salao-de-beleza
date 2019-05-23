@@ -227,4 +227,21 @@ class EventoService
         }
         return $arrAlteracao;
     }
+
+    /**
+     * @param DateTime $dtInicial
+     * @param DateTime $dtFinal
+     * @return \Illuminate\Support\Collection
+     */
+    public function listarClienteParaNotificar(DateTime $dtInicial, DateTime $dtFinal)
+    {
+        $eventos = $this->repository->listarClienteParaNotificar(['dt_inicial' => $dtInicial, 'dt_final' => $dtFinal])->get();
+        foreach ($eventos as $index => $evento) {
+            if (empty($evento->cliente) || strlen($evento->telefone) < 13 ||
+                empty($evento->dia) || empty($evento->hora)) {
+                $eventos->pull($index);
+            }
+        }
+        return $eventos;
+    }
 }
