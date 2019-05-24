@@ -32,7 +32,7 @@ return [
     |--------------------------------------------------------------------------
     */
 
-    'urlBase' => env('SMS_URL', 'https://webservices2.twwwireless.com.br/reluzcap/wsreluzcap.asmx/'),
+    'urlBase' => env('SMS_URL', 'https://webservices2.twwwireless.com.br'),
 
     /*
     |--------------------------------------------------------------------------
@@ -40,7 +40,7 @@ return [
     |--------------------------------------------------------------------------
     */
 
-    'urlBaseChatbot' => env('SMS_CHATBOT_URL', 'https://wssim2.tww.com.br/wssim/simservices.asmx/'),
+    'urlBaseChatbot' => 'https://wssim2.tww.com.br',
 
     /*
     |--------------------------------------------------------------------------
@@ -48,7 +48,7 @@ return [
     |--------------------------------------------------------------------------
     */
 
-    'urlEnviaSMS' => 'EnviaSMS',
+    'urlEnviaSMS' => '/reluzcap/wsreluzcap.asmx/EnviaSMS',
 
     /*
     |--------------------------------------------------------------------------
@@ -56,7 +56,7 @@ return [
     |--------------------------------------------------------------------------
     */
 
-    'urlCriarCampanha' => 'CampanhaNova',
+    'urlCadastrarCampanha' => '/wssim/simservices.asmx/CampanhaNova',
 
     /*
     |--------------------------------------------------------------------------
@@ -64,7 +64,15 @@ return [
     |--------------------------------------------------------------------------
     */
 
-    'urlAddTelefoneCampanha' => 'CampanhaAdicionarMembro',
+    'urlAddMembroCampanha' => '/wssim/simservices.asmx/CampanhaAdicionarMembro',
+
+    /*
+    |--------------------------------------------------------------------------
+    | Rota para Adicionar uma lista de Membros na campanha
+    |--------------------------------------------------------------------------
+    */
+
+    'urlAddMembrosCampanha' => '/wssim/simservices.asmx/CampanhaAdicionarMembros',
 
     /*
     |--------------------------------------------------------------------------
