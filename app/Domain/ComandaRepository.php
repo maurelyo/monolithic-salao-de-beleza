@@ -179,7 +179,7 @@ class ComandaRepository
             ->leftJoin('tb_comanda_servico as cs', 'cs.id_comanda', '=', 'c.id_comanda')
             ->leftJoin('tb_servico as s', 'cs.id_servico', '=', 's.id_servico')
             ->join('tb_profissional as pro', 'pro.id_profissional', '=', 'cs.id_profissional')
-            ->join('tb_usuario as u', 'u.id', '=', 'pro.id_usuario')
+            ->join('users as u', 'u.id', '=', 'pro.id_usuario')
             ->leftJoin('tb_comanda_pagamento as cp', 'cp.id_comanda', '=', 'c.id_comanda')
             ->leftJoin('tb_tipo_pagamento as tp', 'tp.id_tipo_pagamento', '=', 'cp.id_tipo_pagamento')
             ->leftJoin('tb_comanda_produto as cpr', 'cpr.id_comanda', '=', 'c.id_comanda')
@@ -206,7 +206,7 @@ class ComandaRepository
         return ComandaServicoEntity::select(
             'id_comanda_servico'
             , 'no_servico as no_produto'
-            , 'tb_usuario.name as no_profissional'
+            , 'users.name as no_profissional'
             , 'nu_quantidade'
             , 'tb_comanda_servico.vl_venda'
             , 'tb_comanda_servico.vl_venda_cartao'
@@ -219,7 +219,7 @@ class ComandaRepository
             ->join('tb_cliente', 'tb_cliente.id_cliente', '=', 'tb_comanda.id_cliente')
             ->join('tb_servico', 'tb_servico.id_servico', '=', 'tb_comanda_servico.id_servico')
             ->join('tb_profissional', 'tb_profissional.id_profissional', '=', 'tb_comanda_servico.id_profissional')
-            ->join('tb_usuario', 'tb_profissional.id_usuario', '=', 'tb_usuario.id')
+            ->join('users', 'tb_profissional.id_usuario', '=', 'users.id')
             ->where('tb_comanda_servico.id_comanda', $comanda->id_comanda)
             ->orderBy('tb_comanda_servico.created_at', 'DESC');
     }

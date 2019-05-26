@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Http\Services\EventoService;
+use App\Http\Services\HistoricoSmsService;
 use DateInterval;
 use DateTime;
 use GuzzleHttp\Client;
@@ -35,25 +36,35 @@ class SMSAgendar extends Command
     private $eventoService;
 
     /**
+     * @var HistoricoSmsService
+     */
+    private $historicoSmsService;
+
+    /**
      * Create a new command instance.
      *
+     * @param EventoService $eventoService
+     * @param HistoricoSmsService $historicoSmsService
      * @return void
      */
-    public function __construct()
+    public function __construct(EventoService $eventoService, HistoricoSmsService $historicoSmsService)
     {
         parent::__construct();
+        $this->eventoService = $eventoService;
+        $this->historicoSmsService = $historicoSmsService;
     }
 
     /**
      * Execute the console command.
      *
-     * @param EventoService $eventoService
      * @throws \GuzzleHttp\Exception\GuzzleException
      */
-    public function handle(EventoService $eventoService)
+    public function handle()
     {
-        $this->eventoService = $eventoService;
         $strIdCampanha = $this->cadastrarCampanha();
+        if (is_null($strIdCampanha)) {
+            return;
+        }
         $this->adicionarMembrosCampanha($strIdCampanha);
     }
 
@@ -85,10 +96,35 @@ class SMSAgendar extends Command
             ])->getBody();
 
             $arrResponse = $this->tratarRetornoXML($xmlResponse);
-            $arrResponse['Status'] === self::STATUS_SUCESSO ? $arrResponse['Result']['IdMembro'] : null;
-//            $idMembro =
+            $this->cadastrarHistorico($objCliente, $arrResponse, $strIdCampanha);
             sleep(1);
         }
+    }
+
+    /**
+     * Cadastra na tabela de historico da lience SMS
+     *
+     * @param $objCliente
+     * @param array $arrResponse
+     * @param string|null $idCampanha
+     */
+    private function cadastrarHistorico($objCliente, array $arrResponse, string $idCampanha)
+    {
+        $idMembro = $strObservacao = null;
+        if ($arrResponse['Status'] === self::STATUS_SUCESSO) {
+            $idMembro = $arrResponse['Result']['IdMembro'];
+            $strObservacao = $arrResponse['Result']['Msg'];
+        }
+        $this->historicoSmsService->cadastrar([
+            'nu_telefone' => $objCliente->telefone,
+            'id_campanha' => $idCampanha,
+            'id_membro' => $idMembro,
+            'no_cliente' => $objCliente->cliente,
+            'no_sistema' => config('app.name'),
+            'dt_dia_agendamento' => $objCliente->dia,
+            'dt_hora_agendamento' => $objCliente->hora,
+            'ds_observacao' => $strObservacao,
+        ]);
     }
 
     /**

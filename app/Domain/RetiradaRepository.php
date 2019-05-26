@@ -73,7 +73,7 @@ class RetiradaRepository
                         tb_retirada.id_profissional IS NULL THEN
                         tb_tipo_retirada.no_tipo_retirada
                     ELSE
-                        CONCAT (tb_tipo_retirada.no_tipo_retirada, \' (\', tb_usuario.name, \')\')
+                        CONCAT (tb_tipo_retirada.no_tipo_retirada, \' (\', users.name, \')\')
                     END as no_tipo_retirada
                 ')
                 , 'tb_retirada.ds_observacao'
@@ -82,7 +82,7 @@ class RetiradaRepository
             )
             ->leftJoin('tb_profissional', 'tb_profissional.id_profissional', '=', 'tb_retirada.id_profissional')
             ->leftJoin('tb_tipo_retirada', 'tb_tipo_retirada.id_tipo_retirada', '=', 'tb_retirada.id_tipo_retirada')
-            ->leftJoin('tb_usuario', 'tb_profissional.id_usuario', '=', 'tb_usuario.id')
+            ->leftJoin('users', 'tb_profissional.id_usuario', '=', 'users.id')
             ->where('tb_retirada.in_ativo', true);
 
         if (isset($arrParams['id_caixa']) && !empty($arrParams['id_caixa'])) {
