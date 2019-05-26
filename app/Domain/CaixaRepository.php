@@ -5,6 +5,7 @@ namespace App\Domain;
 
 
 use App\Traits\UsuarioLogado as UsuarioLogadoTrait;
+use DateTime;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
 use stdClass;
@@ -16,6 +17,21 @@ use stdClass;
 class CaixaRepository
 {
     use UsuarioLogadoTrait;
+
+    /**
+     * @var ComandaRepository
+     */
+    private $comandaRepository;
+
+    /**
+     * CaixaRepository constructor.
+     * @param ComandaRepository $comandaRepository
+     */
+    public function __construct(ComandaRepository $comandaRepository)
+    {
+        $this->comandaRepository = $comandaRepository;
+    }
+
 
     /**
      * @return Builder
@@ -98,5 +114,32 @@ class CaixaRepository
             ->join('tb_comanda', 'tb_comanda.id_comanda', '=', 'tb_comanda_produto.id_comanda')
             ->join('tb_caixa', 'tb_comanda.id_caixa', '=', 'tb_caixa.id_caixa')
             ->where([['tb_caixa.id_caixa', $caixa->id_caixa], ['tb_comanda.in_pago', true]])->first();
+    }
+
+    /**
+     * Retorna o total realizado por profissional nos caixas
+     *
+     * @param DateTime $dtInicial
+     * @param DateTime $dtFinal
+     * @return \Illuminate\Database\Query\Builder
+     */
+    public function getServicosCaixa(DateTime $dtInicial, DateTime $dtFinal)
+    {
+        $servicoSubQuery = $this->comandaRepository->getTotalComissaoPeriodo($dtInicial, $dtFinal);
+
+        return DB::table('tb_caixa as ca')
+            ->select(
+                'cs.id_profissional'
+                , 'cstemp.vl_comanda_servico'
+            )
+            ->join('tb_comanda as co', 'co.id_caixa', '=', 'ca.id_caixa')
+            ->join('tb_comanda_servico as cs', 'cs.id_comanda', '=', 'co.id_comanda')
+            ->joinSub($servicoSubQuery, 'cstemp', function ($join) {
+                $join->on('cs.id_profissional', '=', 'cstemp.id_profissional');
+            })
+            ->groupBy('cs.id_profissional', 'cstemp.vl_comanda_servico')
+            ->where(['ca.in_ativo' => true])
+            ->whereBetween('ca.created_at',
+                [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]);
     }
 }

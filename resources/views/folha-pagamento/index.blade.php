@@ -50,7 +50,7 @@
                                     </form>
                                 </div>
                                 <div class="row search-tabs-row search-tabs-container grey lighten-4">
-                                    <div class="col s12 m6">
+                                    <div class="col s12 m8">
                                         <ul class="tabs">
                                             @role('Administrador')
                                             <li class="tab col s6">
@@ -58,12 +58,13 @@
                                             </li>
                                             @endrole
                                             <li class="tab col s6">
-                                                <a id="btn-aba-folha-pagamento" href="#folha-pagamento">Folha de
-                                                    pagamento</a>
+                                                <a id="btn-aba-folha-pagamento" href="#folha-pagamento">
+                                                    Folha de pagamento
+                                                </a>
                                             </li>
                                         </ul>
                                     </div>
-                                    <div class="col s12 m6 right-align search-stats">
+                                    <div class="col s12 m4 right-align search-stats">
                                         @if($booOcultar)
                                             <span class="secondary-stats">Nenhum período selecionado</span>
                                         @else
