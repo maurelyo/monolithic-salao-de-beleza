@@ -28,14 +28,23 @@ class ProfissionalRepository
     private $retiradaRepository;
 
     /**
+     * @var CaixaRepository
+     */
+    private $caixaRepository;
+
+    /**
      * ProfissionalRepository constructor.
      * @param ComandaRepository $comandaRepository
      * @param RetiradaRepository $retiradaRepository
+     * @param CaixaRepository $caixaRepository
      */
-    public function __construct(ComandaRepository $comandaRepository, RetiradaRepository $retiradaRepository)
-    {
+    public function __construct(ComandaRepository $comandaRepository,
+                                RetiradaRepository $retiradaRepository,
+                                CaixaRepository $caixaRepository
+    ) {
         $this->comandaRepository = $comandaRepository;
         $this->retiradaRepository = $retiradaRepository;
+        $this->caixaRepository = $caixaRepository;
     }
 
 
@@ -87,7 +96,7 @@ class ProfissionalRepository
     public function getFolhaPagamento(DateTime $dtInicial, DateTime $dtFinal)
     {
         $retiradasSubQuery = $this->retiradaRepository->getTotalProfissionais($dtInicial, $dtFinal);
-        $servicoPeriodoSubQuery = $this->getServicosCaixa($dtInicial, $dtFinal);
+        $servicoPeriodoSubQuery = $this->caixaRepository->getServicosCaixa($dtInicial, $dtFinal);
 
         $query = DB::table("tb_profissional as pr")
             ->select(
@@ -117,33 +126,6 @@ class ProfissionalRepository
             $query->where('pr.id_profissional', UsuarioLogadoTrait::getIdProfissionalLogado());
         }
         return $query->orderBy('users.name');
-    }
-
-    /**
-     * Retorna o total realizado por profissional nos caixas
-     *
-     * @param DateTime $dtInicial
-     * @param DateTime $dtFinal
-     * @return \Illuminate\Database\Query\Builder
-     */
-    private function getServicosCaixa(DateTime $dtInicial, DateTime $dtFinal)
-    {
-        $servicoSubQuery = $this->comandaRepository->getTotalComissaoPeriodo($dtInicial, $dtFinal);
-
-        return DB::table('tb_caixa as ca')
-            ->select(
-                'cs.id_profissional'
-                , 'cstemp.vl_comanda_servico'
-            )
-            ->join('tb_comanda as co', 'co.id_caixa', '=', 'ca.id_caixa')
-            ->join('tb_comanda_servico as cs', 'cs.id_comanda', '=', 'co.id_comanda')
-            ->joinSub($servicoSubQuery, 'cstemp', function ($join) {
-                $join->on('cs.id_profissional', '=', 'cstemp.id_profissional');
-            })
-            ->groupBy('cs.id_profissional', 'cstemp.vl_comanda_servico')
-            ->where(['ca.in_ativo' => true])
-            ->whereBetween('ca.created_at',
-                [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]);
     }
 
     /**
@@ -182,7 +164,7 @@ class ProfissionalRepository
                 , 'cl.no_cliente'
                 , DB::raw('\'Serviço\' as no_tipo')
                 , 'cs.created_at'
-                , DB::raw('cs.vl_venda * (100 - se.nu_comissao_percentual)/100 as vl_total')
+                , DB::raw('cs.vl_venda * (100 - cs.nu_comissao_percentual)/100 as vl_total')
                 , DB::raw('false as is_retirada')
             )
             ->join('tb_comanda as co', 'co.id_comanda', '=', 'cs.id_comanda')

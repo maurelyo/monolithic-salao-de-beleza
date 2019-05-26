@@ -64,6 +64,8 @@ class ComandaServicoController extends Controller
             'vl_venda_cartao' => $servico->vl_venda_cartao,
             'nu_quantidade' => $request->nu_quantidade,
             'id_usuario' => Auth::user()->getAuthIdentifier(),
+            'nu_comissao_percentual' => $servico->nu_comissao_percentual,
+            'nu_desconto_promocional' => $servico->nu_desconto_promocional,
         ]);
         $request->session()->flash('message', ['text' => 'Serviço adicionado com sucesso!', 'class' => 'green']);
         return redirect()->route('comanda.edit', [$comanda, 'tab_active' => 'tab-servico']);

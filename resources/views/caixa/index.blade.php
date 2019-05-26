@@ -20,7 +20,7 @@
                                 <th class="right-align">Saldo inicial (R$)</th>
                                 <th class="right-align">Entrada (R$)</th>
                                 <th class="right-align">Saída (R$)</th>
-                                <th class="right-align">Acumulado (R$)</th>
+                                <th class="right-align">Saldo final (R$)</th>
                                 <th></th>
                             </tr>
                             </thead>

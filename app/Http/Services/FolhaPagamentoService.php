@@ -50,7 +50,7 @@ class FolhaPagamentoService
 
     /**
      * Lista o total de pagamentos a serem realizados de acordo com os serviços realizados
-     * nos caixas fechados para o período apresentado
+     * nos caixas para o período apresentado
      *
      * @param DateTime $dtInicial
      * @param DateTime $dtFinal
