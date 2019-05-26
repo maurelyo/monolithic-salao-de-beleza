@@ -54,7 +54,10 @@ class ComandaService
                                          DateTime $dtInicial = null,
                                          DateTime $dtFinal = null): ?string
     {
-        return $this->repository->getTotalProfissional($profissional, $dtInicial, $dtFinal);
+        $objComandaServico = $this->repository
+            ->getTotalComissaoPeriodo($dtInicial, $dtFinal, $profissional)
+            ->first();
+        return $objComandaServico->vl_comanda_servico ?? 0;
     }
 
     /**

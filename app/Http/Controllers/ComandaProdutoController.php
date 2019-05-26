@@ -55,6 +55,7 @@ class ComandaProdutoController extends Controller
             'vl_venda_cartao' => $produto->vl_venda_cartao,
             'nu_quantidade' => $request->nu_quantidade,
             'id_usuario' => Auth::user()->getAuthIdentifier(),
+            'nu_desconto_promocional' => $produto->nu_desconto_promocional,
         ]);
         $request->session()->flash('message', ['text' => 'Produto adicionado com sucesso!', 'class' => 'green']);
         return redirect()->route('comanda.edit', [$comanda, 'tab_active' => 'tab-produto']);

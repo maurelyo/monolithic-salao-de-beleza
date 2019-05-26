@@ -50,24 +50,26 @@ class ComandaRepository
     }
 
     /**
-     * Soma o total produzido por apenas um profissional durante o periodo
+     * Soma o total das comissões de todos os profissionais ou um profissional durante o período
      *
-     * @param ProfissionalEntity $profissional
      * @param DateTime|null $dtInicial
      * @param DateTime|null $dtFinal
-     * @return mixed
+     * @param ProfissionalEntity|null $profissional
+     * @return \Illuminate\Database\Query\Builder
      */
-    public function getTotalProfissional(ProfissionalEntity $profissional,
-                                         DateTime $dtInicial = null,
-                                         DateTime $dtFinal = null): ?string
-    {
-        $query = DB::table('tb_comanda_servico as cs')
-            ->select(DB::raw('SUM(cs.vl_venda * (100 - se.nu_comissao_percentual)/100) as vl_total'))
-            ->join('tb_servico as se', 'se.id_servico', '=', 'cs.id_servico')
-            ->join('tb_comanda as com', 'com.id_comanda', '=', 'cs.id_comanda')
+    public function getTotalComissaoPeriodo(DateTime $dtInicial = null,
+                                            DateTime $dtFinal = null,
+                                            ProfissionalEntity $profissional = null
+    ) {
+        $query = DB::table('tb_comanda_servico as cser')
+            ->select(
+                'id_profissional'
+                , DB::raw('SUM(cser.vl_venda) * (100 - cser.nu_comissao_percentual)/100 as vl_comanda_servico')
+            )
+            ->join('tb_servico as se', 'se.id_servico', '=', 'cser.id_servico')
+            ->join('tb_comanda as com', 'com.id_comanda', '=', 'cser.id_comanda')
             ->join('tb_caixa as cax', 'com.id_caixa', '=', 'cax.id_caixa')
-            ->where('cs.id_profissional', '=', $profissional->id_profissional);
-
+            ->groupBy('id_profissional', 'cser.nu_comissao_percentual');
 
         if (isset($dtInicial) && !empty($dtInicial) && $dtInicial instanceof DateTime) {
             $query->where('cax.created_at', '>=', $dtInicial->format('Y-m-d 00:00:00'));
@@ -77,30 +79,11 @@ class ComandaRepository
             $query->where('cax.created_at', '<=', $dtFinal->format('Y-m-d 23:59:59'));
         }
 
-        return $query->first()->vl_total;
-    }
+        if (isset($profissional) && !empty($profissional) && $profissional instanceof ProfissionalEntity) {
+            $query->where('cser.id_profissional', $profissional->id_profissional);
+        }
 
-    /**
-     * Soma o total das comissões de todos os profissionais durante o período
-     *
-     * @param DateTime $dtInicial
-     * @param DateTime $dtFinal
-     * @return \Illuminate\Database\Query\Builder
-     */
-    public function getTotalComissaoPeriodo(DateTime $dtInicial, DateTime $dtFinal)
-    {
-        return DB::table('tb_comanda_servico as cser')
-            ->select(
-                'se.id_servico', 'id_profissional', 'nu_comissao_percentual',
-                DB::raw('SUM(cser.vl_venda) * (100 - se.nu_comissao_percentual)/100 as vl_comanda_servico')
-            )
-            ->join('tb_servico as se', 'se.id_servico', '=', 'cser.id_servico')
-            ->join('tb_comanda as com', 'com.id_comanda', '=', 'cser.id_comanda')
-            ->join('tb_caixa as cax', 'com.id_caixa', '=', 'cax.id_caixa')
-            ->whereBetween('cax.created_at',
-                [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]
-            )
-            ->groupBy('se.id_servico', 'id_profissional', 'nu_comissao_percentual');
+        return $query;
     }
 
     /**
@@ -227,8 +210,8 @@ class ComandaRepository
             , 'nu_quantidade'
             , 'tb_comanda_servico.vl_venda'
             , 'tb_comanda_servico.vl_venda_cartao'
-            , 'tb_servico.nu_desconto_promocional'
-            , DB::raw('(nu_quantidade * tb_comanda_servico.vl_venda) * (100 - tb_servico.nu_comissao_percentual)/100 as vl_total')
+            , 'tb_comanda_servico.nu_desconto_promocional'
+            , DB::raw('(nu_quantidade * tb_comanda_servico.vl_venda) * (100 - tb_comanda_servico.nu_comissao_percentual)/100 as vl_total')
             , 'tb_cliente.no_cliente'
             , 'tb_comanda.updated_at'
         )
@@ -248,7 +231,7 @@ class ComandaRepository
     public function listarComandaProduto(ComandaEntity $comanda)
     {
         return ComandaProdutoEntity::select('id_comanda_produto', 'no_produto', 'nu_quantidade', 'tb_comanda_produto.vl_venda',
-            'tb_comanda_produto.vl_venda_cartao', 'tb_produto.nu_desconto_promocional')
+            'tb_comanda_produto.vl_venda_cartao', 'tb_comanda_produto.nu_desconto_promocional')
             ->join('tb_produto', 'tb_produto.id_produto', '=', 'tb_comanda_produto.id_produto')
             ->where('tb_comanda_produto.id_comanda', $comanda->id_comanda)
             ->orderBy('tb_comanda_produto.created_at', 'DESC');

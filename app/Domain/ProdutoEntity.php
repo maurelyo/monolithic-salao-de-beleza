@@ -68,4 +68,13 @@ class ProdutoEntity extends Model
     {
         return number_format($this->vl_venda_cartao, 2, '', '');
     }
+
+    /**
+     * @param $value
+     * @return int
+     */
+    protected function getNuDescontoPromocionalAttribute($value)
+    {
+        return empty($value) ? 0 : $value;
+    }
 }
