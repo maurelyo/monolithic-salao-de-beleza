@@ -192,6 +192,6 @@ class ProfissionalRepository
             ->where('cs.id_profissional', '=', $idProfissional)
             ->whereBetween('cax.created_at', [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]);
 
-        return $queryServico->union($queryRetirada)->orderBy('created_at');
+        return $queryServico->union($queryRetirada)->orderBy('created_at', 'desc');
     }
 }
