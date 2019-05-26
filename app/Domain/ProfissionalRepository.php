@@ -72,7 +72,7 @@ class ProfissionalRepository
                 , 'users.email as no_email'
             )
             ->join('users', 'users.id', '=', 'pro.id_usuario')
-            ->leftJoin('tb_usuario_perfil as mhr', 'mhr.model_id', '=', 'users.id')
+            ->leftJoin('model_has_roles as mhr', 'mhr.model_id', '=', 'users.id')
             ->join('roles as rol', 'rol.id', '=', 'mhr.role_id')
             ->where('pro.in_ativo', true)
             ->orderBy('users.name');

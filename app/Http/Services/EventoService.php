@@ -237,8 +237,11 @@ class EventoService
     {
         $eventos = $this->repository->listarClienteParaNotificar(['dt_inicial' => $dtInicial, 'dt_final' => $dtFinal])->get();
         foreach ($eventos as $index => $evento) {
-            if (empty($evento->cliente) || strlen($evento->telefone) < 13 ||
-                empty($evento->dia) || empty($evento->hora)) {
+            if (empty($evento->cliente) ||
+                empty($evento->dia)     ||
+                empty($evento->hora)    ||
+                strlen($evento->telefone) < 13
+            ) {
                 $eventos->pull($index);
             }
         }

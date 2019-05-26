@@ -38,4 +38,11 @@ class HistoricoSmsEntity extends Model
         'nu_telefone', 'id_campanha', 'id_membro', 'no_cliente', 'no_sistema', 'dt_dia_agendamento', 'dt_hora_agendamento',
         'dt_cadastro', 'dt_envio', 'dt_confirmacao', 'in_resposta_recebida',
     ];
+
+    /**
+     * Indicates if the model should be timestamped.
+     *
+     * @var bool
+     */
+    public $timestamps = false;
 }

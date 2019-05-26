@@ -75,30 +75,56 @@ class SMSAgendar extends Command
      */
     private function adicionarMembrosCampanha($strIdCampanha): void
     {
-        $dtAgendaInicial = new DateTime();
-        $dtAgendaFinal = clone $dtAgendaInicial;
-        $dtAgendaFinal->add(new DateInterval('P2D'));
+        try {
+            $dtAgenda = new DateTime();
+            $dtAgenda->add(new DateInterval('P2D'));
 
-        $clienteCollection = $this->eventoService->listarClienteParaNotificar($dtAgendaInicial, $dtAgendaFinal);
+            $clienteCollection = $this->eventoService->listarClienteParaNotificar($dtAgenda, $dtAgenda);
+            if (empty($clienteCollection->count())) {
+                $this->encerrarCampanha($strIdCampanha);
+                return;
+            }
 
-        $client = new Client();
-        $endpoint = config('sms.urlBaseChatbot') . config('sms.urlAddMembroCampanha');
-        foreach ($clienteCollection as $objCliente) {
-            $xmlResponse = $client->request('POST', $endpoint, [
-                'form_params' => [
-                    'Numusu' => config('sms.username'),
-                    'Senha' => config('sms.password'),
-                    'IdCampanha' => $strIdCampanha,
-                    'Referencia' => '',
-                    'Celular' => $objCliente->telefone,
-                    'Variaveis' => $this->getVariaveis($objCliente)
-                ]
-            ])->getBody();
+            $client = new Client();
+            $endpoint = config('sms.urlBaseChatbot') . config('sms.urlAddMembroCampanha');
+            foreach ($clienteCollection as $objCliente) {
+                $xmlResponse = $client->request('POST', $endpoint, [
+                    'form_params' => [
+                        'Numusu' => config('sms.username'),
+                        'Senha' => config('sms.password'),
+                        'IdCampanha' => $strIdCampanha,
+                        'Referencia' => '',
+                        'Celular' => $objCliente->telefone,
+                        'Variaveis' => $this->getVariaveis($objCliente)
+                    ]
+                ])->getBody();
 
-            $arrResponse = $this->tratarRetornoXML($xmlResponse);
-            $this->cadastrarHistorico($objCliente, $arrResponse, $strIdCampanha);
-            sleep(1);
+                $arrResponse = $this->tratarRetornoXML($xmlResponse);
+                $this->cadastrarHistorico($objCliente, $arrResponse, $strIdCampanha);
+                sleep(1);
+            }
+        } catch (\Exception $exception) {
+            $this->encerrarCampanha($strIdCampanha);
         }
+    }
+
+    /**
+     * Encerra imediatamente uma campanha
+     *
+     * @param $strIdCampanha
+     * @throws \GuzzleHttp\Exception\GuzzleException
+     */
+    private function encerrarCampanha($strIdCampanha): void
+    {
+        $client = new Client();
+        $endpoint = config('sms.urlBaseChatbot') . config('sms.urlCampanhaEncerrar');
+        $client->request('POST', $endpoint, [
+            'form_params' => [
+                'NumUsu' => config('sms.username'),
+                'Senha' => config('sms.password'),
+                'IdCampanha' => $strIdCampanha,
+            ]
+        ]);
     }
 
     /**
@@ -113,7 +139,7 @@ class SMSAgendar extends Command
         $idMembro = $strObservacao = null;
         if ($arrResponse['Status'] === self::STATUS_SUCESSO) {
             $idMembro = $arrResponse['Result']['IdMembro'];
-            $strObservacao = $arrResponse['Result']['Msg'];
+            $strObservacao = !empty($arrResponse['Result']['Msg']) ? $arrResponse['Result']['Msg'] : null;
         }
         $this->historicoSmsService->cadastrar([
             'nu_telefone' => $objCliente->telefone,
