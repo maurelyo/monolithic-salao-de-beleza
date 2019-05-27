@@ -122,8 +122,9 @@ class SMSAgendar extends AbstractSMS
     }
 
     /**
-     * @return array
+     * @return string|null
      * @throws \GuzzleHttp\Exception\GuzzleException
+     * @throws \Exception
      */
     private function cadastrarCampanha(): ?string
     {

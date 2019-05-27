@@ -24,11 +24,11 @@ $(document).ready(function() {
     let date = url.pathname.split('/');
     let defaultDate = date[2] ? date[2] : null;
 
-    let arrCores = ['#b71c1c','#4a148c','#1a237e','#01579b','#004d40','#33691e','#f57f17','#e65100','#3e2723'];
-    profissionais.map((profissional, id) =>{
-        profissional.eventBackgroundColor = arrCores[id];
-        return profissional;
-    });
+    // let arrCores = ['#b71c1c','#4a148c','#1a237e','#01579b','#004d40','#33691e','#f57f17','#e65100','#3e2723'];
+    // profissionais.map((profissional, id) =>{
+    //     profissional.eventBackgroundColor = arrCores[id];
+    //     return profissional;
+    // });
     let calendar = new FullCalendar.Calendar(calendarEl, {
         views: {
             resourceTimeGridDay: {
@@ -81,6 +81,17 @@ $(document).ready(function() {
         resources: profissionais,
         events: {
             url: '/eventos',
+            success: function(content) {
+                content.forEach((evento) => {
+                   if (evento.in_confirmado === true) {
+                       evento.backgroundColor = '#1B5E20';
+                   }
+                   if (evento.in_confirmado === false) {
+                       evento.backgroundColor = '#ad1457';
+                   }
+                });
+                return content;
+            },
             extraParams: function() {
                 if (profissionalSelecionado) {
                     return {

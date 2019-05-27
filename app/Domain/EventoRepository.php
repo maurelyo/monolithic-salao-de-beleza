@@ -83,6 +83,7 @@ class EventoRepository
                 , 'e.id_evento as id'
                 , 'e.id_cliente'
                 , 'e.id_servico'
+                , 'e.in_confirmado'
             )
             ->join('tb_cliente as c', 'c.id_cliente', '=', 'e.id_cliente')
             ->join('tb_profissional as p', 'p.id_profissional', '=', 'e.id_profissional')
