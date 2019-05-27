@@ -2,20 +2,12 @@
 
 namespace App\Console\Commands;
 
-use App\Http\Services\EventoService;
-use App\Http\Services\HistoricoSmsService;
 use DateInterval;
 use DateTime;
 use GuzzleHttp\Client;
-use Illuminate\Console\Command;
 
-class SMSAgendar extends Command
+class SMSAgendar extends AbstractSMS
 {
-    const DATE_FORMAT = 'Y-m-d\TH:i:sP';
-    const HORA_ENVIO = 10;
-    const MINUTO_ENVIO = 0;
-    const STATUS_SUCESSO = 'OK';
-
     /**
      * The name and signature of the console command.
      *
@@ -29,30 +21,6 @@ class SMSAgendar extends Command
      * @var string
      */
     protected $description = 'Enviar SMS para clientes';
-
-    /**
-     * @var EventoService
-     */
-    private $eventoService;
-
-    /**
-     * @var HistoricoSmsService
-     */
-    private $historicoSmsService;
-
-    /**
-     * Create a new command instance.
-     *
-     * @param EventoService $eventoService
-     * @param HistoricoSmsService $historicoSmsService
-     * @return void
-     */
-    public function __construct(EventoService $eventoService, HistoricoSmsService $historicoSmsService)
-    {
-        parent::__construct();
-        $this->eventoService = $eventoService;
-        $this->historicoSmsService = $historicoSmsService;
-    }
 
     /**
      * Execute the console command.
@@ -154,19 +122,6 @@ class SMSAgendar extends Command
     }
 
     /**
-     * Retorna variaveis para o template config(sms.idTemplateConfirmacaoAgenda)
-     * @param $objCliente
-     * @return string
-     */
-    private function getVariaveis($objCliente): string
-    {
-        return 'APP_NAME="' . config('app.name') .
-            '"|CLIENTE="' . $objCliente->cliente .
-            '"|DIA="' . $objCliente->dia .
-            '"|HORA="' . $objCliente->hora . '"';
-    }
-
-    /**
      * @return array
      * @throws \GuzzleHttp\Exception\GuzzleException
      */
@@ -196,18 +151,5 @@ class SMSAgendar extends Command
         ])->getBody();
         $arrResponse = $this->tratarRetornoXML($xmlResponse);
         return $arrResponse['Status'] === self::STATUS_SUCESSO ? $arrResponse['Result']['IdCampanha'] : null;
-    }
-
-    /**
-     * Convert XML para Array
-     * @param $xml
-     * @return array
-     */
-    public function tratarRetornoXML($xml): array
-    {
-        $xml_string = preg_replace('/xmlns="[^"]*"/i', 'xmlns="http://lience.com.br"', $xml);
-        $xml = simplexml_load_string($xml_string);
-        $json = json_encode($xml);
-        return json_decode($json, TRUE);
     }
 }
