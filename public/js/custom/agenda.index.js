@@ -71,8 +71,15 @@ $(document).ready(function() {
             arg.draggedEl.parentNode.removeChild(arg.draggedEl);
         },
         eventRender: function(info) {
+            let textConfirmacao = '';
+            if (info.event.extendedProps.in_confirmado === true) {
+                textConfirmacao = 'Presença confirmada: ';
+            }
+            if (info.event.extendedProps.in_confirmado === false) {
+                textConfirmacao = 'Não poderei comparecer: ';
+            }
             new Tooltip(info.el, {
-                title: info.event.extendedProps.description,
+                title: textConfirmacao + info.event.extendedProps.description,
                 placement: 'left',
                 trigger: 'hover',
                 container: 'body'
