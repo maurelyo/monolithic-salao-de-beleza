@@ -3,6 +3,7 @@
 namespace App\Http\Services;
 
 use App\Domain\HistoricoSmsEntity;
+use App\Domain\HistoricoSmsRepository;
 
 /**
  * Class HistoricoSmsService
@@ -10,6 +11,20 @@ use App\Domain\HistoricoSmsEntity;
  */
 class HistoricoSmsService
 {
+    /**
+     * @var HistoricoSmsRepository
+     */
+    private $repository;
+
+    /**
+     * HistoricoSmsService constructor.
+     * @param HistoricoSmsRepository $historicoSmsRepository
+     */
+    public function __construct(HistoricoSmsRepository $historicoSmsRepository)
+    {
+        $this->repository = $historicoSmsRepository;
+    }
+
     /**
      * @param array $arrParams
      * @return HistoricoSmsEntity
@@ -51,4 +66,22 @@ class HistoricoSmsService
         $objHistoricoSms->save();
         return $objHistoricoSms;
     }
+
+    /**
+     * @return int|null
+     */
+    public function getIdUltimaCampanha(): ?int
+    {
+        return $this->repository->getIdUltimaCampanha();
+    }
+
+    /**
+     * @param string $strIdHistoricoSms
+     * @return HistoricoSmsEntity|null
+     */
+    public function recuperar(string $strIdHistoricoSms): ?HistoricoSmsEntity
+    {
+        return $this->repository->findByIdHistoricoSmsLike($strIdHistoricoSms);
+    }
+
 }
