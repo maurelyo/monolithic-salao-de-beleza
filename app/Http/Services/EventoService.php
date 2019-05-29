@@ -247,4 +247,21 @@ class EventoService
         }
         return $eventos;
     }
+
+    /**
+     * Atualiza a resposta dos clientes recebida por SMS
+     *
+     * @param string $strNuTelefoneCliente
+     * @param DateTime $dtEvento
+     * @param bool $booConfirmado
+     */
+    public function atualizarConfirmacao(string $strNuTelefoneCliente, DateTime $dtEvento, bool $booConfirmado)
+    {
+        $eventos = $this->repository->listarPorTelefoneCliente($strNuTelefoneCliente, $dtEvento)->get();
+        foreach ($eventos as $index => $evento) {
+            $objEvento = EventoEntity::find($evento->id_evento);
+            $objEvento->in_confirmado = $booConfirmado;
+            $objEvento->save();
+        }
+    }
 }

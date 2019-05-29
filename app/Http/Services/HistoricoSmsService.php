@@ -4,6 +4,7 @@ namespace App\Http\Services;
 
 use App\Domain\HistoricoSmsEntity;
 use App\Domain\HistoricoSmsRepository;
+use DateTime;
 
 /**
  * Class HistoricoSmsService
@@ -11,18 +12,27 @@ use App\Domain\HistoricoSmsRepository;
  */
 class HistoricoSmsService
 {
+    const RESPOSTA_SIM = 'SIM';
+
     /**
      * @var HistoricoSmsRepository
      */
     private $repository;
 
     /**
+     * @var EventoService
+     */
+    private $eventoService;
+
+    /**
      * HistoricoSmsService constructor.
      * @param HistoricoSmsRepository $historicoSmsRepository
+     * @param EventoService $eventoService
      */
-    public function __construct(HistoricoSmsRepository $historicoSmsRepository)
+    public function __construct(HistoricoSmsRepository $historicoSmsRepository, EventoService $eventoService)
     {
         $this->repository = $historicoSmsRepository;
+        $this->eventoService = $eventoService;
     }
 
     /**
@@ -55,7 +65,7 @@ class HistoricoSmsService
 
     /**
      * @param string $id
-     * @param array $arrParams
+     * @param array $arrParams['id_membro', 'ds_observacao']
      * @return HistoricoSmsEntity
      */
     public function atualizar(string $id, array $arrParams = array()): HistoricoSmsEntity
@@ -64,6 +74,29 @@ class HistoricoSmsService
         $objHistoricoSms->id_membro = (int) $arrParams['id_membro'];
         $objHistoricoSms->ds_observacao = $arrParams['ds_observacao'];
         $objHistoricoSms->save();
+        return $objHistoricoSms;
+    }
+
+    /**
+     * @param string $id
+     * @param array $arrParams
+     * @return HistoricoSmsEntity
+     */
+    public function atualizarReposta(string $id, array $arrParams = array()): HistoricoSmsEntity
+    {
+        $objHistoricoSms = HistoricoSmsEntity::find($id);
+        $objHistoricoSms->dt_envio = $arrParams['dt_envio'];
+        $objHistoricoSms->dt_confirmacao = $arrParams['dt_confirmacao'];
+        $objHistoricoSms->in_resposta_recebida = true;
+        $objHistoricoSms->ds_observacao = '- Resposta:' . $arrParams['resposta_recebida'];
+        $objHistoricoSms->save();
+
+        // Atualiza os status nos eventos
+        $this->eventoService->atualizarConfirmacao($objHistoricoSms->nu_telefone,
+            DateTime::createFromFormat('d/m', $objHistoricoSms->dt_dia_agendamento),
+            $arrParams['resposta_recebida'] === self::RESPOSTA_SIM
+        );
+
         return $objHistoricoSms;
     }
 
@@ -83,5 +116,4 @@ class HistoricoSmsService
     {
         return $this->repository->findByIdHistoricoSmsLike($strIdHistoricoSms);
     }
-
 }

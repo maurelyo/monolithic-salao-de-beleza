@@ -76,7 +76,7 @@ $(document).ready(function() {
                 textConfirmacao = 'Presença confirmada: ';
             }
             if (info.event.extendedProps.in_confirmado === false) {
-                textConfirmacao = 'Não poderei comparecer: ';
+                textConfirmacao = 'Cancelado: ';
             }
             new Tooltip(info.el, {
                 title: textConfirmacao + info.event.extendedProps.description,

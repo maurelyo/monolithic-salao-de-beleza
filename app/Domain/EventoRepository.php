@@ -143,4 +143,22 @@ class EventoRepository
         }
         return $query;
     }
+
+    /**
+     * Recupera os agendamentos de um cliente pelo numero do seu telefone
+     *
+     * @param string $strNuTelefoneCliente
+     * @param DateTime $dtEvento
+     * @return \Illuminate\Database\Query\Builder
+     */
+    public function listarPorTelefoneCliente(string $strNuTelefoneCliente, DateTime $dtEvento)
+    {
+        return DB::table('tb_evento as e')
+            ->select('e.id_evento')
+            ->join('tb_cliente as c', 'c.id_cliente', '=', 'e.id_cliente')
+            ->where('e.in_ativo', true)
+            ->where('c.in_ativo', true)
+            ->whereRaw("CONCAT('55', regexp_replace(c.nu_telefone, '[^Z0-9]+', '', 'g')) = '$strNuTelefoneCliente'")
+            ->whereBetween('e.dt_inicial', [$dtEvento->format('Y-m-d 00:00:00'), $dtEvento->format('Y-m-d 23:59:59')]);
+    }
 }
