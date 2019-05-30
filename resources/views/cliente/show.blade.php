@@ -25,7 +25,21 @@
                         <div class="stats-info left-align">
                             <ul>
                                 @role('Administrador')
-                                <li><div class="percent-info left m-r-md"><i class="material-icons grey-text">phone</i></div>{{ $cliente->nu_telefone }}</li>
+                                <li>
+                                    <div class="percent-info left m-r-md">
+                                        <i class="material-icons grey-text">phone</i>
+                                    </div>
+                                    {{ $cliente->nu_telefone }}
+                                    <span class="badge lighten-1">
+                                        @if($cliente->in_aceita_sms)
+                                            <i class="material-icons grey-text tooltipped"
+                                               data-position="bottom" data-tooltip="Aceito receber SMS">sms</i>
+                                        @else
+                                            <i class="material-icons grey-text tooltipped"
+                                               data-position="bottom" data-tooltip="Não desejo receber SMS, obrigado">sms_failed</i>
+                                        @endif
+                                    </span>
+                                </li>
                                 @endrole
                                 <li>
                                     <div class="percent-info left m-r-md"><i class="material-icons grey-text">email</i></div>

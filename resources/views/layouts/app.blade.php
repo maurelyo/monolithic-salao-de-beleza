@@ -23,7 +23,6 @@
 
     <!-- Fonts -->
     <link href="//fonts.gstatic.com" rel="dns-prefetch">
-    <link href="{{ asset('css/_fonts.css') }}" rel="stylesheet" type="text/css">
 
     <!-- Styles -->
     <link href="{{ asset('images/icons8-nails-480.png') }}" rel="shortcut icon" type="image/png"/>

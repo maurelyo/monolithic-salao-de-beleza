@@ -48,7 +48,7 @@ class ProfissionalEntity extends Model
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasOne
      */
-    public function user()
+    public function usuario()
     {
         return $this->hasOne('App\Domain\UsuarioEntity', 'id', 'id_usuario');
     }

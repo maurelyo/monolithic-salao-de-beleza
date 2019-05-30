@@ -52,5 +52,18 @@
         @endif
     </div>
 </div>
+<div class="row">
+    <div class="input-field col s12">
+        <div class="switch m-b-md">
+            <label>
+                <input id="in_aceita_sms" name="in_aceita_sms"
+                       type="checkbox"
+                        {{ isset($cliente->in_aceita_sms) ? $cliente->in_aceita_sms ? 'checked' : '' : 'checked' }}>
+                <span class="lever"></span>
+                Aceita receber notificações pelo celular
+            </label>
+        </div>
+    </div>
+</div>
 <script src="{{ asset('plugins/jquery-validation/jquery.validate.min.js') }}" defer></script>
 <script src="{{ asset('js/custom/cliente.create.js') }}" defer></script>

@@ -21,7 +21,7 @@
                     id="id_profissional" name="id_profissional" style="width: 100% !important">
                 <option value="">Selecione</option>
                 @forelse($profissionals as $profissional)
-                    <option value="{{ $profissional->id_profissional }}">{{ $profissional->user->name }}</option>
+                    <option value="{{ $profissional->id_profissional }}">{{ $profissional->usuario->name }}</option>
                 @empty
                     <option value="">Nenhum profissional cadastrado</option>
                 @endforelse

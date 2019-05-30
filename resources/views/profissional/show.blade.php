@@ -68,23 +68,37 @@
         <div class="row">
                 @forelse($eventos as $evento)
                 <div class="col s12 m4">
-                    <div class="card hoverable">
+                    <div class="card hoverable card-profissional-prox-cliente">
                         <div class="card-image">
-                            <img src="{{ asset('images/profile_bg.png') }}" width="75px" alt="">
-                            <p>
-                                <h4>
-                                    {{ str_replace('00', '', strftime('%Hh%M', strtotime($evento->dt_inicial))) }}
-                                    <small>-</small>
-                                    {{ str_replace('00', '', strftime('%Hh%M', strtotime($evento->dt_final))) }}
-                                </h4>
-                                <h6>{{ str_replace('00', '', strftime('%d de %B', strtotime($evento->dt_final))) }}</h6>
-                            </p>
+{{--                            <img src="{{ asset('images/profile_bg.png') }}" width="75px" alt="">--}}
+                            <h4>
+                                {{ str_replace('00', '', strftime('%Hh%M', strtotime($evento->dt_inicial))) }}
+                                <small>até</small>
+                                {{ str_replace('00', '', strftime('%Hh%M', strtotime($evento->dt_final))) }}
+                            </h4>
+                            <h6>{{ str_replace('00', '', strftime('%d de %B', strtotime($evento->dt_final))) }}</h6>
                         </div>
                         <div class="card-content">
                             <img src="{{ asset('images/profile-image-1.png') }}"
-                                 class="circle left image-profile-card-image" alt="{{ $evento->no_cliente }}">
-                            <div class="row m-t-n-md">
-                                <div class="col 12">
+                                 class="circle image-profile-card-image" alt="{{ $evento->no_cliente }}">
+                            <div class="row status">
+                                <div class="col s12 center">
+                                    @if($evento->in_confirmado === true)
+                                        <i class="material-icons green-text text-lighten-1">check_circle</i><h6 class="m-l-xxs grey-text">Presença confirmada</h6>
+                                    @elseif($evento->in_confirmado === false)
+                                        <i class="material-icons red-text red-lighten-1">cancel</i><h6 class="m-l-xxs grey-text">Atendimento cancelado por cliente</h6>
+                                    @else
+                                        <i class="material-icons grey-text">warning</i><h6 class="m-l-xxs grey-text">Sem confirmação de presença</h6>
+                                    @endif
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col s2 offset-s5">
+                                    <div class="divider"></div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col s12 center">
                                     <h5>{{ $evento->no_cliente }}</h5>
                                     <h6>{{ $evento->no_servico }}</h6>
                                 </div>

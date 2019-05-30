@@ -227,4 +227,41 @@ class EventoService
         }
         return $arrAlteracao;
     }
+
+    /**
+     * @param DateTime $dtInicial
+     * @param DateTime $dtFinal
+     * @return \Illuminate\Support\Collection
+     */
+    public function listarClienteParaNotificar(DateTime $dtInicial, DateTime $dtFinal)
+    {
+        $eventos = $this->repository->listarClienteParaNotificar(['dt_inicial' => $dtInicial, 'dt_final' => $dtFinal])->get();
+        foreach ($eventos as $index => $evento) {
+            if (empty($evento->cliente) ||
+                empty($evento->dia)     ||
+                empty($evento->hora)    ||
+                strlen($evento->telefone) < 13
+            ) {
+                $eventos->pull($index);
+            }
+        }
+        return $eventos;
+    }
+
+    /**
+     * Atualiza a resposta dos clientes recebida por SMS
+     *
+     * @param string $strNuTelefoneCliente
+     * @param DateTime $dtEvento
+     * @param bool $booConfirmado
+     */
+    public function atualizarConfirmacao(string $strNuTelefoneCliente, DateTime $dtEvento, bool $booConfirmado)
+    {
+        $eventos = $this->repository->listarPorTelefoneCliente($strNuTelefoneCliente, $dtEvento)->get();
+        foreach ($eventos as $index => $evento) {
+            $objEvento = EventoEntity::find($evento->id_evento);
+            $objEvento->in_confirmado = $booConfirmado;
+            $objEvento->save();
+        }
+    }
 }

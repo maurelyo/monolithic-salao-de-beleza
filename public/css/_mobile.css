@@ -1,0 +1,40 @@
+@media screen and (max-width: 640px) {
+    .mn-inner {
+        padding: 0;
+    }
+
+    .mn-inner .row .col {
+        padding: 0;
+    }
+
+    .card-profissional-prox-cliente .image-profile-card-image {
+        position: absolute;
+        width: 75px;
+        margin-top: -107px;
+        left: 25px;
+        border: 3px solid #FFF
+    }
+
+    .card-profissional-prox-cliente .card-image {
+        height: 100px;
+        background-color: #6a77bb;
+    }
+
+    .card-profissional-prox-cliente .card-image > * {
+        position: absolute;
+        font-weight: 300 !important;
+        right: 25px;
+        color: #FFF;
+        top: 5px;
+    }
+
+    .card-profissional-prox-cliente .card-image > h6 {
+        top: 52px;
+    }
+
+    .card-profissional-prox-cliente .card-content .status small {
+        vertical-align: super;
+        /*text-align: center !important;*/
+        /*alignment: center;*/
+    }
+}

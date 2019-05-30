@@ -37,7 +37,7 @@ class EventoEntity extends Model
      * @var array
      */
     protected $fillable = [
-        'id_cliente', 'id_profissional', 'id_servico', 'dt_inicial', 'dt_final', 'in_ativo', 'id_usuario',
+        'id_cliente', 'id_profissional', 'id_servico', 'dt_inicial', 'dt_final', 'in_ativo', 'id_usuario', 'in_confirmado'
     ];
 
     /**
