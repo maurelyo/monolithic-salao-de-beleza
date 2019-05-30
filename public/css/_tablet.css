@@ -1,0 +1,7 @@
+@media only screen and (max-width: 900px) {
+    .fixed-sidebar .mn-inner.filtro-superior {
+        padding-top: 0;
+        padding-right: 0;
+        padding-left: 0 !important;
+    }
+}
