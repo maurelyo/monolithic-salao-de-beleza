@@ -64,7 +64,7 @@ class ComandaRepository
         $query = DB::table('tb_comanda_servico as cser')
             ->select(
                 'id_profissional'
-                , DB::raw('SUM(cser.vl_venda) * (100 - cser.nu_comissao_percentual)/100 as vl_comanda_servico')
+                , DB::raw('SUM(cser.nu_quantidade * cser.vl_venda) * (100 - cser.nu_comissao_percentual)/100 as vl_comanda_servico')
             )
             ->join('tb_servico as se', 'se.id_servico', '=', 'cser.id_servico')
             ->join('tb_comanda as com', 'com.id_comanda', '=', 'cser.id_comanda')
@@ -116,7 +116,7 @@ class ComandaRepository
     public function getTotalProdutoPeriodo(DateTime $dtInicial, DateTime $dtFinal)
     {
         return DB::table('tb_comanda_produto as cp')
-            ->select(DB::raw('SUM(cp.vl_venda) as vl_comanda_produto'))
+            ->select(DB::raw('SUM(cp.nu_quantidade * cp.vl_venda) as vl_comanda_produto'))
             ->join('tb_comanda as com', 'com.id_comanda', '=', 'cp.id_comanda')
             ->join('tb_caixa as cax', 'com.id_caixa', '=', 'cax.id_caixa')
             ->whereBetween('cax.created_at',

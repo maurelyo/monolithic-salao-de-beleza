@@ -164,7 +164,7 @@ class ProfissionalRepository
                 , 'cl.no_cliente'
                 , DB::raw('\'Serviço\' as no_tipo')
                 , 'cs.created_at'
-                , DB::raw('cs.vl_venda * (100 - cs.nu_comissao_percentual)/100 as vl_total')
+                , DB::raw('(cs.nu_quantidade * cs.vl_venda) * (100 - cs.nu_comissao_percentual)/100  as vl_total')
                 , DB::raw('false as is_retirada')
             )
             ->join('tb_comanda as co', 'co.id_comanda', '=', 'cs.id_comanda')
