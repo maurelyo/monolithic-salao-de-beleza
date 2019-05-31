@@ -46,7 +46,8 @@ $(document).ready(function() {
                     new Promise(function (resolve, reject) {
                         setTimeout(function () {
                             $.ajax({
-                                url: 'http://192.168.0.199:8008',
+                                url: 'http://127.0.0.1:8008',
+                                // url: 'http://192.168.0.199:8008',
                                 type: "POST",
                                 data: {
                                     id: conteudo.id,
