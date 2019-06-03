@@ -197,7 +197,7 @@ $(document).ready(function() {
         $('#evento-drop-form #dt_agenda').val(diaTratado + '/' + mesTratado + '/' + dateStart.getFullYear());
         $('#evento-drop-form #hr_inicial').val(horaInicial + ':' + minutoInicial);
         $('#evento-drop-form #hr_final').val(horaFinal + ':' + minutoFinal);
-        $('#evento-drop-form').attr('action', 'http://' + window.location.host + '/evento/' + info.event.id).submit();
+        $('#evento-drop-form').attr('action', 'https://' + window.location.host + '/evento/' + info.event.id).submit();
     }
 
     function getDiaTratado(dateStart)
