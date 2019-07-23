@@ -8,7 +8,7 @@ $(document).ready(function() {
             success: function(response){
                 response.forEach((comprovanteProfissional) => {
                     let conteudoImpressao = '';
-                    let dataFinalizacao = new Date(comprovanteProfissional.updated_at);
+                    let dataFinalizacao = new Date(comprovanteProfissional.created_at);
                     conteudoImpressao += ('COMPROVANTE DE REGISTRO DE ATENDIMENTO REALIZADO\n\n\n');
                     conteudoImpressao += ('NOME: ' + comprovanteProfissional.no_profissional + ' COMISSÃO: R$' + comprovanteProfissional.vl_total + '\n');
                     conteudoImpressao += ('COMANDA: #' + idComanda.substr(1, 5) + '   DATA: '

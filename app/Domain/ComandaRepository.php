@@ -205,21 +205,22 @@ class ComandaRepository
     {
         return ComandaServicoEntity::select(
             'id_comanda_servico'
-            , 'no_servico as no_produto'
-            , 'users.name as no_profissional'
+            , 's.no_servico as no_produto'
+            , 'u.name as no_profissional'
             , 'nu_quantidade'
             , 'tb_comanda_servico.vl_venda'
             , 'tb_comanda_servico.vl_venda_cartao'
             , 'tb_comanda_servico.nu_desconto_promocional'
             , DB::raw('(nu_quantidade * tb_comanda_servico.vl_venda) * (100 - tb_comanda_servico.nu_comissao_percentual)/100 as vl_total')
-            , 'tb_cliente.no_cliente'
-            , 'tb_comanda.updated_at'
+            , 'cli.no_cliente'
+            , 'c.updated_at'
+            , 'c.created_at'
         )
-            ->join('tb_comanda', 'tb_comanda.id_comanda', '=', 'tb_comanda_servico.id_comanda')
-            ->join('tb_cliente', 'tb_cliente.id_cliente', '=', 'tb_comanda.id_cliente')
-            ->join('tb_servico', 'tb_servico.id_servico', '=', 'tb_comanda_servico.id_servico')
-            ->join('tb_profissional', 'tb_profissional.id_profissional', '=', 'tb_comanda_servico.id_profissional')
-            ->join('users', 'tb_profissional.id_usuario', '=', 'users.id')
+            ->join('tb_comanda as c', 'c.id_comanda', '=', 'tb_comanda_servico.id_comanda')
+            ->join('tb_cliente as cli', 'cli.id_cliente', '=', 'c.id_cliente')
+            ->join('tb_servico as s', 's.id_servico', '=', 'tb_comanda_servico.id_servico')
+            ->join('tb_profissional as p', 'p.id_profissional', '=', 'tb_comanda_servico.id_profissional')
+            ->join('users as u', 'p.id_usuario', '=', 'u.id')
             ->where('tb_comanda_servico.id_comanda', $comanda->id_comanda)
             ->orderBy('tb_comanda_servico.created_at', 'DESC');
     }
