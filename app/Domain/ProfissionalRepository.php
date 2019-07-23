@@ -122,7 +122,7 @@ class ProfissionalRepository
                 $join->on('re.id_profissional', '=', 'pr.id_profissional');
             })
             ->groupBy('users.name', 'pr.id_profissional', 'pr.co_cnpj', 're.vl_total_retirada');
-        if (Auth::user()->hasRole('Usuário comum')) {
+        if (Auth::user()->hasRole(PerfilEntity::NO_PERFIL_USUARIO_COMUM)) {
             $query->where('pr.id_profissional', UsuarioLogadoTrait::getIdProfissionalLogado());
         }
         return $query->orderBy('users.name');
@@ -152,11 +152,11 @@ class ProfissionalRepository
             ->where([['tb_retirada.id_profissional', $profissional->id_profissional], ['tb_retirada.in_ativo', true]])
             ->whereBetween('tb_retirada.created_at', [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]);
 
-        if (Auth::user()->hasRole('Usuário comum')) {
+        if (Auth::user()->hasRole(PerfilEntity::NO_PERFIL_USUARIO_COMUM)) {
             $queryRetirada->where('tb_profissional.id_profissional', UsuarioLogadoTrait::getIdProfissionalLogado());
         }
 
-        $idProfissional = Auth::user()->hasRole('Usuário comum') ? UsuarioLogadoTrait::getIdProfissionalLogado() : $profissional->id_profissional;
+        $idProfissional = Auth::user()->hasRole(PerfilEntity::NO_PERFIL_USUARIO_COMUM) ? UsuarioLogadoTrait::getIdProfissionalLogado() : $profissional->id_profissional;
         $queryServico = DB::table('tb_comanda_servico as cs')
             ->select(
                 'cs.id_comanda_servico as id'
