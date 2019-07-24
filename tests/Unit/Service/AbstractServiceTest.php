@@ -6,6 +6,7 @@ namespace Tests\Unit\Service;
 use App\Domain\CaixaEntity;
 use App\Domain\ClienteEntity;
 use App\Domain\EventoEntity;
+use App\Domain\PerfilEntity;
 use App\Domain\ProfissionalEntity;
 use App\Domain\RetiradaEntity;
 use App\Domain\ServicoEntity;
@@ -146,7 +147,7 @@ abstract class AbstractServiceTest extends TestCase
             'nu_telefone' => $arrParams['nu_telefone'] ?? '(61) 98181-8181',
             'password' => $arrParams['password'] ?? '123456789',
             'password_confirmation' => $arrParams['password'] ?? '123456789',
-            'role' => $arrParams['role'] ?? 'Usuário comum',
+            'role' => $arrParams['role'] ?? PerfilEntity::NO_PERFIL_USUARIO_COMUM,
         ]);
     }
 

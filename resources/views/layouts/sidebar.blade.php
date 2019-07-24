@@ -15,7 +15,7 @@
             </div>
         </div>
         <ul class="sidebar-menu collapsible collapsible-accordion" data-collapsible="accordion">
-            @role('Usuário comum')
+            @role(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
                 @if (Route::has('profissional.show'))
                     <li class="no-padding{{ Request::is('profissional/*') ? ' active' : ''}}">
                         <a href="{{ route('profissional.show',  App\Traits\UsuarioLogado::getIdProfissionalLogado()) }}"><i class="material-icons">home</i>Página inicial</a>

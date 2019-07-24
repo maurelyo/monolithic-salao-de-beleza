@@ -1,5 +1,6 @@
 <?php
 
+use App\Domain\PerfilEntity;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
@@ -22,7 +23,7 @@ class ManterClienteUsuarioComumSeeder extends Seeder
         Permission::findByName('excluir cliente');
 
         // Busca perfil do usuário comum (funcionárias)
-        $role = Role::findByName('Usuário comum');
+        $role = Role::findByName(PerfilEntity::NO_PERFIL_USUARIO_COMUM);
         $role->givePermissionTo(['cadastrar cliente', 'editar cliente', 'excluir cliente']);
     }
 }

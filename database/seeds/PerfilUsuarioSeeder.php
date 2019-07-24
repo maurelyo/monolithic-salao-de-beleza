@@ -1,8 +1,9 @@
 <?php
 
+use App\Domain\PerfilEntity;
 use Illuminate\Database\Seeder;
-use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
 
 class PerfilUsuarioSeeder extends Seeder
 {
@@ -63,7 +64,7 @@ class PerfilUsuarioSeeder extends Seeder
         $role->givePermissionTo(Permission::all());
 
         // Criação do usuário comum (funcionárias)
-        $role = Role::create(['name' => 'Usuário comum']);
+        $role = Role::create(['name' => PerfilEntity::NO_PERFIL_USUARIO_COMUM]);
         $role->givePermissionTo(['listar cliente', 'listar profissional', 'listar produto', 'listar servico',
             'listar comanda', 'listar retirada']);
     }
