@@ -6,6 +6,7 @@ namespace App\Domain;
 
 use App\Traits\UsuarioLogado as UsuarioLogadoTrait;
 use DateTime;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
@@ -41,7 +42,8 @@ class ProfissionalRepository
     public function __construct(ComandaRepository $comandaRepository,
                                 RetiradaRepository $retiradaRepository,
                                 CaixaRepository $caixaRepository
-    ) {
+    )
+    {
         $this->comandaRepository = $comandaRepository;
         $this->retiradaRepository = $retiradaRepository;
         $this->caixaRepository = $caixaRepository;
@@ -53,7 +55,7 @@ class ProfissionalRepository
      * e perfil de Usuario comum
      *
      * @param bool $booUsuarioComum
-     * @return \Illuminate\Database\Query\Builder
+     * @return Builder
      */
     public function listarProfissionais($booUsuarioComum = false)
     {
@@ -91,7 +93,7 @@ class ProfissionalRepository
      * nos caixas fechados para o período apresentado
      * @param DateTime $dtInicial
      * @param DateTime $dtFinal
-     * @return \Illuminate\Database\Query\Builder
+     * @return Builder
      */
     public function getFolhaPagamento(DateTime $dtInicial, DateTime $dtFinal)
     {
@@ -122,7 +124,9 @@ class ProfissionalRepository
                 $join->on('re.id_profissional', '=', 'pr.id_profissional');
             })
             ->groupBy('users.name', 'pr.id_profissional', 'pr.co_cnpj', 're.vl_total_retirada');
-        if (Auth::user()->hasRole('Usuário comum')) {
+
+        // Caso nao possua perfil de Admin pode visualizar apenas seus registros
+        if (!Auth::user()->hasRole(PerfilEntity::NO_PERFIL_ADMIN)) {
             $query->where('pr.id_profissional', UsuarioLogadoTrait::getIdProfissionalLogado());
         }
         return $query->orderBy('users.name');
@@ -132,7 +136,7 @@ class ProfissionalRepository
      * @param ProfissionalEntity $profissional
      * @param DateTime $dtInicial
      * @param DateTime $dtFinal
-     * @return \Illuminate\Database\Query\Builder
+     * @return Builder
      */
     public function listarLancamentosMensais(ProfissionalEntity $profissional, DateTime $dtInicial, DateTime $dtFinal)
     {
@@ -152,11 +156,14 @@ class ProfissionalRepository
             ->where([['tb_retirada.id_profissional', $profissional->id_profissional], ['tb_retirada.in_ativo', true]])
             ->whereBetween('tb_retirada.created_at', [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]);
 
-        if (Auth::user()->hasRole('Usuário comum')) {
+        $idProfissional = $profissional->id_profissional;
+
+        // Caso nao possua perfil de Admin pode visualizar apenas seus registros
+        if (!Auth::user()->hasRole(PerfilEntity::NO_PERFIL_ADMIN)) {
             $queryRetirada->where('tb_profissional.id_profissional', UsuarioLogadoTrait::getIdProfissionalLogado());
+            $idProfissional = UsuarioLogadoTrait::getIdProfissionalLogado();
         }
 
-        $idProfissional = Auth::user()->hasRole('Usuário comum') ? UsuarioLogadoTrait::getIdProfissionalLogado() : $profissional->id_profissional;
         $queryServico = DB::table('tb_comanda_servico as cs')
             ->select(
                 'cs.id_comanda_servico as id'

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Domain\PerfilEntity;
 use App\Domain\ProfissionalEntity;
 use App\Domain\UsuarioEntity;
 use App\Http\Controllers\Controller;
@@ -73,7 +74,7 @@ class RegisterController extends Controller
             'password' => Hash::make($data['password']),
         ]);
         // Adicionando perfil de usuario comum
-        $user->assignRole('Usuário comum');
+        $user->assignRole(PerfilEntity::NO_PERFIL_USUARIO_COMUM);
         ProfissionalEntity::create([
             'id_usuario' => $user->id,
             'co_cnpj' => $data['co_cnpj'],
