@@ -1,5 +1,5 @@
 {
-    "name": "lience/afrodite",
+    "name": "lience-pvt/afrodite-back-end",
     "type": "project",
     "description": "Sistema de gestão para salão de beleza",
     "keywords": [
@@ -33,6 +33,12 @@
         "phpunit/php-code-coverage": "^6.1",
         "phpunit/phpunit": "^7.0"
     },
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/lience-pvt/afrodite-back-end"
+        }
+    ],
     "config": {
         "optimize-autoloader": true,
         "preferred-install": "dist",
