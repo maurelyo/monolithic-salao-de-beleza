@@ -1,12 +1,18 @@
 {
-    "name": "laravel/laravel",
+    "name": "lience/afrodite",
     "type": "project",
-    "description": "The Laravel Framework.",
+    "description": "Sistema de gestão para salão de beleza",
     "keywords": [
         "framework",
         "laravel"
     ],
     "license": "MIT",
+    "authors": [
+        {
+            "name": "Marco Aurelyo Santos",
+            "email": "aurelyo.web@gmail.com"
+        }
+    ],
     "require": {
         "php": "^7.1.3",
         "doctrine/dbal": "^2.9",
