@@ -301,7 +301,7 @@ class EventoService
             DateTime::createFromFormat('d/m/YH:i',
                 $arrParams['dt_agenda'] . $arrParams['hr_inicial']) != new DateTime($objEvento->dt_inicial)
         ) {
-            $arrAlteracao['in_confirmado'] = null;
+            $objEvento->in_confirmado = null;
         }
     }
 }
