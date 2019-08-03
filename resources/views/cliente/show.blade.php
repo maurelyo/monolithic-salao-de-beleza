@@ -5,7 +5,7 @@
         <div class="row">
             <div class="col s12 m4 l3">
                 <div class="card">
-                    @role('Administrador')
+                    @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
                     <div class="card-options">
                         <ul>
                             <li>
@@ -24,7 +24,7 @@
                         <p class="m-t-lg flow-text">{{ $cliente->no_cliente }}</p>
                         <div class="stats-info left-align">
                             <ul>
-                                @role('Administrador')
+                                @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
                                 <li>
                                     <div class="percent-info left m-r-md">
                                         <i class="material-icons grey-text">phone</i>
@@ -60,14 +60,12 @@
                         <div class="card-options">
                             <ul>
                                 <li>
-                                    @if ((Auth::user()->hasRole(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN) ||
-                                            $evento->id_profissional === Auth::user()->profissional->id_profissional) &&
-                                            Route::has('evento.edit'))
+                                    @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
                                         <a href="{{ route('evento.edit', $evento->id_evento) }}" class="tooltipped"
                                            data-position="bottom" data-tooltip="Editar">
                                             <i class="material-icons">edit</i>
                                         </a>
-                                    @endif
+                                    @endrole
                                 </li>
                             </ul>
                         </div>
@@ -104,7 +102,7 @@
                                     Nenhum agendamento futuro
                                 </p>
                             </div>
-                            @role('Administrador')
+                            @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
                             <div class="row no-m-b m-t-n-xxl">
                                 <div class="col s12">
                                     @if (Route::has('agenda.index'))
@@ -143,7 +141,7 @@
                                     Nenhuma solicitação de encaixe
                                 </p>
                             </div>
-                            @role('Administrador')
+                            @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
                             <div class="row no-m-b m-t-n-xxl">
                                 <div class="col s12">
                                     @if (Route::has('encaixe.create'))
@@ -171,7 +169,7 @@
                                     <ul>
                                         @foreach($comandas as $comanda)
                                             <li>
-                                                @role('Administrador')
+                                                @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
                                                 <div class="right">
                                                     <span class="badge-off">
                                                         {{$comanda->in_pago_cartao ? 'cartão' : 'dinheiro'}}

@@ -41,7 +41,7 @@
                                     <td>
                                         <div class="acoes-listagem">
                                             <div class="show-on-hover">
-                                                @role('Administrador')
+                                                @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
                                                 @if (Route::has('servico.edit'))
                                                     <a href="{{ route("servico.edit", $servico) }}"
                                                        class="waves-effect waves-light btn-flat btn-floating tooltipped"
@@ -75,7 +75,7 @@
                 </div>
             </div>
             <div class="fixed-action-btn" style="bottom: 68px; right: 24px;">
-                @role('Administrador')
+                @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
                 @if (Route::has('servico.store'))
                     <a class="btn-floating btn-large pink darken-3 tooltipped"
                        data-position="left" data-tooltip="Criar serviço"

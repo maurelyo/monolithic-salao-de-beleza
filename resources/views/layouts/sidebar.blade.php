@@ -36,7 +36,7 @@
                 </li>
             @endif
             <li><div class="divider"></div></li>
-            @role('Administrador')
+            @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
             <li class="no-padding{{ Request::is('comanda*') ? ' active' : ''}}">
                 <a class="collapsible-header waves-effect waves-grey tooltipped{{ Request::is('comanda*') ? ' active' : ''}}"
                    data-position="top" data-tooltip="Vendas">
@@ -80,7 +80,7 @@
                 </li>
             @endif
             <li><div class="divider"></div></li>
-            @role('Administrador')
+            @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
             <li class="no-padding{{ Request::is('cliente*') ? ' active' : '' }}">
                 <a href="{{ route('cliente.index') }}">
                     <i class="material-icons">contacts</i>Clientes
