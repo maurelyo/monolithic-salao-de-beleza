@@ -45,19 +45,26 @@ class EventoService
     protected $repository;
 
     /**
+     * @var HistoricoEventoService
+     */
+    protected $historicoEventoService;
+
+    /**
      * EventoService constructor.
      * @param ClienteService $clienteService
      * @param ProfissionalService $profissionalService
      * @param ServicoService $servicoService
      * @param EncaixeService $encaixeService
      * @param EventoRepository $eventoRepository
+     * @param HistoricoEventoService $historicoEventoService
      */
     public function __construct(
         ClienteService $clienteService,
         ProfissionalService $profissionalService,
         ServicoService $servicoService,
         EncaixeService $encaixeService,
-        EventoRepository $eventoRepository
+        EventoRepository $eventoRepository,
+        HistoricoEventoService $historicoEventoService
     )
     {
         $this->clienteService = $clienteService;
@@ -65,6 +72,7 @@ class EventoService
         $this->servicoService = $servicoService;
         $this->encaixeService = $encaixeService;
         $this->repository = $eventoRepository;
+        $this->historicoEventoService = $historicoEventoService;
     }
 
     /**
@@ -143,6 +151,8 @@ class EventoService
         if ($objEncaixe instanceof EncaixeEntity) {
             $this->encaixeService->deletar($objEncaixe);
         }
+
+        $this->cadastrarHistoricoEvento($objEvento);
         return $objEvento;
     }
 
@@ -192,18 +202,21 @@ class EventoService
         $this->validatorUpdate($arrParams);
 
         $objEvento = EventoEntity::find($id);
-        $arrAlteracao = $this->popular($arrParams);
+        $arrAlteracao = $this->popular($objEvento, $arrParams);
         $objEvento->update($arrAlteracao);
+
+        $this->cadastrarHistoricoEvento($objEvento);
 
         return $objEvento;
     }
 
     /**
+     * @param EventoEntity $objEvento
      * @param array $arrParams
      * @return array
      * @throws ValidationException
      */
-    private function popular(array $arrParams = array()): array
+    private function popular(EventoEntity $objEvento, array $arrParams = array()): array
     {
         $arrAlteracao['id_usuario'] = Auth::user()->getAuthIdentifier();
         if (isset($arrParams['no_cliente']) && !empty($arrParams['no_cliente']) ||
@@ -225,6 +238,7 @@ class EventoService
         if (isset($arrParams['hr_final']) && !empty($arrParams['hr_final'])) {
             $arrAlteracao['dt_final'] = DateTime::createFromFormat('d/m/YH:i', $arrParams['dt_agenda'] . $arrParams['hr_final']);
         }
+        $this->popularConfirmacao($objEvento, $arrParams);
         return $arrAlteracao;
     }
 
@@ -262,6 +276,32 @@ class EventoService
             $objEvento = EventoEntity::find($evento->id_evento);
             $objEvento->in_confirmado = $booConfirmado;
             $objEvento->save();
+
+            $this->cadastrarHistoricoEvento($objEvento);
+        }
+    }
+
+    /**
+     * @param EventoEntity $eventoEntity
+     */
+    private function cadastrarHistoricoEvento(EventoEntity $eventoEntity): void
+    {
+        $this->historicoEventoService->cadastrar($eventoEntity);
+    }
+
+    /**
+     * @param EventoEntity $objEvento
+     * @param array $arrParams
+     * @throws \Exception
+     */
+    private function popularConfirmacao(EventoEntity $objEvento, array $arrParams = array())
+    {
+        if (isset($arrParams['dt_agenda'])  && !empty($arrParams['dt_agenda'])  &&
+            isset($arrParams['hr_inicial']) && !empty($arrParams['hr_inicial']) &&
+            DateTime::createFromFormat('d/m/YH:i',
+                $arrParams['dt_agenda'] . $arrParams['hr_inicial']) != new DateTime($objEvento->dt_inicial)
+        ) {
+            $objEvento->in_confirmado = null;
         }
     }
 }
