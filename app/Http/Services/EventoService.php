@@ -188,6 +188,8 @@ class EventoService
         $objEvento->in_ativo = false;
         $objEvento->id_usuario = Auth::user()->getAuthIdentifier();
         $objEvento->save();
+
+        $this->cadastrarHistoricoEvento($objEvento);
         return $objEvento;
     }
 
