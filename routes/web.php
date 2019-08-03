@@ -15,7 +15,7 @@ Route::get('/', function () {
     if (!Auth::user()) {
         return view('welcome');
     }
-    if (Auth::user()->hasRole('Administrador')) {
+    if (Auth::user()->hasRole(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)) {
         return redirect()->route('caixa.create');
     }
     return redirect()->route('profissional.show', [\App\Traits\UsuarioLogado::getIdProfissionalLogado()]);
@@ -76,7 +76,7 @@ Route::get('/agenda/{dtAgenda?}', 'AgendaController@index')->name('agenda.index'
     ->where('dtAgenda', '\d{4}(\-)(((0)[0-9])|((1)[0-2]))(\-)([0-2][0-9]|(3)[0-1])$');
 
 
-Route::group(['middleware' => ['role:Administrador']], function() {
+Route::group(['middleware' => ['role:' . \App\Domain\PerfilEntity::NO_PERFIL_ADMIN]], function() {
     // Relatorio
     Route::get('/relatorio', 'RelatorioController@index')->name('relatorio');
 

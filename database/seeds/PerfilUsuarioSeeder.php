@@ -60,7 +60,7 @@ class PerfilUsuarioSeeder extends Seeder
         Permission::create(['name' => 'excluir retirada']);
 
         // Criação do usuário admin
-        $role = Role::create(['name' => 'Administrador']);
+        $role = Role::create(['name' => PerfilEntity::NO_PERFIL_ADMIN]);
         $role->givePermissionTo(Permission::all());
 
         // Criação do usuário comum (funcionárias)

@@ -42,7 +42,7 @@
                                     <td>
                                         <div class="acoes-listagem">
                                             <div class="show-on-hover">
-                                                @role('Administrador')
+                                                @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
                                                 @if (Route::has('produto.edit'))
                                                     <a href="{{ route("produto.edit", $produto) }}"
                                                        class="waves-effect waves-light btn-flat btn-floating tooltipped"
@@ -82,7 +82,7 @@
                 @endif
             </div>
             <div class="fixed-action-btn" style="bottom: 68px; right: 24px;">
-                @role('Administrador')
+                @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
                 @if (Route::has('produto.create'))
                     <a class="btn-floating btn-large pink darken-3 tooltipped"
                        data-position="left" data-tooltip="Criar produto"

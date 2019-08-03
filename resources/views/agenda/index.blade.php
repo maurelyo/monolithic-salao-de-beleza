@@ -15,7 +15,7 @@
             <div class="col s12 m12 l9">
                 <div class="card">
                     <div class="card-content">
-                        @role('Administrador')
+                        @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
                         <div class="row hide-on-med-and-up">
                             <div class="col s12">
                                 <p>
@@ -35,7 +35,7 @@
                     </div>
                 </div>
             </div>
-            @role('Administrador')
+            @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
             <div class="col s12 m12 l3">
                 <div class="card">
                     <div class="card-content">
@@ -94,8 +94,7 @@
             @endrole
         </div>
         <div class="fixed-action-btn" style="bottom: 68px; right: 24px;">
-
-            @role('Administrador')
+            @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
             <a class="btn-floating btn-large pink darken-3">
                 <i class="large material-icons rotate">add</i>
             </a>
@@ -119,14 +118,14 @@
                     </li>
                 @endif
             </ul>
-            @else
-                @if (Route::has('evento.create'))
-                    <a class="btn-floating btn-large pink darken-3 tooltipped"
-                       data-position="left" data-tooltip="Criar agendamento"
-                       href="{{ route('evento.create', $dt_agenda->format('Y-m-d')) }}">
-                        <i class="large material-icons rotate">add</i>
-                    </a>
-                @endif
+{{--            @else--}}
+{{--                @if (Route::has('evento.create'))--}}
+{{--                    <a class="btn-floating btn-large pink darken-3 tooltipped"--}}
+{{--                       data-position="left" data-tooltip="Criar agendamento"--}}
+{{--                       href="{{ route('evento.create', $dt_agenda->format('Y-m-d')) }}">--}}
+{{--                        <i class="large material-icons rotate">add</i>--}}
+{{--                    </a>--}}
+{{--                @endif--}}
             @endrole
 
         </div>

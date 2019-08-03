@@ -103,6 +103,7 @@
                                     <h6>{{ $evento->no_servico }}</h6>
                                 </div>
                             </div>
+                            @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
                             <div class="row">
                                 <div class="col s6 center no-p-h">
                                     <a href="tel:{{ $evento->nu_telefone }}">
@@ -121,6 +122,7 @@
                                     </a>
                                 </div>
                             </div>
+                            @endrole
                         </div>
                     </div>
                 </div>

@@ -52,7 +52,7 @@
                                 <div class="row search-tabs-row search-tabs-container grey lighten-4">
                                     <div class="col s12 m8">
                                         <ul class="tabs">
-                                            @role('Administrador')
+                                            @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
                                             <li class="tab col s6">
                                                 <a href="#faturamento" class="active">Fluxo de caixa</a>
                                             </li>
@@ -68,7 +68,7 @@
                                         @if($booOcultar)
                                             <span class="secondary-stats">Nenhum período selecionado</span>
                                         @else
-                                            @role('Administrador')
+                                            @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
                                             <span class="m-r-sm">Existem serviços de {{ count($pagamentos) }}
                                                 profissionais</span>
                                             @endrole
@@ -89,7 +89,7 @@
                 </p>
             </div>
         @else
-            @role('Administrador')
+            @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
             <div id="faturamento" class="card card-transparent no-m">
                 <div class="card-content invoice-relative-content search-results-container">
 
