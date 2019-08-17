@@ -22,7 +22,7 @@
             </form>
             <ul class="right col s9 m3 nav-right-menu">
                 <li><a href="javascript:void(0)" data-activates="chat-sidebar" class="chat-button show-on-large"><i
-                                class="material-icons">more_vert</i></a></li>
+                                class="material-icons">more_horiz</i></a></li>
                 <li class="hide-on-med-and-up"><a href="javascript:void(0)" class="search-toggle"><i
                                 class="material-icons">search</i></a></li>
             </ul>
