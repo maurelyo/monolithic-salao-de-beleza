@@ -1,5 +1,5 @@
 {
-    "name": "lience-pvt/afrodite-back-end",
+    "name": "lience/bibinails",
     "type": "project",
     "description": "Sistema de gestão para salão de beleza",
     "keywords": [
@@ -36,7 +36,7 @@
     "repositories": [
         {
             "type": "vcs",
-            "url": "https://github.com/lience-pvt/afrodite-back-end"
+            "url": "https://bitbucket.org/lience/bibinails"
         }
     ],
     "config": {
