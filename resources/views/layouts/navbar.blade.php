@@ -21,11 +21,11 @@
                 <a href="javascript: void(0)" class="close-search"><i class="material-icons">close</i></a>
             </form>
             <ul class="right col s9 m3 nav-right-menu">
-                <li><a href="javascript:void(0)" data-activates="chat-sidebar" class="chat-button show-on-large"><i
-                                class="material-icons">more_horiz</i></a></li>
+            </a>
+                <li><a href="javascript:void(0)" data-activates="chat-sidebar" class="chat-button show-on-large"><i class="material-icons icon-image-preview">more_horiz</i></a></li>
+
                 <li class="hide-on-med-and-up"><a href="javascript:void(0)" class="search-toggle"><i
-                                class="material-icons">search</i></a></li>
+                                class="material-icons">search</i></a></li>  
             </ul>
         </div>
     </nav>
-</header>
