@@ -77,6 +77,18 @@ class ProfissionalRepository
             ->leftJoin('model_has_roles as mhr', 'mhr.model_id', '=', 'users.id')
             ->join('roles as rol', 'rol.id', '=', 'mhr.role_id')
             ->where('pro.in_ativo', true)
+            ->groupBy('pro.id_profissional'
+                , 'pro.co_cnpj'
+                , 'pro.dt_nascimento'
+                , 'pro.nu_telefone'
+                , 'pro.tx_foto'
+                , 'pro.in_ativo'
+                , 'pro.created_at'
+                , 'pro.updated_at'
+                , 'pro.id_usuario'
+                , 'no_profissional'
+                , 'no_email'
+            )
             ->orderBy('users.name');
         if ($booUsuarioComum) {
             $queryBuilder->where('rol.id', PerfilEntity::ID_PERFIL_USUARIO_COMUM);

@@ -74,7 +74,7 @@ class RetiradaController extends Controller
     {
         return view('retirada.create', [
             'tipoRetiradas' => $this->tipoRetiradaService->listar()->get(),
-            'profissionals' => $this->profissionalService->listar(true)->get(),
+            'profissionals' => $this->profissionalService->listar()->get(),
             'produtos' => $this->produtoService->listar()->get(),
         ]);
     }
