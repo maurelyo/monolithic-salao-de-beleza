@@ -113,7 +113,7 @@ class RetiradaController extends Controller
     {
         return view('retirada.create', [
             'tipoRetiradas' => $this->tipoRetiradaService->listar()->get(),
-            'profissionals' => $this->profissionalService->listar(true)->get(),
+            'profissionals' => $this->profissionalService->listar()->get(),
             'produtos' => $this->produtoService->listar()->get(),
             'retirada' => $retirada
         ]);
@@ -143,7 +143,7 @@ class RetiradaController extends Controller
     public function destroy(RetiradaEntity $retirada, Request $request)
     {
         $this->retiradaService->deletar($retirada->id_retirada);
-        $request->session()->flash('message', ['text' => 'Retirada excluÃ­da com sucesso!', 'class' => 'green']);
+        $request->session()->flash('message', ['text' => 'Retirada excluída com sucesso!', 'class' => 'green']);
         return redirect()->route('caixa.show', $this->getIdCaixaAberto());
     }
 }
