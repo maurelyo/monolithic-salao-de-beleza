@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Domain\HistoricoSmsEntity;
 use GuzzleHttp\Client;
+use Illuminate\Support\Facades\Log;
 
 class SMSBuscarResposta extends AbstractSMS
 {
@@ -39,23 +40,27 @@ class SMSBuscarResposta extends AbstractSMS
      */
     public function handle()
     {
-        $intIdCampanha = $this->historicoSmsService->getIdUltimaCampanha();
-        if (is_null($intIdCampanha)) {
-            return;
-        }
-        $arrMembros = $this->listarMembros($intIdCampanha);
-        if (is_null($arrMembros) || empty($arrMembros)) {
-            return;
-        }
-        $this->listarRespostas();
-        foreach ($arrMembros as $arrMembro) {
-            $objHistorico = $this->historicoSmsService->recuperar($arrMembro['Referenica']);
-
-            $arrResposta = $this->getRespostaDoNumero(trim($objHistorico->nu_telefone));
-            if (empty($arrResposta)) {
-                continue;
+        try {
+            $intIdCampanha = $this->historicoSmsService->getIdUltimaCampanha();
+            if (is_null($intIdCampanha)) {
+                return;
             }
-            $this->atualizarHistorico($objHistorico, $arrResposta);
+            $arrMembros = $this->listarMembros($intIdCampanha);
+            if (is_null($arrMembros) || empty($arrMembros)) {
+                return;
+            }
+            $this->listarRespostas();
+            foreach ($arrMembros as $arrMembro) {
+                $objHistorico = $this->historicoSmsService->recuperar($arrMembro['Referenica']);
+
+                $arrResposta = $this->getRespostaDoNumero(trim($objHistorico->nu_telefone));
+                if (empty($arrResposta)) {
+                    continue;
+                }
+                $this->atualizarHistorico($objHistorico, $arrResposta);
+            }
+        } catch (\Exception $exception) {
+            Log::error($exception->getMessage());
         }
     }
 
@@ -124,49 +129,5 @@ class SMSBuscarResposta extends AbstractSMS
                 ]
             ])->getBody();
         $this->arrRespostas = $this->tratarRetornoXMLSchema($xmlResponse);
-//        $this->arrRespostas = $this->tratarRetornoXMLSchema($this->getXmlExample());
-    }
-
-    public function getXmlExample()
-    {
-        return '<?xml version="1.0" encoding="utf-8"?>
-<DataSet xmlns="https://www.twwwireless.com.br/reluzcap/wsreluzcap">
-    <xs:schema id="OutDataSet" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xs:element name="OutDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true">
-            <xs:complexType>
-                <xs:choice minOccurs="0" maxOccurs="unbounded">
-                    <xs:element name="SMSMO">
-                        <xs:complexType>
-                            <xs:sequence>
-                                <xs:element name="seunum" type="xs:string" minOccurs="0" />
-                                <xs:element name="celular" type="xs:string" minOccurs="0" />
-                                <xs:element name="mensagem" type="xs:string" minOccurs="0" />
-                                <xs:element name="status" type="xs:string" minOccurs="0" />
-                                <xs:element name="datarec" type="xs:dateTime" minOccurs="0" />
-                                <xs:element name="dataenv" type="xs:dateTime" minOccurs="0" />
-                                <xs:element name="datastatus" type="xs:dateTime" minOccurs="0" />
-                                <xs:element name="op" type="xs:short" minOccurs="0" />
-                            </xs:sequence>
-                        </xs:complexType>
-                    </xs:element>
-                </xs:choice>
-            </xs:complexType>
-        </xs:element>
-    </xs:schema>
-    <diffgr:diffgram xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:diffgr="urn:schemas-microsoft-com:xml-diffgram-v1">
-        <OutDataSet xmlns="">
-            <SMSMO diffgr:id="SMSMO1" msdata:rowOrder="0">
-                <seunum xml:space="preserve">                    </seunum>
-                <celular>5561984940134       </celular>
-                <mensagem>Nao</mensagem>
-                <status>MO</status>
-                <datarec>2019-05-27T20:41:46.18-03:00</datarec>
-                <dataenv>2019-05-27T20:41:47.54-03:00</dataenv>
-                <datastatus>2019-05-27T20:41:47.54-03:00</datastatus>
-                <op>3</op>
-            </SMSMO>
-        </OutDataSet>
-    </diffgr:diffgram>
-</DataSet>';
     }
 }

@@ -6,6 +6,7 @@ namespace App\Domain;
 
 use App\Traits\UsuarioLogado as UsuarioLogadoTrait;
 use DateTime;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
@@ -115,9 +116,9 @@ class EventoRepository
 
     /**
      * @param array $arrParams[dt_inicial, dt_final]
-     * @return \Illuminate\Database\Query\Builder
+     * @return Builder
      */
-    public function listarClienteParaNotificar(array $arrParams = array())
+    public function listarClienteParaNotificar(array $arrParams = array()): Builder
     {
         $query = DB::table('tb_evento as e')
             ->select(

@@ -7,6 +7,7 @@ use App\Domain\EventoEntity;
 use App\Domain\EventoRepository;
 use App\Traits\UsuarioLogado as UsuarioLogadoTrait;
 use DateTime;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
@@ -247,11 +248,12 @@ class EventoService
     /**
      * @param DateTime $dtInicial
      * @param DateTime $dtFinal
-     * @return \Illuminate\Support\Collection
+     * @return Collection
      */
-    public function listarClienteParaNotificar(DateTime $dtInicial, DateTime $dtFinal)
+    public function listarClienteParaNotificar(DateTime $dtInicial, DateTime $dtFinal): Collection
     {
-        $eventos = $this->repository->listarClienteParaNotificar(['dt_inicial' => $dtInicial, 'dt_final' => $dtFinal])->get();
+        $eventos = $this->repository->listarClienteParaNotificar(['dt_inicial' => $dtInicial, 'dt_final' => $dtFinal])
+            ->get();
         foreach ($eventos as $index => $evento) {
             if (empty($evento->cliente) ||
                 empty($evento->dia)     ||

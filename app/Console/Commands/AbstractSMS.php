@@ -9,10 +9,13 @@ use Illuminate\Console\Command;
 abstract class AbstractSMS extends Command
 {
     const DATE_FORMAT = 'Y-m-d\TH:i:sP';
-    const HORA_ENVIO = 10;
+    const HORA_ENVIO = 9;
     const MINUTO_ENVIO = 0;
     const STATUS_SUCESSO = 'OK';
     const ARQUIVO_CACHE_SCHEMA = 'BuscaSMSMO.xsd';
+    const DATE_INTERVAL_DURACAO_CAMPANHA = 'PT5H';
+    const DATE_INTERVAL_CONFIRMACAO_EVENTO = 'P2D';
+    const DATE_INTERVAL_CONFIRMACAO_EVENTO_SABADO = 'P3D';
 
     /**
      * @var EventoService
@@ -55,30 +58,30 @@ abstract class AbstractSMS extends Command
     /**
      * Convert XML para Array
      *
-     * @param $xml_string
+     * @param $strXml
      * @param bool $booNSReplace
      * @return array
      */
-    public function tratarRetornoXML($xml_string, $booNSReplace = true): array
+    public function tratarRetornoXML($strXml, $booNSReplace = true): array
     {
         if ($booNSReplace) {
-            $xml_string = preg_replace('/xmlns="[^"]*"/i', 'xmlns="http://lience.com.br"', $xml_string);
+            $strXml = preg_replace('/xmlns="[^"]*"/i', 'xmlns="http://lience.com.br"', $strXml);
         }
-        $xml = simplexml_load_string($xml_string);
+        $xml = simplexml_load_string($strXml);
         $json = json_encode($xml);
         return json_decode($json, TRUE);
     }
 
     /**
-     * @param $xml_string
+     * @param $strXml
      * @param string $strNoSchema
      * @return \SimpleXMLElement[]
      */
-    public function tratarRetornoXMLSchema($xml_string, $strNoSchema = 'SMSMO')
+    public function tratarRetornoXMLSchema($strXml, $strNoSchema = 'SMSMO')
     {
         $strFileNamePath = config('cache.stores.file.path') . '/' . self::ARQUIVO_CACHE_SCHEMA;
         $file = fopen($strFileNamePath, "wb");
-        fwrite($file, $xml_string);
+        fwrite($file, $strXml);
         fclose($file);
         $xml = simplexml_load_file($strFileNamePath);
         return $xml->xpath('//' . $strNoSchema);
