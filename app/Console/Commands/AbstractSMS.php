@@ -16,6 +16,7 @@ abstract class AbstractSMS extends Command
     const DATE_INTERVAL_DURACAO_CAMPANHA = 'PT5H';
     const DATE_INTERVAL_CONFIRMACAO_EVENTO = 'P2D';
     const DATE_INTERVAL_CONFIRMACAO_EVENTO_SABADO = 'P3D';
+    const CHAVE_REFERENCIA = 'Referenica';
 
     /**
      * @var EventoService

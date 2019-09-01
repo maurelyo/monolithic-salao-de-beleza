@@ -51,7 +51,7 @@ class SMSBuscarResposta extends AbstractSMS
             }
             $this->listarRespostas();
             foreach ($arrMembros as $arrMembro) {
-                $objHistorico = $this->historicoSmsService->recuperar($arrMembro['Referenica']);
+                $objHistorico = $this->historicoSmsService->recuperar($arrMembro[self::CHAVE_REFERENCIA]);
 
                 $arrResposta = $this->getRespostaDoNumero(trim($objHistorico->nu_telefone));
                 if (empty($arrResposta)) {
@@ -113,7 +113,14 @@ class SMSBuscarResposta extends AbstractSMS
                 ]
             ])->getBody();
         $arrResponse = $this->tratarRetornoXML($xmlResponse);
-        return $arrResponse['Status'] === self::STATUS_SUCESSO ? $arrResponse['Result']['Membro'] : null;
+        $arrMembros = null;
+        if ($arrResponse['Status'] === self::STATUS_SUCESSO) {
+            $arrMembros = $arrResponse['Result']['Membro'];
+            if (isset($arrMembros[self::CHAVE_REFERENCIA]) && !empty($arrMembros[self::CHAVE_REFERENCIA])) {
+                $arrMembros = [$arrMembros];
+            }
+        }
+        return $arrMembros;
     }
 
     /**
