@@ -94,7 +94,7 @@ class HistoricoSmsService
         // Atualiza os status nos eventos
         $this->eventoService->atualizarConfirmacao($objHistoricoSms->nu_telefone,
             DateTime::createFromFormat('d/m', $objHistoricoSms->dt_dia_agendamento),
-            $arrParams['resposta_recebida'] === self::RESPOSTA_SIM
+            strtoupper(substr($arrParams['resposta_recebida'], 0, 3)) === self::RESPOSTA_SIM
         );
 
         return $objHistoricoSms;
