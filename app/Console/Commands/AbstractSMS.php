@@ -13,7 +13,7 @@ abstract class AbstractSMS extends Command
     const MINUTO_ENVIO = 0;
     const STATUS_SUCESSO = 'OK';
     const ARQUIVO_CACHE_SCHEMA = 'BuscaSMSMO.xsd';
-    const DATE_INTERVAL_DURACAO_CAMPANHA = 'PT5H';
+    const DATE_INTERVAL_DURACAO_CAMPANHA = 'PT23H30M';
     const DATE_INTERVAL_CONFIRMACAO_EVENTO = 'P2D';
     const DATE_INTERVAL_CONFIRMACAO_EVENTO_SABADO = 'P3D';
     const CHAVE_REFERENCIA = 'Referenica';
