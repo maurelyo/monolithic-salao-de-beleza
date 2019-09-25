@@ -70,7 +70,7 @@ $(document).ready(function() {
             right: 'prev,next'
         },
         navLinks: true,
-        editable: true,
+        editable: isAdmin,
         droppable: true,
         drop: function(arg) {
             let objEvent = $(arg.draggedEl).data('event');
@@ -127,7 +127,7 @@ $(document).ready(function() {
         // loading: false,
         // aspectRatio: 4,
         select: function(info) {
-            if (info.resource && info.resource.id) {
+            if (info.resource && info.resource.id && isAdmin) {
                 let dateStart = info.start;
                 let horaInicial = (dateStart.getHours() < 10 ? '0' : '') + dateStart.getHours();
                 let minutoInicial = (dateStart.getMinutes() < 10 ? '0' : '') + dateStart.getMinutes();

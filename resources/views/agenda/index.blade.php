@@ -8,6 +8,8 @@
             $arrProfissionaisFormat[] = ['id' => $profissinal->id_profissional, 'title' => $profissinal->no_profissional];
         }
         echo 'profissionais = ' . json_encode($arrProfissionaisFormat) . ';';
+        $booAdmin = auth()->user()->hasRole(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN) ? 'true' : 'false';
+        echo 'let isAdmin = ' . $booAdmin  . ';';
         ?>
     </script>
     <main class="mn-inner">
@@ -154,7 +156,6 @@
         <script src="{{ asset('plugins/fullcalendar/resources/resource-common/main.min.js') }}" defer></script>
         <script src="{{ asset('plugins/fullcalendar/resources/resource-daygrid/main.min.js') }}" defer></script>
         <script src="{{ asset('plugins/fullcalendar/resources/resource-timegrid/main.min.js') }}" defer></script>
-
         <script src="{{ asset('js/custom/agenda.index.js') }}" defer></script>
     </main>
 @endsection
