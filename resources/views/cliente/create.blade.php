@@ -8,6 +8,25 @@
                     <div class="card-content">
                         <div class="card-options">
                             <ul>
+                                @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
+                                <li>
+                                    @if (Route::has('cliente.destroy') && isset($cliente))
+                                        <a class="dropdown-button tooltipped" href="#"
+                                           data-position="bottom" data-tooltip="Opções" data-activates="dropdown">
+                                            <i class="material-icons grey-text">more_vert</i>
+                                        </a>
+                                        <ul id="dropdown" class="dropdown-content">
+                                            <li>
+                                                <a data-url="{{ route('cliente.destroy', $cliente) }}"
+                                                   class="modal-confirmacao red-text text-lighten-1" href="#">
+                                                    <i class="material-icons">delete_outline</i>
+                                                    Excluir
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    @endif
+                                </li>
+                                @endrole
                                 <li>
                                     @if (Route::has('cliente.index'))
                                         <a href="{{ route('cliente.index') }}" class="tooltipped"

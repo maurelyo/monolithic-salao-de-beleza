@@ -24,12 +24,20 @@ $(document).ready(function() {
     let date = url.pathname.split('/');
     let defaultDate = date[2] ? date[2] : null;
 
-    // let arrCores = ['#b71c1c','#4a148c','#1a237e','#01579b','#004d40','#33691e','#f57f17','#e65100','#3e2723'];
-    // profissionais.map((profissional, id) =>{
-    //     profissional.eventBackgroundColor = arrCores[id];
-    //     return profissional;
-    // });
     let calendar = new FullCalendar.Calendar(calendarEl, {
+        businessHours: [
+            {
+                daysOfWeek: [2, 3, 4, 5, 6],
+                startTime: '08:00',
+                endTime: '12:00'
+            },
+            {
+                daysOfWeek: [2, 3, 4, 5, 6],
+                startTime: '13:00',
+                endTime: '21:00'
+            }
+        ],
+        nowIndicator: true,
         views: {
             resourceTimeGridDay: {
                 allDaySlot: false,
@@ -62,7 +70,7 @@ $(document).ready(function() {
             right: 'prev,next'
         },
         navLinks: true,
-        editable: true,
+        editable: isAdmin,
         droppable: true,
         drop: function(arg) {
             let objEvent = $(arg.draggedEl).data('event');
@@ -119,7 +127,7 @@ $(document).ready(function() {
         // loading: false,
         // aspectRatio: 4,
         select: function(info) {
-            if (info.resource && info.resource.id) {
+            if (info.resource && info.resource.id && isAdmin) {
                 let dateStart = info.start;
                 let horaInicial = (dateStart.getHours() < 10 ? '0' : '') + dateStart.getHours();
                 let minutoInicial = (dateStart.getMinutes() < 10 ? '0' : '') + dateStart.getMinutes();
