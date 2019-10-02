@@ -109,6 +109,7 @@ class EventoService
             'dt_agenda'         =>  ['required_without:hr_inicial|hr_final', 'string', 'min:10', 'max:10'],
             'hr_inicial'        =>  ['nullable', 'string', 'min:5', 'max:5'],
             'hr_final'          =>  ['nullable', 'string', 'min:5', 'max:5'],
+            'in_confirmado'     =>  ['nullable', 'string', 'max:2']
         ])->validate();
     }
 
@@ -300,11 +301,16 @@ class EventoService
      */
     private function popularConfirmacao(EventoEntity $objEvento, array $arrParams = array())
     {
+        if (!is_null($objEvento->in_confirmado) || isset($arrParams['in_confirmado'])) {
+            // Caso já tenha um status de confirmação ou deseje alterar o status realiza atualização
+            $objEvento->in_confirmado = isset($arrParams['in_confirmado']);
+        }
         if (isset($arrParams['dt_agenda'])  && !empty($arrParams['dt_agenda'])  &&
             isset($arrParams['hr_inicial']) && !empty($arrParams['hr_inicial']) &&
             DateTime::createFromFormat('d/m/YH:i',
                 $arrParams['dt_agenda'] . $arrParams['hr_inicial']) != new DateTime($objEvento->dt_inicial)
         ) {
+            // Limpa a confirmação caso mude o horário marcado
             $objEvento->in_confirmado = null;
         }
     }
