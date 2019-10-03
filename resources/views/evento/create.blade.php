@@ -58,6 +58,36 @@
                     </div>
                 </div>
             </div>
+            @if(isset($cliente))
+            <div class="col s12 m12 l4">
+                <div class="card">
+                    <div class="card-content">
+                        <div class="row">
+                            <div class="col s12">
+                                <span class="card-title">Contato rápido</span>
+                            </div>
+                        </div>
+                            <div class="row">
+                                <div class="col s12">
+                                    <a href="tel:{{ $cliente->nu_telefone }}">
+                                        <div class="chip">
+                                            <img src="{{ asset('images/logo_phone.png') }}" alt="Contact Person">
+                                            Ligar
+                                        </div>
+                                    </a>
+                                    <a href="https://api.whatsapp.com/send?phone=55{{preg_replace("/[^0-9.]/", "", $cliente->nu_telefone)}}"
+                                       target="_blank">
+                                        <div class="chip">
+                                            <img src="{{ asset('images/logo_whatsapp.png') }}" alt="Conversar no WhatsApp">
+                                            Conversar
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                    </div>
+                </div>
+            </div>
+            @endif
         </div>
     </main>
 @endsection
