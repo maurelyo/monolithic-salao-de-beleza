@@ -116,6 +116,22 @@
             </p>
         </div>
     </div>
+    @if(isset($evento))
+        <div class="row">
+            <div class="input-field col s12">
+                <div class="switch m-b-md">
+                    <label>
+                        <input id="in_confirmado" name="in_confirmado"
+                               type="checkbox"
+                                {{ isset($evento->in_confirmado) ? $evento->in_confirmado ? 'checked' : '' : '' }}
+                        >
+                        <span class="lever"></span>
+                        Presença confirmada
+                    </label>
+                </div>
+            </div>
+        </div>
+    @endif
 </form>
 <script src="{{ asset('plugins/select2/js/select2.min.js') }}" defer></script>
 <script src="{{ asset('js/custom/evento.create.js') }}" defer></script>
