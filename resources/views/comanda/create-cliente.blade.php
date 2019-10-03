@@ -13,6 +13,9 @@
                     @if(isset($comanda) && isset($comanda->id_cliente) && $comanda->id_cliente == $clienteSelect->id_cliente)
                         <option selected="selected" value="{{ $clienteSelect->id_cliente }}">{{ $clienteSelect->no_cliente }}
                             - {{ $clienteSelect->nu_telefone }}</option>
+                    @elseif(!isset($comanda) && Request::input('id_cliente') && Request::input('id_cliente') == $clienteSelect->id_cliente))
+                        <option selected="selected" value="{{ Request::input('id_cliente') }}">{{ $clienteSelect->no_cliente }}
+                            - {{ $clienteSelect->nu_telefone }}</option>
                     @else
                         <option value="{{ $clienteSelect->id_cliente }}">{{ $clienteSelect->no_cliente }}
                             - {{ $clienteSelect->nu_telefone }}</option>

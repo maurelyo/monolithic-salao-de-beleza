@@ -249,4 +249,17 @@ class ComandaRepository
             ->where('tb_comanda_pagamento.id_comanda', $comanda->id_comanda)
             ->orderBy('tb_comanda_pagamento.created_at', 'DESC');
     }
+
+    /**
+     * @param ClienteEntity $cliente
+     * @return mixed
+     */
+    public function recuperarComandaAbertaCliente(ClienteEntity $cliente)
+    {
+        return ComandaEntity::select('id_comanda')
+            ->where('id_cliente', $cliente->id_cliente)
+            ->where('in_pago', false)
+            ->where('in_ativo', true)
+            ->first();
+    }
 }

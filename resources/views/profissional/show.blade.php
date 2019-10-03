@@ -117,7 +117,7 @@
                                     <a href="https://api.whatsapp.com/send?phone=55{{preg_replace("/[^0-9.]/", "", $evento->nu_telefone)}}">
                                         <div class="chip">
                                             <img src="{{ asset('images/logo_whatsapp.png') }}" alt="Contact Person">
-                                            WhatsApp
+                                            Conversar
                                         </div>
                                     </a>
                                 </div>

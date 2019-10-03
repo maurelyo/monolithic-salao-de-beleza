@@ -215,4 +215,13 @@ class ComandaService
         $comanda->id_cliente = $cliente->id_cliente;
         return $comanda->save();
     }
+
+    /**
+     * @param ClienteEntity $cliente
+     * @return mixed
+     */
+    public function recuperarComandaAbertaCliente(ClienteEntity $cliente)
+    {
+        return $this->repository->recuperarComandaAbertaCliente($cliente);
+    }
 }
