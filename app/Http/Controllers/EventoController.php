@@ -118,8 +118,10 @@ class EventoController extends Controller
     {
         $strDtEvento = substr($evento->dt_inicial, 0, 10);
         $dtAgenda = DateTime::createFromFormat('Y-m-d', $strDtEvento);
+        $cliente = $this->clienteService->recuperar($evento->id_cliente);
         return view('evento.create', [
             'evento' => $evento,
+            'cliente' => $cliente,
             'dt_agenda' => $dtAgenda,
             'hr_inicial' => substr($evento->dt_inicial, 11, 5),
             'hr_final' => substr($evento->dt_final, 11, 5),

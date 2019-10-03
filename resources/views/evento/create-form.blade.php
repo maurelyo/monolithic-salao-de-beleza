@@ -94,26 +94,24 @@
     </div>
     <div class="row hide-on-encaixe">
         <div class="col s12">
-            <p>
-                <span class="light-blue-text">Serviço</span>
-                <select class="js-states browser-default" tabindex="-1"
-                        id="id_servico" name="id_servico" style="width: 100% !important" required>
-                    <option value="">Selecione</option>
-                    @foreach($servicos as $servicoSelect)
-                        @if((isset($servico) && isset($servico->id_servico) && $servico->id_servico == $servicoSelect->id_servico) ||
-                            old('id_servico') == $servicoSelect->id_servico)
-                            <option selected="selected" value="{{ $servicoSelect->id_servico }}">{{ $servicoSelect->no_servico }}</option>
-                        @else
-                            <option value="{{ $servicoSelect->id_servico }}">{{ $servicoSelect->no_servico }}</option>
-                        @endif
-                    @endforeach
-                </select>
-                @if ($errors->has('id_servico'))
-                    <span class="invalid-feedback" role="alert">
+            <span class="light-blue-text">Serviço</span>
+            <select class="js-states browser-default" tabindex="-1"
+                    id="id_servico" name="id_servico" style="width: 100% !important" required>
+                <option value="">Selecione</option>
+                @foreach($servicos as $servicoSelect)
+                    @if((isset($servico) && isset($servico->id_servico) && $servico->id_servico == $servicoSelect->id_servico) ||
+                        old('id_servico') == $servicoSelect->id_servico)
+                        <option selected="selected" value="{{ $servicoSelect->id_servico }}">{{ $servicoSelect->no_servico }}</option>
+                    @else
+                        <option value="{{ $servicoSelect->id_servico }}">{{ $servicoSelect->no_servico }}</option>
+                    @endif
+                @endforeach
+            </select>
+            @if ($errors->has('id_servico'))
+                <span class="invalid-feedback" role="alert">
                     <strong>{{ $errors->first('id_servico') }}</strong>
                 </span>
-                @endif
-            </p>
+            @endif
         </div>
     </div>
     @if(isset($evento))
