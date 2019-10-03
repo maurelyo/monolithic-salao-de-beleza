@@ -6,6 +6,7 @@ use App\Domain\ClienteEntity;
 use App\Domain\EventoEntity;
 use App\Domain\ServicoEntity;
 use App\Http\Services\ClienteService;
+use App\Http\Services\ComandaService;
 use App\Http\Services\EventoService;
 use App\Http\Services\ProfissionalService;
 use App\Http\Services\ServicoService;
@@ -35,6 +36,11 @@ class EventoController extends Controller
     protected $profissionalService;
 
     /**
+     * @var ComandaService
+     */
+    protected $comandaService;
+
+    /**
      * Create a new controller instance.
      *
      * EventoController constructor.
@@ -42,17 +48,20 @@ class EventoController extends Controller
      * @param ClienteService $clienteService
      * @param ServicoService $servicoService
      * @param ProfissionalService $profissionalService
+     * @param ComandaService $comandaService
      */
     public function __construct(EventoService $eventoService,
                                 ClienteService $clienteService,
                                 ServicoService $servicoService,
-                                ProfissionalService $profissionalService
+                                ProfissionalService $profissionalService,
+                                ComandaService $comandaService
     ) {
         $this->middleware('auth');
         $this->eventoService = $eventoService;
         $this->clienteService = $clienteService;
         $this->servicoService = $servicoService;
         $this->profissionalService = $profissionalService;
+        $this->comandaService = $comandaService;
     }
 
     /**
@@ -119,9 +128,11 @@ class EventoController extends Controller
         $strDtEvento = substr($evento->dt_inicial, 0, 10);
         $dtAgenda = DateTime::createFromFormat('Y-m-d', $strDtEvento);
         $cliente = $this->clienteService->recuperar($evento->id_cliente);
+        $comanda = $this->comandaService->recuperarComandaAbertaCliente($cliente);
         return view('evento.create', [
             'evento' => $evento,
             'cliente' => $cliente,
+            'comanda' => $comanda,
             'dt_agenda' => $dtAgenda,
             'hr_inicial' => substr($evento->dt_inicial, 11, 5),
             'hr_final' => substr($evento->dt_final, 11, 5),
