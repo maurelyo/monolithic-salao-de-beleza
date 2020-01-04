@@ -35,41 +35,18 @@ Route::get('/servico', 'ServicoController@index')->name('servico.index');
 // Produto Resource
 Route::get('/produto', 'ProdutoController@index')->name('produto.index');
 
-// Comanda Resource
-Route::get('/comanda', 'ComandaController@index')->name('comanda.index');
-Route::get('/comanda/{comanda}/detalhar', 'ComandaController@show')->name('comanda.show');
-
 // Retirada Resource
 Route::get('/retirada', 'RetiradaController@index')->name('retirada.index');
 
 Route::get('/profissional/{profissional}/dashboard', 'ProfissionalController@show')->name('profissional.show');
-
-// Cliente Publico
-Route::get('/cliente/{cliente}/deletar', 'ClienteController@destroy')->name('cliente.destroy');
-Route::get('/cliente/{cliente}/editar', 'ClienteController@edit')->name('cliente.edit');
-Route::put('/cliente/{cliente}', 'ClienteController@update')->name('cliente.update');
-Route::get('/cliente/{cliente}/dashboard', 'ClienteController@show')->name('cliente.show');
 
 // Folha de pagamento
 Route::get('/folha-pagamento', 'FolhaPagamentoController@index')->name('folha-pagamento.index');
 Route::put('/folha-pagamento', 'FolhaPagamentoController@update')->name('folha-pagamento.update');
 Route::get('/folha-pagamento/{profissional}/{dt_inicial}/{dt_final}', 'FolhaPagamentoController@show')->name('folha-pagamento.show');
 
-// Evento Resource
-Route::get('/evento/cadastrar/{dtAgenda}', 'EventoController@create')->name('evento.create')
-    ->where('dtAgenda', '\d{4}(\-)(((0)[0-9])|((1)[0-2]))(\-)([0-2][0-9]|(3)[0-1])$');
-Route::post('/evento/cadastrar', 'EventoController@store')->name('evento.store');
-Route::get('/evento/{evento}', 'EventoController@destroy')->name('evento.destroy');
-Route::get('/evento/{evento}/editar', 'EventoController@edit')->name('evento.edit');
-Route::put('/evento/{evento}', 'EventoController@update')->name('evento.update');
+// Evento Resource - Somente listar
 Route::get('/eventos', 'EventoController@index')->name('evento.index');
-
-// Encaixe Resource
-Route::get('/encaixe/cadastrar', 'EncaixeController@create')->name('encaixe.create');
-Route::post('/encaixe/cadastrar', 'EncaixeController@store')->name('encaixe.store');
-Route::get('/encaixe/{encaixe}/deletar', 'EncaixeController@destroy')->name('encaixe.destroy');
-Route::get('/encaixe/{encaixe}/editar', 'EncaixeController@edit')->name('encaixe.edit');
-Route::put('/encaixe/{encaixe}', 'EncaixeController@update')->name('encaixe.update');
 
 // Agenda Resource
 Route::get('/agenda/{dtAgenda?}', 'AgendaController@index')->name('agenda.index')
@@ -84,6 +61,10 @@ Route::group(['middleware' => ['role:' . \App\Domain\PerfilEntity::NO_PERFIL_ADM
     Route::get('/cliente', 'ClienteController@index')->name('cliente.index');
     Route::get('/cliente/cadastrar', 'ClienteController@create')->name('cliente.create');
     Route::post('/cliente/cadastrar', 'ClienteController@store')->name('cliente.store');
+    Route::get('/cliente/{cliente}/deletar', 'ClienteController@destroy')->name('cliente.destroy');
+    Route::get('/cliente/{cliente}/editar', 'ClienteController@edit')->name('cliente.edit');
+    Route::put('/cliente/{cliente}', 'ClienteController@update')->name('cliente.update');
+    Route::get('/cliente/{cliente}/dashboard', 'ClienteController@show')->name('cliente.show');
 
     // Profissional
     Route::get('/profissional/cadastrar', 'ProfissionalController@create')->name('profissional.create');
@@ -114,6 +95,8 @@ Route::group(['middleware' => ['role:' . \App\Domain\PerfilEntity::NO_PERFIL_ADM
     Route::put('/caixa/{caixa}', 'CaixaController@update')->name('caixa.update');
 
     // Comanda
+    Route::get('/comanda', 'ComandaController@index')->name('comanda.index');
+    Route::get('/comanda/{comanda}/detalhar', 'ComandaController@show')->name('comanda.show');
     Route::get('/comanda/cadastrar', 'ComandaController@create')->name('comanda.create');
     Route::post('/comanda/cadastrar', 'ComandaController@store')->name('comanda.store');
     Route::get('/comanda/{comanda}/editar', 'ComandaController@edit')->name('comanda.edit');
@@ -132,4 +115,19 @@ Route::group(['middleware' => ['role:' . \App\Domain\PerfilEntity::NO_PERFIL_ADM
     Route::get('/retirada/{retirada}/editar', 'RetiradaController@edit')->name('retirada.edit');
     Route::put('/retirada/{retirada}', 'RetiradaController@update')->name('retirada.update');
     Route::get('/retirada/{retirada}/deletar', 'RetiradaController@destroy')->name('retirada.destroy');
+
+    // Encaixe Resource
+    Route::get('/encaixe/cadastrar', 'EncaixeController@create')->name('encaixe.create');
+    Route::post('/encaixe/cadastrar', 'EncaixeController@store')->name('encaixe.store');
+    Route::get('/encaixe/{encaixe}/deletar', 'EncaixeController@destroy')->name('encaixe.destroy');
+    Route::get('/encaixe/{encaixe}/editar', 'EncaixeController@edit')->name('encaixe.edit');
+    Route::put('/encaixe/{encaixe}', 'EncaixeController@update')->name('encaixe.update');
+
+    // Evento Resource
+    Route::get('/evento/cadastrar/{dtAgenda}', 'EventoController@create')->name('evento.create')
+        ->where('dtAgenda', '\d{4}(\-)(((0)[0-9])|((1)[0-2]))(\-)([0-2][0-9]|(3)[0-1])$');
+    Route::post('/evento/cadastrar', 'EventoController@store')->name('evento.store');
+    Route::get('/evento/{evento}', 'EventoController@destroy')->name('evento.destroy');
+    Route::get('/evento/{evento}/editar', 'EventoController@edit')->name('evento.edit');
+    Route::put('/evento/{evento}', 'EventoController@update')->name('evento.update');
 });
