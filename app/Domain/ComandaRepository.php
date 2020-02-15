@@ -45,6 +45,7 @@ class ComandaRepository
             ->where([
                 ['co.id_caixa', '=', $caixa->id_caixa],
                 ['co.in_pago', '=', true],
+                ['co.in_ativo', '=', true],
             ])
             ->orderBy('created_at', 'DESC');
     }
@@ -154,6 +155,9 @@ class ComandaRepository
         return DB::table('tb_comanda as c')
             ->select(DB::raw('SUM(c.vl_total) as vl_total'))
             ->join('tb_caixa as cax', 'c.id_caixa', '=', 'cax.id_caixa')
+            ->where([
+                ['c.in_ativo', '=', true],
+            ])
             ->whereBetween('cax.created_at',
                 [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]
             );
@@ -184,8 +188,10 @@ class ComandaRepository
             ->leftJoin('tb_tipo_pagamento as tp', 'tp.id_tipo_pagamento', '=', 'cp.id_tipo_pagamento')
             ->leftJoin('tb_comanda_produto as cpr', 'cpr.id_comanda', '=', 'c.id_comanda')
             ->leftJoin('tb_produto as p', 'cpr.id_produto', '=', 'p.id_produto')
-            ->where('c.in_pago', '=', true)
-            ->where('c.in_ativo', '=', true)
+            ->where([
+                ['c.in_pago', '=', true],
+                ['c.in_ativo', '=', true],
+            ])
             ->orderBy('c.in_pago')
             ->orderBy('c.updated_at', 'DESC');
 

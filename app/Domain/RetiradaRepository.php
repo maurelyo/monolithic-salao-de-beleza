@@ -116,7 +116,10 @@ class RetiradaRepository
     {
         $query = DB::table('tb_retirada as re')
             ->select(DB::raw('SUM(re.vl_total) as vl_total'))
-            ->where('re.id_profissional', '=', $profissional->id_profissional);
+            ->where([
+                ['re.id_profissional', '=', $profissional->id_profissional],
+                ['re.in_ativo', '=', true],
+            ]);
 
 
         if (isset($dtInicial) && !empty($dtInicial) && $dtInicial instanceof DateTime) {
