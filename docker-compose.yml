@@ -1,0 +1,78 @@
+version: '3'
+
+networks:
+  laravel:
+
+services:
+  bibinails:
+    build:
+      context: ./docker/
+      dockerfile: nginx.dockerfile
+    container_name: nginx-bibinails
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www/html:delegated
+    depends_on:
+      - php
+      - postgres
+    networks:
+      - laravel
+
+  postgres:
+    image: postgres:12.4
+    container_name: postgres-bibinails
+    restart: unless-stopped
+    tty: true
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+    volumes: 
+      - ./banco_local/:/var/lib/postgresql/data
+    networks:
+      - laravel
+
+  php:
+    build:
+      context: ./docker/
+      dockerfile: php.dockerfile
+    container_name: php-bibinails
+    volumes:
+      - ./:/var/www/html:delegated
+    ports:
+      - "9000:9000"
+    networks:
+      - laravel
+
+  composer:
+    build:
+      context: ./docker/
+      dockerfile: composer.dockerfile
+    container_name: composer-bibinails
+    volumes:
+      - ./:/var/www/html
+    working_dir: /var/www/html
+    depends_on:
+      - php
+    user: laravel
+    networks:
+      - laravel
+    entrypoint: ['composer', '--ignore-platform-reqs']
+
+  artisan:
+    build:
+      context: ./docker/
+      dockerfile: php.dockerfile
+    container_name: artisan-bibinails
+    volumes:
+      - ./:/var/www/html:delegated
+    depends_on:
+      - postgres
+    working_dir: /var/www/html
+    user: laravel
+    entrypoint: ['php', '/var/www/html/artisan']
+    networks:
+      - laravel
