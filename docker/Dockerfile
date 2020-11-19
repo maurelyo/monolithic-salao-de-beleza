@@ -1,6 +1,6 @@
-FROM ubuntu:xenial
+FROM ubuntu:18.04
 
-ENV OS_LOCALE="pt_BR.UTF-8"
+ENV OS_LOCALE="pt_BR.UTF-8" 
 
 RUN apt-get update && apt-get install -y locales && locale-gen ${OS_LOCALE}
 
@@ -13,10 +13,10 @@ ENV APACHE_CONF_DIR=/etc/apache2 \
 	PHP_CONF_DIR=/etc/php/7.1 \
 	PHP_DATA_DIR=/var/lib/php
 
-COPY ./docker/entrypoint.sh /sbin/entrypoint.sh
+COPY ./entrypoint.sh /sbin/entrypoint.sh
 
 RUN	\
-	BUILD_DEPS='software-properties-common python-software-properties' \
+	BUILD_DEPS='software-properties-common' \
 	&& dpkg-reconfigure locales \
 	&& apt-get install --no-install-recommends -y $BUILD_DEPS \
 	&& add-apt-repository -y ppa:ondrej/php \
@@ -41,19 +41,18 @@ RUN	\
 	&& chmod 755 /sbin/entrypoint.sh \
 	&& chown www-data:www-data ${PHP_DATA_DIR} -Rf
 
-COPY ./docker/etc/apache2.conf ${APACHE_CONF_DIR}/apache2.conf
-COPY ./docker/etc/app.conf ${APACHE_CONF_DIR}/sites-enabled/app.conf
-COPY ./docker/etc/php.ini  ${PHP_CONF_DIR}/apache2/conf.d/custom.ini
-
-WORKDIR /var/www/html
-
-COPY ./ /var/www/html
+COPY ./etc/apache2.conf ${APACHE_CONF_DIR}/apache2.conf
+COPY ./etc/app.conf ${APACHE_CONF_DIR}/sites-enabled/app.conf
+COPY ./etc/php.ini  ${PHP_CONF_DIR}/apache2/conf.d/custom.ini
+# COPY ./ /var/www/html
 
 RUN  chown -R www-data:www-data /var/www/html/ && chmod 755 -R /var/www/html
 
-RUN  php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');" && php composer-setup.php --version=1.10.16 && php composer.phar install
+# RUN  php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');" && php composer-setup.php --version=1.10.16 && php composer.phar install
 
 EXPOSE 80
+
+WORKDIR /var/www/html
 
 # By default, simply start apache.
 CMD ["/sbin/entrypoint.sh"]

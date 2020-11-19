@@ -1,13 +1,17 @@
 version: "3"
 
+db_password: us3rBibi
+db_user: postgres
+db_name: bibi
+
 services:
   postgres-bibinails:
     image: postgres:12.4
     container_name: postgres-bibinails
     environment:
-      POSTGRES_PASSWORD: us3rBibi
-      POSTGRES_USER: postgres
-      POSTGRES_DB: bibi
+      POSTGRES_PASSWORD: {{ db_password }}
+      POSTGRES_USER: {{ db_user }}
+      POSTGRES_DB: {{ db_name }}
     ports:
       - "5432:5432"
     restart: unless-stopped
@@ -16,7 +20,7 @@ services:
 
   ubuntu-bibinails:
     build:
-      context: ./
+      context: ./docker
       dockerfile: Dockerfile
     container_name: ubuntu-bibinails
     ports:
@@ -24,49 +28,16 @@ services:
     volumes:
       - ./:/var/www/html:delegated
     environment:
-      APP_NAME: "Bibi Nails"
-      APP_ENV: local
-      APP_KEY: base64:ap2AnCbuuJTB4mD7vpxJm3LwRl+Mxc1rwKehi7LkO60=
-      APP_DEBUG: "true"
-      APP_URL: http://localhost
-
-      LOG_CHANNEL: stack
-
-      DB_CONNECTION: pgsql
-      DB_HOST: db-host
-      DB_PORT: 5432
-      DB_DATABASE: bibi
-      DB_USERNAME: postgres
-      DB_PASSWORD: us3rBibi
-
-      BROADCAST_DRIVER: log
-      CACHE_DRIVER: file
-      QUEUE_CONNECTION: sync
-      SESSION_DRIVER: file
-      SESSION_LIFETIME: 120
-
-      REDIS_HOST: 127.0.0.1
-      REDIS_PASSWORD: null
-      REDIS_PORT: 6379
-
-      MAIL_DRIVER: smtp
+      DB_HOST: postgres-bibinails
+      DB_PASSWORD: {{ db_password }}
+      DB_USERNAME: {{ db_user }}
+      DB_DATABASE: {{ db_name }}
       MAIL_HOST: us2.smtp.mailhostbox.com
       MAIL_PORT: 587
       MAIL_USERNAME: contato@lience.com.br
-      MAIL_PASSWORD: "NxfZWr!B2"
-      MAIL_ENCRYPTION: tls
-
-      PUSHER_APP_ID:
-      PUSHER_APP_KEY:
-      PUSHER_APP_SECRET:
-      PUSHER_APP_CLUSTER: mt1
-
-      # MIX_PUSHER_APP_KEY: "${PUSHER_APP_KEY}"
-      # MIX_PUSHER_APP_CLUSTER: "${PUSHER_APP_CLUSTER}"
-
+      MAIL_PASSWORD: NxfZWr!B2
       SMS_USERNAME: MARCOL
-      SMS_PASSWORD: "x9GnA^eWO3Z*lt?8"
-      SMS_SEU_NUM:
+      SMS_PASSWORD: x9GnA^eWO3Z*lt?8
 
     links:
-      - postgres-bibinails:db-host
+      - postgres-bibinails
