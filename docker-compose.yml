@@ -1,17 +1,13 @@
 version: "3"
 
-db_password: us3rBibi
-db_user: postgres
-db_name: bibi
-
 services:
   postgres-bibinails:
     image: postgres:12.4
     container_name: postgres-bibinails
     environment:
-      POSTGRES_PASSWORD: {{ db_password }}
-      POSTGRES_USER: {{ db_user }}
-      POSTGRES_DB: {{ db_name }}
+      POSTGRES_PASSWORD: us3rBibi
+      POSTGRES_USER: userBibi
+      POSTGRES_DB: bibi
     ports:
       - "5432:5432"
     restart: unless-stopped
@@ -29,9 +25,9 @@ services:
       - ./:/var/www/html:delegated
     environment:
       DB_HOST: postgres-bibinails
-      DB_PASSWORD: {{ db_password }}
-      DB_USERNAME: {{ db_user }}
-      DB_DATABASE: {{ db_name }}
+      DB_PASSWORD: us3rBibi
+      DB_USERNAME: userBibi
+      DB_DATABASE: bibi
       MAIL_HOST: us2.smtp.mailhostbox.com
       MAIL_PORT: 587
       MAIL_USERNAME: contato@lience.com.br

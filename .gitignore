@@ -2,5 +2,3 @@
 /vendor
 /node_modules
 /.env
-/banco_local
-/docker/psql/*.sql
