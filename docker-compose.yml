@@ -11,6 +11,7 @@ services:
     ports:
       - "5432:5432"
     restart: unless-stopped
+    tty: true
     volumes:
       - ./docker/psql:/docker-entrypoint-initdb.d
 
@@ -22,7 +23,7 @@ services:
     ports:
       - "80:80"
     volumes:
-      - ./:/var/www/html:delegated
+      - ./:/var/www/html
     environment:
       DB_HOST: postgres-bibinails
       DB_PASSWORD: us3rBibi
@@ -34,6 +35,5 @@ services:
       MAIL_PASSWORD: NxfZWr!B2
       SMS_USERNAME: MARCOL
       SMS_PASSWORD: x9GnA^eWO3Z*lt?8
-
     links:
       - postgres-bibinails
