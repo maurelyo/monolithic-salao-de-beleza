@@ -1,0 +1,39 @@
+version: "3"
+
+services:
+  postgres-bibinails:
+    image: postgres:12.4
+    container_name: postgres-bibinails
+    environment:
+      POSTGRES_PASSWORD: us3rBibi
+      POSTGRES_USER: userBibi
+      POSTGRES_DB: bibi
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+    tty: true
+    volumes:
+      - ./docker/psql:/docker-entrypoint-initdb.d
+
+  ubuntu-bibinails:
+    build:
+      context: ./docker
+      dockerfile: Dockerfile
+    container_name: ubuntu-bibinails
+    ports:
+      - "80:80"
+    volumes:
+      - ./:/var/www/html
+    environment:
+      DB_HOST: postgres-bibinails
+      DB_PASSWORD: us3rBibi
+      DB_USERNAME: userBibi
+      DB_DATABASE: bibi
+      MAIL_HOST: us2.smtp.mailhostbox.com
+      MAIL_PORT: 587
+      MAIL_USERNAME: contato@lience.com.br
+      MAIL_PASSWORD: NxfZWr!B2
+      SMS_USERNAME: MARCOL
+      SMS_PASSWORD: x9GnA^eWO3Z*lt?8
+    links:
+      - postgres-bibinails
