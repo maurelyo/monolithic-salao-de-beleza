@@ -2,9 +2,9 @@
 
 namespace App\Http\Services;
 
-
 use App\Domain\CaixaEntity;
 use App\Domain\CaixaRepository;
+use App\Domain\TipoPagamentoEntity;
 use App\Exceptions\BusinessException;
 use App\Utils\Utils;
 use Illuminate\Support\Facades\Auth;
@@ -83,11 +83,18 @@ class CaixaService
 
     /**
      * @param CaixaEntity $caixa
+     * @param string $catipoPagamentoixa
      * @return null|stdClass
      */
-    public function getTotalPagamento(CaixaEntity $caixa): ?stdClass
-    {
-        return $this->repository->getTotalPagamento($caixa);
+    public function getTotalPagamento(
+        CaixaEntity $caixa,
+        string $idTipoPagamento = null
+    ): ?stdClass {
+        $tipoPagamento = null;
+        if ($idTipoPagamento) {
+            $tipoPagamento = TipoPagamentoEntity::find($idTipoPagamento);
+        }
+        return $this->repository->getTotalPagamento($caixa, $tipoPagamento);
     }
 
     /**
@@ -141,5 +148,40 @@ class CaixaService
         $caixa->dt_fechamento = new \DateTime();
         $caixa->save();
         return $caixa;
+    }
+
+    /**
+     * Calcula o percentual que o tipo de pagamento representa
+     *
+     * @param [type] $totalCartaoDebito
+     * @param [type] $totalCartaoCredito
+     * @param [type] $totalDinheiro
+     * @param [type] $totalTransferencia
+     * @return void
+     */
+    public function calcularPorcentagem(
+        $totalCartaoDebito,
+        $totalCartaoCredito,
+        $totalDinheiro,
+        $totalTransferencia
+    ) {
+        $totalCartaoDebito     = $totalCartaoDebito->vl_total_pagamento ?? 0;
+        $totalCartaoCredito    = $totalCartaoCredito->vl_total_pagamento ?? 0;
+        $totalDinheiro         = $totalDinheiro->vl_total_pagamento ?? 0;
+        $totalTransferencia    = $totalTransferencia->vl_total_pagamento ?? 0;
+        $arrTipo = [
+            'totalCartaoDebito',
+            'totalCartaoCredito',
+            'totalDinheiro',
+            'totalTransferencia',
+        ];
+        $arrPorcentagem = [];
+        foreach ($arrTipo as $tipo) {
+            $total = $totalCartaoDebito + $totalCartaoCredito + $totalDinheiro + $totalTransferencia;
+            $resultado = ($$tipo * 100)/$total;
+            $arrPorcentagem[$tipo] = number_format($resultado, 2);
+        }
+        
+        return $arrPorcentagem;
     }
 }

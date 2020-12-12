@@ -3,7 +3,6 @@
 
 namespace App\Domain;
 
-
 use App\Traits\UsuarioLogado as UsuarioLogadoTrait;
 use DateTime;
 use Illuminate\Database\Query\Builder;
@@ -43,10 +42,16 @@ class CaixaRepository
             ->where('in_ativo', true)
             ->groupBy('id_caixa');
         return DB::table('tb_caixa as ca')
-            ->select('ca.id_caixa', 'ca.created_at', 'ca.dt_fechamento', 'ca.ds_observacao', 'ca.vl_inicial',
-                'ca.vl_final', 'us.name as no_usuario'
-                , DB::raw('SUM(co.vl_total) as vl_total')
-                , DB::raw('vl_total_retirada')
+            ->select(
+                'ca.id_caixa',
+                'ca.created_at',
+                'ca.dt_fechamento',
+                'ca.ds_observacao',
+                'ca.vl_inicial',
+                'ca.vl_final',
+                'us.name as no_usuario',
+                DB::raw('SUM(co.vl_total) as vl_total'),
+                DB::raw('vl_total_retirada')
             )
             ->leftJoin('tb_comanda as co', function ($join) {
                 $join->on('co.id_caixa', '=', 'ca.id_caixa')
@@ -56,8 +61,16 @@ class CaixaRepository
             ->leftJoinSub($retiradasSubQuery, 're', function ($join) {
                 $join->on('re.id_caixa', '=', 'ca.id_caixa');
             })
-            ->groupBy('ca.id_caixa', 'ca.created_at', 'ca.dt_fechamento', 'ca.ds_observacao', 'ca.vl_inicial',
-                'ca.vl_final', 're.vl_total_retirada', 'us.name')
+            ->groupBy(
+                'ca.id_caixa',
+                'ca.created_at',
+                'ca.dt_fechamento',
+                'ca.ds_observacao',
+                'ca.vl_inicial',
+                'ca.vl_final',
+                're.vl_total_retirada',
+                'us.name'
+            )
             ->where(['ca.in_ativo' => true])
             ->whereNotNull('ca.dt_fechamento')
             ->orderBy('ca.updated_at', 'DESC');
@@ -65,16 +78,28 @@ class CaixaRepository
 
     /**
      * @param CaixaEntity $caixa
+     * @param TipoPagamentoEntity $tipoPagamento
      * @return null|stdClass
      */
-    public function getTotalPagamento(CaixaEntity $caixa): ?stdClass
-    {
+    public function getTotalPagamento(
+        CaixaEntity $caixa,
+        TipoPagamentoEntity $tipoPagamento = null
+    ): ?stdClass {
         $comandasPagamentoSubQuery = DB::table('tb_comanda_pagamento')
             ->select('id_comanda', DB::raw('SUM(vl_pagamento) as vl_pagamento'))
             ->groupBy('id_comanda');
+        if ($tipoPagamento) {
+            $comandasPagamentoSubQuery->where(
+                'tb_comanda_pagamento.id_tipo_pagamento',
+                $tipoPagamento->id_tipo_pagamento
+            );
+        }
+
         return DB::table('tb_comanda')
-            ->select('id_caixa',
-                DB::raw('SUM(cp.vl_pagamento) - SUM(tb_comanda.vl_troco) as vl_total_pagamento'))
+            ->select(
+                'id_caixa',
+                DB::raw('SUM(cp.vl_pagamento) - SUM(tb_comanda.vl_troco) as vl_total_pagamento')
+            )
             ->joinSub($comandasPagamentoSubQuery, 'cp', function ($join) {
                 $join->on('tb_comanda.id_comanda', '=', 'cp.id_comanda');
             })
@@ -129,8 +154,8 @@ class CaixaRepository
 
         return DB::table('tb_caixa as ca')
             ->select(
-                'cs.id_profissional'
-                , 'cstemp.vl_comanda_servico'
+                'cs.id_profissional',
+                'cstemp.vl_comanda_servico'
             )
             ->join('tb_comanda as co', 'co.id_caixa', '=', 'ca.id_caixa')
             ->join('tb_comanda_servico as cs', 'cs.id_comanda', '=', 'co.id_comanda')
@@ -139,7 +164,9 @@ class CaixaRepository
             })
             ->groupBy('cs.id_profissional', 'cstemp.vl_comanda_servico')
             ->where(['ca.in_ativo' => true])
-            ->whereBetween('ca.created_at',
-                [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]);
+            ->whereBetween(
+                'ca.created_at',
+                [$dtInicial->format('Y-m-d 00:00:00'), $dtFinal->format('Y-m-d 23:59:59')]
+            );
     }
 }

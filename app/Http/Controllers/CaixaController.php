@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Domain\CaixaEntity;
+use App\Domain\TipoPagamentoEntity;
 use App\Http\Services\CaixaService;
 use App\Http\Services\ComandaService;
 use App\Http\Services\RetiradaService;
@@ -94,20 +95,38 @@ class CaixaController extends Controller
      */
     public function show(CaixaEntity $caixa)
     {
-        $entradas = $this->comandaService->listarPagamento($caixa)->paginate(self::PAGE_SIZE);
-        $saidas = $this->retiradaService->listar(['id_caixa' => $caixa->id_caixa])->get();
-        $totalPagamento = $this->caixaService->getTotalPagamento($caixa);
-        $totalServico = $this->caixaService->getTotalServicoCaixa($caixa);
-        $totalProduto = $this->caixaService->getTotalProdutoCaixa($caixa);
+        $entradas           = $this->comandaService->listarPagamento($caixa)->paginate(self::PAGE_SIZE);
+        $saidas             = $this->retiradaService->listar(['id_caixa' => $caixa->id_caixa])->get();
+        $totalPagamento     = $this->caixaService->getTotalPagamento($caixa);
+        $totalServico       = $this->caixaService->getTotalServicoCaixa($caixa);
+        $totalProduto       = $this->caixaService->getTotalProdutoCaixa($caixa);
+        $totalCartaoCredito = $this->caixaService->getTotalPagamento($caixa, TipoPagamentoEntity::ID_CARTAO_CREDITO);
+        $totalCartaoDebito  = $this->caixaService->getTotalPagamento($caixa, TipoPagamentoEntity::ID_CARTAO_DEBITO);
+        $totalDinheiro      = $this->caixaService->getTotalPagamento($caixa, TipoPagamentoEntity::ID_DINHEIRO);
+        $totalTransferencia = $this->caixaService->getTotalPagamento($caixa, TipoPagamentoEntity::ID_TRANSFERENCIA);
+        $porcentagemTipoPagamento = $this->caixaService->calcularPorcentagem(
+            $totalCartaoDebito,
+            $totalCartaoCredito,
+            $totalDinheiro,
+            $totalTransferencia
+        );
 
         return view('caixa.show', [
-            'caixa' => $caixa,
-            'entradas' => $entradas,
-            'saidas' => $saidas,
-            'saldoSaida' => $this->caixaService->getTotalRetirada($caixa),
-            'saldo' => $this->caixaService->getSaldo($caixa, $totalPagamento),
-            'saldoServico' => $totalServico ? $totalServico->vl_total : 0,
-            'saldoProduto' => $totalProduto ? $totalProduto->vl_total : 0,
+            'caixa'                 => $caixa,
+            'entradas'              => $entradas,
+            'saidas'                => $saidas,
+            'saldoSaida'            => $this->caixaService->getTotalRetirada($caixa),
+            'saldo'                 => $this->caixaService->getSaldo($caixa, $totalPagamento),
+            'saldoServico'          => $totalServico->vl_total ?? 0,
+            'saldoProduto'          => $totalProduto->vl_total ?? 0,
+            'totalCartaoCredito'    => $totalCartaoCredito->vl_total_pagamento ?? 0,
+            'totalCartaoDebito'     => $totalCartaoDebito->vl_total_pagamento ?? 0,
+            'totalDinheiro'         => $totalDinheiro->vl_total_pagamento ?? 0,
+            'totalTransferencia'    => $totalTransferencia->vl_total_pagamento ?? 0,
+            'porcCartaoCredito'     => $porcentagemTipoPagamento['totalCartaoCredito'],
+            'porcCartaoDebito'      => $porcentagemTipoPagamento['totalCartaoDebito'],
+            'porcDinheiro'          => $porcentagemTipoPagamento['totalDinheiro'],
+            'porcTransferencia'     => $porcentagemTipoPagamento['totalTransferencia'],
         ]);
     }
 
