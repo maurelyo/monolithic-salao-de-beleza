@@ -178,6 +178,7 @@ class CaixaService
         $arrPorcentagem = [];
         foreach ($arrTipo as $tipo) {
             $total = $totalCartaoDebito + $totalCartaoCredito + $totalDinheiro + $totalTransferencia;
+            $total = $total > 0 ? $total : 1;
             $resultado = ($$tipo * 100)/$total;
             $arrPorcentagem[$tipo] = number_format($resultado, 2);
         }
