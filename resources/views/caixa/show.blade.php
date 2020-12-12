@@ -16,6 +16,56 @@
             <div class="col s12 m12 l3">
                 <div class="card stats-card">
                     <div class="card-content">
+                        <span class="stats-counter">R$<span class="counter">{{ $totalCartaoCredito }}</span><small>Cartão de crédito</small></span>
+                    </div>
+                    <div class="progress stats-card-progress">
+                        @php 
+                            echo "<div class='determinate' style='width: $porcCartaoCredito%'></div>"
+                        @endphp
+                    </div>
+                </div>
+            </div>
+            <div class="col s12 m12 l3">
+                <div class="card stats-card">
+                    <div class="card-content">
+                        <span class="stats-counter">R$<span class="counter">{{ $totalCartaoDebito }}</span><small>Cartão de débito</small></span>
+                    </div>
+                    <div class="progress stats-card-progress">
+                        @php 
+                            echo "<div class='determinate' style='width: $porcCartaoDebito%'></div>"
+                        @endphp
+                    </div>
+                </div>
+            </div>
+            <div class="col s12 m12 l3">
+                <div class="card stats-card">
+                    <div class="card-content">
+                        <span class="stats-counter">R$<span class="counter">{{ $totalDinheiro }}</span><small>Dinheiro</small></span>
+                    </div>
+                    <div class="progress stats-card-progress">
+                        @php 
+                            echo "<div class='determinate' style='width: $porcDinheiro%'></div>"
+                        @endphp
+                    </div>
+                </div>
+            </div>
+            <div class="col s12 m12 l3">
+                <div class="card stats-card">
+                    <div class="card-content">
+                        <span class="stats-counter">R$<span class="counter">{{ $totalTransferencia }}</span><small>Transferência bancária</small></span>
+                    </div>
+                    <div class="progress stats-card-progress">
+                        @php 
+                            echo "<div class='determinate' style='width: $porcTransferencia%'></div>"
+                        @endphp
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row no-m-t no-m-b">
+            <div class="col s12 m12 l3">
+                <div class="card stats-card">
+                    <div class="card-content">
                         <div class="card-options">
                             <ul>
                                 <li class="red-text"><span class="badge cyan lighten-1">bruto</span></li>
