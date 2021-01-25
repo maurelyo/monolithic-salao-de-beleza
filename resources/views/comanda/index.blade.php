@@ -43,7 +43,7 @@
                                     <td>
                                         <div class="acoes-listagem">
                                             <div class="show-on-hover">
-                                                @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
+                                                @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
                                                 @if (Route::has('comanda.edit') && !$comanda->in_pago)
                                                     <a href="{{ route('comanda.edit', $comanda->id_comanda) }}"
                                                        class="waves-effect waves-teal btn-flat btn-floating tooltipped"
@@ -51,7 +51,7 @@
                                                         <i class="material-icons grey-text text-darken-1">add_shopping_cart</i>
                                                     </a>
                                                 @endif
-                                                @endrole
+                                                @endunlessrole
                                                 @if (Route::has('comanda.show') && $comanda->in_pago)
                                                     <a data-url="{{ route('comanda.show', $comanda->id_comanda) }}"
                                                        class="btn-ver-recibo waves-effect waves-teal btn-flat btn-floating tooltipped"
@@ -82,7 +82,7 @@
                 </div>
             </div>
             <div class="fixed-action-btn" style="bottom: 68px; right: 24px;">
-                @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
+                @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
                 @if (Route::has('comanda.create'))
                     <a class="btn-floating btn-large pink darken-3 tooltipped"
                        data-position="left" data-tooltip="Criar comanda"
@@ -90,7 +90,7 @@
                         <i class="large material-icons rotate">add</i>
                     </a>
                 @endif
-                @endrole
+                @endunlessrole
             </div>
         </div>
         <script src="{{ asset('js/custom/comanda.index.js') }}" defer></script>

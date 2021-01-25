@@ -42,7 +42,7 @@
                                     <td>
                                         <div class="acoes-listagem">
                                             <div class="show-on-hover">
-                                                @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
+                                                @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
                                                 @if (Route::has('produto.edit'))
                                                     <a href="{{ route("produto.edit", $produto) }}"
                                                        class="waves-effect waves-light btn-flat btn-floating tooltipped"
@@ -57,7 +57,7 @@
                                                         <i class="material-icons grey-text text-darken-1">delete_outline</i>
                                                     </a>
                                                 @endif
-                                                @endrole
+                                                @endunlessrole
                                             </div>
                                         </div>
                                     </td>
@@ -82,7 +82,7 @@
                 @endif
             </div>
             <div class="fixed-action-btn" style="bottom: 68px; right: 24px;">
-                @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
+                @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
                 @if (Route::has('produto.create'))
                     <a class="btn-floating btn-large pink darken-3 tooltipped"
                        data-position="left" data-tooltip="Criar produto"
@@ -90,7 +90,7 @@
                         <i class="large material-icons rotate">add</i>
                     </a>
                 @endif
-                @endrole
+                @endunlessrole
             </div>
         </div>
     </main>

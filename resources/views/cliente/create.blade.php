@@ -8,7 +8,7 @@
                     <div class="card-content">
                         <div class="card-options">
                             <ul>
-                                @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
+                                @if (Route::has('cliente.destroy') && isset($cliente) && auth()->user()->can('ClienteController@destroy'))
                                 <li>
                                     @if (Route::has('cliente.destroy') && isset($cliente))
                                         <a class="dropdown-button tooltipped" href="#"
@@ -24,9 +24,8 @@
                                                 </a>
                                             </li>
                                         </ul>
-                                    @endif
                                 </li>
-                                @endrole
+                                @endif
                                 <li>
                                     @if (Route::has('cliente.index'))
                                         <a href="{{ route('cliente.index') }}" class="tooltipped"

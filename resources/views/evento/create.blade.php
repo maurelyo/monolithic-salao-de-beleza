@@ -8,7 +8,7 @@
                     <div class="card-content">
                         <div class="card-options">
                             <ul>
-                                @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
+                                @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
                                 <li>
                                     @if (Route::has('evento.destroy') && isset($evento))
                                         <a class="dropdown-button tooltipped" href="#"
@@ -26,7 +26,7 @@
                                         </ul>
                                     @endif
                                 </li>
-                                @endrole
+                                @endunlessrole
                                 <li>
                                     @if (Route::has('agenda.index'))
                                         <a href="{{ route('agenda.index') }}" class="tooltipped"
@@ -47,12 +47,12 @@
                         </div>
                         <div class="row">
                             <div class="col s12 right-align m-t-sm">
-                                @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
+                                @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
                                 <a class="waves-effect waves-light btn"
                                    onclick="event.preventDefault(); document.getElementById('evento-create').submit();">
                                     {{ isset($evento) ? 'Atualizar' : 'Cadastrar' }}
                                 </a>
-                                @endrole
+                                @endunlessrole
                             </div>
                         </div>
                     </div>

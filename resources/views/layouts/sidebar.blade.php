@@ -27,7 +27,7 @@
                         <a href="{{ route('caixa.create') }}"><i class="material-icons">home</i>Página inicial</a>
                     </li>
                 @endif
-            @endrole
+            @endunlessrole
             @if (Route::has('agenda.index'))
                 <li class="no-padding{{ Request::is('agenda*') ? ' active' : '' }}">
                     <a href="{{ route('agenda.index') }}">
@@ -36,7 +36,7 @@
                 </li>
             @endif
             <li><div class="divider"></div></li>
-            @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
+            @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
             <li class="no-padding{{ Request::is('comanda*') ? ' active' : ''}}">
                 <a class="collapsible-header waves-effect waves-grey tooltipped{{ Request::is('comanda*') ? ' active' : ''}}"
                    data-position="top" data-tooltip="Vendas">
@@ -71,7 +71,7 @@
                     </ul>
                 </div>
             </li>
-            @endrole
+            @endunlessrole
             @if (Route::has('folha-pagamento.index'))
                 <li class="no-padding{{ Request::is('folha-pagamento*') ? ' active' : '' }}">
                     <a href="{{ route('folha-pagamento.index') }}">
@@ -80,13 +80,13 @@
                 </li>
             @endif
             <li><div class="divider"></div></li>
-            @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
+            @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
             <li class="no-padding{{ Request::is('cliente*') ? ' active' : '' }}">
                 <a href="{{ route('cliente.index') }}">
                     <i class="material-icons">contacts</i>Clientes
                 </a>
             </li>
-            @endrole
+            @endunlessrole
             <li class="no-padding{{ Request::is('servico*') ? ' active' : '' }}">
                 <a href="{{ route('servico.index') }}">
                     <i class="material-icons">category</i>Serviços
