@@ -81,17 +81,15 @@
                     </div>
                 </div>
             </div>
+            @if (Route::has('comanda.create') && auth()->user()->can('ComandaController@create'))
             <div class="fixed-action-btn" style="bottom: 68px; right: 24px;">
-                @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
-                @if (Route::has('comanda.create'))
-                    <a class="btn-floating btn-large pink darken-3 tooltipped"
-                       data-position="left" data-tooltip="Criar comanda"
-                       href="{{ route('comanda.create') }}">
-                        <i class="large material-icons rotate">add</i>
-                    </a>
-                @endif
-                @endunlessrole
+                <a class="btn-floating btn-large pink darken-3 tooltipped"
+                    data-position="left" data-tooltip="Criar comanda"
+                    href="{{ route('comanda.create') }}">
+                    <i class="large material-icons rotate">add</i>
+                </a>
             </div>
+            @endif
         </div>
         <script src="{{ asset('js/custom/comanda.index.js') }}" defer></script>
         <script src="{{ asset('js/epos/epos-2.9.0.js') }}" defer></script>

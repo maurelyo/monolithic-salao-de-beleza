@@ -29,7 +29,7 @@
             @endif
         </div>
         <div class="input-field col s6 m1 right-align">
-            @if (Route::has('comanda_produto.store'))
+            @if (Route::has('comanda_produto.store') && auth()->user()->can('ComandaProdutoController@store'))
                 <button type="submit" class="waves-effect waves-light btn-floating green lighten-1 tooltipped"
                         data-position="bottom" data-tooltip="Adicionar">
                     <i class="material-icons">add</i>

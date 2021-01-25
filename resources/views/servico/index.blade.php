@@ -74,17 +74,15 @@
                     </div>
                 </div>
             </div>
+            @if (Route::has('servico.create') && auth()->user()->can('ServicoController@create'))
             <div class="fixed-action-btn" style="bottom: 68px; right: 24px;">
-                @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
-                @if (Route::has('servico.store'))
                     <a class="btn-floating btn-large pink darken-3 tooltipped"
                        data-position="left" data-tooltip="Criar serviço"
                        href="{{ route('servico.create') }}">
                         <i class="large material-icons rotate">add</i>
                     </a>
-                @endif
-                @endunlessrole
             </div>
+            @endif
         </div>
     </main>
 @endsection

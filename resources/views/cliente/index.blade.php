@@ -68,15 +68,15 @@
                     </div>
                 </div>
             </div>
+            @if (Route::has('cliente.create') && auth()->user()->can('ClienteController@create'))
             <div class="fixed-action-btn" style="bottom: 68px; right: 24px;">
-                @if (Route::has('cliente.create'))
-                    <a class="btn-floating btn-large pink darken-3 tooltipped"
-                       data-position="left" data-tooltip="Criar cliente"
-                       href="{{ route('cliente.create') }}">
-                        <i class="large material-icons rotate">add</i>
-                    </a>
-                @endif
+                <a class="btn-floating btn-large pink darken-3 tooltipped"
+                    data-position="left" data-tooltip="Criar cliente"
+                    href="{{ route('cliente.create') }}">
+                    <i class="large material-icons rotate">add</i>
+                </a>
             </div>
+            @endif
         </div>
         <script src="{{ asset('js/custom/cliente.index.js') }}" defer></script>
     </main>

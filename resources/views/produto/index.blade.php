@@ -81,17 +81,16 @@
                 </div>
                 @endif
             </div>
+
+            @if (Route::has('produto.create') && auth()->user()->can('ProdutoController@create'))
             <div class="fixed-action-btn" style="bottom: 68px; right: 24px;">
-                @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
-                @if (Route::has('produto.create'))
-                    <a class="btn-floating btn-large pink darken-3 tooltipped"
-                       data-position="left" data-tooltip="Criar produto"
-                       href="{{ route('produto.create') }}">
-                        <i class="large material-icons rotate">add</i>
-                    </a>
-                @endif
-                @endunlessrole
+                <a class="btn-floating btn-large pink darken-3 tooltipped"
+                    data-position="left" data-tooltip="Criar produto"
+                    href="{{ route('produto.create') }}">
+                    <i class="large material-icons rotate">add</i>
+                </a>
             </div>
+            @endif
         </div>
     </main>
 @endsection

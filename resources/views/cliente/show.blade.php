@@ -102,19 +102,17 @@
                                     Nenhum agendamento futuro
                                 </p>
                             </div>
-                            @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
+                            @if (Route::has('agenda.index') && auth()->user()->can('AgendaController@index'))
                             <div class="row no-m-b m-t-n-xxl">
                                 <div class="col s12">
-                                    @if (Route::has('agenda.index'))
-                                        <a class="btn-floating btn-flat pink darken-3 tooltipped right"
-                                           data-position="left" data-tooltip="Criar agendamento"
-                                           href="{{ route('agenda.index') }}">
-                                            <i class="material-icons rotate">add</i>
-                                        </a>
-                                    @endif
+                                    <a class="btn-floating btn-flat pink darken-3 tooltipped right"
+                                        data-position="left" data-tooltip="Criar agendamento"
+                                        href="{{ route('agenda.index') }}">
+                                        <i class="material-icons rotate">add</i>
+                                    </a>
                                 </div>
                             </div>
-                            @endunlessrole
+                            @endif
                         </div>
                     </div>
                 @endforelse
@@ -141,19 +139,18 @@
                                     Nenhuma solicitação de encaixe
                                 </p>
                             </div>
-                            @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
-                            <div class="row no-m-b m-t-n-xxl">
-                                <div class="col s12">
-                                    @if (Route::has('encaixe.create'))
+
+                            @if (Route::has('encaixe.create') && auth()->user()->can('EncaixeController@create'))
+                                <div class="row no-m-b m-t-n-xxl">
+                                    <div class="col s12">
                                         <a class="btn-floating btn-flat pink darken-3 tooltipped right"
-                                           data-position="left" data-tooltip="Criar encaixe"
-                                           href="{{ route('encaixe.create') }}">
+                                        data-position="left" data-tooltip="Criar encaixe"
+                                        href="{{ route('encaixe.create') }}">
                                             <i class="material-icons rotate">add</i>
                                         </a>
-                                    @endif
+                                    </div>
                                 </div>
-                            </div>
-                            @endunlessrole
+                            @endif
                         </div>
                     </div>
                 @endforelse

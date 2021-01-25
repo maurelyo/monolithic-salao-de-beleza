@@ -28,7 +28,7 @@
             @endif
         </div>
         <div class="input-field col s3 m1 right-align">
-            @if (Route::has('comanda_pagamento.store'))
+            @if (Route::has('comanda_pagamento.store') && auth()->user()->can('ComandaPagamentoController@store'))
                 <button type="submit" class="waves-effect waves-light btn-floating green lighten-1 tooltipped"
                         data-position="bottom" data-tooltip="Adicionar">
                     <i class="material-icons">add</i>

@@ -61,15 +61,15 @@
                     </div>
                 </div>
             </div>
+            @if (Route::has('profissional.create') && auth()->user()->can('ProfissionalController@create'))
             <div class="fixed-action-btn" style="bottom: 68px; right: 24px;">
-                @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
                 <a class="btn-floating btn-large pink darken-3 tooltipped"
                    data-position="left" data-tooltip="Criar profissional"
                    href="{{ route('profissional.create') }}">
                     <i class="large material-icons rotate">add</i>
                 </a>
-                @endunlessrole
             </div>
+            @endif
         </div>
     </main>
 @endsection
