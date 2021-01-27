@@ -94,7 +94,7 @@ class ProfissionalRepository
             $queryBuilder->where('rol.id', PerfilEntity::ID_PERFIL_USUARIO_COMUM);
         }
 
-        if (Auth::user()->hasRole(PerfilEntity::NO_PERFIL_USUARIO_COMUM)) {
+        if (!Auth::user()->hasAnyRole([PerfilEntity::NO_PERFIL_ADMIN, PerfilEntity::NO_PERFIL_SECRETARIA])) {
             $queryBuilder->where('pro.id_profissional', $this->getIdProfissionalLogado());
         }
         return $queryBuilder;
@@ -138,7 +138,7 @@ class ProfissionalRepository
             ->groupBy('users.name', 'pr.id_profissional', 'pr.co_cnpj', 're.vl_total_retirada');
 
         // Caso nao possua perfil de Admin pode visualizar apenas seus registros
-        if (!Auth::user()->hasRole(PerfilEntity::NO_PERFIL_ADMIN)) {
+        if (!Auth::user()->hasAnyRole([PerfilEntity::NO_PERFIL_ADMIN, PerfilEntity::NO_PERFIL_SECRETARIA])) {
             $query->where('pr.id_profissional', UsuarioLogadoTrait::getIdProfissionalLogado());
         }
         return $query->orderBy('users.name');
@@ -171,7 +171,7 @@ class ProfissionalRepository
         $idProfissional = $profissional->id_profissional;
 
         // Caso nao possua perfil de Admin pode visualizar apenas seus registros
-        if (!Auth::user()->hasRole(PerfilEntity::NO_PERFIL_ADMIN)) {
+        if (!Auth::user()->hasAnyRole([PerfilEntity::NO_PERFIL_ADMIN, PerfilEntity::NO_PERFIL_SECRETARIA])) {
             $queryRetirada->where('tb_profissional.id_profissional', UsuarioLogadoTrait::getIdProfissionalLogado());
             $idProfissional = UsuarioLogadoTrait::getIdProfissionalLogado();
         }
