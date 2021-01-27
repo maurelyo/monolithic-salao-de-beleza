@@ -35,15 +35,13 @@
                                     <td>
                                         <div class="acoes-listagem">
                                             <div class="show-on-hover">
-                                                @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
-                                                @if (Route::has('profissional.destroy'))
+                                                @if (Route::has('profissional.destroy') && auth()->user()->can('ProfissionalController@destroy'))
                                                     <a data-url="{{ route('profissional.destroy', $profissional->id_profissional) }}"
                                                        class="modal-confirmacao waves-effect waves-red btn-flat btn-floating tooltipped"
                                                        data-position="bottom" data-tooltip="Excluir profissional">
                                                         <i class="material-icons grey-text text-darken-1">delete_outline</i>
                                                     </a>
                                                 @endif
-                                                @endunlessrole
                                             </div>
                                         </div>
                                     </td>

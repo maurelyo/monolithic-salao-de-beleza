@@ -5,11 +5,10 @@
         <div class="row">
             <div class="col s12 m4 l3">
                 <div class="card">
-                    @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
                     <div class="card-options">
                         <ul>
                             <li>
-                                @if (Route::has('cliente.edit'))
+                                @if (Route::has('cliente.edit') && auth()->user()->can('ClienteController@edit'))
                                     <a href="{{ route('cliente.edit', $cliente) }}" class="tooltipped"
                                        data-position="bottom" data-tooltip="Editar">
                                         <i class="material-icons">edit</i>
@@ -18,7 +17,6 @@
                             </li>
                         </ul>
                     </div>
-                    @endunlessrole
                     <div class="card-content center-align">
                         <img src="{{ asset('images/profile-image-1.png') }}" class="responsive-img circle" width="128px" alt="">
                         <p class="m-t-lg flow-text">{{ $cliente->no_cliente }}</p>
@@ -59,14 +57,14 @@
                     <div class="card">
                         <div class="card-options">
                             <ul>
+                                @if (Route::has('evento.edit') && auth()->user()->can('EventoController@edit'))
                                 <li>
-                                    @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
-                                        <a href="{{ route('evento.edit', $evento->id_evento) }}" class="tooltipped"
-                                           data-position="bottom" data-tooltip="Editar">
-                                            <i class="material-icons">edit</i>
-                                        </a>
-                                    @endunlessrole
+                                    <a href="{{ route('evento.edit', $evento->id_evento) }}" class="tooltipped"
+                                        data-position="bottom" data-tooltip="Editar">
+                                        <i class="material-icons">edit</i>
+                                    </a>
                                 </li>
+                                @endif
                             </ul>
                         </div>
                         <div class="card-content">

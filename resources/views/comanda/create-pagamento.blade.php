@@ -56,7 +56,8 @@
                     <td>{{ $comandaPagamento->no_tipo_pagamento }}</td>
                     <td class="right-align">{{ number_format($comandaPagamento->vl_pagamento, 2, ',', '.') }}</td>
                     <td class="right-align">
-                        @if (Route::has('comanda_pagamento.destroy') && isset($comanda) && isset($comandaPagamento))
+                        @if (Route::has('comanda_pagamento.destroy') && isset($comanda) && isset($comandaPagamento) 
+                            && auth()->user()->can('ComandaPagamentoController@destroy'))
                             <a class="waves-effect waves-light btn-flat btn-floating tooltipped btn-small"
                                data-position="bottom" data-tooltip="Remover"
                                href="{{ route('comanda_pagamento.destroy', [$comanda, $comandaPagamento]) }}">

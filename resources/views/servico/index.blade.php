@@ -41,22 +41,20 @@
                                     <td>
                                         <div class="acoes-listagem">
                                             <div class="show-on-hover">
-                                                @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
-                                                @if (Route::has('servico.edit'))
-                                                    <a href="{{ route("servico.edit", $servico) }}"
+                                                @if (Route::has('servico.edit') && auth()->user()->can('ServicoController@edit'))
+                                                    <a href="{{ route('servico.edit', $servico) }}"
                                                        class="waves-effect waves-light btn-flat btn-floating tooltipped"
                                                        data-position="bottom" data-tooltip="Editar serviço">
                                                         <i class="material-icons grey-text text-darken-1">edit</i>
                                                     </a>
                                                 @endif
-                                                @if (Route::has('servico.destroy'))
+                                                @if (Route::has('servico.destroy') && auth()->user()->can('ServicoController@destroy'))
                                                     <a data-url="{{ route('servico.destroy', $servico) }}"
                                                        class="modal-confirmacao waves-effect waves-red btn-flat btn-floating tooltipped"
                                                        data-position="bottom" data-tooltip="Excluir serviço">
                                                         <i class="material-icons grey-text text-darken-1">delete_outline</i>
                                                     </a>
                                                 @endif
-                                                @endunlessrole
                                             </div>
                                         </div>
                                     </td>

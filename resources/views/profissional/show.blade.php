@@ -43,7 +43,7 @@
                         @endif
                     </div>
                     <div class="card-action center-align">
-                        @if (Route::has('folha-pagamento.show'))
+                        @if (Route::has('folha-pagamento.show') && auth()->user()->can('FolhaPagamentoController@show'))
                             <a class="waves-effect waves-light btn-flat tooltipped"
                                href="{{ route("folha-pagamento.show",[
                                     $profissional,

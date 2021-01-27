@@ -8,14 +8,14 @@
                     <div class="card-content">
                         <div class="card-options">
                             <ul>
+                                @if (Route::has('profissional.index') && auth()->user()->can('ProfissionalController@index'))
                                 <li>
-                                    @if (Route::has('profissional.index'))
-                                        <a href="{{ route('profissional.index') }}" class="tooltipped"
-                                           data-position="bottom" data-tooltip="Cancelar">
-                                            <i class="material-icons">close</i>
-                                        </a>
-                                    @endif
+                                    <a href="{{ route('profissional.index') }}" class="tooltipped"
+                                        data-position="bottom" data-tooltip="Cancelar">
+                                        <i class="material-icons">close</i>
+                                    </a>
                                 </li>
+                                @endif
                             </ul>
                         </div>
                         <div class="row">

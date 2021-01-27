@@ -76,7 +76,11 @@
                         <td>{{ $comandaServico->no_profissional }}</td>
                         <td class="right-align">{{ $comandaServico->nu_quantidade }}</td>
                         <td class="right-align">
-                            @if (Route::has('comanda_servico.destroy') && isset($comanda) && isset($comandaServico))
+                            @if (Route::has('comanda_servico.destroy') 
+                                && isset($comanda) 
+                                && isset($comandaServico)
+                                && auth()->user()->can('ComandaServicoController@destroy')
+                            )
                                 <a class="waves-effect waves-light btn-flat btn-floating tooltipped btn-small"
                                    data-position="bottom" data-tooltip="Remover"
                                    href="{{ route('comanda_servico.destroy', [$comanda, $comandaServico]) }}">

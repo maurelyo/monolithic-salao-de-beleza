@@ -42,22 +42,20 @@
                                     <td>
                                         <div class="acoes-listagem">
                                             <div class="show-on-hover">
-                                                @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
-                                                @if (Route::has('produto.edit'))
+                                                @if (Route::has('produto.edit') && auth()->user()->can('ProdutoController@edit'))
                                                     <a href="{{ route("produto.edit", $produto) }}"
                                                        class="waves-effect waves-light btn-flat btn-floating tooltipped"
                                                        data-position="bottom" data-tooltip="Editar produto">
                                                         <i class="material-icons grey-text text-darken-1">edit</i>
                                                     </a>
                                                 @endif
-                                                @if (Route::has('produto.destroy'))
+                                                @if (Route::has('produto.destroy') && auth()->user()->can('ProfissionalController@destroy'))
                                                     <a data-url="{{ route('produto.destroy', $produto) }}"
                                                        class="modal-confirmacao waves-effect waves-red btn-flat btn-floating tooltipped"
                                                        data-position="bottom" data-tooltip="Excluir produto">
                                                         <i class="material-icons grey-text text-darken-1">delete_outline</i>
                                                     </a>
                                                 @endif
-                                                @endunlessrole
                                             </div>
                                         </div>
                                     </td>

@@ -13,6 +13,7 @@
 
 use App\Domain\PerfilEntity;
 use App\Domain\PermissionRepository;
+use App\Traits\UsuarioLogado;
 
 Route::get('/', function () {
     if (!Auth::user()) {
@@ -21,7 +22,12 @@ Route::get('/', function () {
     if (Auth::user()->hasRole(PerfilEntity::NO_PERFIL_ADMIN)) {
         return redirect()->route('caixa.create');
     }
-    return redirect()->route('profissional.show', [\App\Traits\UsuarioLogado::getIdProfissionalLogado()]);
+    if (UsuarioLogado::getIdProfissionalLogado() 
+        && Auth::user()->hasRole(PerfilEntity::NO_PERFIL_USUARIO_COMUM) 
+    ) {
+        return redirect()->route('profissional.show', [UsuarioLogado::getIdProfissionalLogado()]);
+    }
+    return redirect()->route('home');
 });
 
 Auth::routes();

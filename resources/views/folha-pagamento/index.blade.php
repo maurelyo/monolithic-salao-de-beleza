@@ -241,7 +241,7 @@
                                             <td class="right-align">{{ \App\Utils\Utils::money($pagamento->vl_retirada) }}</td>
                                             <td class="right-align">{{ \App\Utils\Utils::money($pagamento->vl_salario_liquido) }}</td>
                                             <td class="center-align">
-                                                @if (Route::has('folha-pagamento.show'))
+                                                @if (Route::has('folha-pagamento.show') && auth()->user()->can('FolhaPagamentoController@show'))
                                                     <a href="{{ route("folha-pagamento.show",[
                                                         $pagamento->id_profissional,
                                                         $dtInicial->format('Y-m-d'),

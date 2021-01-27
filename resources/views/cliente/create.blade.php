@@ -10,7 +10,6 @@
                             <ul>
                                 @if (Route::has('cliente.destroy') && isset($cliente) && auth()->user()->can('ClienteController@destroy'))
                                 <li>
-                                    @if (Route::has('cliente.destroy') && isset($cliente))
                                         <a class="dropdown-button tooltipped" href="#"
                                            data-position="bottom" data-tooltip="Opções" data-activates="dropdown">
                                             <i class="material-icons grey-text">more_vert</i>
@@ -26,14 +25,14 @@
                                         </ul>
                                 </li>
                                 @endif
+                                @if (Route::has('cliente.index') && auth()->user()->can('ClienteController@index'))
                                 <li>
-                                    @if (Route::has('cliente.index'))
-                                        <a href="{{ route('cliente.index') }}" class="tooltipped"
-                                           data-position="bottom" data-tooltip="Cancelar">
-                                            <i class="material-icons">close</i>
-                                        </a>
-                                    @endif
+                                    <a href="{{ route('cliente.index') }}" class="tooltipped"
+                                        data-position="bottom" data-tooltip="Cancelar">
+                                        <i class="material-icons">close</i>
+                                    </a>
                                 </li>
+                                @endif
                             </ul>
                         </div>
                         <div class="row">

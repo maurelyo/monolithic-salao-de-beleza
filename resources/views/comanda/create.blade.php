@@ -144,7 +144,7 @@
                         </div>
                     </div>
                 </div>
-                @if (Route::has('comanda.update') && isset($comanda))
+                @if (Route::has('comanda.update') && isset($comanda) && auth()->user()->can('ComandaController@update'))
                     <form id="fechar-comanda-form" action="{{ route('comanda.update', $comanda) }}" method="POST" style="display: none;">
                         @csrf
                         @method('PUT')

@@ -124,6 +124,7 @@ class PerfilSeeder extends Seeder
 
         // Retirada
         PermissionEntity::create(['guard_name' => 'web', 'name' => 'RetiradaController@create', 'route' => '/retirada/cadastrar', 'alias' => 'retirada.create', 'verb' => 'get']);
+        PermissionEntity::create(['guard_name' => 'web', 'name' => 'RetiradaController@edit', 'route' => '/retirada/{retirada}/editar', 'alias' => 'retirada.edit', 'verb' => 'get']);
 
         // Home
         PermissionEntity::create(['guard_name' => 'web', 'name' => 'HomeController@index', 'route' => '/home', 'alias' => 'home', 'verb' => 'get']);
@@ -169,8 +170,8 @@ class PerfilSeeder extends Seeder
             'ClienteController@update',//editar cliente
             'ClienteController@destroy',//excluir cliente
             'ProfissionalController@index',//listar profissional
-            'ProfissionalController@store',//cadastrar profissional
-            'ProfissionalController@destroy',//excluir profissional
+            // 'ProfissionalController@store',//cadastrar profissional
+            // 'ProfissionalController@destroy',//excluir profissional
             'ProdutoController@index',//listar produto
             'ProdutoController@store',//cadastrar produto
             'ProdutoController@update',//editar produto

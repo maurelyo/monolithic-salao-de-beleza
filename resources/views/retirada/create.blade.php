@@ -8,14 +8,14 @@
                     <div class="card-content">
                         <div class="card-options">
                             <ul>
+                                @if (Route::has('caixa.show') && auth()->user()->can('CaixaController@show'))
                                 <li>
-                                    @if (Route::has('caixa.show'))
-                                        <a href="{{ route('caixa.show', App\Traits\Caixa::getIdCaixaAberto()) }}" class="tooltipped"
-                                           data-position="bottom" data-tooltip="Cancelar">
-                                            <i class="material-icons">close</i>
-                                        </a>
-                                    @endif
+                                    <a href="{{ route('caixa.show', App\Traits\Caixa::getIdCaixaAberto()) }}" class="tooltipped"
+                                        data-position="bottom" data-tooltip="Cancelar">
+                                        <i class="material-icons">close</i>
+                                    </a>
                                 </li>
+                                @endif
                             </ul>
                         </div>
                         <div class="row">
