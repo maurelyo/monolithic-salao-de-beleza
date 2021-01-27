@@ -35,15 +35,13 @@
                                     <td>
                                         <div class="acoes-listagem">
                                             <div class="show-on-hover">
-                                                @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
-                                                @if (Route::has('profissional.destroy'))
+                                                @if (Route::has('profissional.destroy') && auth()->user()->can('ProfissionalController@destroy'))
                                                     <a data-url="{{ route('profissional.destroy', $profissional->id_profissional) }}"
                                                        class="modal-confirmacao waves-effect waves-red btn-flat btn-floating tooltipped"
                                                        data-position="bottom" data-tooltip="Excluir profissional">
                                                         <i class="material-icons grey-text text-darken-1">delete_outline</i>
                                                     </a>
                                                 @endif
-                                                @endrole
                                             </div>
                                         </div>
                                     </td>
@@ -61,15 +59,15 @@
                     </div>
                 </div>
             </div>
+            @if (Route::has('profissional.create') && auth()->user()->can('ProfissionalController@create'))
             <div class="fixed-action-btn" style="bottom: 68px; right: 24px;">
-                @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
                 <a class="btn-floating btn-large pink darken-3 tooltipped"
                    data-position="left" data-tooltip="Criar profissional"
                    href="{{ route('profissional.create') }}">
                     <i class="large material-icons rotate">add</i>
                 </a>
-                @endrole
             </div>
+            @endif
         </div>
     </main>
 @endsection

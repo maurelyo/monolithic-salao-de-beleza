@@ -50,12 +50,6 @@
                                             @endif
                                         </div>
                                         <div class="col s12 right-align">
-                                            @if (Route::has('register'))
-                                                {{--<a class="waves-effect waves-grey btn-flat m-t-xxl"--}}
-                                                   {{--href="{{ route('register') }}">--}}
-                                                    {{--Cadastre-se--}}
-                                                {{--</a>--}}
-                                            @endif
                                             <button type="submit" class="waves-effect waves-light btn m-t-xxl">
                                                 Prosseguir
                                             </button>

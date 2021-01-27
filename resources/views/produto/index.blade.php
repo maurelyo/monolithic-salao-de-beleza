@@ -42,22 +42,20 @@
                                     <td>
                                         <div class="acoes-listagem">
                                             <div class="show-on-hover">
-                                                @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
-                                                @if (Route::has('produto.edit'))
+                                                @if (Route::has('produto.edit') && auth()->user()->can('ProdutoController@edit'))
                                                     <a href="{{ route("produto.edit", $produto) }}"
                                                        class="waves-effect waves-light btn-flat btn-floating tooltipped"
                                                        data-position="bottom" data-tooltip="Editar produto">
                                                         <i class="material-icons grey-text text-darken-1">edit</i>
                                                     </a>
                                                 @endif
-                                                @if (Route::has('produto.destroy'))
+                                                @if (Route::has('produto.destroy') && auth()->user()->can('ProfissionalController@destroy'))
                                                     <a data-url="{{ route('produto.destroy', $produto) }}"
                                                        class="modal-confirmacao waves-effect waves-red btn-flat btn-floating tooltipped"
                                                        data-position="bottom" data-tooltip="Excluir produto">
                                                         <i class="material-icons grey-text text-darken-1">delete_outline</i>
                                                     </a>
                                                 @endif
-                                                @endrole
                                             </div>
                                         </div>
                                     </td>
@@ -81,17 +79,16 @@
                 </div>
                 @endif
             </div>
+
+            @if (Route::has('produto.create') && auth()->user()->can('ProdutoController@create'))
             <div class="fixed-action-btn" style="bottom: 68px; right: 24px;">
-                @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
-                @if (Route::has('produto.create'))
-                    <a class="btn-floating btn-large pink darken-3 tooltipped"
-                       data-position="left" data-tooltip="Criar produto"
-                       href="{{ route('produto.create') }}">
-                        <i class="large material-icons rotate">add</i>
-                    </a>
-                @endif
-                @endrole
+                <a class="btn-floating btn-large pink darken-3 tooltipped"
+                    data-position="left" data-tooltip="Criar produto"
+                    href="{{ route('produto.create') }}">
+                    <i class="large material-icons rotate">add</i>
+                </a>
             </div>
+            @endif
         </div>
     </main>
 @endsection

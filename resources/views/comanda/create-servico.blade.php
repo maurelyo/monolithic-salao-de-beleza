@@ -45,7 +45,7 @@
             @endif
         </div>
         <div class="input-field col s6 m1 right-align">
-            @if (Route::has('comanda_servico.store'))
+            @if (Route::has('comanda_servico.store') && auth()->user()->can('ComandaServicoController@store'))
                 <button type="submit" class="waves-effect waves-light btn-floating green lighten-1 tooltipped"
                         data-position="bottom" data-tooltip="Adicionar">
                     <i class="material-icons">add</i>
@@ -76,7 +76,11 @@
                         <td>{{ $comandaServico->no_profissional }}</td>
                         <td class="right-align">{{ $comandaServico->nu_quantidade }}</td>
                         <td class="right-align">
-                            @if (Route::has('comanda_servico.destroy') && isset($comanda) && isset($comandaServico))
+                            @if (Route::has('comanda_servico.destroy') 
+                                && isset($comanda) 
+                                && isset($comandaServico)
+                                && auth()->user()->can('ComandaServicoController@destroy')
+                            )
                                 <a class="waves-effect waves-light btn-flat btn-floating tooltipped btn-small"
                                    data-position="bottom" data-tooltip="Remover"
                                    href="{{ route('comanda_servico.destroy', [$comanda, $comandaServico]) }}">

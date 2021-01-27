@@ -43,7 +43,7 @@
                         @endif
                     </div>
                     <div class="card-action center-align">
-                        @if (Route::has('folha-pagamento.show'))
+                        @if (Route::has('folha-pagamento.show') && auth()->user()->can('FolhaPagamentoController@show'))
                             <a class="waves-effect waves-light btn-flat tooltipped"
                                href="{{ route("folha-pagamento.show",[
                                     $profissional,
@@ -103,7 +103,7 @@
                                     <h6>{{ $evento->no_servico }}</h6>
                                 </div>
                             </div>
-                            @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
+                            @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
                             <div class="row">
                                 <div class="col s6 center no-p-h">
                                     <a href="tel:{{ $evento->nu_telefone }}">
@@ -122,7 +122,7 @@
                                     </a>
                                 </div>
                             </div>
-                            @endrole
+                            @endunlessrole
                         </div>
                     </div>
                 </div>

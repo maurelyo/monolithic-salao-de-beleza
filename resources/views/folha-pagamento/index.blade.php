@@ -52,11 +52,11 @@
                                 <div class="row search-tabs-row search-tabs-container grey lighten-4">
                                     <div class="col s12 m8">
                                         <ul class="tabs">
-                                            @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
+                                            @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
                                             <li class="tab col s6">
                                                 <a href="#faturamento" class="active">Fluxo de caixa</a>
                                             </li>
-                                            @endrole
+                                            @endunlessrole
                                             <li class="tab col s6">
                                                 <a id="btn-aba-folha-pagamento" href="#folha-pagamento">
                                                     Folha de pagamento
@@ -68,10 +68,10 @@
                                         @if($booOcultar)
                                             <span class="secondary-stats">Nenhum período selecionado</span>
                                         @else
-                                            @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
+                                            @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
                                             <span class="m-r-sm">Existem serviços de {{ count($pagamentos) }}
                                                 profissionais</span>
-                                            @endrole
+                                            @endunlessrole
                                         @endif
                                     </div>
                                 </div>
@@ -89,7 +89,7 @@
                 </p>
             </div>
         @else
-            @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
+            @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
             <div id="faturamento" class="card card-transparent no-m">
                 <div class="card-content invoice-relative-content search-results-container">
 
@@ -198,7 +198,7 @@
                     </div>
                 </div>
             </div>
-            @endrole
+            @endunlessrole
             <div id="folha-pagamento" class="card card-transparent no-m">
                 <div class="card-content invoice-relative-content search-results-container">
                     <div class="col s12">
@@ -241,7 +241,7 @@
                                             <td class="right-align">{{ \App\Utils\Utils::money($pagamento->vl_retirada) }}</td>
                                             <td class="right-align">{{ \App\Utils\Utils::money($pagamento->vl_salario_liquido) }}</td>
                                             <td class="center-align">
-                                                @if (Route::has('folha-pagamento.show'))
+                                                @if (Route::has('folha-pagamento.show') && auth()->user()->can('FolhaPagamentoController@show'))
                                                     <a href="{{ route("folha-pagamento.show",[
                                                         $pagamento->id_profissional,
                                                         $dtInicial->format('Y-m-d'),

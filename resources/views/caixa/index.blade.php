@@ -39,8 +39,8 @@
                                         {{ \App\Utils\Utils::money($caixa->vl_final) }}
                                     </td>
                                     <td class="center-align">
-                                        @if (Route::has('caixa.show'))
-                                            <a href="{{ route("caixa.show", $caixa->id_caixa) }}"
+                                        @if (Route::has('caixa.show') && auth()->user()->can('CaixaController@show'))
+                                            <a href="{{ route('caixa.show', $caixa->id_caixa) }}"
                                                class="waves-effect waves-light btn-flat btn-floating tooltipped"
                                                data-position="bottom" data-tooltip="Detalhar">
                                                 <i class="material-icons grey-text text-darken-1">find_in_page</i>

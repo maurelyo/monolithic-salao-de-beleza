@@ -43,16 +43,14 @@
                                     <td>
                                         <div class="acoes-listagem">
                                             <div class="show-on-hover">
-                                                @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
-                                                @if (Route::has('comanda.edit') && !$comanda->in_pago)
+                                                @if (Route::has('comanda.edit') && !$comanda->in_pago && auth()->user()->can('ComandaController@edit'))
                                                     <a href="{{ route('comanda.edit', $comanda->id_comanda) }}"
                                                        class="waves-effect waves-teal btn-flat btn-floating tooltipped"
                                                        data-position="bottom" data-tooltip="Ver e editar comanda">
                                                         <i class="material-icons grey-text text-darken-1">add_shopping_cart</i>
                                                     </a>
                                                 @endif
-                                                @endrole
-                                                @if (Route::has('comanda.show') && $comanda->in_pago)
+                                                @if (Route::has('comanda.show') && $comanda->in_pago && auth()->user()->can('ComandaController@show'))
                                                     <a data-url="{{ route('comanda.show', $comanda->id_comanda) }}"
                                                        class="btn-ver-recibo waves-effect waves-teal btn-flat btn-floating tooltipped"
                                                        data-position="bottom" data-tooltip="Ver recibo">
@@ -64,6 +62,18 @@
                                                         <i class="material-icons grey-text text-darken-1">print</i>
                                                     </a>
                                                 @endif
+                                                @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
+                                                    @if (Route::has('comanda.edit') 
+                                                        && $comanda->in_pago 
+                                                        && auth()->user()->can('ComandaController@edit')
+                                                    )
+                                                            <a  href="{{ route('comanda.edit', $comanda->id_comanda) }}"
+                                                                class="waves-effect waves-teal btn-flat btn-floating tooltipped"
+                                                                data-position="bottom" data-tooltip="Editar comanda finalizada">
+                                                                <i class="material-icons grey-text text-darken-1">edit</i>
+                                                            </a>
+                                                    @endif
+                                                @endrole
                                             </div>
                                         </div>
                                     </td>
@@ -81,17 +91,15 @@
                     </div>
                 </div>
             </div>
+            @if (Route::has('comanda.create') && auth()->user()->can('ComandaController@create'))
             <div class="fixed-action-btn" style="bottom: 68px; right: 24px;">
-                @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
-                @if (Route::has('comanda.create'))
-                    <a class="btn-floating btn-large pink darken-3 tooltipped"
-                       data-position="left" data-tooltip="Criar comanda"
-                       href="{{ route('comanda.create') }}">
-                        <i class="large material-icons rotate">add</i>
-                    </a>
-                @endif
-                @endrole
+                <a class="btn-floating btn-large pink darken-3 tooltipped"
+                    data-position="left" data-tooltip="Criar comanda"
+                    href="{{ route('comanda.create') }}">
+                    <i class="large material-icons rotate">add</i>
+                </a>
             </div>
+            @endif
         </div>
         <script src="{{ asset('js/custom/comanda.index.js') }}" defer></script>
         <script src="{{ asset('js/epos/epos-2.9.0.js') }}" defer></script>

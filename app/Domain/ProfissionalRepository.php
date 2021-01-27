@@ -94,7 +94,7 @@ class ProfissionalRepository
             $queryBuilder->where('rol.id', PerfilEntity::ID_PERFIL_USUARIO_COMUM);
         }
 
-        if (!Auth::user()->hasRole(PerfilEntity::NO_PERFIL_ADMIN)) {
+        if (Auth::user()->hasRole(PerfilEntity::NO_PERFIL_USUARIO_COMUM)) {
             $queryBuilder->where('pro.id_profissional', $this->getIdProfissionalLogado());
         }
         return $queryBuilder;

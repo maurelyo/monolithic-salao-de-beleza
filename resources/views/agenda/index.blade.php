@@ -8,8 +8,8 @@
             $arrProfissionaisFormat[] = ['id' => $profissinal->id_profissional, 'title' => $profissinal->no_profissional];
         }
         echo 'profissionais = ' . json_encode($arrProfissionaisFormat) . ';';
-        $booAdmin = auth()->user()->hasRole(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN) ? 'true' : 'false';
-        echo 'let isAdmin = ' . $booAdmin  . ';';
+        $booUsuarioComum = auth()->user()->hasRole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM) ? 'true' : 'false';
+        echo 'let isUsuarioComum = ' . $booUsuarioComum  . ';';
         ?>
     </script>
     <main class="mn-inner">
@@ -17,7 +17,7 @@
             <div class="col s12 m12 l9">
                 <div class="card">
                     <div class="card-content">
-                        @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
+                        @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
                         <div class="row hide-on-med-and-up">
                             <div class="col s12">
                                 <p>
@@ -32,18 +32,18 @@
                                 </p>
                             </div>
                         </div>
-                        @endrole
+                        @endunlessrole
                         <div id='calendar'></div>
                     </div>
                 </div>
             </div>
-            @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
             <div class="col s12 m12 l3">
                 <div class="card">
                     <div class="card-content">
                         <div id="datepicker_agenda" class="datepicker-fixed"></div>
                     </div>
                 </div>
+                @can('EncaixeController@index')
                 <div class="card">
                     <div class="card-content">
                         @if(!empty($encaixes->all()))
@@ -92,16 +92,16 @@
                         @endif
                     </div>
                 </div>
+                @endcan
             </div>
-            @endrole
         </div>
         <div class="fixed-action-btn" style="bottom: 68px; right: 24px;">
-            @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
+            @if(auth()->user()->can('AgendaController@store') || auth()->user()->can('EncaixeController@store'))
             <a class="btn-floating btn-large pink darken-3">
                 <i class="large material-icons rotate">add</i>
             </a>
             <ul>
-                @if (Route::has('evento.create'))
+                @if (Route::has('evento.create') && auth()->user()->can('EventoController@create'))
                     <li>
                         <a class="btn-floating amber lighten-1 tooltipped" data-position="left"
                            data-tooltip="Criar agendamento"
@@ -110,7 +110,7 @@
                         </a>
                     </li>
                 @endif
-                @if (Route::has('encaixe.create'))
+                @if (Route::has('encaixe.create') && auth()->user()->can('EncaixeController@store'))
                     <li>
                         <a class="btn-floating cyan darken-1 tooltipped"
                            data-position="left" data-tooltip="Criar encaixe"
@@ -120,16 +120,7 @@
                     </li>
                 @endif
             </ul>
-{{--            @else--}}
-{{--                @if (Route::has('evento.create'))--}}
-{{--                    <a class="btn-floating btn-large pink darken-3 tooltipped"--}}
-{{--                       data-position="left" data-tooltip="Criar agendamento"--}}
-{{--                       href="{{ route('evento.create', $dt_agenda->format('Y-m-d')) }}">--}}
-{{--                        <i class="large material-icons rotate">add</i>--}}
-{{--                    </a>--}}
-{{--                @endif--}}
-            @endrole
-
+            @endif
         </div>
         @include('evento.create-modal')
         @include('evento.drop-form')

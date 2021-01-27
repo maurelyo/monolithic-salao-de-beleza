@@ -36,6 +36,10 @@ a.fc-day-number, .fc-day-header > a {
 #modal-agendamento {
     min-height: 561px;
 }
+    
+#modal-agendamento > .modal-content {
+    overflow-x: hidden;
+}
 
 #external-encaixes li.item-encaixe {
     cursor: pointer;

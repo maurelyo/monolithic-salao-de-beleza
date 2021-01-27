@@ -31,7 +31,7 @@
                         <div class="card-options">
                             <ul>
                                 <li>
-                                    @if (Route::has('folha-pagamento.update'))
+                                    @if (Route::has('folha-pagamento.update') && auth()->user()->can('FolhaPagamentoController@update'))
                                         <form id="buscar-folha-pagamento-form"
                                               action="{{ route('folha-pagamento.update') }}" method="POST">
                                             @csrf

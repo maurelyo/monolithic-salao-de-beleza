@@ -5,11 +5,10 @@
         <div class="row">
             <div class="col s12 m4 l3">
                 <div class="card">
-                    @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
                     <div class="card-options">
                         <ul>
                             <li>
-                                @if (Route::has('cliente.edit'))
+                                @if (Route::has('cliente.edit') && auth()->user()->can('ClienteController@edit'))
                                     <a href="{{ route('cliente.edit', $cliente) }}" class="tooltipped"
                                        data-position="bottom" data-tooltip="Editar">
                                         <i class="material-icons">edit</i>
@@ -18,13 +17,12 @@
                             </li>
                         </ul>
                     </div>
-                    @endrole
                     <div class="card-content center-align">
                         <img src="{{ asset('images/profile-image-1.png') }}" class="responsive-img circle" width="128px" alt="">
                         <p class="m-t-lg flow-text">{{ $cliente->no_cliente }}</p>
                         <div class="stats-info left-align">
                             <ul>
-                                @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
+                                @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
                                 <li>
                                     <div class="percent-info left m-r-md">
                                         <i class="material-icons grey-text">phone</i>
@@ -40,7 +38,7 @@
                                         @endif
                                     </span>
                                 </li>
-                                @endrole
+                                @endunlessrole
                                 <li>
                                     <div class="percent-info left m-r-md"><i class="material-icons grey-text">email</i></div>
                                     @if($cliente->no_email){{ $cliente->no_email }}@else<i>Não informado</i>@endif
@@ -59,14 +57,14 @@
                     <div class="card">
                         <div class="card-options">
                             <ul>
+                                @if (Route::has('evento.edit') && auth()->user()->can('EventoController@edit'))
                                 <li>
-                                    @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
-                                        <a href="{{ route('evento.edit', $evento->id_evento) }}" class="tooltipped"
-                                           data-position="bottom" data-tooltip="Editar">
-                                            <i class="material-icons">edit</i>
-                                        </a>
-                                    @endrole
+                                    <a href="{{ route('evento.edit', $evento->id_evento) }}" class="tooltipped"
+                                        data-position="bottom" data-tooltip="Editar">
+                                        <i class="material-icons">edit</i>
+                                    </a>
                                 </li>
+                                @endif
                             </ul>
                         </div>
                         <div class="card-content">
@@ -102,19 +100,17 @@
                                     Nenhum agendamento futuro
                                 </p>
                             </div>
-                            @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
+                            @if (Route::has('agenda.index') && auth()->user()->can('AgendaController@index'))
                             <div class="row no-m-b m-t-n-xxl">
                                 <div class="col s12">
-                                    @if (Route::has('agenda.index'))
-                                        <a class="btn-floating btn-flat pink darken-3 tooltipped right"
-                                           data-position="left" data-tooltip="Criar agendamento"
-                                           href="{{ route('agenda.index') }}">
-                                            <i class="material-icons rotate">add</i>
-                                        </a>
-                                    @endif
+                                    <a class="btn-floating btn-flat pink darken-3 tooltipped right"
+                                        data-position="left" data-tooltip="Criar agendamento"
+                                        href="{{ route('agenda.index') }}">
+                                        <i class="material-icons rotate">add</i>
+                                    </a>
                                 </div>
                             </div>
-                            @endrole
+                            @endif
                         </div>
                     </div>
                 @endforelse
@@ -141,19 +137,18 @@
                                     Nenhuma solicitação de encaixe
                                 </p>
                             </div>
-                            @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
-                            <div class="row no-m-b m-t-n-xxl">
-                                <div class="col s12">
-                                    @if (Route::has('encaixe.create'))
+
+                            @if (Route::has('encaixe.create') && auth()->user()->can('EncaixeController@create'))
+                                <div class="row no-m-b m-t-n-xxl">
+                                    <div class="col s12">
                                         <a class="btn-floating btn-flat pink darken-3 tooltipped right"
-                                           data-position="left" data-tooltip="Criar encaixe"
-                                           href="{{ route('encaixe.create') }}">
+                                        data-position="left" data-tooltip="Criar encaixe"
+                                        href="{{ route('encaixe.create') }}">
                                             <i class="material-icons rotate">add</i>
                                         </a>
-                                    @endif
+                                    </div>
                                 </div>
-                            </div>
-                            @endrole
+                            @endif
                         </div>
                     </div>
                 @endforelse
@@ -169,13 +164,13 @@
                                     <ul>
                                         @foreach($comandas as $comanda)
                                             <li>
-                                                @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
+                                                @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
                                                 <div class="right">
                                                     <span class="badge-off">
                                                         {{$comanda->in_pago_cartao ? 'cartão' : 'dinheiro'}}
                                                     </span>
                                                 </div>
-                                                @endrole
+                                                @endunlessrole
                                                 <p>
                                                     {{$comanda->no_servico}} com <b>{{ $comanda->no_profissional }}</b>
                                                 </p>

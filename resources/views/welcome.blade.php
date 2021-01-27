@@ -78,10 +78,6 @@
                         <a href="{{ url('/home') }}">Página Inicial</a>
                     @else
                         <a href="{{ route('login') }}">Acesso Restrito</a>
-
-                        {{--@if (Route::has('register'))--}}
-                            {{--<a href="{{ route('register') }}">Cadastre-se</a>--}}
-                        {{--@endif--}}
                     @endauth
                 </div>
             @endif

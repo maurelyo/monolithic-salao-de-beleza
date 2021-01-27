@@ -8,14 +8,14 @@
                     <div class="card-content">
                         <div class="card-options">
                             <ul>
+                                @if (Route::has('produto.index') && auth()->user()->can('ProdutoController@index'))
                                 <li>
-                                    @if (Route::has('produto.index'))
-                                        <a href="{{ route('produto.index') }}" class="tooltipped"
-                                           data-position="bottom" data-tooltip="Cancelar">
-                                            <i class="material-icons">close</i>
-                                        </a>
-                                    @endif
+                                    <a href="{{ route('produto.index') }}" class="tooltipped"
+                                        data-position="bottom" data-tooltip="Cancelar">
+                                        <i class="material-icons">close</i>
+                                    </a>
                                 </li>
+                                @endif
                             </ul>
                         </div>
                         <div class="row">

@@ -188,15 +188,15 @@
                                     <td>
                                         <div class="acoes-listagem">
                                             <div class="show-on-hover">
-                                                @if (Route::has('retirada.edit'))
-                                                    <a href="{{ route("retirada.edit", $saida->id_retirada) }}"
+                                                @if (Route::has('retirada.edit') && auth()->user()->can('RetiradaController@edit'))
+                                                    <a href="{{ route('retirada.edit', $saida->id_retirada) }}"
                                                        class="waves-effect waves-light btn-flat btn-floating tooltipped"
                                                        data-position="bottom" data-tooltip="Editar retirada">
                                                         <i class="material-icons grey-text text-darken-1">edit</i>
                                                     </a>
                                                 @endif
-                                                @if (Route::has('retirada.destroy'))
-                                                    <a data-url="{{ route("retirada.destroy", $saida->id_retirada) }}"
+                                                @if (Route::has('retirada.destroy') && auth()->user()->can('RetiradaController@destroy'))
+                                                    <a data-url="{{ route('retirada.destroy', $saida->id_retirada) }}"
                                                        class="modal-confirmacao waves-effect waves-red btn-flat btn-floating tooltipped"
                                                        data-position="bottom" data-tooltip="Excluir retirada">
                                                         <i class="material-icons grey-text text-darken-1">delete_outline</i>
@@ -228,7 +228,7 @@
                     <i class="large material-icons">menu</i>
                 </a>
                 <ul>
-                    @if (Route::has('caixa.update'))
+                    @if (Route::has('caixa.update') && auth()->user()->can('CaixaController@update'))
                         <li>
                             <a class="btn-floating amber lighten-1 tooltipped" data-position="left" data-tooltip="Fechar o caixa"
                                id="btn-fechar-caixa">
@@ -236,7 +236,7 @@
                             </a>
                         </li>
                     @endif
-                    @if (Route::has('retirada.create'))
+                    @if (Route::has('retirada.create') && auth()->user()->can('RetiradaController@create'))
                         <li>
                             <a class="btn-floating cyan darken-1 tooltipped"
                                data-position="left" data-tooltip="Fazer retirada"
@@ -245,7 +245,7 @@
                             </a>
                         </li>
                     @endif
-                    @if (Route::has('comanda.create'))
+                    @if (Route::has('comanda.create') && auth()->user()->can('ComandaController@create'))
                         <li>
                             <a class="btn-floating green darken-4 tooltipped"
                                data-position="left" data-tooltip="Criar comanda"

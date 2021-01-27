@@ -8,33 +8,31 @@
                     <div class="card-content">
                         <div class="card-options">
                             <ul>
-                                @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
+                                @if (Route::has('evento.destroy') && isset($evento) && auth()->user()->can('EventoController@destroy'))
                                 <li>
-                                    @if (Route::has('evento.destroy') && isset($evento))
-                                        <a class="dropdown-button tooltipped" href="#"
-                                           data-position="bottom" data-tooltip="Opções" data-activates="dropdown">
-                                            <i class="material-icons grey-text">more_vert</i>
-                                        </a>
-                                        <ul id="dropdown" class="dropdown-content">
-                                            <li>
-                                                <a data-url="{{ route('evento.destroy', $evento) }}"
-                                                   class="modal-confirmacao red-text text-lighten-1" href="#">
-                                                    <i class="material-icons">delete_outline</i>
-                                                    Excluir
-                                                </a>
-                                            </li>
-                                        </ul>
-                                    @endif
+                                    <a class="dropdown-button tooltipped" href="#"
+                                        data-position="bottom" data-tooltip="Opções" data-activates="dropdown">
+                                        <i class="material-icons grey-text">more_vert</i>
+                                    </a>
+                                    <ul id="dropdown" class="dropdown-content">
+                                        <li>
+                                            <a data-url="{{ route('evento.destroy', $evento) }}"
+                                                class="modal-confirmacao red-text text-lighten-1" href="#">
+                                                <i class="material-icons">delete_outline</i>
+                                                Excluir
+                                            </a>
+                                        </li>
+                                    </ul>
                                 </li>
-                                @endrole
+                                @endif
+                                @if (Route::has('agenda.index') && auth()->user()->can('AgendaController@index'))
                                 <li>
-                                    @if (Route::has('agenda.index'))
                                         <a href="{{ route('agenda.index') }}" class="tooltipped"
                                            data-position="bottom" data-tooltip="Cancelar">
                                             <i class="material-icons">close</i>
                                         </a>
-                                    @endif
                                 </li>
+                                @endif
                             </ul>
                         </div>
                         <div class="row">
@@ -47,12 +45,12 @@
                         </div>
                         <div class="row">
                             <div class="col s12 right-align m-t-sm">
-                                @role(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN)
+                                @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
                                 <a class="waves-effect waves-light btn"
                                    onclick="event.preventDefault(); document.getElementById('evento-create').submit();">
                                     {{ isset($evento) ? 'Atualizar' : 'Cadastrar' }}
                                 </a>
-                                @endrole
+                                @endunlessrole
                             </div>
                         </div>
                     </div>
@@ -93,7 +91,7 @@
                     </div>
                     <div class="col s12">
                         <div class="card">
-                            @if(isset($comanda))
+                            @if(isset($comanda) && auth()->user()->can('ComandaController@edit'))
                                 <div class="card-action center-align">
                                     <a class="waves-effect waves-light btn-flat tooltipped"
                                        href="{{ route('comanda.edit', [$comanda->id_comanda, 'tab_active' => 'tab-pagamento']) }}"
@@ -101,7 +99,7 @@
                                         <i class="material-icons left">add_shopping_cart</i>Ver e editar comanda
                                     </a>
                                 </div>
-                            @else
+                            @elseif(auth()->user()->can('ComandaController@create'))
                                 <div class="card-action center-align">
                                     <a class="waves-effect waves-light btn-flat tooltipped"
                                        href="{{ route('comanda.create', ['id_cliente' => $cliente->id_cliente]) }}"

@@ -37,15 +37,15 @@
                                     <td>
                                         <div class="acoes-listagem">
                                             <div class="show-on-hover">
-                                                @if (Route::has('cliente.edit'))
-                                                    <a href="{{ route("cliente.edit", $cliente) }}"
+                                                @if (Route::has('cliente.edit') && auth()->user()->can('ClienteController@edit'))
+                                                    <a href="{{ route('cliente.edit', $cliente) }}"
                                                        class="waves-effect waves-light btn-flat btn-floating tooltipped"
                                                        data-position="bottom" data-tooltip="Editar cliente">
                                                         <i class="material-icons grey-text text-darken-1">edit</i>
                                                     </a>
                                                 @endif
-                                                @if (Route::has('cliente.destroy'))
-                                                    <a data-url="{{ route("cliente.destroy", $cliente) }}"
+                                                @if (Route::has('cliente.destroy') && auth()->user()->can('ClienteController@destroy'))
+                                                    <a data-url="{{ route('cliente.destroy', $cliente) }}"
                                                        class="modal-confirmacao waves-effect waves-red btn-flat btn-floating tooltipped"
                                                        data-position="bottom" data-tooltip="Excluir cliente">
                                                         <i class="material-icons grey-text text-darken-1">delete_outline</i>
@@ -68,15 +68,15 @@
                     </div>
                 </div>
             </div>
+            @if (Route::has('cliente.create') && auth()->user()->can('ClienteController@create'))
             <div class="fixed-action-btn" style="bottom: 68px; right: 24px;">
-                @if (Route::has('cliente.create'))
-                    <a class="btn-floating btn-large pink darken-3 tooltipped"
-                       data-position="left" data-tooltip="Criar cliente"
-                       href="{{ route('cliente.create') }}">
-                        <i class="large material-icons rotate">add</i>
-                    </a>
-                @endif
+                <a class="btn-floating btn-large pink darken-3 tooltipped"
+                    data-position="left" data-tooltip="Criar cliente"
+                    href="{{ route('cliente.create') }}">
+                    <i class="large material-icons rotate">add</i>
+                </a>
             </div>
+            @endif
         </div>
         <script src="{{ asset('js/custom/cliente.index.js') }}" defer></script>
     </main>
