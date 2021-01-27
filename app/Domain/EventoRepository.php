@@ -107,7 +107,7 @@ class EventoRepository
             $query->where('p.id_profissional', $arrParams['id_profissional']);
         }
 
-        if (Auth::user()->hasRole(PerfilEntity::NO_PERFIL_USUARIO_COMUM)) {
+        if (!Auth::user()->hasAnyRole([PerfilEntity::NO_PERFIL_ADMIN, PerfilEntity::NO_PERFIL_SECRETARIA])) {
             $query->where('p.id_profissional', $this->getIdProfissionalLogado());
         }
 
