@@ -130,11 +130,11 @@
             @endif
 
             @if (Route::has('relatorio') && auth()->user()->can('RelatorioController@index'))
-                <li class="no-padding">
+                <!-- <li class="no-padding">
                     <a class="collapsible-header waves-effect waves-grey" href="{{ route('relatorio') }}">
                         <i class="material-icons">trending_up</i>Relatórios
                     </a>
-                </li>
+                </li> -->
             @endif
         </ul>
     </div>

@@ -154,7 +154,8 @@ class PerfilSeeder extends Seeder
             'ProdutoController@index',
             'ProfissionalController@show',
             'AgendaController@index',
-            'ClienteController@index',  
+            // 'ClienteController@index',  
+            // 'ClienteController@show',  
             // 'ComandaController@index',
             'EventoController@index', 
             'FolhaPagamentoController@index',
@@ -181,6 +182,7 @@ class PerfilSeeder extends Seeder
             // 'ServicoController@update',//editar servico
             // 'ServicoController@destroy',//excluir servico
             'ComandaController@index',//listar comanda
+            'ComandaController@edit',//listar comanda
             'ComandaController@store',//cadastrar comanda
             'ComandaController@update',//editar comanda
             'ComandaController@show',//exibir comanda

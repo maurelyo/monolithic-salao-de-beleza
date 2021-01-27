@@ -101,7 +101,7 @@
                 <i class="large material-icons rotate">add</i>
             </a>
             <ul>
-                @if (Route::has('evento.create') && auth()->user()->can('AgendaController@store'))
+                @if (Route::has('evento.create') && auth()->user()->can('EventoController@create'))
                     <li>
                         <a class="btn-floating amber lighten-1 tooltipped" data-position="left"
                            data-tooltip="Criar agendamento"
