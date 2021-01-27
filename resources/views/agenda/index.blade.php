@@ -8,8 +8,8 @@
             $arrProfissionaisFormat[] = ['id' => $profissinal->id_profissional, 'title' => $profissinal->no_profissional];
         }
         echo 'profissionais = ' . json_encode($arrProfissionaisFormat) . ';';
-        $booAdmin = auth()->user()->hasRole(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN) ? 'true' : 'false';
-        echo 'let isAdmin = ' . $booAdmin  . ';';
+        $booUsuarioComum = auth()->user()->hasRole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM) ? 'true' : 'false';
+        echo 'let isUsuarioComum = ' . $booUsuarioComum  . ';';
         ?>
     </script>
     <main class="mn-inner">
