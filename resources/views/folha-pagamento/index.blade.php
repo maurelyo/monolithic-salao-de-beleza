@@ -52,11 +52,11 @@
                                 <div class="row search-tabs-row search-tabs-container grey lighten-4">
                                     <div class="col s12 m8">
                                         <ul class="tabs">
-                                            @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
+                                            @hasanyrole(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN . '|' . \App\Domain\PerfilEntity::NO_PERFIL_SECRETARIA)
                                             <li class="tab col s6">
                                                 <a href="#faturamento" class="active">Fluxo de caixa</a>
                                             </li>
-                                            @endunlessrole
+                                            @endhasanyrole
                                             <li class="tab col s6">
                                                 <a id="btn-aba-folha-pagamento" href="#folha-pagamento">
                                                     Folha de pagamento
@@ -68,10 +68,10 @@
                                         @if($booOcultar)
                                             <span class="secondary-stats">Nenhum período selecionado</span>
                                         @else
-                                            @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
+                                            @hasanyrole(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN . '|' . \App\Domain\PerfilEntity::NO_PERFIL_SECRETARIA)
                                             <span class="m-r-sm">Existem serviços de {{ count($pagamentos) }}
                                                 profissionais</span>
-                                            @endunlessrole
+                                            @endhasanyrole
                                         @endif
                                     </div>
                                 </div>
@@ -89,7 +89,7 @@
                 </p>
             </div>
         @else
-            @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
+            @hasanyrole(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN . '|' . \App\Domain\PerfilEntity::NO_PERFIL_SECRETARIA)
             <div id="faturamento" class="card card-transparent no-m">
                 <div class="card-content invoice-relative-content search-results-container">
 
@@ -198,7 +198,7 @@
                     </div>
                 </div>
             </div>
-            @endunlessrole
+            @endhasanyrole
             <div id="folha-pagamento" class="card card-transparent no-m">
                 <div class="card-content invoice-relative-content search-results-container">
                     <div class="col s12">
