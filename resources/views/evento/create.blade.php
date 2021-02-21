@@ -45,12 +45,14 @@
                         </div>
                         <div class="row">
                             <div class="col s12 right-align m-t-sm">
-                                @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
+                                @can('EventoController@create')
+                                @can('EventoController@update')
                                 <a class="waves-effect waves-light btn"
                                    onclick="event.preventDefault(); document.getElementById('evento-create').submit();">
                                     {{ isset($evento) ? 'Atualizar' : 'Cadastrar' }}
                                 </a>
-                                @endunlessrole
+                                @endcan
+                                @endcan
                             </div>
                         </div>
                     </div>

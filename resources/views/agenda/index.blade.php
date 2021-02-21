@@ -8,7 +8,12 @@
             $arrProfissionaisFormat[] = ['id' => $profissinal->id_profissional, 'title' => $profissinal->no_profissional];
         }
         echo 'profissionais = ' . json_encode($arrProfissionaisFormat) . ';';
-        $booUsuarioComum = auth()->user()->hasRole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM) ? 'true' : 'false';
+        $booUsuarioComum = 'true';
+        if (auth()->user()->hasRole(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN) 
+            || auth()->user()->hasRole(\App\Domain\PerfilEntity::NO_PERFIL_SECRETARIA)
+        ) {
+            $booUsuarioComum = 'false';
+        }
         echo 'let isUsuarioComum = ' . $booUsuarioComum  . ';';
         ?>
     </script>
@@ -17,7 +22,7 @@
             <div class="col s12 m12 l9">
                 <div class="card">
                     <div class="card-content">
-                        @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
+                        @hasanyrole(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN . '|' . \App\Domain\PerfilEntity::NO_PERFIL_SECRETARIA)
                         <div class="row hide-on-med-and-up">
                             <div class="col s12">
                                 <p>
@@ -32,7 +37,7 @@
                                 </p>
                             </div>
                         </div>
-                        @endunlessrole
+                        @endhasanyrole
                         <div id='calendar'></div>
                     </div>
                 </div>

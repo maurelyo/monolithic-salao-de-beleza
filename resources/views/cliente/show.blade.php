@@ -22,7 +22,7 @@
                         <p class="m-t-lg flow-text">{{ $cliente->no_cliente }}</p>
                         <div class="stats-info left-align">
                             <ul>
-                                @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
+                                @hasanyrole(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN . '|' . \App\Domain\PerfilEntity::NO_PERFIL_SECRETARIA)
                                 <li>
                                     <div class="percent-info left m-r-md">
                                         <i class="material-icons grey-text">phone</i>
@@ -38,7 +38,7 @@
                                         @endif
                                     </span>
                                 </li>
-                                @endunlessrole
+                                @endhasanyrole
                                 <li>
                                     <div class="percent-info left m-r-md"><i class="material-icons grey-text">email</i></div>
                                     @if($cliente->no_email){{ $cliente->no_email }}@else<i>Não informado</i>@endif
@@ -164,13 +164,13 @@
                                     <ul>
                                         @foreach($comandas as $comanda)
                                             <li>
-                                                @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM)
+                                                @hasanyrole(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN . '|' . \App\Domain\PerfilEntity::NO_PERFIL_SECRETARIA)
                                                 <div class="right">
                                                     <span class="badge-off">
                                                         {{$comanda->in_pago_cartao ? 'cartão' : 'dinheiro'}}
                                                     </span>
                                                 </div>
-                                                @endunlessrole
+                                                @endhasanyrole
                                                 <p>
                                                     {{$comanda->no_servico}} com <b>{{ $comanda->no_profissional }}</b>
                                                 </p>

@@ -7,10 +7,10 @@
                 @if((isset($evento) && isset($evento->id_cliente) && $evento->id_cliente == $clienteSelect->id_cliente) ||
                         old('id_cliente_cadastrado') == $clienteSelect->id_cliente)
                     <option selected="selected" value="{{ $clienteSelect->id_cliente }}">{{ $clienteSelect->no_cliente }}
-                       @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM) - {{ $clienteSelect->nu_telefone }} @endunlessrole</option>
+                       @hasanyrole(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN . '|' . \App\Domain\PerfilEntity::NO_PERFIL_SECRETARIA) - {{ $clienteSelect->nu_telefone }} @endhasanyrole</option>
                 @else
                     <option value="{{ $clienteSelect->id_cliente }}">{{ $clienteSelect->no_cliente }}
-                        @unlessrole(\App\Domain\PerfilEntity::NO_PERFIL_USUARIO_COMUM) - {{ $clienteSelect->nu_telefone }}@endunlessrole</option>
+                        @hasanyrole(\App\Domain\PerfilEntity::NO_PERFIL_ADMIN . '|' . \App\Domain\PerfilEntity::NO_PERFIL_SECRETARIA) - {{ $clienteSelect->nu_telefone }}@endhasanyrole</option>
                 @endif
             @endforeach
         </select>
