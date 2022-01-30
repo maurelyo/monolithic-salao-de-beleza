@@ -83,7 +83,7 @@ class FolhaPagamentoController extends Controller
             'dtInicial' => $dtInicial,
             'dtFinal' => $dtFinal,
             'retiradas' => $retiradas,
-            'pagamentos' => $folhaPagamento->paginate(self::PAGE_SIZE),
+            'pagamentos' => $folhaPagamento->paginate(self::PAGE_SIZE_FOLHA_PAGAMENTO),
             'vlTotalPagamento' => Utils::money($vlTotalComanda),
             'vlTotalServico' => Utils::money($vlTotalServico),
             'vlTotalProduto' => Utils::money($vlTotalProduto),
