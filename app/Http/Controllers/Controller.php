@@ -15,4 +15,5 @@ class Controller extends BaseController
      * Tamanho da paginacao padrao
      */
     const PAGE_SIZE = 10;
+    const PAGE_SIZE_FOLHA_PAGAMENTO = 100;
 }
