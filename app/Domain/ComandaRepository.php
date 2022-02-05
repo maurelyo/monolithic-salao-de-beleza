@@ -65,12 +65,12 @@ class ComandaRepository
         $query = DB::table('tb_comanda_servico as cser')
             ->select(
                 'id_profissional'
-                , DB::raw('SUM(cser.nu_quantidade * cser.vl_venda) * (100 - cser.nu_comissao_percentual)/100 as vl_comanda_servico')
+                , DB::raw('SUM(cser.nu_quantidade * cser.vl_venda * (100 - cser.nu_comissao_percentual)/100) as vl_comanda_servico')
             )
             ->join('tb_servico as se', 'se.id_servico', '=', 'cser.id_servico')
             ->join('tb_comanda as com', 'com.id_comanda', '=', 'cser.id_comanda')
             ->join('tb_caixa as cax', 'com.id_caixa', '=', 'cax.id_caixa')
-            ->groupBy('id_profissional', 'cser.nu_comissao_percentual');
+            ->groupBy('id_profissional');
 
         if (isset($dtInicial) && !empty($dtInicial) && $dtInicial instanceof DateTime) {
             $query->where('cax.created_at', '>=', $dtInicial->format('Y-m-d 00:00:00'));
